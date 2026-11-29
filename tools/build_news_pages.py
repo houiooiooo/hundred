@@ -696,6 +696,7 @@ def main():
     about = page("關於本報｜百千報 The Hundred", "百千報＝100%私人報。100% 侯百千私人所有，0% 公眾服務。自由捐款、自由閱讀、自由略過。",
                  f"{SITE}news/about.html",
                  '<a class="brand" href="./">百千報<span class="en">The Hundred</span></a><h1>關於本報</h1>'
+                 + share_btn("關於本報", f"{SITE}news/about.html", story="og/s/about.jpg") +
                  '<div class="about">'
                  '<p><b>百千報＝100%私人報</b></p>'
                  '<p>100%侯百千私人所有<br>0%公眾服務</p>'
@@ -703,7 +704,8 @@ def main():
                  '<p>不保證任何有形或無形的對價關係</p>'
                  '<p>唯一保障的就是本報本身，自由捐款（請來信）、自由閱讀、自由略過、自由提供你的看法請來信給侯百千。</p>'
                  '</div>'
-                 + letter_form("關於本報", "about") + FORM_JS)
+                 + share_btn("關於本報", f"{SITE}news/about.html", end=True, story="og/s/about.jpg")
+                 + letter_form("關於本報", "about") + FORM_JS + SHARE_JS)
     (NEWS / "about.html").write_text(about.replace('href="../../', 'href="../'), "utf-8")
 
     urls = [SITE] + [SITE + p.name for p in sorted(ROOT.glob("*.html")) if p.name != "index.html" and not p.name.startswith("google")]

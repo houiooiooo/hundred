@@ -280,6 +280,25 @@ def render_story(meta, x, key, o, fonts, ImageFont, Image, ImageDraw):
     return img
 
 
+def render_about_story(fonts, ImageFont, Image, ImageDraw):
+    """「關於本報」頁的限動直式圖 news/og/s/about.jpg：一張畫＋報頭＋「百千報＝100%私人報」。"""
+    img = Image.new("RGB", (SW, SH), DARK)
+    d = ImageDraw.Draw(img)
+    paste_art(img, Image, 3, (140, 230, SW - 140, 930))
+    L = 110
+    brand = load(ImageFont, fonts["black"], 60)
+    d.text((L, 1020), "百 千 報", font=brand, fill=SEAL_D)
+    en = load(ImageFont, fonts["regular"], 32)
+    d.text((L + d.textlength("百 千 報", font=brand) + 24, 1044), "The Hundred", font=en, fill=CREAM3)
+    col = load(ImageFont, fonts["semibold"], 38)
+    d.text((L, 1120), "關於本報", font=col, fill=SEAL_D)
+    f = load(ImageFont, fonts["semibold"], 76)
+    d.text((L, 1230), "百千報＝100%私人報", font=f, fill=CREAM)
+    small = load(ImageFont, fonts["regular"], 38)
+    d.text((L, 1230 + 110 + 40), "侯百千 主編", font=small, fill=CREAM3)
+    return img
+
+
 def render_default(fonts, ImageFont, Image, ImageDraw):
     """網站預設分享圖 news/og/default.png：一張畫＋報頭。"""
     img = Image.new("RGB", (W, H), DARK)
@@ -313,6 +332,10 @@ def main():
         OUT.mkdir(exist_ok=True)
         render_default(fonts, ImageFont, Image, ImageDraw).save(OUT / "default.png", optimize=True)
         print("預設分享圖：news/og/default.png")
+    if a.force or not (OUT / "s" / "about.jpg").exists():
+        (OUT / "s").mkdir(parents=True, exist_ok=True)
+        render_about_story(fonts, ImageFont, Image, ImageDraw).save(OUT / "s" / "about.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+        print("關於本報限動圖：news/og/s/about.jpg")
     issues = json.loads((ISSUES / "index.json").read_text("utf-8"))["issues"]
     OUT.mkdir(exist_ok=True)
     made = 0
