@@ -587,7 +587,7 @@ q.addEventListener('input',f);var h=decodeURIComponent(location.hash.slice(1));i
     rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
            f'<title>百千報 The Hundred</title><link>{SITE}news/</link>'
            f'<atom:link href="{SITE}news/feed.xml" rel="self" type="application/rss+xml"/>'
-           '<description>侯百千主編、發行。每天清晨一期：新聞、反方、意識科學、刺青、音樂與侯百千的作品。</description>'
+           '<description>百千報＝100%私人報。侯百千每天早上編輯，以照顧自己的意識健康；公開的原因是因為可以。每期有新聞、反方、意識科學、刺青、音樂、百千。</description>'
            '<language>zh-Hant</language>' + "".join(items) + '</channel></rss>\n')
     (NEWS / "feed.xml").write_text(rss, "utf-8")
 
