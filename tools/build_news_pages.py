@@ -716,7 +716,9 @@ def main():
                  '<p>唯一保障的就是本報本身<br>自由捐款（請來信）<br>自由閱讀<br>自由略過<br>自由提供你的看法</p>'
                  '</div>'
                  + share_btn("關於本報", f"{SITE}news/about.html", end=True, story="og/s/about.jpg")
-                 + letter_form("關於本報", "about", head="來信給侯百千") + FORM_JS + SHARE_JS)
+                 + letter_form("關於本報", "about", head="來信給侯百千")
+                 + '<nav class="pn"><a href="./">讀最新一期</a><a href="archive.html">所有期數</a><a href="tags.html">標籤索引</a></nav>'
+                 + FORM_JS + SHARE_JS)
     (NEWS / "about.html").write_text(about.replace('href="../../', 'href="../'), "utf-8")
 
     urls = [SITE] + [SITE + p.name for p in sorted(ROOT.glob("*.html")) if p.name != "index.html" and not p.name.startswith("google")]
