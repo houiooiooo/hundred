@@ -1,0 +1,166 @@
+{
+ "art": 80,
+ "date": "2026-11-29",
+ "edition": "morning",
+ "issue_no": 29,
+ "order": [
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "lesson",
+  "far",
+  "own"
+ ],
+ "published": "2026-11-29T03:34:00+08:00",
+ "weekday": "星期日",
+ "opening": "Jeff Mills 說，混音跑拍不是耳朵的問題，是他的心思在第三台唱盤上。",
+ "music": {
+  "title": "第三台唱盤",
+  "topic": "DJ",
+  "tags": [
+   "DJ",
+   "器材"
+  ],
+  "source": {
+   "title": "Red Bull Music Academy｜Jeff Mills lecture (Berlin 1998)",
+   "url": "https://www.redbullmusicacademy.com/lectures/jeff-mills-lecture"
+  },
+  "body": "1998 年柏林，Red Bull Music Academy 第一場講座的問答時間，有人問 Jeff Mills，聽力受損有沒有影響他。他承認右耳的高頻退化了，但說混音跑拍不是耳朵的問題，是分心：「my mind is on the third turntable」[1]。\n\n三台唱盤是他的招牌，方法的來源是電台。80 年代他在底特律以 The Wizard 的名號做節目，他回憶時段一年比一年短，歌卻要播得完、播得順。電台要的混音一般靠剪錄音帶，他直接在兩台唱盤上把唱片拆開重做，練法是反覆重放前奏，再跳到要的段落 [2]。\n\n到了俱樂部，這變成選片標準：一張唱片要有兩段以上能用，他說自己一晚會把同一張放兩三次 [3]。\n\n他形容自己的風格「主要是減，不是加」，大部分時間花在把一軌從混音裡拿掉 [4]。他的廠牌 Purpose Maker 出的曲子，是為了三四首同時疊放、聽起來像一首而寫，再用等化器即時改形。鼓機 TR-909 對他是樂器，他說它的設計讓人能真的「彈」它，不只是編程 [5]。\n\n這套方法最常被提起的錄音是《Live at the Liquid Room, Tokyo》：1995 年 10 月在東京錄，1996 年發行，現場除了唱盤，還有兩台盤式錄音機，讓他即時放自己的母帶 [6]。",
+  "notes": [
+   "RBMA 柏林 1998 講座，主持人 Torsten Schmidt。他另說跑拍「it's because I lost concentration」。https://www.redbullmusicacademy.com/lectures/jeff-mills-lecture",
+   "原話：「over the years the show got shorter and shorter」「I would physically take the record apart and just do like a mix on two turntables」。開始上電台的年份說法不一：本人說約 1982 或 1983 年（RBMA Daily 2017 刊出的 2005 年訪談），Metro Times 說 1986 年他是 WJLB 的深夜主打、電台刻意不公開身分。https://daily.redbullmusicacademy.com/2017/05/interview-jeff-mills/ ；https://www.metrotimes.com/detroit-guides/jeff-mills-talks-about-his-early-beginnings-new-music-and-mind-control-30133156/",
+   "原話：「I'm playing the same records maybe twice, three times a night」（同 RBMA 講座）。媒體常說他一晚放七十張以上，版本不一。https://mixmag.net/feature/10-iconic-jeff-mills-moments/13",
+   "原話：「My style is mainly of subtracting, not adding.」（Magnetic 轉引 RA 訪談）；「Most of my time is spent taking a track away from the mix」（Pioneer DJ blog）。https://magneticmag.com/2019/04/jeff-mills-art-djing/ ；https://blog.pioneerdj.com/?p=4721",
+   "Purpose Maker：「allow me to layer three or four of them at the same time to give the illusion that only one track is playing」（FACT 2011）。909：「makes it possible to really play the machine, not just program it」；他說 1986 年才第一次拿到 909（Mixmag 2018）。https://factmag.com/2011/11/04/the-essential-jeff-mills ；https://mixmag.net/feature/909-brandededitorial",
+   "Sony 的 Mix-Up 系列；他為這張做了最多 15 首新曲，含〈The Bells〉。三十週年由他的廠牌 Axis 再版，RA 說 66 分鐘混音由三小時原場剪成。https://www.thefader.com/2025/12/11/jeff-mills-live-at-the-liquid-room-tokyo-30-anniversary-interview ；https://de.ra.co/news/84233"
+  ],
+  "question": "",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/g5Jd31qDSjo",
+   "href": "https://www.youtube.com/watch?v=g5Jd31qDSjo",
+   "title": "The Art Of DJing: Jeff Mills - Mixing with three turntables (from The Exhibitionist DVD)",
+   "caption": "Resident Advisor 官方頻道：Jeff Mills 用三台唱盤混音，節錄自 2004 年《The Exhibitionist》。"
+  }
+ },
+ "tattoo": {
+  "title": "身體不是畫布",
+  "topic": "技法",
+  "tags": [
+   "身體",
+   "日本"
+  ],
+  "source": {
+   "title": "Terry Ribera｜Tattoo Composition",
+   "url": "https://terryribera.com/tattoo-composition"
+  },
+  "body": "刺青師在設計一朵花時，可能先決定的不是花瓣的形狀，而是花要開在身體的哪個位置。\n\n一張紙可以同時看見四個角落，但一隻手臂不行。當手臂轉動，原本位於側面的圖案會逐漸進入視野，另一部分則消失。刺青師必須考慮的不只是單一角度的構圖，還有不同角度之間的連續性。\n\n設計大面積刺青時，可以先將人體劃分成不同區域，辨認關節、肌肉隆起的位置，再決定圖案的走向。這個階段甚至不需要畫出花瓣或葉脈，只有大致的形狀、方向與留白 [1]。\n\n以日本傳統刺青為例，風、水、雲除了具有文化意涵，也能發揮構圖上的作用。花朵可以安排在上臂較寬廣的位置，流動的風紋則穿過手肘，將上下兩個區域連接起來 [2]。\n\n手肘彎曲時，皮膚會伸展或擠壓。如果將一張需要精確比例的人臉安排在這裡，表情可能隨著動作改變。但如果是水流或雲霧，形狀的變化反而可能融入原有的視覺語言。\n\n留白也有類似的作用。沒有刺上顏色的皮膚，可以形成一條穿過圖案的通道，使不同色塊彼此分離，也能讓視線沿著肌肉的方向移動 [3]。\n\n這些構圖方法並不是要消除人體造成的變形，而是將變形本身納入設計。\n\n因此，刺青作品完成後，身體的每一次轉動，都可能讓同一件作品呈現出不同的構圖。",
+  "notes": [
+   "Terry Ribera，〈Tattoo Composition〉：以人體分區、關節標記、肌肉節奏線與留白示範全身構圖。https://terryribera.com/tattoo-composition",
+   "George Bardadim，〈Poppies and Skull Rocks Sleeve〉：作品實例，風紋環繞手肘，花朵沿手臂配置。https://www.bardadim.tattoo/projects/poppy-skull-sleeve",
+   "George Bardadim，〈The Flow of Strength〉：說明水紋與肩部轉動、主體與背景、留白邊界的關係。以上是創作者的實務資料，不是學術通則；手肘上的人臉是本報舉的例子。https://www.bardadim.tattoo/projects/flow-of-strength-koi-sleeve-in-japanese-irezumi"
+  ],
+  "question": ""
+ },
+ "news": {
+  "title": "日內瓦，少了一百七十一間",
+  "question": "",
+  "tags": [
+   "女性",
+   "移民",
+   "非洲"
+  ],
+  "source": {
+   "title": "UN News｜16 Days of Activism: UNHCR warns over deep funding cuts to vital protection work（2026-11-27）",
+   "url": "https://news.un.org/en/story/2026/11/1168888"
+  },
+  "notes": [
+   "11 月 27 日聯合國日內瓦例行記者會，Edem Wosornu 與難民署發言人 Matthew Saltmarsh。171 間中有 95 間由難民署直接支持，其餘由合作組織管理。https://www.unognewsroom.org/story/en/3336/un-geneva-press-briefing-27-november-2026",
+   "Wosornu 原話：「We must not mistake silence for safety.」記者會影片舉的服務例子是醫療、心理社會支持與轉送；沒有說關掉的空間由什麼取代。https://www.unognewsroom.org/story/en/3337/gender-based-violence-funding-cuts-unhcr",
+   "UNHCR《2025 年全球報告》：預算需求 106.04 億美元，可用資金 39.32 億美元，缺口 63%；指定用途的捐款比例增加。https://www.unhcr.org/publications/global-report-2025",
+   "560 萬人出自難民署《2025 年性別暴力影響報告》。記者會另提：74% 的行動回報每位個案工作者的案量上升；2024 年以來難民署約 8,000 名員工離開；近 830 萬人可能因經費減少失去難民署援助。「不到三分之一」UN News 寫的是性別暴力計畫，日內瓦記者會摘要寫的是預防活動。https://www.unognewsroom.org/story/en/3336/un-geneva-press-briefing-27-november-2026",
+   "UN News，2026-11-27。Mariam 的話由 Wosornu 轉述（「felt like she was taken out of a fire」）。https://news.un.org/en/story/2026/11/1168888",
+   "《性別暴力趨勢報告》分析孟加拉、約旦、黎巴嫩、南蘇丹、坦尚尼亞：記錄到的倖存者 98% 是婦女與女孩，近 88% 的事件發生在住家；42% 在五天內說出口，29% 過了一個月才說。同一場記者會說，難民署的年輕女性倖存者常被家人與社區排斥。https://news.un.org/en/story/2026/11/1168888",
+   "2027 年全球呼籲 71.37 億美元，上一份是 85 億美元；全額到位時預計為 1,300 多萬名難民與尋求庇護者、近 700 萬名境內流離失所者提供保護服務。16 天反性別暴力行動到 12 月 10 日結束。https://www.unognewsroom.org/story/en/3336/un-geneva-press-briefing-27-november-2026"
+  ],
+  "body": "11 月 27 日，聯合國難民署主管保護事務的助理高級專員 Wosornu 在日內瓦說：2025 年，難民署支持的婦女與女孩安全空間，在 14 個國家關了 171 間，今年還在關，目前剩 203 間 [1]。\n\n安全空間設在難民與流離失所者生活的地方，遭受性暴力的人可以在那裡得到醫療、心理支持與轉介。Wosornu 說，空間一關，這些服務就斷了，醫療與法律轉介的路也變窄 [2]。\n\n對逃離戰爭或迫害的婦女而言，抵達難民營並不意味著危險已經結束。缺乏穩定的住所、收入與法律保障，都可能使她們更容易遭受性暴力或剝削。這些安全空間不只是提供緊急援助的場所，也是讓受害者能夠在相對安全的環境中尋求協助的入口。\n\n聯合國難民署雖然是聯合國的機構，運作經費卻幾乎全靠各國政府、企業及個人的自願捐助。2025年，難民署估計需要約106億美元，實際可動用的資金卻只有39億美元，連需求的四成都不到。此外，部分捐款被指定用於特定國家或計畫，即使其他地區出現緊急需求，難民署也未必能自由調度資金 [3]。\n\n原因是錢。難民署的性別暴力計畫，2025 年拿到的經費不到需求的三分之一，2026 年年中是 24%；2025 年有 560 萬名流離失所與無國籍的人得不到預防與回應的服務。63% 的難民署行動回報，合作組織裁員，倖存者等不到個案管理 [4]。\n\n還在運作的計畫，2025 年到 2026 年上半年在 77 國服務了 220 萬人。在奈及利亞，被 Boko Haram 囚禁十年的 Mariam 說，逃出來時覺得自己像「被從火裡拉出來」；她和其他倖存者現在在一個政府主辦、難民署支持的計畫裡接受職業訓練 [5]。\n\n卡住的是司法。在剛果民主共和國的戈馬，倖存者被問到最想要什麼，回答是「讓加害者受審」。難民署分析五個國家的紀錄，只有 9% 的倖存者被轉介到法律服務，原因是證件與語言 [6]。\n\n難民署 2027 年的募款目標是 71.4 億美元，12 月 1 日在日內瓦開認捐會議 [7]。"
+ },
+ "main": {
+  "title": "第六分鐘的兩毫克",
+  "target": "被挑戰的立場：一切是意識",
+  "tags": [
+   "觀念論",
+   "大腦",
+   "科學驗證"
+  ],
+  "notes": [
+   "Carhart-Harris 等，〈Neural correlates of the psychedelic state as determined by fMRI studies with psilocybin〉，PNAS 109(6):2138–2143，2012。30 人為用過迷幻藥的健康志願者，分兩組各 15 人（ASL 量血流、BOLD）。迷幻蘑菇的主要活性成分為 psilocybin（裸蓋菇素）。https://static1.squarespace.com/static/64e2e02bc20f4a3c8115208b/t/650fc0e7e92d0e4ee3b9afd3/1695531240775/psilocybin_PNAS_paper.pdf",
+   "同篇論文：前扣帶血流降得越多，主觀效應越強（r = −0.55）。資深作者 David Nutt 對《The Scientist》說「I have to say this was totally unexpected」（MAPS 轉載）；帝國學院新聞稿（2012-01-24）引他說 psilocybin 讓連結最密的區域活動下降，這些樞紐「constrain our experience of the world and keep it orderly」。https://maps.org/news/media/scanning-the-psychedelic-brain/ ；https://www.imperial.ac.uk/news/106668/magic-mushrooms-effects-illuminated-brain-imaging/",
+   "Kastrup 部落格 2016-04-12：「if brain activity indeed constituted experience, the mind-boggling psychedelic state should correlate with more brain activity, not less.」學術版見《Journal of Cognition and Neuroethics》4(2)，2016；他在哲學論文中把論證限定為相關腦區的局部代謝，不是全腦總量。2018 年秋他與 Edward Kelly 在《Scientific American》部落格以同一論證批評迷幻研究的報導。「簡化閥」（reducing valve）出自赫胥黎《眾妙之門》（1954），2012 論文討論段寫結果與這個比喻一致。https://www.bernardokastrup.com/2016/04/the-lsd-study-youre-being-subtly.html ；https://philarchive.org/archive/KASWNO ；https://www.scientificamerican.com/blog/observations/misreporting-and-confirmation-bias-in-psychedelic-research/",
+   "Vollenweider 等，《Neuropsychopharmacology》16:357–372，1997：PET、10 人、口服 15 或 20 mg，額內外側葡萄糖代謝 +24.3%、前扣帶 +24.9%。量的是代謝、劑量與給藥方式都不同，不能說推翻 2012。Carhart-Harris 等，PNAS 113(17)，2016：靜脈注射 75 μg LSD，視覺皮質血流與複雜意象評分相關 r = 0.64；論文承認與 2012 方向相反（2012 睜眼、2016 閉眼），並說血流是有限的代理指標。https://www.nature.com/articles/1380557 ；https://escholarship.org/content/qt4f81b19x/qt4f81b19x.pdf?t=ry17i5",
+   "Muthukumaraswamy 等，《Journal of Neuroscience》2013（腦磁圖 14 人）：振盪功率下降，沒有區域上升，作者稱為正常節律結構的瓦解。Schartner 等，《Scientific Reports》2017：Lempel-Ziv 多樣性上升，組層級顯著的只有 LSD 與 ketamine，psilocybin 組未達顯著。Siegel 等，《Nature》2024：6 人、每人平均 18 次 fMRI，功能連結變化約日常變異的 3.5 倍，全腦連結變化與神秘經驗量表 r² = 0.81。2018 年 Anil Seth 等六位研究者在《Scientific American》回應 Kastrup 與 Kelly，主張早期血流下降「have not been well replicated」、重要的是統計顯著與效果量，並說這些研究與形上學無關。https://orca.cardiff.ac.uk/51211/1/Muthu_JNeuro2013.pdf ；https://www.nature.com/articles/srep46421 ；https://link.springer.com/10.1038/s41586-024-07624-5 ；https://www.scientificamerican.com/blog/observations/what-psychedelic-research-can-and-cannot-tell-us-about-consciousness/",
+   "Kastrup 在 2016 年部落格回覆 LSD 研究作者時說「I define activity more generically, as metabolism itself」；2018-10-26〈The fix is worse than the problem〉稱「沒重現」的說法「remarkably misleading」，並以做夢時造影「detect clear spikes in raw brain activity」對照；2018-10-28 寫「Activity variability is not the same as activity proper; acceleration is not the same as speed」。他接受多樣性的發現，但說那其實是隨機性。獨立團隊研究為 Lewis 等，《NeuroImage》2017（Vollenweider 實驗室），絕對血流廣泛下降，校正全腦後相對血流有升有降。Siegel 2024 多數 P 值未校正，沒找到 Kastrup 對它的直接回應。https://bernardokastrup.com/2018/10/the-fix-is-worse-than-problem-reply-to.html ；https://www.bernardokastrup.com/2018/10 ；https://pubmed.ncbi.nlm.nih.gov/28711736/"
+  ],
+  "body": "2012年，倫敦的研究人員讓三十位志願者接受腦部掃描。掃描進行到第六分鐘，研究人員把兩毫克裸蓋菇素，也就是迷幻蘑菇的主要活性成分，注入他們的靜脈 [1]。\n\n結果出乎研究團隊意料。受試者的主觀經驗變得強烈，部分重要腦區的血流卻下降了 [2]。\n\n哲學家卡斯特魯普認為，如果大腦製造意識，那麼如此豐富的主觀經驗，理應伴隨相關腦區更多的活動，也就是更多的代謝，而不是更少 [3]。\n\n他提出另一種可能：大腦不是意識的製造者，而是一個過濾器。平常的大腦限制了我們能夠經驗的世界，迷幻藥物則可能暫時削弱這種限制。\n\n但反對者提出了一個問題：我們究竟在測量什麼？\n\n血流量、腦細胞消耗的能量，以及不同腦區之間傳遞訊息的方式，都可以反映大腦的活動，卻不是同一回事。\n\n其他研究發現，人在迷幻狀態下，有些腦區消耗的能量反而增加 [4]，某些腦部訊號也變得更加多樣。\n\n2024年，一項刊登於《自然》的研究進一步發現，大腦原有的連結模式改變得越明顯，受試者所描述的神秘經驗也越強烈 [5]。\n\n換句話說，經驗的豐富程度，可能不只取決於大腦活動的多寡，也取決於這些活動如何組織。\n\n卡斯特魯普並不接受這樣的反駁。他認為，訊號變得更加多樣，不等於大腦消耗了更多能量。他也指出，人們做夢時，腦部掃描確實能觀察到某些區域的活動增加 [6]。\n\n雙方的爭論，最後回到一個更基本的問題：我們應該如何定義大腦活動？而這些測量結果，又能在多大程度上解釋主觀經驗？\n\n值得注意的是，2024年那項研究的主要分析只有六名受試者。這些研究仍不足以判定意識究竟是不是由大腦產生。",
+  "question": "如果大腦活動的多寡不能直接代表經驗的豐富程度，我們又該如何檢驗大腦是否製造了意識？"
+ },
+ "lesson": {
+  "title": "腦袋裡的聲音",
+  "series": "意識科學",
+  "no": 28,
+  "tags": [
+   "語言",
+   "心理學",
+   "意識理論"
+  ],
+  "body": "當你在心裡讀這段文字時，有沒有一個聲音正在說話？\n\n有些人會在腦中跟自己辯論，預演尚未發生的對話，甚至在獨處時，用語言描述自己正在做的事。但對另一些人而言，思考很少伴隨這樣的聲音。\n\n2024年，兩位研究者找來93名成年人，按照他們自述使用內在語言的程度，分成兩組 [1]。\n\n研究發現，較少使用內在語言的人，在短時間記住詞語，以及判斷詞語是否押韻的測驗中，表現相對較差。\n\n這或許是因為，有些人在記住一串詞語時，會在心裡反覆念誦，直到需要使用它們為止。內在語言就像一張不必寫在紙上的便條。\n\n然而，在切換不同任務的測驗中，兩組並沒有顯著差異。較少在心裡說話，並不代表比較不擅長思考。\n\n在押韻測驗中，研究者讓受試者看兩張圖片，判斷圖片所代表的英文詞語是否押韻。這和直接看見兩個單字不同：受試者得先從圖片找出詞語，再比較它們的發音 [2]。\n\n想像你正在回憶家裡的家具配置。你可以依序在心裡念出沙發、桌子和床，也可以想像自己走進房間，看見家具的位置。這兩種方式都可能讓你找到答案，卻不一定需要相同的心理過程。\n\n研究者將缺乏內在語言的現象稱為 anendophasia。不過，這個概念仍有爭議：我們如何確定一個人是真的沒有內在語言，而不是很少注意到它 [3]？\n\n我們可以詢問另一個人正在想什麼，卻無法直接進入他的意識，看看那些想法究竟以什麼形式存在。\n\n或許，我們一直使用相同的語言交談，卻生活在構造截然不同的內心世界。",
+  "notes": [
+   "Nedergaard 與 Lupyan，〈Not everybody has an inner voice〉，《Psychological Science》，2024；兩組各 46 與 47 人。https://doi.org/10.1177/09567976241243004",
+   "實驗方式參考作者的會議版本。https://escholarship.org/uc/item/93p4r8td",
+   "Lind（2025）在同一期刊撰文，對「完全缺乏內在語言」的證據提出質疑。https://doi.org/10.1177/09567976251335583"
+  ],
+  "question": ""
+ },
+ "far": {
+  "title": "海底的湖",
+  "tags": [
+   "海洋",
+   "科學",
+   "環境"
+  ],
+  "source": {
+   "title": "Nautilus Live｜Brine Pool: Hot Tub of Despair（2015）",
+   "url": "https://nautiluslive.org/video/2015/06/01/brine-pool-hot-tub-despair"
+  },
+  "body": "海洋的底部，竟然還有湖泊。\n\n2015年5月，海洋探測船鸚鵡螺號將無人潛水機送入墨西哥灣水下一千公尺左右的地方。在攝影機傳回的影像中，海床上出現了一座周長約三十公尺的圓形湖泊 [1]。\n\n湖裡是水，湖外也是水，兩者之間卻有肉眼可辨認的分界。受到擾動時，湖面甚至會泛起波紋。\n\n這種景象的起源，要追溯到恐龍生活的侏羅紀。\n\n當時，墨西哥灣尚未形成今天的樣貌。海水在受到限制的海盆中蒸發，留下大量的鹽。隨著地質變遷，這些鹽逐漸被沉積物覆蓋，埋藏在海床下方 [2]。\n\n鹽在長期受到壓力時，可以像極其緩慢流動的物質一樣，改變形狀，甚至向上隆起，使上方的地層產生裂縫。當水與地下鹽層接觸，溶解大量的鹽，再從海床滲出，就可能形成高濃度的鹽水 [3]。\n\n探測團隊所見的鹽水，鹽度可達普通海水的四倍以上。由於密度較大，這些鹽水會聚集在低窪處，形成一座海中的湖。\n\n它們甚至可以溢出湖岸，沿著海床向較低的地方流動，形成海底的河流。\n\n對許多海洋動物而言，這樣的環境難以生存。然而，在鹽湖的邊緣，卻能看見成群的貽貝與管蟲 [4]。\n\n某些貽貝的鰓中生活著細菌，能利用從地下滲出的甲烷獲取能量，並為貽貝提供養分。這種不依靠陽光生產有機物的過程，稱為化學合成。\n\n對這些貽貝而言，湖岸的位置非常重要。牠們既能接觸來自地下的甲烷，又能從周圍海水取得氧氣，而不必完全浸入高濃度的鹽水。\n\n我們熟悉的森林、草原與農田，大多依靠太陽提供能量。但在陽光無法抵達的深海，地球本身也能提供支撐生態系統的化學能。\n\n在這座湖的邊緣，約一億多年前留下的鹽層、今日仍在變動的地質，以及一群正在生活的動物，交會在同一個地方。\n\n而它們的上方，是一千公尺深的海洋。",
+  "notes": [
+   "Nautilus Live（2015）探測紀錄：深度、尺寸、鹽度與生態。https://nautiluslive.org/video/2015/06/01/brine-pool-hot-tub-despair",
+   "美國政府出版品收錄的地質研究：侏羅紀鹽層與冷泉。https://www.govinfo.gov/content/pkg/GOVPUB-I-ce450f537a3d86156927424b1318d2b5/pdf/GOVPUB-I-ce450f537a3d86156927424b1318d2b5.pdf",
+   "鹽湖的形成與共生細菌，同見 Nautilus Live。https://nautiluslive.org/video/2015/05/11/brine-pool-formation",
+   "《Oceanography》2016 年探測報告增刊。https://nautiluslive.org/sites/default/files/documents/2025-09/29-1_supplement.pdf ；2015 年原始影像的修復版：https://www.youtube.com/watch?v=hP6oX3rWBhA"
+  ],
+  "question": "",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/nGLtMWx28hs",
+   "href": "https://www.youtube.com/watch?v=nGLtMWx28hs",
+   "title": "Brine Pool: Hot Tub of Despair | Nautilus Live",
+   "caption": "Nautilus Live 官方影片：2015 年在墨西哥灣深海拍到的鹽湖。"
+  }
+ },
+ "own": {
+  "title": "我・空白的塗鴉牆",
+  "kind": "散文",
+  "public": true,
+  "notes": [],
+  "question": "",
+  "tags": [
+   "散文",
+   "我"
+  ],
+  "source": {
+   "title": "侯百千・我",
+   "url": "https://houiooiooo.github.io/hundred/archive-wo.html"
+  },
+  "body": "在幻想的國度裏，他瀏覽著空白的塗鴉牆。按鈕都做得很可口，像是糖果一樣。前陣子他將所有人都取消追蹤。於是有了空白的塗鴉牆。網站用很傷腦筋（他想像中）的語氣說：「好像有東西出錯了⋯。」「這可能是我們正努力修復的一項技術問題所導致。」「請嘗試重新載入此頁面。」總之，一片空白的塗鴉牆。\n\n幻想中的廣告商也很傷腦筋，不在大數據裡，不能推薦他適合的廣告，沒有機車配件，也沒有春季男裝新品。那是善意也是生意。幻想中朋友們的生活，消失在塗鴉牆。於是他的生活裡，沒有了他們的生活。他們終究是連結在一起的⋯。他這樣想。他們不在塗鴉牆上。塗鴉牆上一片空白。\n\n有件事是這樣的。如果接受了一件事，那也就沒事了。若是旅行到遠一些的地方。譬如一百五十年後，所有認識的人都死了。枯黃的草長了。長了又枯黃了。所有愛都融化了。恨也都消失了。沙子漂流到海的另一端。大家都成了空白的塗鴉牆。被風吹著。風吹到幻想的國度。那裏有個人寫了一篇文章，關於空白的塗鴉牆，那篇文章被上傳到空白的塗鴉牆。"
+ }
+}
