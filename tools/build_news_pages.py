@@ -291,8 +291,8 @@ def letter_form_en(label, iid):
             '<div class="row"><span class="hintx"></span><button type="submit">Send</button></div></form></section>')
 
 
-def letter_form(label, iid):
-    return (f'<section class="letter"><h3>寫信給侯百千</h3>'
+def letter_form(label, iid, head="寫信給侯百千"):
+    return (f'<section class="letter"><h3>{head}</h3>'
             f'<form class="msg" action="{FORMSPREE}" method="POST">'
             f'<input type="hidden" name="_subject" value="百千報讀者來信（{esc(label)}）">'
             f'<input type="hidden" name="issue" value="{esc(label)} {esc(iid)}">'
@@ -702,10 +702,10 @@ def main():
                  '<p>100%侯百千私人所有<br>0%公眾服務</p>'
                  '<p>收受資金100%不公開（除非國家行使他的強制力）<br>不透明（同上略）</p>'
                  '<p>不保證任何有形或無形的對價關係</p>'
-                 '<p>唯一保障的就是本報本身，自由捐款（請來信）、自由閱讀、自由略過、自由提供你的看法請來信給侯百千。</p>'
+                 '<p>唯一保障的就是本報本身<br>自由捐款（請來信）<br>自由閱讀<br>自由略過<br>自由提供你的看法</p>'
                  '</div>'
                  + share_btn("關於本報", f"{SITE}news/about.html", end=True, story="og/s/about.jpg")
-                 + letter_form("關於本報", "about") + FORM_JS + SHARE_JS)
+                 + letter_form("關於本報", "about", head="來信給侯百千") + FORM_JS + SHARE_JS)
     (NEWS / "about.html").write_text(about.replace('href="../../', 'href="../'), "utf-8")
 
     urls = [SITE] + [SITE + p.name for p in sorted(ROOT.glob("*.html")) if p.name != "index.html" and not p.name.startswith("google")]
