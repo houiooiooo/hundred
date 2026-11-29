@@ -351,7 +351,7 @@ def page(title, desc, canonical, body, og=None, ld=None):
 </head>
 <body>{MODE_HTML}<main>
 {body}
-<footer><a href="../../">侯百千</a>主編、發行，AI 協作的刊物。<br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a></footer>
+<footer><a href="../../">侯百千</a>主編、發行，AI 協作的刊物。・<a href="{SITE}news/about.html">關於本報</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a></footer>
 </main></body>
 </html>
 """
@@ -692,8 +692,21 @@ def main():
                    f'<ul class="list">{items}</ul>')
     (NEWS / "archive.html").write_text(archive.replace('href="../../', 'href="../'), "utf-8")
 
+    # 關於本報：核心與募款立場，侯百千原文，一字不動
+    about = page("關於本報｜百千報 The Hundred", "百千報的核心與募款：100% 侯百千私人所有，0% 公眾服務。自由捐款、自由閱讀、自由略過。",
+                 f"{SITE}news/about.html",
+                 '<a class="brand" href="./">百千報<span class="en">The Hundred</span></a><h1>關於本報</h1>'
+                 '<div class="about">'
+                 '<p>100%侯百千私人所有<br>0%公眾服務</p>'
+                 '<p>收受資金100%不公開（除非國家行使他的強制力）<br>不透明（同上略）</p>'
+                 '<p>不保證任何有形或無形的對價關係</p>'
+                 '<p>唯一保障的就是本報本身，自由捐款（請來信）、自由閱讀、自由略過、自由提供你的看法請來信給侯百千。</p>'
+                 '</div>'
+                 + letter_form("關於本報", "about") + FORM_JS)
+    (NEWS / "about.html").write_text(about.replace('href="../../', 'href="../'), "utf-8")
+
     urls = [SITE] + [SITE + p.name for p in sorted(ROOT.glob("*.html")) if p.name != "index.html" and not p.name.startswith("google")]
-    urls += [SITE + "news/", SITE + "news/archive.html"]
+    urls += [SITE + "news/", SITE + "news/archive.html", SITE + "news/about.html"]
     urls += [f"{SITE}news/p/{i['id']}.html" for i in issues]
     urls += build_articles(arts)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
