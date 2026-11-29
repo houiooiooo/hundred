@@ -7,6 +7,7 @@
 <meta name="description" content="DJ IOO（侯百千）2026 年 11 月 22 日清晨，亞城國小司令台，38 分 23 秒。">
 <link rel="canonical" href="https://houiooiooo.github.io/hundred/sound/20261122.html">
 <meta property="og:type" content="music.song">
+<meta name="theme-color" content="#0d0d0d">
 <meta property="og:title" content="亞城國小司令台清晨號 — DJ IOO">
 <meta property="og:description" content="2026.11.22 清晨，亞城國小司令台。38:23。">
 <meta property="og:url" content="https://houiooiooo.github.io/hundred/sound/20261122.html">
@@ -17,25 +18,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#1a1a1a}
-body{background:var(--ink);color:#e8e4df;font-family:'Noto Serif TC',serif;line-height:1.9;overflow-x:hidden}
-::selection{background:#e8e4df;color:var(--ink)}
-.back{position:fixed;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:#5a5650;text-decoration:none;transition:color .3s}
-.back:hover{color:#e8e4df}
-.page{max-width:900px;margin:0 auto;padding:8rem 3rem 10rem}
-.label{font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:#5a5650;display:block;margin-bottom:1.2rem}
-h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:300;letter-spacing:.12em;line-height:1.5;margin-bottom:1rem}
-.meta{font-size:.95rem;color:#b0a99f;letter-spacing:.08em;margin-bottom:3rem}
-.player{margin:0 0 2rem}
+:root{--ink:#0d0d0d;--fg:#f2eee8;--g1:#b0a99f;--g2:#6a645d;--red:#c8102e}
+body{background:var(--ink);color:var(--fg);font-family:'Noto Serif TC',serif;line-height:1.9;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+.back{position:fixed;top:1.5rem;left:2rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:#cfc8be;text-decoration:none;mix-blend-mode:difference}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 45%;filter:saturate(1.1) contrast(1.05);transform:scale(1.06);animation:drift 24s ease-out forwards}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.15) 0%,rgba(13,13,13,0) 35%,rgba(13,13,13,.75) 70%,#0d0d0d 100%)}
+.hero-text{position:absolute;left:0;right:0;bottom:0;z-index:2;max-width:1100px;margin:0 auto;padding:0 3rem 4rem}
+.bar{display:block;width:72px;height:6px;background:var(--red);margin-bottom:1.6rem}
+.label{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;color:var(--g1);display:block;margin-bottom:.8rem}
+h1{font-size:clamp(2.6rem,9vw,6.5rem);font-weight:500;letter-spacing:.06em;line-height:1.15}
+h1 span{display:block}
+.meta{margin-top:1.4rem;font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.25em;color:var(--g1)}
+.page{max-width:1100px;margin:0 auto;padding:3rem 3rem 8rem}
 .player iframe{width:100%;height:120px;border:0;display:block}
-.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 4rem}
-.sh{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 14px;border:1px solid #3a3632;border-radius:999px;background:transparent;color:#e8e4df;font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer;transition:all .3s}
-.sh:hover{background:#e8e4df;color:var(--ink)}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:1.6rem 0 5rem}
+.sh{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;min-width:42px;padding:0 16px;border:1px solid #34302c;border-radius:999px;background:transparent;color:var(--fg);font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer;transition:all .25s}
+.sh:hover{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.sh.ig{border-color:var(--red);color:#ff6b7f}.sh.ig:hover{background:var(--red);color:#fff}
 .sh svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.shm{font-size:.8rem;color:#7a756f;width:100%}
-.foot{border-top:1px solid #2a2a2a;padding-top:1.5rem;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em}
-.foot a{color:#7a756f;text-decoration:none;margin-right:1.5rem}.foot a:hover{color:#e8e4df}
-@media(max-width:768px){.back{left:1.5rem}.page{padding:6rem 1.5rem 8rem}}
+.shm{font-size:.8rem;color:var(--g2);width:100%}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.gallery figure{overflow:hidden;background:#111;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.gallery figure:hover img{transform:scale(1.04)}
+.g-poster,.g-clip,.g-stairs{grid-column:span 4;aspect-ratio:9/16}
+.g-sign,.g-group{grid-column:span 6;aspect-ratio:3/4}
+.g-spray{grid-column:span 8;aspect-ratio:4/3}
+.g-note{grid-column:span 4;aspect-ratio:2/3}
+.g-clip video{width:100%;height:100%;object-fit:cover;display:block}
+.g-stairs img{filter:grayscale(1) contrast(1.15)}
+.g-spray img{filter:grayscale(.3)}
+.gallery figure{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.gallery figure.in{opacity:1;transform:none}
+.foot{margin-top:5rem;border-top:1px solid #222;padding-top:1.5rem;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em}
+.foot a{color:var(--g2);text-decoration:none;margin-right:1.5rem}.foot a:hover{color:var(--fg)}
+@keyframes drift{to{transform:scale(1)}}
+@media(max-width:768px){
+ .back{left:1.2rem}.hero-text{padding:0 1.5rem 3rem}.page{padding:2.5rem 1.5rem 6rem}
+ .g-poster{grid-column:span 12}
+ .g-clip,.g-stairs,.g-sign,.g-group{grid-column:span 6}
+ .g-spray{grid-column:span 12}.g-note{grid-column:span 12;aspect-ratio:3/4}
+}
 </style>
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
@@ -43,18 +68,23 @@ h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:300;letter-spacing:.12em;line-he
 </head>
 <body>
 <a href="../sound.html" class="back">← Sound</a>
+<header class="hero">
+  <img src="../img/sound/20261122/dj.jpg" alt="DJ IOO 在司令台放歌">
+  <div class="hero-text">
+    <span class="bar"></span>
+    <span class="label">DJ IOO · Live</span>
+    <h1><span>亞城國小</span><span>司令台清晨號</span></h1>
+    <p class="meta">2026.11.22 · DAWN · 38:23</p>
+  </div>
+</header>
 <div class="page">
-  <span class="label">DJ IOO · Mix</span>
-  <h1>亞城國小司令台清晨號</h1>
-  <p class="meta">2026.11.22　清晨　38:23</p>
-
   <div class="player">
     <iframe title="亞城國小司令台清晨號" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;feed=%2Fhouiooiooo%2F20261122djioomoringata%2F" allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share;"></iframe>
   </div>
 
   <div class="share" data-t="亞城國小司令台清晨號 — DJ IOO" data-u="https://houiooiooo.github.io/hundred/sound/20261122.html">
     <button type="button" class="sh" id="sys" aria-label="分享" title="分享"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button>
-    <button type="button" class="sh" id="ig" data-img="../img/sound/og/20261122-story.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button>
+    <button type="button" class="sh ig" id="ig" data-img="../img/sound/og/20261122-story.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg>限動</button>
     <a class="sh" id="line" target="_blank" rel="noopener" title="分享到 LINE">LINE</a>
     <a class="sh" id="threads" target="_blank" rel="noopener" title="分享到 Threads">Threads</a>
     <a class="sh" id="fb" target="_blank" rel="noopener" title="分享到 Facebook">Facebook</a>
@@ -62,8 +92,21 @@ h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:300;letter-spacing:.12em;line-he
     <span class="shm"></span>
   </div>
 
+  <section class="gallery">
+    <figure class="g-poster"><img src="../img/sound/20261122/poster.jpg" alt="活動海報" loading="lazy"></figure>
+    <figure class="g-clip"><video src="../img/sound/20261122/clip.mp4" poster="../img/sound/20261122/clip.jpg" muted loop playsinline autoplay preload="metadata"></video></figure>
+    <figure class="g-stairs"><img src="../img/sound/20261122/stairs.jpg" alt="教室樓梯" loading="lazy"></figure>
+    <figure class="g-sign"><img src="../img/sound/20261122/sign.jpg" alt="囡仔人，有耳無喙" loading="lazy"></figure>
+    <figure class="g-group"><img src="../img/sound/20261122/group.jpg" alt="現場" loading="lazy"></figure>
+    <figure class="g-spray"><img src="../img/sound/20261122/spray.jpg" alt="球場地上的噴漆" loading="lazy"></figure>
+    <figure class="g-note"><img src="../img/sound/20261122/note.jpg" alt="現場" loading="lazy"></figure>
+  </section>
+
   <div class="foot"><a href="../sound.html">Sound</a><a href="https://www.mixcloud.com/houiooiooo/20261122djioomoringata/" target="_blank" rel="noopener">Mixcloud →</a></div>
 </div>
+<script>
+(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{threshold:.1});document.querySelectorAll('.gallery figure').forEach(function(f){o.observe(f);});var v=document.querySelector('.g-clip video');v.onclick=function(){v.muted=!v.muted;if(v.paused)v.play();};})();
+</script>
 <script>
 (function(){
   var box=document.querySelector('.share'),t=box.dataset.t,u=box.dataset.u,m=box.querySelector('.shm');
