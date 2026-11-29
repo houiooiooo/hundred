@@ -693,10 +693,11 @@ def main():
     (NEWS / "archive.html").write_text(archive.replace('href="../../', 'href="../'), "utf-8")
 
     # 關於本報：核心與募款立場，侯百千原文，一字不動
-    about = page("關於本報｜百千報 The Hundred", "百千報的核心與募款：100% 侯百千私人所有，0% 公眾服務。自由捐款、自由閱讀、自由略過。",
+    about = page("關於本報｜百千報 The Hundred", "百千報＝100%私人報。100% 侯百千私人所有，0% 公眾服務。自由捐款、自由閱讀、自由略過。",
                  f"{SITE}news/about.html",
                  '<a class="brand" href="./">百千報<span class="en">The Hundred</span></a><h1>關於本報</h1>'
                  '<div class="about">'
+                 '<p><b>百千報＝100%私人報</b></p>'
                  '<p>100%侯百千私人所有<br>0%公眾服務</p>'
                  '<p>收受資金100%不公開（除非國家行使他的強制力）<br>不透明（同上略）</p>'
                  '<p>不保證任何有形或無形的對價關係</p>'
