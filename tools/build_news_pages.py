@@ -290,7 +290,7 @@ FORMSPREE = "https://formspree.io/f/mreyadad"
 
 
 def letter_form_en(label, iid):
-    return (f'<section class="letter"><h3>Write to Hou Bai-Qian</h3>'
+    return (f'<section class="letter"><h3>Write to Hou Bai-Cian</h3>'
             f'<form class="msg" action="{FORMSPREE}" method="POST">'
             f'<input type="hidden" name="_subject" value="百千報讀者來信（{esc(label)}）">'
             f'<input type="hidden" name="issue" value="{esc(label)} {esc(iid)}">'
