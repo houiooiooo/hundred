@@ -277,6 +277,15 @@ def intro_html():
     return "".join(re.findall(r"'((?:[^'\\]|\\.)*)'", m.group(1)))
 
 
+
+def about_intro():
+    """「關於本報」頁沿用楔子內文（去掉標頭與連回關於本報的那行），楔子改了這頁跟著變。"""
+    h = intro_html()
+    h = re.sub(r'^<div class="tag">.*?</div><div class="body">', "", h)
+    h = re.sub(r'<p><a href="[^"]*about\.html">[^<]*</a></p></div>$', "", h)
+    return h.replace("\\'", "'")
+
+
 FORMSPREE = "https://formspree.io/f/mreyadad"
 
 
@@ -699,6 +708,8 @@ def main():
                  + share_btn("關於本報", f"{SITE}news/about.html", story="og/s/about.jpg") +
                  '<div class="about">'
                  '<p><b>百千報＝100%私人報</b></p>'
+                 + about_intro() +
+                 '<h3 class="sub">核心與募款</h3>'
                  '<p>100%侯百千私人所有<br>0%公眾服務</p>'
                  '<p>收受資金100%不公開（除非國家行使他的強制力）<br>不透明（同上略）</p>'
                  '<p>不保證任何有形或無形的對價關係</p>'
