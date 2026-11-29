@@ -351,7 +351,7 @@ def page(title, desc, canonical, body, og=None, ld=None):
 </head>
 <body>{MODE_HTML}<main>
 {body}
-<footer><a href="../../">侯百千</a>主編、發行，AI 協作的刊物。・<a href="{SITE}news/about.html">關於本報</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a></footer>
+<footer><a href="../../">侯百千</a>主編、發行。・<a href="{SITE}news/about.html">關於本報</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a></footer>
 </main></body>
 </html>
 """
@@ -578,7 +578,7 @@ q.addEventListener('input',f);var h=decodeURIComponent(location.hash.slice(1));i
     rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
            f'<title>百千報 The Hundred</title><link>{SITE}news/</link>'
            f'<atom:link href="{SITE}news/feed.xml" rel="self" type="application/rss+xml"/>'
-           '<description>侯百千主編、發行，AI 協作的刊物。每天清晨一期：新聞、反方、意識科學、刺青、音樂與侯百千的作品。</description>'
+           '<description>侯百千主編、發行。每天清晨一期：新聞、反方、意識科學、刺青、音樂與侯百千的作品。</description>'
            '<language>zh-Hant</language>' + "".join(items) + '</channel></rss>\n')
     (NEWS / "feed.xml").write_text(rss, "utf-8")
 
@@ -685,7 +685,7 @@ def main():
         f'<li><a class="sw" href="./#{i["id"]}" title="滑卡" aria-label="用滑卡讀"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="2.5" width="8" height="11" rx="1.5"/><path d="M1.5 4.5v7M14.5 4.5v7"/></svg></a><a href="p/{i["id"]}.html">{esc(lab(i))}{"　" + esc(i.get("_headline") or i.get("title")) if not i.get("special") or i.get("title") != i["special"] else ""}</a>'
         f'<small>{esc(when(i))}{"・夜刊" if i.get("edition") == "night" else ""}</small></li>'
         for i in reversed(issues) if i.get("lang") != "en")  # 英文版不另列，從中文頁的連結進入
-    archive = page("所有期數｜百千報 The Hundred", "百千報往期目錄：侯百千主編、發行，AI 協作的刊物。一期一期出的白話小報，新聞、反方、意識科學、刺青、音樂與侯百千的作品。",
+    archive = page("所有期數｜百千報 The Hundred", "百千報往期目錄：侯百千主編、發行。一期一期出的白話小報，新聞、反方、意識科學、刺青、音樂與侯百千的作品。",
                    f"{SITE}news/archive.html",
                    '<a class="brand" href="./">百千報<span class="en">The Hundred</span></a><h1>所有期數</h1>'
                    '<p class="open">一期一期出的白話小報。最新一期用滑卡讀：<a href="./">百千報</a>。每一篇都有自己的網址，可以從<a href="tags.html">標籤索引</a>找。</p>'
