@@ -136,8 +136,8 @@ def render(meta, x, fonts, ImageFont, Image, ImageDraw):
     return img
 
 
-KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far"]
-COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方"}
+KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now"]
+COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻"}
 
 
 def column(key, o):

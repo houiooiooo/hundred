@@ -56,8 +56,8 @@ EN = False  # 英文版（每期 JSON 的 lang 為 "en"）時切換介面文字
 
 CUR = None  # 正在產生的那一期 id；section() 用它組出單篇網址
 
-KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far"]
-COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方"}
+KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now"]
+COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻"}
 CON = ("反方", "Counterpoint")
 
 
@@ -159,9 +159,9 @@ def sections(x):
     sub = (les.get("series") or "") + (f"・第 {les['no']} 課" if les.get("no") else "")
     g = lambda k, f, d="": (x.get(k) or {}).get(f) or d
     T = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Electronic music",
-          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away"} if EN else
+          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now"} if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
-          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味"})
+          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻"})
     parts = [
         ("news", section(T["news"], "Worth knowing" if EN else "值得知道", x.get("news"), "news")),
         ("main", section(T["main"], g("main", "label", "反方"), x.get("main"), "main")),  # 特輯的主食可另標（如「入門」）
@@ -172,6 +172,7 @@ def sections(x):
         ("craft", section(T["craft"], g("craft", "domain"), x.get("craft"), "craft")),
         ("lit", section(T["lit"], g("lit", "kind", "讀"), x.get("lit"), "lit")),
         ("far", section(T["far"], "遠方", x.get("far"), "far")),
+        ("now", section(T["now"], "", x.get("now"), "now")),
     ]
     # 期數 JSON 有 order 時照它排；沒有 order 的舊期維持原順序
     order = x.get("order")
@@ -382,13 +383,13 @@ def labels(x, key, o):
     if re.fullmatch(r"n\d+", key):
         return o.get("tag", ""), o.get("sub", "")
     T = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Electronic music",
-          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away"} if EN else
+          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now"} if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
-          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味"})
+          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻"})
     sub = {"news": "Worth knowing" if EN else "值得知道", "main": o.get("label") or "反方",
            "lesson": (o.get("series") or "") + (f"・第 {o['no']} 課" if o.get("no") else ""),
            "tattoo": o.get("topic") or "", "music": o.get("topic") or "", "own": o.get("kind") or "自己寫的",
-           "craft": o.get("domain") or "", "lit": o.get("kind") or "讀", "far": "遠方"}[key]
+           "craft": o.get("domain") or "", "lit": o.get("kind") or "讀", "far": "遠方", "now": ""}[key]
     label = o.get("tag") or T[key]
     sub = o.get("sub") if o.get("sub") is not None else sub
     return label, sub
