@@ -154,7 +154,7 @@
   <div class="bars" id="bars"></div>
   <div class="head"><a class="brand" href="../" style="color:inherit;text-decoration:none">百千報<span class="en">The Hundred</span></a><div class="hr"><div class="issue" id="issue"></div><div class="mode"><a class="ic" href="archive.html" title="往期" aria-label="往期"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg></a><button type="button" id="modebtn" onclick="hundredMode('toggle')" aria-label="切換日夜">日</button></div></div></div>
 </div>
-<div class="deck" id="deck"><section class="card"><div class="inner intro"><div class="tag"><b>楔子</b><span>關於百千報</span></div><div class="body intro"><p>本報起源自侯百千每天早上醒來之後，<br>希望醒來的意識，可以自由選擇自己決定好的內容，<br>而非讓演算法任意決定侯百千的意識資訊飲食健康。</p><p>於是每天早上編輯此報，<br>以照顧侯百千本人的意識健康。</p><p>就是那麼個人的理由，<br>所以是100%私人報。</p><p>公開的原因是因為</p><p>可以。</p><p>內容觀者自由詮釋、自由考證、自由負責</p><p>本報觀自在</p><p>每期固定有：</p><ul><li><b>新聞</b>：一件值得知道的事。問題照實寫，也寫誰在回應、有沒有用。</li><li><b>反方</b>：挑一個常見的信念，整理反對它的理由，也講支持的一方怎麼回應。</li><li><b>意識科學</b>：一堂連載的課，問意識是什麼。</li><li><b>刺青</b>：傳統、工具、方法與身體，每期一個具體的細節。</li><li><b>音樂</b>：以電子音樂為主，每期一個具體的細節。</li><li><b>百千</b>：侯百千自己寫的一篇作品。</li></ul><p>另外三欄輪流，每期一篇：<b>文學</b>、<b>興趣的藝術</b>（畫、占卜與身心靈、電影）、<b>遠方</b>（很遠的地方發生的真事）。</p><p><a href="https://houiooiooo.github.io/hundred/news/about.html">關於本報</a></p></div></div></section></div>
+<div class="deck" id="deck"><section class="card"><div class="inner intro"><div class="tag"><b>楔子</b><span>關於百千報</span></div><div class="body intro"><p>百千報是一個小小的嘗試：用一份報紙，換掉醒來和睡前滑手機的那段時間。</p><p>社群媒體很懂我們喜歡什麼，一滑就停不下來，看到的多半是本來就同意的東西。我們也一樣。</p><p>所以百千報挑一些你可能沒聽過、不一定同意，或從沒想過的東西，放在一起讀。它可能挑錯，也可能寫錯，歡迎寫信來指正。</p><p>內容包含但不限：</p><ul><li><b>新聞</b>：一件值得知道的事。問題照實寫，也寫誰在回應、有沒有用。</li><li><b>反方</b>：挑一個常見的信念，整理反對它的理由，也講支持的一方怎麼回應。</li><li><b>意識科學</b>：一堂連載的課，問意識是什麼。</li><li><b>刺青</b>：傳統、工具、方法與身體，每期一個具體的細節。</li><li><b>音樂</b>：以電子音樂為主，每期一個具體的細節。</li><li><b>此刻</b>：讀這段文字的當下，正在發生卻沒察覺的一件事。</li><li><b>百千</b>：本報編者自己寫的一篇作品。</li></ul><p>另外三欄輪流，每期一篇：<b>文學</b>、<b>興趣的藝術</b>（畫、占卜與身心靈、電影）、<b>遠方</b>（很遠的地方發生的真事）。</p><p><a href="https://houiooiooo.github.io/hundred/news/about.html">關於本報</a></p></div></div></section></div>
 <button class="nav l" id="prev" aria-label="上一張"></button>
 <button class="nav r" id="next" aria-label="下一張"></button>
 <script>
@@ -242,20 +242,16 @@
   })();
   
   const INTRO = '<div class="tag"><b>楔子</b><span>關於百千報</span></div><div class="body intro">'+
-    '<p>本報起源自侯百千每天早上醒來之後，<br>希望醒來的意識，可以自由選擇自己決定好的內容，<br>而非讓演算法任意決定侯百千的意識資訊飲食健康。</p>'+
-    '<p>於是每天早上編輯此報，<br>以照顧侯百千本人的意識健康。</p>'+
-    '<p>就是那麼個人的理由，<br>所以是100%私人報。</p>'+
-    '<p>公開的原因是因為</p>'+
-    '<p>可以。</p>'+
-    '<p>內容觀者自由詮釋、自由考證、自由負責</p>'+
-    '<p>本報觀自在</p>'+
-    '<p>每期固定有：</p><ul>'+
+    '<p>百千報是一個小小的嘗試：用一份報紙，換掉醒來和睡前滑手機的那段時間。</p>'+
+    '<p>社群媒體很懂我們喜歡什麼，一滑就停不下來，看到的多半是本來就同意的東西。我們也一樣。</p>'+
+    '<p>所以百千報挑一些你可能沒聽過、不一定同意，或從沒想過的東西，放在一起讀。它可能挑錯，也可能寫錯，歡迎寫信來指正。</p>'+
+    '<p>內容包含但不限：</p><ul>'+
     '<li><b>新聞</b>：一件值得知道的事。問題照實寫，也寫誰在回應、有沒有用。</li>'+
     '<li><b>反方</b>：挑一個常見的信念，整理反對它的理由，也講支持的一方怎麼回應。</li>'+
     '<li><b>意識科學</b>：一堂連載的課，問意識是什麼。</li>'+
     '<li><b>刺青</b>：傳統、工具、方法與身體，每期一個具體的細節。</li>'+
     '<li><b>音樂</b>：以電子音樂為主，每期一個具體的細節。</li>'+
-    '<li><b>百千</b>：侯百千自己寫的一篇作品。</li></ul>'+
+    '<li><b>此刻</b>：讀這段文字的當下，正在發生卻沒察覺的一件事。</li><li><b>百千</b>：本報編者自己寫的一篇作品。</li></ul>'+
     '<p>另外三欄輪流，每期一篇：<b>文學</b>、<b>興趣的藝術</b>（畫、占卜與身心靈、電影）、<b>遠方</b>（很遠的地方發生的真事）。</p>'+
     '<p><a href="https://houiooiooo.github.io/hundred/news/about.html">關於本報</a></p></div>';
   const LEGACY_ROTATION = 20; // 只給沒寫 art 的舊期（第 1–11 期）依期數輪流用，固定不改；畫的張數只記在百千報 db 的 meta/editor.art_count，加畫不用改這裡
