@@ -3,6 +3,12 @@
  "craft": {
   "body": "三枚銅錢丟六次，看正反面，畫出六條線，這是今天最常見的起卦法。但銅錢是後來才有的。更早的方法用五十根蓍草，步驟繁瑣得多，而且兩種方法算出來的機率不一樣。\n\n〈繫辭〉的說法是：「大衍之數五十，其用四十有九。」[1] 五十根草，先拿出一根放在旁邊不用，朱熹說這根代表「太極」。[2] 剩下四十九根隨手分成兩堆，從一堆裡取一根夾在指間，再把兩堆各自四根四根地數，留下餘數。這樣做三輪，剩下的草只會是 36、32、28 或 24 根，除以四，得到 9、8、7、6。七和八是穩定的陽爻與陰爻；九和六是「老」的，會變成相反的一爻。[3] 一爻要三輪，一卦要十八輪。朱熹說過，讀《易》不懂這套揲法，講《易》就是懸空。[4]\n\n按常用的理想化算法，會發現一件事。用銅錢，老陽和老陰的機率都是八分之一。用蓍草，老陽是十六分之三，老陰只有十六分之一。[5] 陰陽加起來仍然各佔一半，但「會變的陽」是「會變的陰」的三倍。原因在第一輪：夾起來和數剩的草加起來，只會是五根或九根，機率是三比一；後兩輪則各半。[6] 換一套工具，同一本書吐出來的卦，偏向就不一樣。\n\n工具本身也不是一開始就長這樣。2014 年清華大學公布的戰國竹簡《筮法》，記著一種楚地的占筮法，卦不是用陰陽爻畫的，而是寫成一、四、五、六、八、九這些數字。[7] 過去在包山、天星觀、葛陵楚簡上看到的卦畫，研究者後來認為也是實際占卜留下的數字。有學者認為，一和六可能慢慢抽象成了今天的陽爻和陰爻。[8]",
   "domain": "占",
+  "figure": {
+   "alt": "西洋蓍草植物圖版",
+   "caption": "西洋蓍草（Achillea millefolium），《Köhler's Medizinal-Pflanzen》1887 年圖版，公有領域。示意圖，非中國古代占筮所用的實物。",
+   "href": "https://commons.wikimedia.org/wiki/File:Achillea_millefolium_(K%C3%B6hler%E2%80%99s_Medizinal-Pflanzen_Bd.1_1887,_BHL-303704,_Tafel_70)_clean.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Achillea_millefolium_(K%C3%B6hler%E2%80%99s_Medizinal-Pflanzen_Bd.1_1887,_BHL-303704,_Tafel_70)_clean.jpg?width=1200"
+  },
   "notes": [
    "〈繫辭上〉。轉引自張文智〈《周易》的占筮理論及其旨歸〉，《南通大學學報》2019 年第 4 期。https://www.aisixiang.com/data/180005.html",
    "鄭吉雄〈中國古代形上學中數字觀念的發展〉。https://scholars.lib.ntu.edu.tw/bitstreams/a6a3f7ad-01a4-4b3a-97e2-69366d74f0a7/download",
@@ -30,6 +36,12 @@
  "issue_no": 31,
  "main": {
   "body": "2018 年 9 月，BBC 新聞部主管 Fran Unsworth 寄給記者一份氣候報導簡報。其中寫著：報導氣候變遷，不需要找一個否認者來平衡，就像不會找人來否認曼聯上週六二比零贏球。「裁判已經吹哨了。」[1]\n\n這段話挑戰的是新聞業最基本的一個習慣：有爭議，就讓兩邊都說話，篇幅各半，記者不站邊。很多人把這當作客觀。\n\n2004 年，美國學者 Max Boykoff 與 Jules Boykoff 檢查《紐約時報》《華盛頓郵報》《洛杉磯時報》《華爾街日報》1988 到 2002 年的全球暖化報導。他們從 3,543 篇裡隨機抽出 636 篇，看每篇怎麼處理「人類是不是暖化的原因」。約 52.7% 給人為和自然波動兩種解釋大致相等的重視；只報導人為因素的不到 6%。[2]\n\nMax Boykoff 說，報紙替一個非常不平衡的議題提供了「平衡」的報導，等於大幅淡化了科學界的認識。他強調這不是記者偏左或偏右，是平衡這個規範本身造成的偏誤。[3] 學者 Sharon Dunwoody 補了讀者那一端：各說各話的報導，常被讀成「沒人知道什麼是真的」。她主張記者先查證據和專家大多落在哪裡，再把這個分布告訴讀者。[4]\n\n為平衡辯護的人也有理由：記者多半沒有時間和專業判斷誰對；兩邊並陳，讓讀者自己推理，本身就是一道防止記者偏見的檢查。[5] 而且共識會動。2021 年 5 月，Facebook 宣布不再刪除「新冠病毒是人造的」說法，理由是起源調查仍在進行。[6] 誰有資格吹哨，本身就是問題。\n\nBBC 那份簡報也沒有關上門。它說否認者仍可能在有知識的主持人適當挑戰下發言；至於暖化會多快、政府該採什麼政策，懷疑者應該被納入。[1]\n\n2021 年，Boykoff 和同事追蹤五國 17 家報紙 2005 到 2019 年的報導，將人為與自然因素視為同等原因的報導，多數年份只佔 1% 到 10%；研究中三組傳統上偏保守的報紙明顯較不準確。[7]",
+  "figure": {
+   "alt": "BBC 倫敦廣播大樓新聞室",
+   "caption": "BBC 倫敦廣播大樓的新聞室與攝影棚，2013 年。攝影 Michal Bělka，CC BY-SA 4.0。",
+   "href": "https://commons.wikimedia.org/wiki/File:BBC_Broadcasting_House_newsroom_and_studio_2013.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/BBC_Broadcasting_House_newsroom_and_studio_2013.jpg?width=1200"
+  },
   "notes": [
    "Carbon Brief，Leo Hickman，2018-09-07。原文：in the same way you would not have someone denying that Manchester United won 2-0 last Saturday. The referee has spoken；Be aware of 'false balance': As climate change is accepted as happening, you do not need a 'denier' to balance the debate。簡報也寫 the BBC does not exclude any shade of opinion，懷疑者可參與 debating the speed and intensity of what will happen in the future, or what policies government should adopt。背景：2017 年 Nigel Lawson 在 Radio 4《Today》說全球均溫十年來略降，Ofcom 2018 年裁定不正確且未被充分挑戰。https://www.carbonbrief.org/exclusive-bbc-issues-internal-guidance-on-how-to-report-climate-change",
    "Boykoff & Boykoff〈Balance as bias: global warming and the US prestige press〉，Global Environmental Change 14(2):125–136，2004。數字取自加州大學聖塔克魯茲分校新聞稿轉載與 UPI 報導（原論文在付費牆後未讀）：52.7% 大致平均；35.3% 強調人為但呈現兩方；6.2% 強調人為說可疑；5.8% 只報導人為貢獻。https://currents.ucsc.edu/04-05/09-06/coverage.html ；https://experts.colorado.edu/display/pubid_94928",
@@ -66,15 +78,28 @@
    "實驗音樂"
   ],
   "title": "把歌聲抽掉的混音台",
-  "topic": "混音"
+  "topic": "混音",
+  "video": {
+   "caption": "Universal Music Group 提供的官方音源：Augustus Pablo〈King Tubby Meets The Rockers Uptown〉。",
+   "embed": "https://www.youtube-nocookie.com/embed/pl3EB_g1gSQ",
+   "href": "https://www.youtube.com/watch?v=pl3EB_g1gSQ",
+   "title": "Augustus Pablo - King Tubby Meets The Rockers Uptown"
+  }
  },
  "news": {
-  "body": "11 月 30 日下午，新北市新莊廟街，一處住宅建案正在開挖，隔壁的一面紅磚牆突然倒塌，三名工人遭壓埋，陸續救出後均不治。[1]\n\n他們挖的是導溝：在預定位置先開挖淺溝，供機具沿線施工，為地下室四周擋土的連續壁做準備。建案是永泰鴻建設的「欣庄綻」。倒下的牆是工地與百年古蹟文昌祠後方廚房相鄰的共同壁。[2]\n\n老街屋一戶貼一戶，共同壁往往也支撐著隔壁房屋的屋頂。新北市工務局指出，一戶拆除後，這道牆仍可能得留給鄰居用。土木技師公會理事長丘達昌也提醒，改建時遇到共同壁或特別老舊的鄰房，施工要更謹慎。[2][3]\n\n新北市勞檢處初步認定，施工單位未對鄰房採取必要的支撐或保護措施，依職業安全衛生法最高可罰 300 萬元。工地已被勒令停工，檢方介入調查，實際責任仍待釐清。[1]\n\n12 月 1 日，工務局會同土木技師公會勘查，發現鄰屋外牆明顯傾斜、增建部分受損嚴重，技師建議立即拆除。[4]",
+  "body": "11 月 30 日下午，新北市新莊廟街，一處住宅建案正在開挖，隔壁的一面紅磚牆突然倒塌，三名工人遭壓埋，陸續救出後均不治。[1]\n\n他們挖的是導溝：在預定位置先開挖淺溝，供機具沿線施工，為地下室四周擋土的連續壁做準備。建案是永泰鴻建設的「欣庄綻」。倒下的牆是工地與百年古蹟文昌祠後方廚房相鄰的共同壁。[2]\n\n老街屋一戶貼一戶，共同壁往往也支撐著隔壁房屋的屋頂。新北市工務局指出，一戶拆除後，這道牆仍可能得留給鄰居用。土木技師公會理事長丘達昌也提醒，改建時遇到共同壁或特別老舊的鄰房，施工要更謹慎。[2][3]\n\n新北市勞檢處初步認定，施工單位未對鄰房採取必要的支撐或保護措施，依職業安全衛生法最高可罰 300 萬元。工地已被勒令停工，檢方介入調查，實際責任仍待釐清。[1]\n\n12 月 1 日，工務局會同土木技師公會勘查，發現鄰屋外牆明顯傾斜、增建部分受損嚴重，技師建議立即拆除。[4]\n\n據報導，事發當天上午，廟方因施工震動明顯，曾兩度提醒工人注意安全。[5]",
+  "figure": {
+   "alt": "新莊文昌祠入口山門",
+   "caption": "事發前的新莊文昌祠山門（2017 年，非事故現場）。攝影 Outlookxp，CC BY-SA 4.0。",
+   "href": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E8%8E%8A%E6%96%87%E6%98%8C%E7%A5%A0%E5%85%A5%E5%8F%A3%E5%B1%B1%E9%96%80.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%96%B0%E8%8E%8A%E6%96%87%E6%98%8C%E7%A5%A0%E5%85%A5%E5%8F%A3%E5%B1%B1%E9%96%80.jpg?width=1200"
+  },
   "notes": [
    "中央社 2026-11-30 20:58（21:11 更新），及 TVBS 2026-11-30 21:40：開挖作業時鄰房磚牆倒塌，三名工人罹難，勞檢初判未採必要防護，市府勒令停工、最高可罰300萬元；非已確定罰鍰。https://www.cna.com.tw/news/asoc/202611300289.aspx ；https://news.tvbs.com.tw/local/4058750",
    "自由時報翁聿煌報導（Yahoo轉載），工務局副總工程司陳俊翰說明老街屋共同壁支撐屋頂及保留需求，並說明建案名稱、位置與施作導溝。https://tw.news.yahoo.com/%E6%AA%A2%E5%AF%9F%E5%AE%98%E6%9C%83%E5%8B%98%E6%96%B0%E8%8E%8A%E5%B7%A5%E5%9C%B03%E6%AD%BB%E6%84%8F%E5%A4%96-%E6%96%B0%E5%8C%97%E5%B8%82%E5%B7%A5%E5%8B%99%E5%B1%80-%E8%80%81%E8%88%8A%E5%BB%BA%E7%AF%89%E5%85%B1%E5%90%8C%E5%A3%81%E5%80%92%E5%A1%8C-043323743.html",
    "丘達昌就共同壁及老舊鄰房施工風險的說明。https://tw.news.yahoo.com/%E6%96%B0%E8%8E%8A%E5%BB%BA%E6%A1%88%E6%96%BD%E5%B7%A5%E9%84%B0%E7%89%86%E5%B4%A9%E5%A1%8C-%E5%9C%9F%E6%9C%A8%E6%8A%80%E5%B8%AB%E7%A4%BA%E8%AD%A6%E5%85%B1%E5%90%8C%E5%A3%81%E9%A2%A8%E9%9A%AA-143827646.html",
-   "FTNN 2026-12-01 15:28，技師勘查及拆除建議。https://www.ftnn.com.tw/news/601415"
+   "FTNN 2026-12-01 15:28，技師勘查及拆除建議。https://www.ftnn.com.tw/news/601415",
+   "CTWANT 2026-12-01：廟方因施工震動明顯，事發當日上午曾 2 度提醒工人注意安全；三立新聞網同日報導鄰居當天早上曾示警。https://www.ctwant.com/article/509410/"
   ],
   "pre": "老街屋之間的共同壁，往往仍要替隔壁房屋提供支撐。新莊一場致命工安事故，讓人看見建案開挖前，鄰房的安全防護為何不能被忽略。",
   "question": "",
@@ -90,6 +115,12 @@
  },
  "now": {
   "body": "讀這段字的這一秒，你身體裡大約有四百萬個細胞死去，差不多同樣多的新細胞生出來。以色列魏茨曼科學研究所的 Ron Sender 與 Ron Milo 估算，人體每天汰換約 3,300 億個細胞，將近九成是血球，其次是腸道內壁的細胞；腦和心臟的細胞換得很慢，有些一輩子都在。[1]\n\n照這個速度，大約 80 到 100 天，新生細胞的數量就趕上全身約 30 兆個細胞的總數。按重量算，每天約換掉 80 公克，大概一年半累計新生細胞的重量就相當於一個人的體重。[2]",
+  "figure": {
+   "alt": "人類血球的掃描電子顯微照片",
+   "caption": "正常人血的掃描電子顯微照片：紅血球、白血球與血小板。Bruce Wetzel、Harry Schaefer，美國國家癌症研究所，1982，公有領域。",
+   "href": "https://commons.wikimedia.org/wiki/File:SEM_blood_cells.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/SEM_blood_cells.jpg?width=1200"
+  },
   "notes": [
    "Sender & Milo〈The distribution of cellular turnover in the human body〉，Nature Medicine 27:45–48，2021-01-11：0.33 ± 0.02 × 10¹² cells per day，約每秒 400 萬個；close to 90% 是血球。腦與心臟細胞 may persist for a lifetime（維吉尼亞大學摘要）。https://pubmed.ncbi.nlm.nih.gov/33432173/ ；https://news.med.virginia.edu/mindfulness/?p=2344",
    "魏茨曼研究所新聞稿 2021-02-15：Roughly every 80 days our bodies produce a number of new cells roughly equal to the total number in the body；in terms of mass, we create our weight in new cells every year and a half。Scientific American 寫 80 到 100 天。https://wis-wander.weizmann.ac.il/life-sciences/cell-replacement-numbers ；https://www.scientificamerican.com/article/our-bodies-replace-billions-of-cells-every-day/"
