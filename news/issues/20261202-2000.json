@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-02",
+ "edition": "night",
+ "issue_no": 32,
+ "published": "2026-12-02T20:00:00+08:00",
+ "weekday": "星期三",
+ "art": 65,
+ "items": [
+  {
+   "tag": "夜刊",
+   "sub": "策展",
+   "title": "燈火通明的深夜",
+   "body": "凌晨，咖啡館，時鐘指向十二點後。\n\n幾個人靠牆坐，撞球桌在畫面中央，黃色照亮房間。但梵谷筆下的黃，並沒有讓這個地方溫暖。\n\n紅色的牆壁，綠色的撞球桌，兩種互補色互相衝突。地板的線條將視線拉向房間深處，空間向內傾斜。\n\n1888年9月，梵谷在法國南部的亞爾畫下這間咖啡館。他在寫給弟弟西奧的信中，曾解釋自己試圖透過紅色與綠色，表現人類的激情，而那樣的情感，是可怕的。\n\n梵谷（1853－1890）是荷蘭的畫家，早期曾描繪農民與工人的生活，後來在巴黎接觸印象派及日本浮世繪，逐漸走出自己的路。到了亞爾，他更進一步讓色彩脫離單純描摹現實的功能，成為表達情緒的工具。\n\n這也是後印象主義的啟示，畫家或許不必只畫出眼睛看見的，也能畫出世界帶給人的感受。\n\n我們平常布置居住空間，會考慮什麼顏色讓人舒服。但梵谷在這幅畫中做了不一樣的事。\n\n＊　＊　＊\n\n作品｜文森・梵谷《夜間咖啡館》（The Night Café）\n年代｜1888年\n媒材｜油彩畫布\n尺寸｜72.4 × 92.1公分\n館藏｜耶魯大學美術館",
+   "figure": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_caf%C3%A9_de_nuit_(The_Night_Caf%C3%A9)_by_Vincent_van_Gogh.jpeg?width=1200",
+    "href": "https://artgallery.yale.edu/collections/objects/12507",
+    "alt": "梵谷《夜間咖啡館》：紅牆、綠色撞球桌與黃色燈光的咖啡館室內",
+    "caption": "文森・梵谷《夜間咖啡館》，1888 年，油彩畫布，耶魯大學美術館藏。公有領域。"
+   },
+   "notes": [
+    "書信：1888 年 9 月梵谷致弟弟西奧，見 Van Gogh Letters：https://vangoghletters.org/"
+   ],
+   "source": {
+    "title": "耶魯大學美術館：Le café de nuit (The Night Café)",
+    "url": "https://artgallery.yale.edu/collections/objects/12507"
+   },
+   "tags": [
+    "繪畫",
+    "藝術史"
+   ]
+  }
+ ]
+}
