@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<rect width="100%" height="100%" fill="#f6f1e7"/>
+<line x1="80" x2="680" y1="370.0" y2="370.0" stroke="#d8cfbf"/>
+<text x="70" y="375.0" font-size="14" text-anchor="end" fill="#555">0</text>
+<line x1="80" x2="680" y1="304.0" y2="304.0" stroke="#d8cfbf"/>
+<text x="70" y="309.0" font-size="14" text-anchor="end" fill="#555">10,000</text>
+<line x1="80" x2="680" y1="238.0" y2="238.0" stroke="#d8cfbf"/>
+<text x="70" y="243.0" font-size="14" text-anchor="end" fill="#555">20,000</text>
+<line x1="80" x2="680" y1="172.0" y2="172.0" stroke="#d8cfbf"/>
+<text x="70" y="177.0" font-size="14" text-anchor="end" fill="#555">30,000</text>
+<line x1="80" x2="680" y1="106.0" y2="106.0" stroke="#d8cfbf"/>
+<text x="70" y="111.0" font-size="14" text-anchor="end" fill="#555">40,000</text>
+<line x1="80" x2="680" y1="40.0" y2="40.0" stroke="#d8cfbf"/>
+<text x="70" y="45.0" font-size="14" text-anchor="end" fill="#555">50,000</text>
+<text x="80.0" y="394" font-size="14" text-anchor="middle" fill="#555">0 年</text>
+<text x="280.0" y="394" font-size="14" text-anchor="middle" fill="#555">10 年</text>
+<text x="480.0" y="394" font-size="14" text-anchor="middle" fill="#555">20 年</text>
+<text x="680.0" y="394" font-size="14" text-anchor="middle" fill="#555">30 年</text>
+<polyline points="80.0,304.0 100.0,300.7 120.0,297.2 140.0,293.6 160.0,289.8 180.0,285.8 200.0,281.6 220.0,277.1 240.0,272.5 260.0,267.6 280.0,262.5 300.0,257.1 320.0,251.5 340.0,245.5 360.0,239.3 380.0,232.8 400.0,225.9 420.0,218.7 440.0,211.2 460.0,203.2 480.0,194.9 500.0,186.1 520.0,176.9 540.0,167.3 560.0,157.1 580.0,146.5 600.0,135.3 620.0,123.6 640.0,111.3 660.0,98.3 680.0,84.8" fill="none" stroke="#a3262a" stroke-width="3"/>
+<line x1="80.0" x2="680.0" y1="304.0" y2="304.0" stroke="#333" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="280.0" cy="262.5" r="5" fill="#a3262a"/>
+<text x="272.0" y="250.5" font-size="15" text-anchor="end" fill="#a3262a">16,289</text>
+<circle cx="480.0" cy="194.9" r="5" fill="#a3262a"/>
+<text x="472.0" y="182.9" font-size="15" text-anchor="end" fill="#a3262a">26,533</text>
+<circle cx="680.0" cy="84.8" r="5" fill="#a3262a"/>
+<text x="672.0" y="72.8" font-size="15" text-anchor="end" fill="#a3262a">43,219</text>
+<text x="360.0" y="205.0" font-size="15" fill="#a3262a">賺到的錢全部留下</text>
+<text x="360.0" y="328.0" font-size="15" fill="#333">每年花掉 500 元，本金維持 10,000</text>
+<text x="80" y="24" font-size="14" fill="#555">新台幣（元），年率 5% 假設</text>
+</svg>
