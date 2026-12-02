@@ -44,6 +44,7 @@ h1 span{display:block}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
 .gallery figure:hover img{transform:scale(1.04)}
 .g-poster,.g-clip,.g-stairs{grid-column:span 4;aspect-ratio:9/16}
+.g-poster img{object-fit:contain}
 .g-sign,.g-group{grid-column:span 6;aspect-ratio:3/4}
 .g-spray{grid-column:span 8;aspect-ratio:4/3}
 .g-note{grid-column:span 4;aspect-ratio:2/3}
@@ -69,7 +70,7 @@ h1 span{display:block}
 @keyframes drift{to{transform:scale(1)}}
 @media(max-width:768px){
  .back{left:1.2rem}.hero-text{padding:0 1.5rem 3rem}.page{padding:2.5rem 1.5rem 6rem}
- .g-poster{grid-column:span 12}
+ .g-poster{grid-column:span 12;aspect-ratio:837/1045}
  .g-clip,.g-stairs,.g-sign,.g-group{grid-column:span 6}
  .g-spray{grid-column:span 12}.g-note{grid-column:span 12;aspect-ratio:3/4}
 }
@@ -105,7 +106,7 @@ h1 span{display:block}
   </div>
 
   <section class="gallery">
-    <figure class="g-poster"><img src="../img/sound/20261122/poster.jpg" alt="活動海報" loading="lazy"></figure>
+    <figure class="g-poster"><img src="../img/sound/20261122/poster.jpg" alt="活動海報：亞城總部地圖" loading="lazy"></figure>
     <figure class="g-clip"><video src="../img/sound/20261122/clip.mp4" poster="../img/sound/20261122/clip.jpg" muted loop playsinline autoplay preload="metadata"></video></figure>
     <figure class="g-stairs"><img src="../img/sound/20261122/stairs.jpg" alt="教室樓梯" loading="lazy"></figure>
     <figure class="g-sign"><img src="../img/sound/20261122/sign.jpg" alt="囡仔人，有耳無喙" loading="lazy"></figure>
