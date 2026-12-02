@@ -37,7 +37,13 @@
    "title": "NASA Earthdata：The Role of Space Shuttle Videotapes in the Discovery of Sprites, Jets and Elves",
    "url": "https://www.earthdata.nasa.gov/learn/data-in-action/role-space-shuttle-videotapes-discovery-sprites-jets-elves"
   },
-  "pre": "雷雨雲上方還有另一種閃電，紅色的光短暫亮起，像水母垂下觸鬚。直到1989年，一組測試攝影機的研究人員才意外拍下這種現象。"
+  "pre": "雷雨雲上方還有另一種閃電，紅色的光短暫亮起，像水母垂下觸鬚。直到1989年，一組測試攝影機的研究人員才意外拍下這種現象。",
+  "figure": {
+   "alt": "國際太空站拍到雷雨雲上方的精靈",
+   "caption": "國際太空站上的太空人在北美雷雨雲上方拍到的精靈（第 71 次長期考察期間）。NASA／Expedition 71 crew，公有領域。",
+   "href": "https://science.nasa.gov/image-detail/iss071e234765/",
+   "src": "https://science.nasa.gov/wp-content/uploads/2023/06/iss071e234765.jpg"
+  }
  },
  "now": {
   "title": "剛才那一下黑",
@@ -164,7 +170,13 @@
   },
   "pre": "研究者把培養皿中的神經細胞接上電腦，讓它們接收球的位置並控制虛擬球拍。遊戲表現有所改善，但這能不能說明細胞有主觀感受，是另一個問題。",
   "series": "意識科學",
-  "no": 29
+  "no": 29,
+  "figure": {
+   "alt": "DishBrain 系統與實驗流程示意圖",
+   "caption": "DishBrain 系統與實驗流程示意圖：神經細胞種在電極晶片上，接上模擬的《Pong》遊戲。Kagan 等，《Neuron》2022，圖 1，CC BY 4.0。",
+   "href": "https://commons.wikimedia.org/wiki/File:DishBrain_system_and_experimental_protocol_schematic.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/DishBrain_system_and_experimental_protocol_schematic.jpg?width=1200"
+  }
  },
  "own": {
   "title": "材料・生活需要空隙",
