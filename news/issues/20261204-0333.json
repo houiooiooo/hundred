@@ -1,0 +1,171 @@
+{
+ "art": 75,
+ "date": "2026-12-04",
+ "edition": "morning",
+ "issue_no": 34,
+ "published": "2026-12-04T03:33:00+08:00",
+ "weekday": "星期五",
+ "order": [
+  "craft",
+  "now",
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "own"
+ ],
+ "opening": "十八世紀，有人在一對屏風上畫了十一萬多個方格。退後看，一頭白象從格子裡走出來。",
+ "craft": {
+  "title": "四萬三千個格子",
+  "body": "白象身上的皺褶，走近看，全是方格。十八世紀京都畫師伊藤若冲以這種畫法聞名。美國收藏家 Joe Price 舊藏的〈鳥獸花木圖屏風〉，左右兩座各有六折，每座約四萬三千格。Price 有他自己的解釋：畫家想畫世上沒有的動物，於是也替牠們發明了一種畫法。[1]\n\n靜岡縣立美術館藏有另一對〈樹花鳥獸圖屏風〉，兩座合計超過十一萬六千格。每格約一公分見方，先鋪淡色，再在格裡添上深色和陰影。右邊的白象立在二十三種獸之間，左邊的鳳凰身旁有三十五種鳥。美術館分兩年買下左右兩座。把牠們配回一起的線索，包括兩邊接得起來的構圖，以及用色的方式。[2]\n\n為什麼用格子畫？1999 年，泉美穗提出一個猜想。京都西陣的織工用一種叫「正繪」的底圖，把花樣按實際大小畫在方格紙上。畫家會不會借用了織工的方法？太田梨紗子在 2023 年發表的研究裡，把兩種格線拿來比。她發現畫線的方式不同，拿來比對的西陣底圖也很難確定早到若冲生活的年代。[3]\n\n連哪一對出自若冲之手，美術史家也有歧見。Price 舊藏的那對如今在東京出光美術館。藤井菜都美和佐藤康宏曾質疑它的作者，辻惟雄則持不同看法。太田把靜岡本和 Price 本的圖案逐處比對，認為後者有臨摹時把原來的形狀畫走樣的痕跡。依她的判斷，那是別人模仿若冲的作品。這仍是有爭議的歸屬。[3]",
+  "question": "",
+  "pre": "把畫放大，白象的皮膚是一格格深淺不一的顏色。靜岡縣立美術館原先分兩年買下兩幅屏風，後來才把白象和鳳凰擺回一起。",
+  "source": {
+   "title": "太田梨紗子，〈伊藤若冲「枡目画」作品群についての再考〉",
+   "url": "https://www.arc.ritsumei.ac.jp/download/ar/ar24-1/02/ar24-1-02ro.pdf"
+  },
+  "notes": [
+   "Bowers Museum，Price 舊藏本及收藏者的詮釋。https://bowers.org/collections-blog/ito-jakuchu-s-masterpiece-birds-animals-and-flowering-plants-in-imaginary-scene",
+   "靜岡縣立美術館，分年購入與構圖 https://jmapps.ne.jp/spmoa/det.html?data_id=1778 ；Canon 綴計畫，格內著色 https://global.canon/ja/tsuzuri/works/jukachojuzu/ ；《サライ》訪館員石上充代，格數與鳥獸種類 https://serai.jp/news/1064058",
+   "太田梨紗子，〈伊藤若冲「枡目画」作品群についての再考〉（2023 年線上版），西陣織說與作者爭論 https://www.arc.ritsumei.ac.jp/download/ar/ar24-1/02/ar24-1-02ro.pdf ；《美術手帖》，出光購藏 https://bijutsutecho.com/magazine/news/headline/20062"
+  ],
+  "tags": [
+   "日本",
+   "繪畫",
+   "藝術史",
+   "女性"
+  ],
+  "domain": "畫",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261204-0333-craft.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Ito-Jakuchu-Juka-choujuzu-byoubu%EF%BD%B0Zu.jpg",
+   "alt": "伊藤若冲〈樹花鳥獸圖屏風〉右隻，白象立在群獸與花木之間，畫面由細小方格組成",
+   "caption": "〈樹花鳥獸圖屏風〉右隻，靜岡縣立美術館藏。白象由一格格深淺不同的色塊畫成。公眾領域。"
+  }
+ },
+ "now": {
+  "title": "月亮又退開了一點",
+  "body": "1969 年，阿波羅 11 號的太空人在月面留下一組反射器。地面的望遠鏡朝它打一束雷射，量光往返花了多久，就能算出地球到月球的距離。按美國噴射推進實驗室 1999 年的說明，即使觀測條件好，也要隔幾秒才接得到一顆返回的光子。[1]\n\n幾十年的測量合起來看，月亮平均每年遠離地球約 3.8 公分。月亮的引力牽動地球上的海潮，潮汐也反過來影響月亮的軌道。[1]",
+  "question": "",
+  "pre": "月亮有時近，有時遠。要從每個月的起伏裡量出幾十年的變化，天文學家用到了一組太空人留在月面的反射器。",
+  "source": {
+   "title": "NASA 噴射推進實驗室",
+   "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/"
+  },
+  "notes": [
+   "NASA 噴射推進實驗室，1999 年回顧月球雷射測距。https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/"
+  ],
+  "tags": [
+   "物理",
+   "時間",
+   "海洋"
+  ]
+ },
+ "music": {
+  "title": "煤煙紙上的搖籃曲",
+  "body": "1860 年 4 月 9 日，巴黎。有人對著喇叭口唱法國民謠〈月光下〉。喇叭底部的薄膜隨歌聲振動，帶動細針，在燻黑的紙上刮出一道波浪線。發明這部機器的 Scott 想把聲音留下來，讓眼睛看得見。他沒設計把線條放回歌聲的方法。[1]\n\n記錄聲音時得用手搖。手一快一慢，同一個音在紙上就會忽長忽短。Scott 讓一支音叉同時振動，在歌聲旁畫下另一條線。只要知道音叉每秒振幾次，就能算出紙上這一小段歌聲唱了多久。[2]\n\n2008 年，First Sounds 團隊把掃描下來的線條轉成聲音。他們把音叉當成每秒振動五百次，放出來的歌聲很高，聽著像女人或少女。隔年，他們拿另一段很可能是 Scott 本人說話的錄音來比，才發現音叉其實是每秒二百五十次。把歌放慢一半，音高降了一個八度，唱歌的人聽來也像 Scott。[2]\n\n研究員 Patrick Feaster 後來提到，有巴黎人一聽那個慢調子就認出來了：在他們那裡，哄孩子睡覺時，這首歌就是這樣唱的。[3]",
+  "question": "",
+  "pre": "同一張煤煙紙，第一次放給人聽像少女唱歌，隔年再放，聲音低了整整一個八度。兩次播放的差別，得從歌聲旁邊另一條波浪線說起。",
+  "source": {
+   "title": "First Sounds，歷次播放版本",
+   "url": "https://www.firstsounds.org/sounds/earlier-playback.php"
+  },
+  "notes": [
+   "美國國家公園管理局，發明人 Édouard-Léon Scott de Martinville 與聲波記錄器。https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edouard-leon-scott-de-martinville.htm",
+   "First Sounds，兩版速度與歌者辨認。https://firstsounds.org/sounds/earlier-playback.php",
+   "Physics Today 轉述 NPR 對 Feaster 的訪談。https://physicstoday.aip.org/news/sounds-from-the-past-reconsidered",
+   "試聽｜https://www.firstsounds.org/sounds/scott.php ，選 1860 年 4 月 9 日的〈Au Clair de la Lune〉。2008 年高速版在附註 [2] 的頁面。"
+  ],
+  "tags": [
+   "歐洲",
+   "科技",
+   "器材"
+  ],
+  "topic": "歷史／錄音"
+ },
+ "tattoo": {
+  "title": "一片矽膠膜",
+  "body": "刺青師以前會一次買上千支散針，挑過，再把針尖排成自己要的寬度和形狀，焊成一組。師傅教學徒怎麼對齊，全靠眼睛看。後來有了固定針位的治具和電烙鐵，還有人感嘆，這門手藝要失傳了。[1]\n\n刺青師 Randy Engelhard 記得，為了隨時換線條粗細或上色用的針，他會先擺好八到十台機器，每台裝一種針組。用卡匣，握把可以留在手上，抽出整組針換一個就好。[2]\n\n早期設計可以在一份德國醫材廠的專利裡看到。握把重複使用，針、針嘴和墨槽用完一起丟，墨槽和握把之間隔著一片彈性膜。後來 Cheyenne 推出帶矽膠膜的針卡匣，用膜把接觸墨水和體液的一側隔開。[2][3]\n\n今天在多倫多，接上機器的針卡匣必須有防護膜，刺青店也得備有原廠證明。至於不同牌子的膜在實際使用時能把液體擋到什麼程度，安大略公共衛生署在 2024 年整理證據時，能找到的公開測試資料仍很少。[4]",
+  "question": "",
+  "pre": "Randy Engelhard 從前開工，桌上會擺八到十台機器，各配一種針組。後來換針只要抽換卡匣，針和握把之間多了一片薄膜。",
+  "source": {
+   "title": "安大略公共衛生署，卡匣握把的再處理風險",
+   "url": "https://www.publichealthontario.ca/-/media/Documents/T/24/tattoo-cartridge-grips-reprocessing-risks.pdf"
+  },
+  "notes": [
+   "C. W. Eldridge，Tattoo Archive，〈Tattoo Needles〉。https://www.tattooarchive.com/history/tattoo_needles.php",
+   "Tattoo Life 刊登的 Cheyenne 業配文章，收錄 Engelhard 的回憶及廠方對產品的說明。https://www.tattoolife.com/tattoo-needle-cartridges-an-invention-by-cheyenne/",
+   "US6345553，德國優先權日為 1999 年 10 月 22 日。專利描述的是前期設計。https://patents.google.com/patent/US6345553",
+   "多倫多公共衛生局，現行刺青指引 https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/bodysafe/about-bodysafe/tattooing-infection-prevention-and-control/ ；安大略公共衛生署，2024 年證據簡報 https://www.publichealthontario.ca/-/media/Documents/T/24/tattoo-cartridge-grips-reprocessing-risks.pdf"
+  ],
+  "tags": [
+   "工藝",
+   "器材",
+   "歐洲"
+  ],
+  "topic": "工具／技法"
+ },
+ "news": {
+  "title": "從巴爾尼出海的那艘船",
+  "body": "12 月 1 日，塞內加爾巴爾尼鎮一名官員告訴路透社，一艘從當地開往西班牙加那利群島的船，在茅利塔尼亞港市努瓦迪布附近翻覆。茅利塔尼亞海岸防衛隊後來給了另一個說法：他們出動救援一艘載有 177 人的船，否認有船在該國水域沉沒。[1][2]\n\n國際移民組織（IOM）12 月 2 日表示，這趟航程恐有逾百人死亡，死亡與失蹤人數仍在核實。倖存者說，船上的食物和水都用盡了。一名兩歲孩子抵達時死亡，另一名乘客後來死在醫院。[2]\n\n12 月 3 日，法國《世界報》引述巴爾尼鎮公所發言人說，他們看過乘客自己列的名單，船從巴爾尼出發時有 395 人，中途還載了人。鎮公所掌握到的生還者有 171 人。出發名單、救援時船上的人數和後來聯絡上的人，記的是不同時刻，確切死傷仍待核對。[3]\n\n法新社記者在巴爾尼見到 76 歲的焊工 Thiané Wade。鄰居陸續上門慰問，他說，這次失去了七名親友，其中兩個是自己的孩子。鎮公所的人還在整理罹難者名單，也設法聯絡已抵達茅利塔尼亞的人。[2]",
+  "question": "",
+  "pre": "塞內加爾一座漁鎮在追查一艘移民船上每個人的下落。乘客留下的名單、海防救援時見到的人，和家屬後來接到的電話，各自補上了航程的一段。",
+  "source": {
+   "title": "法新社，2026 年 12 月 2 日",
+   "url": "https://www.afp.com/en/more-100-feared-dead-migrant-boat-mauritania"
+  },
+  "notes": [
+   "路透社，12 月 1 日 https://www.reuters.com/world/africa/over-100-dead-sinking-migrant-boat-off-mauritanias-coast-sources-say-2026-12-01/",
+   "法新社，12 月 2 日，含海防聲明、IOM 說法與巴爾尼採訪 https://www.afp.com/en/more-100-feared-dead-migrant-boat-mauritania",
+   "法國《世界報》，12 月 3 日巴爾尼報導。https://www.lemonde.fr/afrique/article/2026/12/03/au-senegal-la-colere-apres-la-disparition-en-mer-de-nombreux-migrants-ils-sont-partis-a-395-il-y-a-171-rescapes_6817920_3212.html",
+   "巴爾尼在哪裡｜塞內加爾位於西非，西面是大西洋。從首都達卡沿岸往巴爾尼走，仍在同一個首都區。這艘船後來抵達的茅利塔尼亞，是塞內加爾的北鄰。外交部國家簡介 https://www.mofa.gov.tw/CountryInfo.aspx?CASN=2&n=163&s=147&sms=33 ｜達卡海岸地圖（圖 1）https://doi.org/10.3390/coasts3010006",
+   "海邊的生活｜巴爾尼鎮公所發言人說，當地許多家庭屬於 Lébou 社群，漁民習慣隨季節到不同海域捕魚（見附註 3）。沿著塞內加爾海岸往北，聖路易島的漁家發展出一道魚飯 ceebu jën，把魚、碎米和當季蔬菜煮成一餐。這門料理技藝在 2021 年列入聯合國教科文組織非物質文化遺產代表名錄。https://ich.unesco.org/en/RL/ceebu-jn-the-culinary-art-of-senegal-01748",
+   "台灣與塞內加爾｜1996 年兩國恢復邦交，當天簽下醫療合作協定。三年後，台灣的對外漁業合作發展協會也組團前往塞內加爾，考察兩地漁業合作的可能。這段邦交持續到 2005 年 10 月。台灣外交部《外交年鑑》記有當年的漁業訪問 https://multilingual.mofa.gov.tw/web/web_UTF-8/almanac/almanac2000/mofa_7.htm 及斷交聲明 https://multilingual.mofa.gov.tw/web/web_UTF-8/almanac/almanac2005/WebPages/MICO/12/12_04.htm"
+  ],
+  "tags": [
+   "移民",
+   "非洲",
+   "海洋"
+  ]
+ },
+ "main": {
+  "title": "被石頭彈回來的那隻腳",
+  "target": "被挑戰的立場：一切是意識",
+  "body": "1763 年 8 月 6 日，英格蘭東岸的哈里奇港。鮑斯威爾要從這裡搭船去荷蘭，約翰生陪他來送行。兩人聊起柏克萊主教的主張：除了心靈與心靈所感知的東西，還有什麼理由相信有一種獨立存在的物質？鮑斯威爾說，明知道不對，卻駁不倒。約翰生用力一腳踢向一塊大石頭，腳被彈了回來，說：「我就這樣駁倒它。」[1]\n\n柏克萊承認石頭存在。依他的說法，石頭的顏色、硬度、踢上去的痛，都是我們可以知覺到的東西。就算踢得更痛，也還是在說自己感覺到了什麼。[2] 兩百多年後，哲學家 Olivier Massin 重讀這個故事，注意到約翰生的腳被彈回來的那一下。[3]\n\nMassin 舉的例子是，你在樓梯上拉住一輛往下滑的嬰兒車。手上使力時，你也感得到車子往下拖。他認為，約翰生踢石頭也有這層意思：腳出了力，石頭似乎也有力量把腳頂回來。可在柏克萊的體系裡，只有心靈是主動的，石頭不該會出力。[3]\n\n柏克萊的回答是，張開眼睛會看到什麼，由不得我選。他把這些感覺歸給另一個意志，也就是神。感覺出現的固定規則，就是他說的自然定律。[4] 當代觀念論者 Bernardo Kastrup 舉了更日常的例子：夢和情緒發生在心裡，我們卻很難叫它們來就來、走就走。[5]\n\nMassin 分了兩種不聽使喚：一種是意志碰不到，像疼痛，你沒辦法對它施力；另一種會反抗，像石頭，你推它，它推回來。[3] 夢與情緒的不聽話是哪一種？\n\n哲學家 David Chalmers 提醒過，某些版本的觀念論裡，物理世界真的在那裡、獨立於我們的觀察，只是本性出人意料。[6]",
+  "question": "如果世界會用力頂回來，說它是意識，還多說了什麼？",
+  "pre": "走下樓梯，手上突然得拉住一輛往下滑的嬰兒車。哲學家 Massin 用這一刻說明，感覺到手痛，和感覺到有東西在跟你較勁，是兩種經驗。",
+  "source": {
+   "title": "Olivier Massin，〈Realism’s Kick〉",
+   "url": "https://philarchive.org/archive/OLIRK"
+  },
+  "notes": [
+   "鮑斯威爾，《約翰生傳》，哈里奇送別。https://jacklynch.net/Texts/BLJ/b295.html",
+   "柏克萊，《人類知識原理》§90。https://core.ecu.edu/yalcinu/Berkeley.html",
+   "Olivier Massin，〈Realism’s Kick〉（2019），抵抗與疼痛的區別。https://philarchive.org/archive/OLIRK",
+   "柏克萊，《人類知識原理》§29–30。https://celt.ucc.ie/published/E710001-001/text007.html",
+   "Bernardo Kastrup，〈On the Plausibility of Idealism〉第 5 節。https://philarchive.org/archive/KASOTP-3",
+   "David Chalmers，〈Idealism and the Mind-Body Problem〉，討論觀念論中承認世界獨立於個人觀察的版本。https://philarchive.org/archive/CHAIAT-11v2"
+  ],
+  "tags": [
+   "意識",
+   "觀念論",
+   "思想實驗"
+  ]
+ },
+ "own": {
+  "title": "材料・十二月六日的前後",
+  "body": "整理一些書，聯絡搬家公司，騎車吹三個小時的風，路過孤單的7-11，導航指向的山路，背景是嶄新的公墓。感冒，整理雜物，看醫生，拿抗過敏藥，在新的公園散步。搭火車過去，搭高鐵回來。\n\n在和平路233號的六樓，從陽台往下看。做回收的阿伯阿嬸正在拆解我搬下去的沙發與健身椅，是非洲草原上被分食的大象身體。\n\n沒有意識到自己多麼富有的我，可以曾經擁有著那麼多，又不得不丟棄在歇業金紙店的轉角。在電影街前面迷失方向的我，擁有著美好的，破舊的房間，被風包覆著，那些在同時想念著我的，那些我。\n\n但我一直都是我。想念的我也是我。我一直是我。\n\n家具記憶中的顏色，是模糊與斷斷續續，是颱風天即將到來的黃色，是雲和天空之間的紫色，是紅色的鴿舍，也是在路燈故障，暗暗的街道上，便利商店的光，映照著的臉。\n\n他也說著，隨時都可以捨棄，也隨時都可以回來，沒關係啊。因為你還是你，你還是你啊。\n\n阿伯撿到了五十元，開心地大喊一聲「偶雜！」打斷我飄盪的幻想，他將零錢收到左邊的屁股袋，旁邊的阿嬸專心的翻找著垃圾袋裡，有價值的事物。清潔隊阿姨打電話給我，說他們下午兩點會來收床底架，房東將電費扣掉後還了押金，我離開了散步過約兩千三百次上下的公園，沒說再見。",
+  "question": "",
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/archive-material.html"
+  },
+  "notes": [],
+  "tags": [
+   "散文",
+   "材料"
+  ],
+  "kind": "散文",
+  "public": true
+ }
+}
