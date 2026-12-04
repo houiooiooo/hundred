@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-04",
+ "edition": "night",
+ "issue_no": 34,
+ "published": "2026-12-04T20:55:00+08:00",
+ "weekday": "星期五",
+ "art": 75,
+ "items": [
+  {
+   "tag": "夜刊",
+   "sub": "策展",
+   "title": "在水邊待一會兒",
+   "body": "莫內畫了一座池塘，沒有岸，也沒有天空。\n\n天空在水裡。幾朵淡粉色的睡蓮在水面，藍色、綠色與紫色，在花葉之間。\n\n＊　＊　＊\n\n莫內（Claude Monet，1840–1926），法國印象派畫家。晚年長期描繪自己在吉維尼住處的花園與池塘，逐漸捨去傳統風景畫的地平線，專注於水面、光線與倒影。\n\n作品｜《睡蓮》（Water Lilies），1906年，油彩畫布，芝加哥藝術博物館藏，1933.1157。",
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261204-2055-night.webp",
+    "href": "https://www.artic.edu/artworks/16568/water-lilies",
+    "alt": "莫內《睡蓮》：藍紫色的池面倒映天空與雲影，水面散布綠色睡蓮葉與幾朵淡粉色花。",
+    "caption": "克勞德・莫內《睡蓮》（Water Lilies），1906年，油彩畫布。芝加哥藝術博物館藏，CC0 公眾領域。"
+   },
+   "source": {
+    "title": "芝加哥藝術博物館：Water Lilies",
+    "url": "https://www.artic.edu/artworks/16568/water-lilies"
+   },
+   "tags": [
+    "繪畫",
+    "印象派",
+    "藝術史"
+   ]
+  }
+ ]
+}
