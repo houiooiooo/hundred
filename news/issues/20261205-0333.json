@@ -1,0 +1,202 @@
+{
+ "art": 121,
+ "date": "2026-12-05",
+ "edition": "morning",
+ "issue_no": 35,
+ "published": "2026-12-05T03:33:00+08:00",
+ "weekday": "星期六",
+ "order": [
+  "far",
+  "now",
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "own"
+ ],
+ "opening": "墨西哥一座礦場地底三百公尺，有一間要先把水抽乾，人才走得進去的房間。",
+ "far": {
+  "title": "抽乾了水才看得見的洞",
+  "question": "",
+  "pre": "墨西哥奈卡礦場的巨型石膏晶體，可能花了數十萬年才長到一公尺厚。礦場抽走地下水，讓人類得以進入這個原本浸在熱水中的空間。",
+  "source": {
+   "title": "National Geographic：Giant Crystal Cave's Mystery Solved",
+   "url": "https://www.nationalgeographic.com/science/article/giant-crystal-cave-mexico-mystery-solved"
+  },
+  "tags": [
+   "科學",
+   "時間",
+   "環境"
+  ],
+  "body": "2000 年，墨西哥北部奇瓦瓦沙漠的奈卡礦場，兩名礦工替礦業公司 Peñoles 在地下約 300 公尺開新隧道，打穿了一個洞室。裡面橫七豎八插滿透明的石膏晶柱，最長約 11 公尺，最重約 55 公噸。[1]\n\n人走得進去，是因為礦場一直在抽地下水。洞裡約攝氏 58 度、濕度接近百分之百，汗水帶不走熱，沒有防護的人大約十分鐘就有危險；研究者穿著冷卻背心，一次待半小時左右。[2]\n\n西班牙格拉納達大學的 García-Ruiz 團隊 2007 年在《Geology》解釋了它怎麼長成：火山活動在山裡填進硬石膏，地下水冷到約 58 度以下，硬石膏開始溶解，再以石膏的形式析出。洞裡的水溫幾十萬年都停在這個轉換點下面一點點，論文稱這是一種「自我餵養」的機制，只有在很窄的溫度範圍裡，才長得出這種尺寸。[3]\n\n2011 年，同一個團隊在《PNAS》發表量到的速度：在 55 度的水裡，晶體大約每天長十億分之一公尺。依研究者估算，在這個水溫下，直徑一公尺的晶體需要將近一百萬年才能形成。García-Ruiz 說，這是人類見過最慢的晶體生長。[4]\n\n2015 年，地下水大量湧入礦場，抽水設備不堪負荷，礦場停工，通往晶洞的路也被封閉。[5] 從發現到封閉，人類有大約十五年的時間，得以進入這座洞穴研究它。",
+  "notes": [
+   "National Geographic，Stefan Lovgren，2007-04-06：晶體最長約 11 公尺（36 英尺）、最重約 55 公噸，位於奈卡山地下約 300 公尺。García-Ruiz 等 2007 年論文摘要也寫長達 11 公尺。發現者的名字（Eloy 與 Javier Delgado 兄弟）、2000 年 4 月，只見於 Smithsonian 一個頁面，正文不採。https://www.nationalgeographic.com/science/article/giant-crystal-cave-mexico-mystery-solved ；https://www.smithsonianmag.com/science-nature/crystal-moonbeams-61506257/",
+   "Live Science，Stephanie Pappas：約 58°C、濕度 90%～100%，研究者穿冷卻背心、帶氧氣，一次約 30 分鐘，旁邊有約 38°C 的恢復帳篷；另一篇 Live Science 寫沒有裝備約 10 分鐘就有危險。各來源停留時間不一（6–30 分鐘），溫度也有寫到約 65°C 的。https://www.livescience.com/58000-photos-cave-of-the-crystals.html ；https://www.livescience.com/planet-earth/geology/cave-of-crystals-the-deadly-cavern-in-mexico-dubbed-the-sistine-chapel-of-crystals",
+   "García-Ruiz、Villasuso、Ayora、Canals、Otálora，〈Formation of natural gypsum megacrystals in Naica, Mexico〉，Geology 35(4):327（2007），DOI 10.1130/G23393A.1；液體包裹物顯示生長溫度約 54°C。「約 2,600 萬年前的火山活動」出自 National Geographic 2007。García-Ruiz 稱它是「水晶界的西斯汀禮拜堂」。https://www.nationalgeographic.com/science/article/giant-crystal-cave-mexico-mystery-solved",
+   "Van Driessche 等〈Ultraslow growth rates of giant gypsum crystals〉，PNAS 2011：55°C 時約 1.4×10⁻⁵ 奈米／秒（每秒 14 飛米），56°C 長到直徑一公尺約 50 萬年。García-Ruiz 原話「This is the slowest crystal growth rate ever seen.」PNAS 原文估計：55°C 下直徑一公尺的晶體約需 99 ± 27 萬年；這是依實驗生長速率估算，不是直接測得晶體的年齡。https://pmc.ncbi.nlm.nih.gov/articles/PMC3179101/ ；https://phys.org/news/2011-09-slowest-crystal-growth.html ；https://www.nbcnews.com/id/wbna44505528 另：2017 年 NASA 天體生物學研究所的 Penelope Boston 宣布從晶體液體包裹物培養出可能封存一到五萬年的微生物，宣布時未經同儕審查，也有學者擔心鑽探污染。法國 CNRS 的 Purificación López-García 說看到證據前「非常懷疑」，並擔心鑽探污染。本報未查到後續正式論文。National Geographic，Victoria Jaggard：https://www.nationalgeographic.com/science/article/crystal-caves-mine-microbes-mexico-boston-aaas-aliens-science ；Science News：https://www.sciencenews.org/article/microbes-survived-inside-giant-cave-crystals-50000-years",
+   "Expansión 2022-08-07：2015 年 1 月 1 日斷層破裂、礦場三個主要樓層淹水，Peñoles 自 2015 年 10 月起無限期停工。洞是否完全淹沒，報導說法不一：National Geographic 2017 寫已重新被淹，2018 年 ACS 報導指出通道約於 2015 年封閉，當時晶洞會否重新淹沒仍不明；2021 年新墨西哥礦物研討會摘要稱該洞未受 2015 年洪水波及。不能據此斷定今日洞內水位。https://pubs.acs.org/doi/10.1021/acscentsci.8b00906 ；https://geoinfo.nmt.edu/museum/nmms/abstracts/view.cfm?aid=605 。https://expansion.mx/empresas/2022/08/07/que-paso-mina-naica-inundacion-penoles-chihuahua"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-far.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Cristales_cueva_de_Naica.JPG",
+   "alt": "奈卡晶洞裡交錯的巨型白色石膏晶柱，右下角一名戴頭燈的研究者只有晶柱底部那麼高",
+   "caption": "墨西哥奈卡礦場的巨型石膏晶體，圖中人物可作尺寸對照。Alexander Van Driessche，CC BY 3.0（https://creativecommons.org/licenses/by/3.0/），縮尺寸。"
+  }
+ },
+ "now": {
+  "title": "地球正在穿過一條碎石帶",
+  "question": "",
+  "pre": "十二月的雙子座流星雨即將迎來高峰。留下這些碎屑的不是一般彗星，而是一顆靠近太陽時會出現鈉氣尾巴的小行星。",
+  "source": {
+   "title": "EarthSky：Geminid meteor shower 2026",
+   "url": "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/"
+  },
+  "tags": [
+   "科學",
+   "物理",
+   "時間"
+  ],
+  "body": "從 12 月 4 日星期五起，地球進入一個天體沿軌道撒下的碎屑帶。美國流星協會列出的活動期，到 12 月 17 日星期四為止。[1]\n\n這些顆粒以每秒約 35 公里的速度撞進大氣，在約 100 公里高的地方燒掉，就是雙子座流星雨，預計 12 月 13 日星期日到 14 日星期一最多。[1][2]\n\n留下這些碎屑的是 3200 Phaethon，1983 年在紅外線衛星的影像裡被發現。多數流星雨來自彗星，Phaethon 卻被歸類為小行星。它靠近太陽時會出現由鈉氣形成的尾巴，這些碎屑究竟如何形成，仍有待研究。[1][2]",
+  "notes": [
+   "EarthSky，2026 年雙子座流星雨：活動期 12 月 4 日至 17 日（引美國流星協會），高峰約 12 月 14 日 14 時（世界時），流星約在 100 公里高處燒盡；Phaethon 由 Simon Green 與 John Davies 在 1983 年 10 月 11 日的 IRAS 影像中發現，1985 年命名，可能是休眠或熄滅的彗星。https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/",
+   "NASA 列雙子座流星典型速度為每秒 35 公里。2023 年 NASA 太陽觀測研究指出 Phaethon 的尾巴主要由鈉氣構成；它如何提供流星雨的固體碎屑仍待解釋。https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ ；https://www.nasa.gov/solar-system/asteroids/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-now.webp",
+   "href": "https://www.planetary.org/space-images/geminids-meteor-shower",
+   "alt": "星空中許多道流星從同一個方向放射出來，背景是銀河",
+   "caption": "雙子座流星雨的多次曝光合成影像，不是 2026 年這一次。NASA/JPL。"
+  }
+ },
+ "music": {
+  "title": "大阪目錄上的七首曲子",
+  "question": "",
+  "topic": "歷史與場景",
+  "pre": "台灣垃圾車最熟悉的兩首旋律，原本就在日本廠商的七首標準曲目裡。後來幾十年，多次換曲的嘗試反而留下了一段台灣的聲音史。",
+  "source": {
+   "title": "Nancy Guy, Taiwan Insight",
+   "url": "https://taiwaninsight.org/2025/12/05/from-musical-garbage-trucks-to-garbage-consciousness-in-taiwan/"
+  },
+  "tags": [
+   "台灣",
+   "日本",
+   "古典音樂",
+   "女性"
+  ],
+  "body": "1967 年，台北市靠中美發展基金的貸款，向日本買進垃圾車。隔年初，21 輛垃圾車和 39 輛水肥車上路，車上的音響是大阪 Noboru 電機做的，每個音樂盒只能放一首曲子。[1]\n\n加州大學聖地牙哥分校的民族音樂學者 Nancy Guy 找到 Noboru 1967 年的產品目錄，上面列了七首標準曲，有〈紅蜻蜓〉、〈五木搖籃曲〉，也有〈少女的祈禱〉和〈給愛麗絲〉。她寫，沒有證據顯示台灣官員是刻意挑了〈少女的祈禱〉。[2] 流傳更廣的版本是某位衛生官員聽見女兒練琴而選了它，國發會的網頁也只寫「據說」。[3]\n\n這首鋼琴小品是波蘭作曲家 Tekla Bądarzewska 在 1856 年首次出版的，之後幾十年一直有人想換掉它。據 Guy 查到的舊報導，1968 年立委林棟在教育委員會說，象徵純潔少女的曲子配垃圾並不妥當；1983 年，台北市議員陳怡榮估計，清潔隊員一個月要聽一萬次。[4] 1984 年，臺灣省政府辦作曲比賽，把優勝曲裝上一千六百多輛垃圾車；同年 8 月，報紙宣告失敗，市民認不出新曲，錯過了倒垃圾。[5]\n\n〈給愛麗絲〉什麼時候加進來，Guy 推測是 1990 年代中期，但找不到直接證據。2013 年，南投仁愛鄉改放北原山貓的〈長得不一樣〉。[6]",
+  "notes": [
+   "Nancy Guy，〈From Musical Garbage Trucks to “Garbage Consciousness” in Taiwan〉，Taiwan Insight，2025-12-05。原文：Twenty-one garbage trucks and thirty-nine sewer trucks acquired with these funds were put into service in early 1968；Each music box could only play one tune. https://taiwaninsight.org/2025/12/05/from-musical-garbage-trucks-to-garbage-consciousness-in-taiwan/",
+   "目錄七首：〈赤とんぼ〉、〈五木の子守唄〉、〈ちんから峠〉、〈かわいい魚屋さん〉、〈お猿のかごや〉、〈乙女の祈り〉、〈エリーゼのために〉。Guy 原文：There is no evidence to suggest that officials in Taiwan purposely chose the “Maiden’s Prayer” when they procured the original musical garbage trucks.（同上）",
+   "國發會雙語網頁寫〈少女的祈禱〉「據說」是曾任衛生署長的許子秋聽到女兒演奏而採用，〈給愛麗絲〉是從德國買垃圾車時帶來的，並稱仍是未解之謎。https://bilingual.ndc.gov.tw/node/1561?id=10571",
+   "林棟：《經濟日報》1968-11-24；陳怡榮：《聯合報》1983-11-12，英譯原話 People are fed up with hearing ‘The Maiden’s Prayer’ every day。舊報紙本報未親自讀到，皆經 Guy 文章轉引。首次出版年份見 Guy 原文與 IMSLP https://imslp.org/wiki/The_Maiden%27s_Prayer_%28B%C4%85darzewska%2C_Tekla%29 ；另見 Taipei Times 2023-08-10 書評：https://www.taipeitimes.com/News/feat/archives/2023/08/10/2003804508",
+   "《聯合報》1984-08-09，經 Guy 轉引，英譯標題 If the Maiden Doesn’t Pray, Citizens Don’t Know to Dump Their Garbage。",
+   "仁愛鄉：《中國時報》2013-08-03，經 Guy 轉引；當時村長說兩首傳統曲目無法代表原住民特色。 試聽｜〈少女的祈禱〉（Michael Bednarek 製作 MIDI，公眾領域）https://commons.wikimedia.org/wiki/File:A_Maiden%27s_Prayer.mid ；〈給愛麗絲〉（V Gao 演奏，CC0）https://commons.wikimedia.org/wiki/File:FurElise.ogg 。均非垃圾車實際播放錄音。"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-music.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:DEPCT_Waste_Collection_Trucks_Collection_Garbage_in_Xindong_Street,_Taipei_20160829.jpg",
+   "alt": "傍晚的台北街口，一輛黃色垃圾車停在路邊，後方是資源回收車，居民提著垃圾等候",
+   "caption": "2016 年 8 月 29 日，台北松山區新東街傍晚清運的垃圾車與資源回收車，不是 1967 年的影像。玄史生，CC0。"
+  }
+ },
+ "tattoo": {
+  "title": "十七毫秒之後",
+  "question": "",
+  "topic": "技法／科學",
+  "pre": "刺青機開得更快，墨水就會進得更多嗎？一項研究用高速攝影觀察落針，發現墨水本身的性質也很重要，而且明膠和真正的皮膚反應並不相同。",
+  "source": {
+   "title": "Lawal, Rohilla & Marston 2022, Journal of Visualization（作者 PDF）",
+   "url": "https://doi.org/10.1007/s12650-021-00816-5"
+  },
+  "tags": [
+   "科學",
+   "工藝",
+   "墨與顏料"
+  ],
+  "body": "刺青時，墨水是怎麼進到皮膚裡的？\n\n2022 年，德州理工大學三位研究者把刺青機對著透明明膠反覆落針，用高速攝影拍下整個過程。[1]\n\n針刺進去時，明膠表面先往下凹，拔出來時又被針拉得鼓起。大約十七毫秒後，針已經完全離開明膠，液體才開始流進剛才留下的小洞。[2][3]\n\n研究者接著加快刺青機的速度，發現明膠裡的進墨量沒有明顯增加。反而換了另一款墨水，即使兩款墨水的黏度差不多，進去的量也差了將近三倍。[4]\n\n但把明膠換成離體的人皮膚，速度就開始影響液體沉積的面積。針露出的長度，也不等於液體實際進入皮膚的深度。[5]\n\n對刺青師來說，這項研究最有意思的地方是：上色不只是針刺進去的那一下，針退出後液體怎麼流動，也是過程的一部分。機器開得更快，也不代表一定能進更多墨。\n\n不過研究原本是為了探索如何利用刺青器材給藥，針一直落在同一個位置，沒有模擬刺青師移動走針。它還不能告訴我們哪種速度或深度最適合實際刺青。[6]",
+  "notes": [
+   "Lawal、Rohilla、Marston，〈Visualization of drug delivery via tattooing: effect of needle reciprocating frequency and fluid properties〉，Journal of Visualization 25:501–509，2022-01-14 線上發表，DOI 10.1007/s12650-021-00816-5。設備：Dragonhawk Atom pen、12 號 5F 針（每根直徑 0.35 毫米、尖端約 1 毫米錐形）、針露出約 1 毫米、明膠模量約 15 kPa；高速攝影每秒 8000 格。https://www.pankajrohilla.com/Publications/tattoo_pdf.pdf",
+   "論文圖 3：1.5 ms 表面凹陷、6.9 ms 最大深度、13 ms 表面凸起、17.25 時「the needles have withdrawn completely from the substrate and fluid infusion begins」；17.25 原文未標單位，依上下文為毫秒。",
+   "作者原文稱兩種假設「is yet to be quantitatively proven」，研究「albeit preliminary in nature」。",
+   "3.2 節：46–72 Hz（3–5 V），頻率對注入量 p > 0.05、表觀黏度 p < 0.05；兩款墨水估計黏度約 0.042 與 0.049 Pa·s。第 50 次落針時黑墨注入量約為紅墨的 2.8 倍，僅限這兩款墨水；作者推測表面張力與空腔開口角度亦有影響。作者也承認剪切速率可能被高估。",
+   "3.3 節：針露出約 1 毫米時，離體人皮膚沉積深度 0.32 ± 0.04 毫米，注入面積隨頻率增加；用的是去離子水與 80% 甘油，不是商用墨水。明膠與皮膚的結果不能合併成一句結論。",
+   "德州理工 2022-08-11 新聞稿：Lawal 說「I didn't know people actually researched tattoos」，又說刺完之後皮膚上是「hundreds, maybe even thousands, of micro-injuries」。https://www.eurekalert.org/news-releases/961637"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-tattoo.webp",
+   "href": "https://doi.org/10.1007/s12650-021-00816-5",
+   "alt": "四格示意圖：針刺入明膠表面凹陷、到最深、回抽時表面隆起、針離開後液體流入",
+   "caption": "透明明膠落針實驗的四個時間點：1.5、6.9、13、17.25 毫秒。示意非比例，不是高速攝影原圖，也不是活體操作指南。百千報據 Lawal、Rohilla、Marston（2022）圖 3 自製。"
+  }
+ },
+ "news": {
+  "title": "每一百元 GDP，四十一元付給受僱者",
+  "question": "",
+  "pre": "台灣經濟成長，為什麼受僱者分到的比例反而變少？答案的一部分，藏在工廠增加產量的方式裡：是多請人，還是多買機器？",
+  "source": {
+   "title": "中央社／經濟日報：受僱人員報酬占GDP比重創新低",
+   "url": "https://money.udn.com/money/story/5612/9920619"
+  },
+  "tags": [
+   "台灣",
+   "勞動",
+   "經濟",
+   "不平等"
+  ],
+  "body": "主計總處上週公布統計，2025 年台灣每創造一百元的經濟產值，大約四十一元是員工的薪資、雇主負擔的保險等報酬。這個比例是有統計以來最低，營業盈餘的比例則創下新高。[1]\n\n想像兩家店，一家是便當店，生意變好，可能得多請幾個人切菜、煮飯、包便當；另一家是高度自動化的工廠，訂單增加，可能主要靠多買機器來生產。兩家都能賺更多錢，但增加的收入不一定有相同比例變成員工的薪水。\n\n主計總處處長蔡鈺泰向中央社解釋，近年台灣經濟成長主要來自 AI 帶動的電子產業。像台積電擴廠，花在設備上的錢遠多於員工薪資總額。這也是為什麼整體員工報酬雖然增加，占經濟產值的比例卻下降。[2]\n\n不過，企業賺的錢也可能透過股票股利回到家庭，這個比例不能說明所有人的收入變化。\n\n2024 年修法後，上市櫃公司必須在公司章程裡寫明，將一定比例的年度盈餘用來替基層員工加薪或分紅。但比例由公司自行決定，本報也還沒有找到各公司實際提撥多少的整體統計。[3]",
+  "notes": [
+   "工商時報于國欽，2026-11-28（富聯網轉載）：主計總處 27 日公布 2025 年 GDP 分配面統計，原文「受僱人員報酬占GDP的比率2025年降至41.27％，創下歷年最低」；營業盈餘占比 38.19% 為歷年最高。同文：受僱人員報酬總額年增 6.15%，營業盈餘年增 20.15%；製造業附加價值率 2011 至 2025 年由 19.88% 升至 37.87%。https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=0010&SN=6374407001",
+   "中央社，2026-12-04（經濟日報轉載）：2024 年占比為 43.03%，也是當時新低；過去 20 年多在 43% 至 46% 之間，1990 年代初曾接近五成；2025 年製造業受僱報酬占比 32.7%，服務業 47.3%。受僱人員報酬含薪資與雇主社會負擔等，營業盈餘不是上市公司淨利。主計總處 11 月 27 日發布頁列有表 7-2、7-3，但本報未直接取得附表數值；核心數據經中央社及工商時報交叉核對。https://www.dgbas.gov.tw/News_Content.aspx?n=3602&s=236908 ；https://money.udn.com/money/story/5612/9920619",
+   "公視，張梓嘉，2025-04-24：《證券交易法》第 14 條修法 2024 年 7 月三讀、8 月完成；當時全台 1,874 家上市櫃公司須在 2025 年股東會前修章程，有累積虧損須先彌補。基層員工指中小企業全時、非經理人、月薪低於 6 萬 3000 元者（依經濟部公告）；專家指出加薪條款「並無相對應罰責」，金管會說未修章程會介入監督。數位時代 2025-02-26 補充：可選擇分派員工酬勞、調整薪資或兩者並行，比率可採固定數字、區間或下限。https://news.pts.org.tw/article/748137 ；https://www.bnext.com.tw/article/82433/salary-high-2025-cool"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-news.webp",
+   "href": "https://money.udn.com/money/story/5612/9920619",
+   "alt": "橫條圖：2025 年台灣 GDP 中受僱人員報酬 41.27%、營業盈餘 38.19%、其餘 20.54%",
+   "caption": "2025 年台灣 GDP 分配：受僱人員報酬 41.27%、營業盈餘 38.19%，其餘 20.54% 為 100 減前兩項的差額。百千報據工商時報、中央社引主計總處數字製圖。"
+  }
+ },
+ "main": {
+  "title": "照四季排好的十六棵樹",
+  "question": "我們創造意義的時候，是不是也有一部分，只是在和世界慢慢培養一種熟悉感？",
+  "pre": "早上那杯咖啡、熟悉的回家路線，或者四季的變化，會不會也讓人覺得生活有意義？心理學家做過幾個有趣的實驗，但答案還不確定。",
+  "target": "被挑戰的立場：積極虛無主義（宇宙沒有給定的意義，人靠意志與投入創造意義）",
+  "tags": [
+   "虛無主義",
+   "心理學",
+   "科學驗證"
+  ],
+  "body": "2013 年，三位心理學家找來一群人看樹的照片。一共有十六張，有開花的、綠葉的、轉黃的，也有光禿禿的枝幹。\n\n一組人看到的照片按照春夏秋冬排列，另一組看到的照片完全一樣，只是順序被打亂了。他們原本只需要看看照片的顏色，最後卻被問到一個意想不到的問題：你覺得自己的人生有意義嗎？\n\n結果，看到照片有規律排列的那組人，意義感的分數比較高。[1]\n\n研究者又換了一種方式，讓人讀幾個看似不相關、其實有共同關聯的單字，也得到類似結果。即使受試者沒有察覺那些關聯。[2]\n\n研究者因此提出一個有趣的想法：當眼前的世界變得比較容易理解時，我們或許也會覺得人生更有意義。[3]\n\n可惜，三年後另一組研究者拿同樣的材料重做實驗，兩次都沒有得到相同的結果。後來的研究倒是發現，人在從事比較有規律的日常活動時，往往也覺得生活比較有意義，只是還不能確定是不是規律造成的。[4][5]\n\n而且，覺得人生有意義，和人生真的有意義，是兩回事。哲學家 Susan Wolf 就提醒過這個差別。[6]\n\n研究者還提到一個很日常的例子：早上那杯咖啡。季節有自己的規律，我們也會替自己安排一些規律，像是每天固定做一件事，或定期和朋友見面。[7]",
+  "notes": [
+   "Heintzelman、Trent、King〈Encounters With Objective Coherence and the Experience of Meaning in Life〉，Psychological Science 2013（APS 新聞稿 2013-04-30）。16 張照片、評對比度與主色的程序，依 2016 年複製研究對原始材料的描述；問卷題目原文「I have found a really significant meaning in my life」出自複製研究所用量表。https://www.psychologicalscience.org/news/releases/encountering-connections-may-make-life-feel-more-meaningful.html ；https://pmc.ncbi.nlm.nih.gov/articles/PMC5180121/",
+   "APS 新聞稿：受試者「not aware of any connections linking the words they read」；照「秋、夏、春、冬」這種任意但固定的季節順序，也比完全隨機的分數高。研究者也寫明，他們不主張這種認知面向涵蓋意義的全部經驗。",
+   "Heintzelman & King〈Life Is Pretty Meaningful〉，American Psychologist 2014，原文「Where is the existential vacuum? Where is the given meaninglessness of existence? Where, indeed, are the French existentialists?」；總結句「When the world makes sense, life feels more meaningful.」https://www.its.caltech.edu/~squartz/HKLifeisPrettyMeaningful.pdf",
+   "Ratner、Burrow、Thoemmes，Royal Society Open Science 2016，預先登記的直接複製。樹的實驗 478 人，t(476)=0.59，p=.554，d=0.06（原研究 d=0.37，約為六分之一）；字組實驗 291 人，p=.399。作者原話「All tests, however, failed to replicate.」探索性合併原研究與複製研究資料的效果約 0.21–0.25。https://pmc.ncbi.nlm.nih.gov/articles/PMC5180121/ 作者也說，一次失敗的複製不能推翻原研究。",
+   "Heintzelman & King〈Routines and Meaning in Life〉，Personality and Social Psychology Bulletin（2018 年線上刊出）：317 人問卷 r=.26；85 名大學生七天經驗取樣。作者指出效果小。個人平均值之間的關聯在控制平均心情後不顯著，但同一個人的日常經驗內仍顯著（b=.04，p<.001）。https://journals.sagepub.com/doi/full/10.1177/0146167218795133 。Mohideen 與 Heintzelman 2023 年刊行的後續兩項經驗取樣研究，控制心情、焦慮等後仍發現相關。https://pubmed.ncbi.nlm.nih.gov/35473466/ ；https://samanthaheintzelman.com/wp-content/uploads/2018/11/heintzelman-king-2018-pspb-routines-mil.pdf",
+   "Susan Wolf《Meaning in Life and Why It Matters》（2010）p. 38：「thinking or feeling that one's life is meaningful doesn't make it so, at least not all by itself」。本報第 12 期反方談過她的論證。https://personal.lse.ac.uk/ROBERT49/teaching/ph103/pdf/WolfSusanne_2010_Meaning-in-Life-and-Why-It-Matters.pdf",
+   "同上 2014 綜述：「Some of the meaning we experience we create」，另一部分來自與世界的互動；人在自然規律之上「overlay these natural patterns with constructed routines, rituals, regular appointments, morning coffee」。https://www.its.caltech.edu/~squartz/HKLifeisPrettyMeaningful.pdf"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-main.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Four_seasons.jpg",
+   "alt": "四格拼圖：春天開花的樹、夏天的綠色池塘、秋天的黃葉、冬天的雪地",
+   "caption": "四張不同地點的春夏秋冬照片拼成，只示意季節的規律，不是原實驗用的照片。BenHur、Nova、Jongleur100、SpaceJ，拼圖 Predavatel，CC BY-SA 3.0（https://creativecommons.org/licenses/by-sa/3.0/）。"
+  }
+ },
+ "own": {
+  "title": "一千個名字的貓・雲",
+  "question": "",
+  "kind": "散文",
+  "source": {
+   "title": "侯百千・一千個名字的貓",
+   "url": "https://houiooiooo.github.io/hundred/archive-cats.html"
+  },
+  "tags": [
+   "散文",
+   "一千個名字的貓"
+  ],
+  "body": "早晨，整理翅膀，點燃香菸，打開冰箱，喝剩下的麥茶。\n\n開電視，轉到動物星球頻道，他將便條紙，貼滿茶几的周圍，然後開始練習遺忘。\n\n世界的位置，在快速與緩慢之間的相對，他想像如何思考，思考如何想像，然後在起身的同時出發。\n\n閉上眼睛，跟著音樂，深呼吸，開始一天的飛行。\n\n在無風無雨的街道，所有白雲的形狀在變化著。世界的氣味，被他遺落在，藍色的記憶裡。\n\n其中一張便條紙上寫著，注意保暖，氣溫轉涼。",
+  "notes": [],
+  "public": true
+ }
+}
