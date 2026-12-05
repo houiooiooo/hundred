@@ -1,0 +1,57 @@
+{
+ "art": 26,
+ "date": "2026 年 12 月 6 日",
+ "edition": "morning",
+ "published": "2026-12-06T07:30:00+08:00",
+ "special": "一百二十元的嘉義早餐",
+ "title": "一百二十元的嘉義早餐",
+ "weekday": "星期日",
+ "opening": "一碗滷肉飯的價格，除了米和豬肉，還受到土地、運輸成本以及當地人的生活方式影響。",
+ "order": [
+  "news"
+ ],
+ "news": {
+  "tag": "專題",
+  "sub": "嘉義",
+  "title": "一百二十元的嘉義早餐",
+  "body": "早上七點，嘉義玉山早點。黃色招牌、紅色大字，店裡擺著木桌與長凳，牆上貼著地方活動的海報。\n\n滷肉飯三十五元、荷包蛋十五元、蛋餅三十元、咖啡十五元，再加上一個二十五元的米糕，一共一百二十元。\n\n在台灣中南部旅行，常常會覺得東西不只便宜，還特別好吃。為什麼？\n\n首先是食材。\n\n中南部有許多農業、畜牧業與漁業產區。離產地近，有機會減少運輸與保存的成本，也比較容易取得當季食材。不過現在台灣的農產品運銷很發達，台北的店家也能買到南部的食材，所以光是這點，還不足以解釋南北的價格差異。[1]\n\n另一個很大的差別是店租。\n\n根據好時價整理的資料，2025 年台北市店面的月租金中位數是六萬八千元，台南則是兩萬兩千五百元，相差約三倍。\n\n假設兩家店一個月都賣出三千份餐點，台北的店家光是房租，每份餐點就要多負擔約十五元。[2]\n\n即使用的是同樣的米、同樣的豬肉，做出來的東西一模一樣，在台北也可能得賣得比較貴。\n\n另外，這也跟地方的飲食文化有關。\n\n張耘書在《臺南好食》中提到，早期的農民、漁民與碼頭工人，工作時間長，又需要消耗大量體力，經常在三餐之間吃東西補充體力。在地小吃就是在這樣的生活中發展出來的。[3]\n\n2003 年的一篇台南小吃研究發現，許多地方小吃使用的，其實就是居民平常會吃到的食材。[4]\n\n這些料理原本就是做給當地人吃的，而不是為了觀光客存在。\n\n每天煮同樣的一鍋滷肉、蒸同樣的米糕，幾十年的經驗累積，餐點賣得便宜，並不代表做菜的技術比較差。\n\n而南部的東西是不是真的比較好吃，目前沒有足夠的研究可以證明。但至少，一碗飯賣得比較貴，不一定只是因為食材比較好，有時也是因為賣飯的地方比較貴。",
+  "notes": [
+   "李皇照，〈臺灣農產品運銷體系變化與新情勢〉，2019 年。 https://agritech-foresight.atri.org.tw/article/contents/1722",
+   "好時價，2012 至 2025 年六都店面租賃實價登錄分析。租金統計未控制店面大小與地段，每份十五元為假設試算。 https://news.housefun.com.tw/news/article/961276489934.html 原統計發布者：https://www.houseplus.com.tw/news/%E5%BA%97%E9%9D%A2%E7%A7%9F%E9%87%91-%E5%BA%97%E9%9D%A2%E5%B0%8F%E5%9E%8B%E5%8C%96-%E5%85%AD%E9%83%BD%E5%95%86%E5%9C%88",
+   "張耘書，《臺南好食》，臺南市政府文化局出版，2024 年。 https://publications.culture.tainan.gov.tw/index.php?did=1395&inter=publication&page=2",
+   "吳國泰，《台南市小吃文化研究》，2003 年。 https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id%3D%22091NTNTC642043%22.&searchmode=basic 可查摘要索引：https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?extralimit=asc%3D%22%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8D%97%E5%A4%A7%E5%AD%B8%22&extralimitunit=%E5%AD%B8%E6%A0%A1&o=dnclcdr&s=id%3D%22091NTNTC642043%22.&searchmode=basic"
+  ],
+  "tags": [
+   "台灣",
+   "經濟"
+  ],
+  "question": "",
+  "pre": "一碗滷肉飯的價格，除了米和豬肉，還受到土地、運輸成本以及當地人的生活方式影響。",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news.webp",
+    "alt": "嘉義玉山早點的桌上：一碗滷肉飯、一盤荷包蛋、一盤蛋餅和一杯咖啡，玻璃桌墊下壓著各種名片與傳單",
+    "caption": "一百二十元早餐的一部分（米糕另見下圖）。侯百千攝。",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news.webp"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-2.webp",
+    "alt": "玉山早點黃底紅字的招牌，店內木桌長凳，牆上貼滿地方活動海報",
+    "caption": "嘉義玉山早點店內。顧客臉部已模糊處理。侯百千攝。",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-2.webp"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-3.webp",
+    "alt": "玉山早點的價目板，滷肉飯、米糕、蛋餅、荷包蛋等品項與價格",
+    "caption": "價目板。侯百千攝。",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-3.webp"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-4.webp",
+    "alt": "一個倒扣在盤中的米糕，淋上醬汁與甜辣醬",
+    "caption": "二十五元的米糕。侯百千攝。",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-4.webp"
+   }
+  ]
+ }
+}
