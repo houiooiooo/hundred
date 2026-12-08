@@ -766,6 +766,8 @@ def main():
     sm += "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, "utf-8")
     print(f"{len(issues)} 期，sitemap {len(urls)} 個網址")
+    import build_search  # 全站搜尋索引 search.json（2026-12-09 起，每次生成都更新）
+    build_search.main()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""全站搜尋索引（2026-12-09 主編同意）：產生 search.json 給 search.html 用。
+
+從已生成的頁面抽文字，不重做各頁的邏輯：
+- 百千報：news/a/*.html（每篇單篇頁；英文版略過）
+- 文字：根目錄有作品段落（piece）的頁面，每段一筆
+- 聲音：sound/*.html，每頁一筆
+build_news_pages.py 結束時會自動呼叫，也可單獨跑：python3 tools/build_search.py
+"""
+import json
+import re
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKIP_TAGS = {"script", "style", "svg", "button", "noscript", "template", "figcaption"}  # 圖說不進索引（多為重複的聲明）
+
+
+class Text(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.out, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in SKIP_TAGS:
+            self.skip += 1
+        elif tag in ("p", "br", "div", "h1", "h2", "h3", "li", "figcaption"):
+            self.out.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in SKIP_TAGS and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(data)
+
+
+def text(html):
+    t = Text()
+    t.feed(html)
+    s = "".join(t.out)
+    return re.sub(r"[ \t　]+", " ", re.sub(r"\s*\n\s*", "\n", s)).strip()
+
+
+def first(pat, s):
+    m = re.search(pat, s, re.S)
+    return unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+
+
+def news():
+    out = []
+    for p in sorted((ROOT / "news" / "a").glob("*.html"), reverse=True):
+        if "-en" in p.stem:
+            continue
+        s = p.read_text("utf-8")
+        main = re.search(r"<main>(.*)</main>", s, re.S)
+        if not main:
+            continue
+        m = main.group(1)
+        title = first(r"<h1>(.*?)</h1>", m)
+        tag = " ".join(x for x in (first(r'<div class="tag"><b>(.*?)</b>', m), first(r'<div class="tag"><b>.*?</b><span>(.*?)</span>', m)) if x)
+        crumb = first(r'<div class="crumb">(.*?)</div>', m)
+        body = m.split('<div class="body">', 1)[-1] if '<div class="body">' in m else m
+        out.append({"k": "news", "t": title, "s": tag, "d": crumb, "u": f"news/a/{p.name}", "x": text(body)})
+    return out
+
+
+def writing():
+    out = []
+    for p in sorted(ROOT.glob("*.html")):
+        s = p.read_text("utf-8")
+        if 'class="piece-title"' not in s:
+            continue
+        page = first(r"<title>(.*?)</title>", s).split("｜")[0].split(" — ")[0]
+        chunks = re.split(r'<span class="piece-date">', s)[1:]
+        for c in chunks:
+            date = unescape(c.split("</span>", 1)[0]).strip()
+            title = first(r'<span class="piece-title">(.*?)</span>', c)
+            m = re.search(r'<div class="piece-(?:body|content)">(.*)', c, re.S)
+            body = text(m.group(1)) if m else ""
+            out.append({"k": "writing", "t": title, "s": page, "d": date, "u": p.name, "x": body})
+    return out
+
+
+def sound():
+    out = []
+    for p in sorted((ROOT / "sound").glob("*.html"), reverse=True):
+        s = p.read_text("utf-8")
+        title = first(r"<title>(.*?)</title>", s).split("｜")[0]
+        body = re.search(r"<body[^>]*>(.*)</body>", s, re.S)
+        out.append({"k": "sound", "t": title, "s": "DJ IOO", "d": "", "u": f"sound/{p.name}", "x": text(body.group(1) if body else s)})
+    return out
+
+
+def main():
+    items = news() + writing() + sound()
+    (ROOT / "search.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    kb = (ROOT / "search.json").stat().st_size // 1024
+    print(f"搜尋索引 {len(items)} 筆（百千報 {sum(i['k']=='news' for i in items)}、文字 {sum(i['k']=='writing' for i in items)}、聲音 {sum(i['k']=='sound' for i in items)}），{kb} KB")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜尋｜百 Hundred・百千報</title>
+<meta name="description" content="搜尋侯百千的百千報、文字作品與 DJ IOO 歌單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#f4f0e8; --ink:#1b1a18; --ink2:#55514a; --ink3:#8d877c; --line:#d9d2c4; --seal:#b0342a; --card:#fbf8f2; }
+  html.dark{ --paper:#121110; --ink:#ebe6dc; --ink2:#b3ac9f; --ink3:#7a7469; --line:#2c2a26; --seal:#d0574a; --card:#1a1917; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",sans-serif;line-height:1.7}
+  main{max-width:680px;margin:0 auto;padding:22px 20px 80px}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;color:inherit;text-decoration:none;letter-spacing:.06em}
+  .brand span{font-weight:400;font-size:12px;color:var(--ink3);margin-left:8px;letter-spacing:.12em}
+  .links a{color:var(--ink3);font-size:13px;text-decoration:none;margin-left:12px}
+  .mode button{width:16px;height:16px;padding:0;border:1.5px solid var(--ink2);border-radius:50%;color:transparent;font-size:0;background:transparent;cursor:pointer;margin-left:12px;vertical-align:middle}
+  html.dark .mode button{background:var(--ink);border-color:var(--ink)}
+  form{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--ink);padding:6px 0}
+  form svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink2);stroke-width:1.7;stroke-linecap:round}
+  input{flex:1;font:inherit;font-size:18px;border:0;background:transparent;color:var(--ink);outline:none;padding:4px 0}
+  .hint{color:var(--ink3);font-size:13px;margin:12px 0 0}
+  h2{font-family:"Noto Serif TC",serif;font-size:15px;font-weight:600;color:var(--ink2);letter-spacing:.12em;margin:34px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h2 small{font-weight:400;color:var(--ink3);margin-left:6px;letter-spacing:0}
+  .r{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+  .r b{display:block;font-family:"Noto Serif TC",serif;font-size:17px;font-weight:600;line-height:1.5}
+  .r .m{display:block;color:var(--ink3);font-size:12px;margin:2px 0 4px}
+  .r .x{display:block;color:var(--ink2);font-size:14px}
+  mark{background:transparent;color:var(--seal);font-weight:500}
+  .more{font:inherit;font-size:13px;color:var(--ink2);background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 12px;margin-top:12px;cursor:pointer}
+  .credit{margin-top:48px;color:var(--ink3);font-size:12px}
+  .credit a{color:inherit}
+</style>
+<script>
+/* 日夜：依台北日出日落自動切換；按「日」「夜」手動切換，維持到下一次日出或日落 */
+(function(){
+  var LAT=25.04, LON=121.56, R=Math.PI/180;
+  function sun(dayMs){ // dayMs: 該日任一時刻；回傳 [日出ms, 日落ms]
+    var jd=Math.floor((dayMs+28800000)/86400000)+2440588;
+    var n=Math.ceil(jd-2451545.0+0.0008), js=n-LON/360;
+    var M=(357.5291+0.98560028*js)%360, C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R);
+    var L=(M+C+180+102.9372)%360, jt=2451545+js+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R);
+    var d=Math.asin(Math.sin(L*R)*Math.sin(23.4397*R));
+    var w=Math.acos((Math.sin(-0.833*R)-Math.sin(LAT*R)*Math.sin(d))/(Math.cos(LAT*R)*Math.cos(d)))/R;
+    var ms=function(j){return (j-2440587.5)*86400000;};
+    return [ms(jt-w/360), ms(jt+w/360)];
+  }
+  function state(now){
+    var t=sun(now), r=t[0], s=t[1];
+    if(now<r){ var y=sun(now-86400000); if(now<y[1]) return {day:true,next:y[1]}; return {day:false,next:r}; }
+    if(now<s) return {day:true,next:s};
+    return {day:false,next:sun(now+86400000)[0]};
+  }
+  function get(){ try{ return JSON.parse(localStorage.getItem('hundred-mode')||'null'); }catch(e){ return null; } }
+  function put(v){ try{ localStorage.setItem('hundred-mode',JSON.stringify(v)); }catch(e){} }
+  function apply(){
+    var now=Date.now(), st=state(now), o=get(), day=st.day;
+    if(o && now<o.until) day=(o.m==='day'); else if(o) put(null);
+    document.documentElement.classList.toggle('dark',!day);
+    var b=document.getElementById('modebtn');
+    if(b){ b.textContent=day?'日':'夜'; b.setAttribute('aria-label',day?'目前日間，按一下切換到夜間':'目前夜間，按一下切換到日間'); }
+    window.hundredDay=day;
+  }
+  window.hundredMode=function(m){ if(m==='toggle') m=window.hundredDay?'night':'day'; put({m:m,until:state(Date.now()).next}); apply(); };
+  apply();
+  document.addEventListener('DOMContentLoaded',function(){ apply(); setInterval(apply,60000); });
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
+</head>
+<body>
+<main>
+  <div class="top"><a class="brand" href="./">百<span>HUNDRED</span></a><div class="links"><a href="news/">百千報</a><a href="writing.html">文字</a><a href="sound.html">聲音</a><span class="mode"><button type="button" id="modebtn" onclick="hundredMode('toggle')" aria-label="切換日夜">日</button></span></div></div>
+  <form id="f" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="搜尋百千報、文字、歌單" autocomplete="off" aria-label="搜尋關鍵字"></form>
+  <p class="hint" id="hint">輸入關鍵字，多個字用空格隔開。</p>
+  <div id="out"></div>
+  <div class="credit">© 侯百千。・<a href="./">回到首頁</a>・<a href="news/">百千報</a></div>
+</main>
+<script>
+(function(){
+  const q = document.getElementById('q'), out = document.getElementById('out'), hint = document.getElementById('hint');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const GROUPS = [['news','百千報'],['writing','文字'],['sound','聲音']];
+  const LIMIT = 30;
+  let data = null, shown = {};
+  fetch('search.json').then(r => r.json()).then(d => { data = d; run(); }).catch(() => { hint.textContent = '索引載入失敗，請重新整理。'; });
+  const terms = s => s.toLowerCase().split(/\s+/).filter(Boolean);
+  function snip(x, ts){
+    const low = x.toLowerCase(); let i = -1;
+    for(const t of ts){ i = low.indexOf(t); if(i >= 0) break; }
+    let a = Math.max(0, i - 30), b = Math.min(x.length, (i < 0 ? 0 : i) + 70);
+    let s = (a > 0 ? '…' : '') + x.slice(a, b).replace(/\n+/g, ' ') + (b < x.length ? '…' : '');
+    return mark(s, ts);
+  }
+  function mark(s, ts){
+    let h = esc(s);
+    ts.forEach(t => { const e = esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); h = h.replace(new RegExp(e, 'gi'), m => '<mark>'+m+'</mark>'); });
+    return h;
+  }
+  function run(){
+    const v = q.value.trim(); const ts = terms(v);
+    history.replaceState(null, '', v ? '?q='+encodeURIComponent(v) : location.pathname);
+    if(!ts.length){ out.innerHTML = ''; hint.textContent = '輸入關鍵字，多個字用空格隔開。'; return; }
+    if(!data){ hint.textContent = '索引載入中…'; return; }
+    let total = 0, h = '';
+    GROUPS.forEach(([k, label]) => {
+      const hits = [];
+      data.forEach(it => {
+        if(it.k !== k) return;
+        const hay = (it.t+' '+it.s+' '+it.x).toLowerCase();
+        if(!ts.every(t => hay.includes(t))) return;
+        const inTitle = ts.some(t => (it.t+' '+it.s).toLowerCase().includes(t));
+        hits.push([inTitle ? 0 : 1, it]);
+      });
+      hits.sort((a, b) => a[0] - b[0]);
+      if(!hits.length) return;
+      total += hits.length;
+      const n = shown[k] || LIMIT;
+      h += '<h2>'+label+'<small>'+hits.length+' 筆</small></h2>';
+      hits.slice(0, n).forEach(([, it]) => {
+        h += '<a class="r" href="'+esc(it.u)+'"><b>'+mark(it.t || '（無題）', ts)+'</b><span class="m">'+esc([it.s, it.d].filter(Boolean).join('・'))+'</span><span class="x">'+snip(it.x, ts)+'</span></a>';
+      });
+      if(hits.length > n) h += '<button type="button" class="more" data-k="'+k+'">再顯示 '+Math.min(LIMIT, hits.length - n)+' 筆</button>';
+    });
+    out.innerHTML = h;
+    hint.textContent = total ? '共 '+total+' 筆' : '找不到「'+v+'」，換個字試試。';
+  }
+  out.addEventListener('click', e => { const b = e.target.closest('.more'); if(!b) return; shown[b.dataset.k] = (shown[b.dataset.k] || LIMIT) + LIMIT; run(); });
+  let tm; q.addEventListener('input', () => { shown = {}; clearTimeout(tm); tm = setTimeout(run, 150); });
+  const p = new URLSearchParams(location.search).get('q'); if(p) q.value = p;
+  q.focus();
+})();
+</script>
+</body>
+</html>

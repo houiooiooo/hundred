@@ -31,6 +31,7 @@ nav a:hover{opacity:.5}
 .nav-logo{font-family:'Noto Serif TC',serif;font-size:1.1rem;font-weight:700;letter-spacing:.3em}
 .nav-links{display:flex;gap:2rem}
 .hamburger{display:none;background:none;border:none;cursor:pointer;padding:.5rem;z-index:101}
+.nav-search{margin-left:auto;margin-right:2rem;display:inline-flex;align-items:center}.nav-search svg{width:18px;height:18px;fill:none;stroke:var(--white);stroke-width:1.6;stroke-linecap:round}
 .hamburger span{display:block;width:20px;height:1px;background:var(--white);margin:5px 0;transition:all .3s}
 
 .hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
@@ -165,6 +166,7 @@ footer{padding:4rem 3rem;display:flex;justify-content:space-between;align-items:
 
 @media(max-width:768px){
 nav{padding:1rem 1.5rem}
+.nav-search{margin-right:.75rem}
 .hamburger{display:block}
 .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,10,.95);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;z-index:100}
 .nav-links.open{display:flex}
@@ -198,6 +200,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
 
 <nav>
   <a href="#" class="nav-logo">百</a>
+  <a href="search.html" class="nav-search" aria-label="搜尋" title="搜尋"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
   <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
     <span></span><span></span>
   </button>
