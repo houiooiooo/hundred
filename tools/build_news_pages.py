@@ -34,6 +34,9 @@ def paras(s):
         p = p.strip()
         if not p:
             continue
+        if p.startswith("## "):  # 正文裡的章節標題（2026-12-08《囝仔人，有耳無嘴》起）
+            out.append(f'<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">{esc(p[3:].strip())}</h3>')
+            continue
         p = esc(p).replace("\n", "<br>")
         p = re.sub(r"\[(\d{1,2})\]", r'<sup class="fn">\1</sup>', p)
         out.append(f"<p>{p}</p>")
