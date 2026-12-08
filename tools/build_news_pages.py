@@ -114,19 +114,27 @@ def section(label, sub, o, key=None):
     return "".join(h)
 
 
+def fig_html(fig):
+    if not isinstance(fig, dict) or not re.match(r"^https://", fig.get("src") or ""):
+        return ""
+    img = f'<img src="{esc(fig["src"])}" alt="{esc(fig.get("alt") or "")}" loading="lazy" decoding="async">'
+    if re.match(r"^https?://", fig.get("href") or ""):
+        img = f'<a href="{esc(fig["href"])}" rel="noopener">{img}</a>'
+    return f'<figure class="work">{img}<figcaption>{esc(fig.get("caption") or "")}</figcaption></figure>'
+
+
 def inner(o):
     """一篇的內文（副標、正文、提問、附註、來源）；每期頁和單篇頁共用。"""
     h = []
     if o.get("target"):
         h.append(f'<div class="target">{esc(o["target"])}</div>')
     figs = o.get("figure") or []
-    for fig in (figs if isinstance(figs, list) else [figs]):  # 作品圖（2026-11-20 夜刊起：公眾領域館藏圖，熱連結官方原圖；2026-11-27 起可為陣列）
-        if not isinstance(fig, dict) or not re.match(r"^https://", fig.get("src") or ""):
-            continue
-        img = f'<img src="{esc(fig["src"])}" alt="{esc(fig.get("alt") or "")}" loading="lazy" decoding="async">'
-        if re.match(r"^https?://", fig.get("href") or ""):
-            img = f'<a href="{esc(fig["href"])}" rel="noopener">{img}</a>'
-        h.append(f'<figure class="work">{img}<figcaption>{esc(fig.get("caption") or "")}</figcaption></figure>')
+    figs = figs if isinstance(figs, list) else [figs]
+    # 正文裡單獨一段「【圖N】」＝把第 N 張圖放在那裡（2026-12-08《囝仔人，有耳無嘴》起）；沒被引用的圖照舊放在正文前
+    inline = {int(m) for m in re.findall(r"(?m)^【圖(\d{1,2})】$", str(o.get("body") or ""))}
+    for n, fig in enumerate(figs, 1):  # 作品圖（2026-11-20 夜刊起：公眾領域館藏圖，熱連結官方原圖；2026-11-27 起可為陣列）
+        if n not in inline:
+            h.append(fig_html(fig))
     vid = o.get("video") or {}
     if re.match(r"^https://(www\.nfb\.ca|www\.youtube-nocookie\.com|player\.vimeo\.com)/", vid.get("embed") or ""):  # 影片作品（2026-11-26 夜刊起：只嵌官方播放器）
         cap = esc(vid.get("caption") or "")
@@ -135,7 +143,22 @@ def inner(o):
         h.append(f'<figure class="work vid"><div class="vf"><iframe src="{esc(vid["embed"])}" title="{esc(vid.get("title") or "影片")}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{cap}</figcaption></figure>')
     if o.get("pre"):  # 讀前小卡：正文前的獨立導讀（2026-11-18《世界的晶片》兩集試行）
         h.append(f'<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>{paras(o["pre"])}</aside>')
-    h.append(body_html(o.get("body")))
+    if inline:
+        chunk = []
+        for p in re.split(r"\n\s*\n", str(o.get("body") or "")):
+            m = re.fullmatch(r"【圖(\d{1,2})】", p.strip())
+            if m:
+                if chunk:
+                    h.append(body_html("\n\n".join(chunk)))
+                    chunk = []
+                k = int(m.group(1))
+                h.append(fig_html(figs[k - 1]) if 0 < k <= len(figs) else "")
+            else:
+                chunk.append(p)
+        if chunk:
+            h.append(body_html("\n\n".join(chunk)))
+    else:
+        h.append(body_html(o.get("body")))
     if o.get("question"):
         h.append(f'<div class="q{" en" if EN else ""}">{esc(o["question"])}</div>')
     notes = o.get("notes") or []
