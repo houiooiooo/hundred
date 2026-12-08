@@ -126,6 +126,17 @@ def fig_html(fig):
     return f'<figure class="work">{img}<figcaption>{esc(fig.get("caption") or "")}</figcaption></figure>'
 
 
+def audio_html(a):
+    if not re.match(r"^https://player-widget\.mixcloud\.com/widget/iframe/", a.get("embed") or ""):
+        return ""
+    cap = esc(a.get("caption") or "")
+    if re.match(r"^https?://", a.get("href") or ""):
+        cap += f'　<a href="{esc(a["href"])}" rel="noopener">{esc(a.get("href_label") or "歌單")}</a>'
+    return (f'<figure class="work"><iframe src="{esc(a["embed"])}" title="{esc(a.get("title") or "混音")}" width="100%" height="60" '
+            f'loading="lazy" allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share" style="border:0;display:block;border-radius:6px"></iframe>'
+            f'<figcaption>{cap}</figcaption></figure>')
+
+
 def inner(o):
     """一篇的內文（副標、正文、提問、附註、來源）；每期頁和單篇頁共用。"""
     h = []
@@ -146,11 +157,16 @@ def inner(o):
         h.append(f'<figure class="work vid"><div class="vf"><iframe src="{esc(vid["embed"])}" title="{esc(vid.get("title") or "影片")}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{cap}</figcaption></figure>')
     if o.get("pre"):  # 讀前小卡：正文前的獨立導讀（2026-11-18《世界的晶片》兩集試行）
         h.append(f'<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>{paras(o["pre"])}</aside>')
-    if inline:
+    if inline or re.search(r"(?m)^【播放器】$", str(o.get("body") or "")):
         chunk = []
         for p in re.split(r"\n\s*\n", str(o.get("body") or "")):
             m = re.fullmatch(r"【圖(\d{1,2})】", p.strip())
-            if m:
+            if p.strip() == "【播放器】":  # 正文中間的混音播放器（2026-12-08 起，只嵌 Mixcloud 官方小播放器；資料在該篇 audio 欄）
+                if chunk:
+                    h.append(body_html("\n\n".join(chunk)))
+                    chunk = []
+                h.append(audio_html(o.get("audio") or {}))
+            elif m:
                 if chunk:
                     h.append(body_html("\n\n".join(chunk)))
                     chunk = []
