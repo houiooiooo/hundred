@@ -1,0 +1,191 @@
+{
+ "date": "2026-12-10",
+ "edition": "morning",
+ "issue_no": 40,
+ "published": "2026-12-10T03:33:00+08:00",
+ "weekday": "星期四",
+ "order": [
+  "now",
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "craft",
+  "own"
+ ],
+ "art": 1,
+ "opening": "航海家一號發出的無線電訊號，要走一天多才會到地球。",
+ "now": {
+  "title": "一天前發出的訊號",
+  "tags": [
+   "科學",
+   "時間"
+  ],
+  "pre": "11 月 18 日，航海家一號離地球滿一光日。地面確認這件事時，又過了一天。",
+  "source": {
+   "title": "NASA：Voyager 1 makes history, reaching one light-day from Earth（2026-11-19）",
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+  },
+  "body": "人類送得最遠的那台機器，航海家一號，發回地球的無線電訊號，要走一天多才會到。2026 年 11 月 18 日，它成為第一艘離地球一光日的太空船：大約 259 億公里，光從那裡出發，要 24 小時才抵達。[1]\n\n所以從地球送一道指令過去，再等它回話，要兩天。NASA 每天聽它，每週送一次指令。達到一光日時，地面仍收到無線電載波，但沒有收到科學和工程資料。[1]\n\n它以時速約 6 萬 1 千公里往外走，大約每秒 17 公里。每過一分鐘，它沿著航線又走一千公里左右。[1]",
+  "notes": [
+   "NASA 11 月 19 日新聞稿：一光日約 259 億公里；里程碑為 11 月 18 日 02:16（PST）、地面約 24 小時後確認載波。NASA 在發稿時表示，自 11 月 14 日起未收到科學與工程資料，仍能接到載波。時速約 61,155 公里，每分鐘約 1,019 公里是按時速換算，不等同地球與探測器的即時距離增量。 https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "影片｜航海家一號飛行軌跡動畫（NASA Scientific Visualization Studio，動畫 Tom Bridgman；2017 年製作的軌跡視覺化，不是一光日當天的影像）：https://svs.gsfc.nasa.gov/4139/"
+  ],
+  "question": "",
+  "figure": {
+   "src": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA26353.jpg",
+   "href": "https://www.jpl.nasa.gov/images/pia26353-nasas-voyager-probe-speeds-through-space-artists-concept/",
+   "alt": "航海家探測器在星際空間飛行的想像圖。",
+   "caption": "航海家探測器在星際空間的想像圖（非實拍）。NASA/JPL-Caltech（PIA26353）。"
+  }
+ },
+ "music": {
+  "title": "手機裡的爛 mp3",
+  "tags": [
+   "創作",
+   "取樣"
+  ],
+  "pre": "一台壞掉的筆電讓 Djrum 丟了大半工程檔。他還有幾段原本只是拿來散步時聽的粗混。",
+  "source": {
+   "title": "Djrum《Under Tangled Silence》官方 Bandcamp",
+   "url": "https://djrum.bandcamp.com/album/under-tangled-silence"
+  },
+  "body": "2020 年，英國製作人 Djrum（本名 Felix Manuel）覺得新專輯快做完了，然後電源出了問題。他對 MusicRadar 說，那次突波「基本上把我的筆電熔掉了」；對 Bandcamp Daily 說的是電源過熱、燒壞主機板，連備份碟也壞了。[1][2] 兩篇細節不同，相同的是：電腦毀了，大部分工程檔沒了。\n\n工程檔和音檔是兩種東西。工程檔是製作軟體（他用 Ableton）裡的整張工作台，每一軌鼓、每段鋼琴、每個效果器的設定都還分開，隨時能改。他存進手機的是立體聲粗混，裡面的鼓和鋼琴已混在一起，不能像工程檔一樣，拉低某一軌的音量就好。\n\n他有個習慣：把進行中的作品粗混成音檔存進手機，散步時戴耳機聽。檔案燒掉後，留下來的就是這些，他叫它們「爛 mp3」。他估計 2020 年專輯完成了六七成，故障後完成度退回大約兩成；之後好幾個月，他打不開 Ableton。[2]\n\n重建時，那些音檔成了素材。MusicRadar 寫，殘存的片段散在專輯各處，常常聽起來受損、帶著 glitch。[1] 另一個幫上忙的習慣是鋼琴：「我的鋼琴一直架著麥克風，所以可以很快錄下來。」[1]\n\n專輯《Under Tangled Silence》2025 年 4 月 25 日由 Houndstooth 發行，11 首，Bandcamp 上寫的創作時間是 2017 到 2023 年。他自己彈鋼琴、豎琴、姆比拉琴和打擊樂，大提琴手 Zosia Jagodzinska 參與了其中三首的創作。[3]",
+  "notes": [
+   "MusicRadar（Si Truss，2025-05-05，訪於他牛津家中的錄音室）：「a power surge. It basically melted my laptop」「I lost most of the session files」；因習慣把進行中的作品混出來用耳機聽，留下部分段落，散在專輯中，常聽起來受損、有 glitch；「My piano is always mic'd up so I can record pretty quickly」；設備以 Ableton 為中心，唯一的硬體合成器 Novation Peak 在新專輯幾乎沒用。https://www.musicradar.com/artists/i-have-a-very-emotional-relationship-with-my-machines-djrum-on-how-a-catastrophic-technological-failure-led-to-one-of-2025s-best-electronic-album",
+   "Bandcamp Daily（Sam Davies，2025-04-23）：電源問題過熱燒壞主機板，備份碟也壞、備份不完整；粗混的 mp3 存在手機散步時聽，靠那些「shit mp3s」重建；事後好幾個月打不開 Ableton；2020 年約完成六七成，損失後剩約兩成。兩篇訪談從不同角度描述故障；正文分別歸屬，不據此判定詳細因果。https://daily.bandcamp.com/features/djrum-under-tangled-silence-interview",
+   "官方 Bandcamp：2025-04-25 發行、11 曲、Houndstooth；創作製作編曲 2017–2023；Felix Manuel 鋼琴、豎琴、姆比拉、打擊；Zosia Jagodzinska 大提琴並參與第 1、6、7 曲創作。https://djrum.bandcamp.com/album/under-tangled-silence",
+   "Djrum 是英國南部出生的電子音樂製作人 Felix Manuel。早期用 DJ Rum 發片；後來把空格拿掉，名字裡的 j 不發音。他做 DJ 時也常用三台唱盤，不只把曲子一首接一首地放。見 Bandcamp Daily 訪談與 MusicRadar 的《Frekm Pt.2》訪談。 https://daily.bandcamp.com/features/djrum-under-tangled-silence-interview https://www.musicradar.com/artists/im-always-starting-up-sessions-and-not-finishing-them-but-i-dont-see-that-as-unproductive-virtuosic-uk-producer-djrum-talks-creativity-and-making-frekm-pt-2"
+  ],
+  "question": "",
+  "topic": "製作／檔案",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/OXu4D6wmMQA",
+   "href": "https://www.youtube.com/watch?v=OXu4D6wmMQA",
+   "title": "Djrum — Galaxy In Silence",
+   "caption": "本期選曲｜Djrum〈Galaxy In Silence〉官方專輯影像，收錄於《Under Tangled Silence》（Houndstooth，2025）"
+  }
+ },
+ "tattoo": {
+  "title": "花器裡的三根枝",
+  "tags": [
+   "日本",
+   "工藝"
+  ],
+  "pre": "花道的三條主線，給了大阪刺青師 Sink 一種看構圖的方式。她和 Ivoly 從另一個起點想像日本刺青。",
+  "source": {
+   "title": "Tattoo Life：Sink, the sensitivity of tattooing through ikebana（2026-05-15）",
+   "url": "https://www.tattoolife.com/sink-the-sensitivity-of-tattooing-through-ikebana/"
+  },
+  "body": "大阪刺青師 Sink 入行前，在日本環球影城畫殭屍妝、做人體彩繪，後來到塗料公司上班。認識丈夫、刺青師 Ivoly 之後，她開始刺青。[1] 兩人現在在大阪合開工作室。[2]\n\n他們替自己的做法取了名字：Alter Traditional。Sink 的說法是，想像「如果日本刺青的起源不一樣，它會長成什麼樣子」。她同時說，現有的日本傳統刺青「已經很完美了」。[1] 所以她另設一個起點，從花道、和服、陶瓷找靈感。[1]\n\n她現在在學花道。在 Tattoo Life 的訪談裡，她點名三組日本傳統原則：真・副・控、守破離、序破急，說它們深深影響了她的構圖感，她把這些帶進刺青。[2]\n\n真、副、控是草月流基本盛花的三條主線。看一盆花時，可以先找最主要的走向，再看另外兩條線怎麼和它配合。[3]\n\n看一件大面積刺青，也可以先找主形、走向，以及圖案在哪裡收住。Sink 說花道影響了她的構圖，沒有在訪談裡把某件刺青逐一對應到這三條線。[2]\n\n她的藝名 Sink，讓她聯想到深紅；她也把本名 Aiko 和深藍連在一起，把「sin」和日文的「針」連在一起。[2]\n\n1854 年，歌川國貞畫歌舞伎演員扮成野晒悟助，借了《水滸傳》九紋龍史進的形象。史進的刺青是九條龍；同時代的江戶版畫家也會替原著沒寫刺青的人物添上圖案。那時的「傳統」就已經在小說、版畫、舞台和人的皮膚之間往返。[4]\n\nSink 則從花道、和服和陶瓷找日本刺青的另一個起點。把國貞的版畫和她的作品對著看，可以先找兩邊各自借用了什麼：人物和圖案從哪裡來，哪些東西換了媒介還看得出來。[1][2][4]\n\n什麼是傳統？每種文化都能自創傳統嗎？還是要等一群人接著做下去，才算是傳統？\n\n作品圖集：Tattoo Life 訪談中的 Sink 作品照片 https://www.tattoolife.com/sink-the-sensitivity-of-tattooing-through-ikebana/",
+  "notes": [
+   "World Tattoo Events 訪談（2026-01-06，頁面未列作者）：「I used to work at Universal Studios Japan doing zombie makeup and body painting, and later at a paint manufacturer」「Together with Ivoly, I developed the \"Alter Traditional\" style, imagining what Japanese tattooing would look like if its origins had been different」「I believe the existing traditional tattoos in Japan are already perfect」；靈感來自花道、和服、陶瓷，現在學花道；先聽客人需求再提以日本美學為基礎的設計。https://www.worldtattooevents.com/tattoo-magazine/interviews/sink-alter-tradition-and-the-quiet-evolution-of-japanese-tattooing",
+   "Tattoo Life（Tattoo Life Crew，2026-05-15）：花道體現「shin, soe, and hikae; shu, ha, ri; and jo, ha, kyu」，這些原則「have deeply influenced my sense of composition, which I carry into my tattoo work」；Sink 可解讀為深紅、本名 Aiko 代表深藍，「sin」可聯想到日文的「針」；與 Ivoly 在大阪合開工作室，計畫 Osaka Tattoo Library（Ivoly 另一篇訪談稱 Osaka Tattoo Museum，名稱不一）。訪談未舉具體作品的身體配置。https://www.tattoolife.com/sink-the-sensitivity-of-tattooing-through-ikebana/",
+   "日本駐新加坡大使館日本文化中心的草月流盛花示範記錄列出真・副・控三條主線。原稿另引的大英百科 shoka 條講的是第三枝稱「體」的不同形式，不拿來說明 Sink 提及的「控」。",
+   "歌川國貞，1854 年《當世好男子傳》「松」三聯畫右幅，Met 藏，館號 JP3359。館方指出畫中以歌舞伎角色比擬九紋龍史進。波士頓美術館的展覽資料也舉例，歌川國芳曾替《水滸傳》武將加上原著沒有指定的獅子與牡丹刺青。https://www.metmuseum.org/art/collection/search/55527　https://www.mfa.org/news/showdown-kuniyoshi-vs-kunisada https://www.sg.emb-japan.go.jp/JCC/E-Magazine-Dec-2026-Workshop.html"
+  ],
+  "question": "",
+  "topic": "美學／構圖",
+  "figure": [
+   {
+    "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/55527/141898/main-image",
+    "href": "https://www.metmuseum.org/art/collection/search/55527",
+    "alt": "歌川國貞 1854 年《當世好男子傳》「松」三聯畫右幅，以歌舞伎角色比擬九紋龍史進。",
+    "caption": "歌川國貞，《當世好男子傳》「松」三聯畫右幅（1854），歌舞伎角色比擬九紋龍史進。The Metropolitan Museum of Art，JP3359，Open Access（CC0）。"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/76/Ikebana_Japanese_flower_arrangement_88%2C_Ikebana-_%E3%81%84%E3%81%91%E3%81%B0%E3%81%AA_%2824791656859%29.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:Ikebana_Japanese_flower_arrangement_88,_Ikebana-_%E3%81%84%E3%81%91%E3%81%B0%E3%81%AA_(24791656859).jpg",
+    "alt": "一件日本花道作品。",
+    "caption": "日本花道示意（不是 Sink 的作品）。Nullumayulife，CC BY 2.0。"
+   }
+  ]
+ },
+ "news": {
+  "title": "清萊的辣椒，一公斤 13 泰銖",
+  "tags": [
+   "土地",
+   "環境",
+   "地緣政治"
+  ],
+  "pre": "科克河邊一公斤辣椒，從 120 泰銖跌到 13 泰銖。泰國追查上游礦場，先找到了濁水的線索。",
+  "source": {
+   "title": "中央社：泰國調查緬甸邊境逾57處礦場 17處疑致河川混濁（2026-12-09）",
+   "url": "https://www.cna.com.tw/news/aopl/202612090307.aspx"
+  },
+  "body": "泰國清萊府塔通村的農民 Kob Kordkham 已經不再到科克河（Kok River）捕魚。他把芒果園搬到約 56 公里外；科克河邊的辣椒則靠一口新打的地下水井繼續種。買家擔心辣椒受污染。他去年一公斤能賣 120 泰銖，今年只賣到 13 泰銖，以同一天的牌告匯率換算，約是從新台幣 120 元跌到 13 元。[7] 他對路透社說：「我不知道自己已經吞進去多少。」[1]\n\n他說的是砷。科克河從緬甸東部的撣邦往下游流入泰國北部，在清萊府匯入湄公河；賽河（Sai River）有一段是泰緬邊界。上游礦場在緬甸，受影響的農田和村落卻也在泰國這一側。[2][3][8] 2025 年 5 月到 2026 年 8 月的檢測，科克河幾乎每個採樣點的砷都超過地表水標準，最高是標準的 13 倍。[3] 清萊有 31 人體內無機砷超標，其中 24 人住在河邊。[1]\n\n12 月 9 日，泰媒與中央社報導，泰國政府比對 2019 至 2026 年的衛星影像與調查資料，在河岸發現逾 57 座礦場；其中 17 座可能和流進泰國的濁水有關，還不能判定是不是砷的來源。[3][4] 副總理尤德查南（Yodchanan Wongsawat）下令往下追：礦主、投資人、買礦石的公司，一路到最終買家。[3][4]\n\n泰國研究者先前已用礦砂裡的釷當「指紋」，估計科克河多出來的砷有五到六成來自金礦或硫化礦。[2] 12 月 2 日會談，泰方提議，污染超標的礦場應立即停工六個月；泰方公布的是提議，不是停工決定。[5] 兩國已原則同意一年期的聯合監測，合計 12 個採樣點，首次採樣預計在今年 12 月或明年 1 月。[6] 泰國政府也說，拿到確切證據之前，不會認定任何一座礦場違法。[4]",
+  "notes": [
+   "路透社原報導（2026-12-01，清萊電）：Kob Kordkham，43 歲，清萊塔通村農民，永久停止捕魚，把芒果園遷到西南約 56 公里外；打井花費 1,180 美元；辣椒價格從去年每公斤 120 泰銖（3.45 美元）跌到 13 泰銖（0.38 美元），原話「I don't know how much I've taken in」（報導未說明價格下跌全由污染造成）。泰國衛生部上月稱清萊 31 人無機砷超標、24 人住在河邊，應變層級從監測升為警戒；泰國禁止出口採礦用化學品；緬甸軍方支持的政府未回應；中國外交部說海外中企要遵守當地法律。https://www.reuters.com/business/environment/farmers-shun-thailands-kok-river-over-toxic-pollution-2026-12-01/",
+   "The Nation（2026-11-26）：11/24 泰國研究者在泰緬中三方會談提出證據；以釷為標記，科克河超出的砷估計 50–61% 對應金礦或硫化礦、39–50% 對應稀土礦（賽河 67–68% 對應金礦或硫化礦）；尤德查南原話「I asked them to close the mines for six months」，提案截至 11/26 仍在考慮；雙方原則同意一年期監測計畫、12 個採樣點各國 6 個，第一次聯合採樣暫定 2026 年 12 月或 2027 年 1 月；泰國自然資源與環境部常務次長 Raweewan Bhuridej 說部分礦區須與撣邦代表協商才能進入。另據 Mongabay（2026-11-19），8 月簽的雙邊協議文本曾刪去聯合採樣與聯合溯源。https://www.nationthailand.com/news/policy/40073968",
+   "The Nation（2026-12-09）：2019–2026 年衛星影像、實地與化驗資料顯示河岸逾 57 座礦場，17 座初步與流入泰國的濁水有關，是否排放砷仍在調查；2025 年 5 月至 2026 年 8 月科克河除支流 Khlong Ma Klang 外各點砷皆超標，最高 0.131 mg/L（標準 0.01）；追查礦主、投資人與買家；太空局 GISTDA 比對三年影像；調查擴及薩爾溫江流域 204 處、克拉布里河流域 45 處開挖地。https://www.nationthailand.com/news/general/40074431",
+   "中央社記者李宗憲（曼谷 2026-12-09 專電，引曼谷郵報與尤德查南臉書）：逾 57 處礦場中 17 處可能使流入泰國的河川混濁度升高；追查所有者、投資者、礦產採購公司直到最終買家；取得確切證據前不會認定任何礦場非法經營。https://www.cna.com.tw/news/aopl/202612090307.aspx",
+   "泰國政府公共關係部，2026-12-03：回顧 12/2 會談，泰方提出立即停工六個月，條件是超過污染標準。https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/565758",
+   "泰國政府公共關係部：一年期跨境監測框架、共 12 個採樣點，首次聯合採樣預計於 2026 年 12 月至 2027 年 1 月。https://thailand.prd.go.th/en/content/category/detail/id/52/iid/564262",
+   "兩個價格同用臺灣銀行 2026-12-09 泰銖即期賣出牌告 0.9981 新台幣／泰銖粗估，取整數；不是去年當時的匯率，也不是台灣辣椒售價。https://rate.bot.com.tw/xrt/quote/ltm/THB",
+   "路透社 11 月 27 日報導交代撣邦、清萊府與邊界河道；2025 年的科克河報導也確認下游匯入湄公河。https://www.reuters.com/legal/litigation/thailand-moves-pin-down-source-myanmar-mine-river-pollution-2026-11-27/　https://www.reuters.com/sustainability/climate-energy/toxic-mines-put-southeast-asias-rivers-people-risk-study-says-2025-11-24/"
+  ],
+  "question": ""
+ },
+ "main": {
+  "title": "455 美元的保釋金",
+  "tags": [
+   "虛無主義",
+   "心理學",
+   "科學驗證"
+  ],
+  "pre": "22 位法官答了一份問卷。有人先被問到自己的死亡，有人沒有；兩組替同一樁案子開出了不同的保釋金。",
+  "target": "被挑戰的立場：積極虛無主義（世界沒有給定的意義，人可以自由創造自己的意義）",
+  "question": "如果你知道自己相信的意義有一部分是為了不怕死，它還算是你自由選的嗎？",
+  "body": "1989 年發表的一個實驗裡，美國西南部一座大城有 22 位市法院法官交回了問卷。[1] 問卷裡夾著一份案情：一名女子被控賣淫，請法官替她定保釋金。研究者在半數問卷裡插入兩題，放在案情前面：身體死去時，會發生什麼事？想到自己的死亡，會引起什麼情緒？\n\n沒寫這兩題的法官，平均開出 50 美元，原作者說這在當時同類案件裡很普通。寫過的那一組，平均 455 美元，九倍。[1][2]\n\n這是心理學家 Rosenblatt、Greenberg、Solomon 等人的實驗，用來支持「恐懼管理理論」。[1] 理論源自人類學家 Ernest Becker 1973 年的《The Denial of Death》（拒斥死亡）。[3] 主張大致是：人知道自己會死，這份知識太重，於是緊抓一套世界觀，相信自己活在有意義的秩序裡、在裡面有價值，拿來擋住它。被提醒死亡時，人會更用力守住那套秩序，對破壞它的人更嚴厲，對守護它的人更慷慨。[1]\n\n這給積極虛無主義添了一個麻煩：人可以自己創造意義，但未必知道自己為什麼選了這一套。如果死亡焦慮讓人更想維護既有的秩序，這個選擇就可能沒有自己想的那麼自由。那份問卷量到的是保釋金的差異，沒有量到法官怎麼選擇人生的意義。\n\n後來有 21 個實驗室、2,220 人參加 Many Labs 4，試做同一學派的另一個實驗，沒重現當初的結果。[4] 重做的不是法官這一個。阿姆斯特丹大學團隊用 33 種分析設定重看資料，有 29 種較支持「整體沒有這個效應」。[5]\n\n就算有些意義一開始來自怕死，也不代表它沒有價值。一個人知道自己為什麼抓住某種信念之後，還可以決定要不要繼續相信它。",
+  "notes": [
+   "Rosenblatt, Greenberg, Solomon, Pyszczynski, Lyon（1989），〈Evidence for terror management theory: I〉，JPSP 57(4):681–690。實驗一發給 24 位市法院法官、22 位交回（男 15、女 7），論文只寫「a large southwestern city」；平均保釋金死亡凸顯組 455 美元、對照組 50 美元；學生重現只出現在對賣淫態度負面者；另一實驗中死亡凸顯提高對維護文化價值英雄的獎賞；後續實驗排除自我覺察與生理喚起的解釋。https://pubmed.ncbi.nlm.nih.gov/2795438 ；全文轉載 https://www.csueastbay.edu/psychology/files/docs/articles/terror-management-theory.pdf",
+   "地點是土桑、50 美元「which was typical for this charge in actual cases at the time」：原作者 Sheldon Solomon 受 Jonah Lehrer 訪問（Scientific American，頁面無日期）。https://www.scientificamerican.com/article/fear-death-and-politics/",
+   "Ernest Becker《The Denial of Death》獲 1974 年普立茲獎一般非小說類。https://www.pulitzer.org/winners/ernest-becker",
+   "Many Labs 4（重複的是 Greenberg 等 1994 研究一，有原作者指導的組與自行照論文做的組；Klein 等，Collabra: Psychology 8(1), 2022）：21 個實驗室、2,220 人重複 Greenberg 等 1994 研究一，「unable to replicate the finding under any conditions」。COS 部落格（2019-12-10）：至少一位原作者因資料在 2016 年美國大選期間收集而明確拒絕參與；「none of this means the original authors endorse the work」。https://research.tilburguniversity.edu/en/publications/many-labs-4-failure-to-replicate-mortality-salience-effect-with-a/ ；https://cos.io/blog/many-labs-4-failure-replicate-mortality-salience-effect-and-without-original-author-involvement/",
+   "Haaf 等（阿姆斯特丹大學，2020，PsyArXiv）重新分析：33 個貝氏因子中 29 個支持沒有效應，即使有效應也很小（d=0.03–0.18）；Chatard 等主張部分子集合仍有效應，重新分析的結論是需要更多資料。https://pure.uva.nl/ws/files/109876040/Thesis.pdf#page=134"
+  ]
+ },
+ "craft": {
+  "title": "往中心掃成一小堆灰",
+  "tags": [
+   "工藝",
+   "材料",
+   "宗教"
+  ],
+  "pre": "彩沙壇城從中心畫出去。拆的時候，僧尼把沙往中心掃回來。",
+  "source": {
+   "title": "Mia：The Tibetan Sand Mandala: A Short History",
+   "url": "https://new.artsmia.org/stories/the-tibetan-sand-mandala-a-short-history"
+  },
+  "body": "2024 年 9 月 21 日，星期六早上，明尼亞波利斯美術館（Mia）。來自南印度蒙德哥德 Jangchub Choeling 尼寺的尼師，前一週在館裡用彩沙畫了一座綠度母壇城，這天早上把它拆掉，將沙撒進密西西比河。[1]\n\n藏語叫這種畫 dul tson kyil khor，意思是「粉末顏色做成的」。Mia 的資料說，西藏最早在 11 世紀就有彩沙壇城的記載。[1]\n\n畫之前有底稿。依 Mia 的說法，幾何設計先由合格的喇嘛畫出，接著舉行淨化儀式，才開始鋪沙。[1] 在史密森尼民俗節示範的僧人 Losang Samten，光畫底線就要花好幾個小時。[2]\n\n鋪沙的工具叫 chak-pur（也拼作 chakpu）：細長、像漏斗的金屬管，管身有一圈圈棱紋。沙裝進管子，用一根金屬棒沿著棱紋刮，管子輕輕震動，沙就從尖端細細流出來，而且流得順。[1] Losang Samten 的做法是拿兩支 chakpu 互相摩擦。[2]\n\n順序從中心往外。Losang Samten 畫藥師佛壇城，從中央的藍色藥師佛開始，一圈一圈往外鋪。沙不是天生有顏色的：他用亞利桑那和新墨西哥的細沙，自己拿水彩染，一座壇城用了二十多種顏色。[2] Mia 描述的那類壇城，從中心往外要鋪上好幾天。[1]\n\n拆掉不是展覽結束後的清潔工作。Losang Samten 說，拆解是創作的一部分。[2] 方向也是定好的：往中心收，不是往外推散。Mia 的說明寫，沙被掃到中心，直到成為一小堆灰色的沙；收進罐子，放回自然。[1]\n\n史密森尼民俗節的照片裡，壇城的圖案已經看不出來了。人們把剩下的灰綠色沙粒裝進小袋帶走，其餘的沙再放回水裡。[2]",
+  "notes": [
+   "明尼亞波利斯美術館 Rob Bedeaux（2025-08-26）：Jangchub Choeling 尼寺尼師於 2024 年 9 月 9 日那週鋪沙，9 月 21 日拆壇城、將沙撒入密西西比河。館方另記錄歷史文獻可上溯至 11 世紀，並說明工具與收沙順序。https://new.artsmia.org/hub/programming-events/tibetan-sand-mandala-history",
+   "史密森尼民俗節部落格（Delaney Marrs，頁面無日期）：Losang Samten 用亞利桑那、新墨西哥的細沙，以水彩自己染色，藥師佛壇城超過二十色；chakpu 是有棱紋的金屬管，兩支互相摩擦讓沙流下；先花幾小時畫底線；從中心藍色藥師佛往外；拆解是創作的一部分；節慶現場照片可見沙混成灰綠色，報導記錄部分沙由參與者帶走、其餘放回水中。https://collections.si.edu/search/detail/edanmdm%3Aposts_0b0a22fc0c9c30dd0b682146db1837f1",
+   "影片｜Mia 綠度母壇城影片（正文記述的場景）：https://vimeo.com/1031988350"
+  ],
+  "question": "",
+  "domain": "畫",
+  "figure": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Lama_guiding_His_Holiness_Dagchen_Rinpoche%27s_vajra_in_hand%2C_destroying_the_Hevajra_Mandala%2C_close_up_of_colored_sand_mandala%2C_Tharlam_Monastery_of_Tibetan_Buddhism%2C_Boudha%2C_Kathmandu%2C_Nepal.jpg",
+   "href": "https://www.flickr.com/photos/71401718@N00/4333755459/",
+   "alt": "僧人以金剛杵拆解彩沙壇城的特寫。",
+   "caption": "2007 年尼泊爾加德滿都 Tharlam 寺拆解喜金剛壇城（非正文所寫的明尼亞波利斯或史密森尼場景）。Wonderlane，CC BY 2.0。"
+  }
+ },
+ "own": {
+  "title": "顏色・橘子與灰",
+  "tags": [
+   "散文",
+   "顏色"
+  ],
+  "source": {
+   "title": "侯百千・顏色",
+   "url": "https://houiooiooo.github.io/hundred/archive-colors.html"
+  },
+  "body": "橘子走向鋼琴，用衣角擦拭蓋上的灰，回想曾經認真練習的時間，那是用一萬小時編織成形的夢，天真的心情在幾年裡催促著她走過，彎曲的山路，泥土在指縫裡留下了細微的傷口，直到城市的灰滲透她的白色襯衫，在纖維裡，呼吸裡，每一次略帶緊張的微笑裡，她很冷靜，同時不抱著任何怨恨。\n\n她知道，那是為了灰色的她，許多年前許的生日願望。她想要一些證明，一些熱切眼神，一些因為距離而自然發酵的期待，一些故意不戳破的神秘感，增添遊戲的籌碼，自由的假象，延長愛的有效期限，把握住所有，溫暖的，可以消化的，安全感。\n\n終究，隨著旅程，所有空白的慾望都被海水清洗，留下冷空氣與鹽粒，在肌膚的表面陳列。她發現了。她的所有願望都會被實現，只是未必是她以為的樣子。就這樣，灰色的她，不知不覺死在九月。\n\n輕鬆，自然，不抱任何期待。",
+  "notes": [],
+  "question": "",
+  "kind": "散文",
+  "public": true
+ }
+}
