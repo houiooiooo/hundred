@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新說詩 — 文字作品集 — 百 Hundred</title>
+<meta name="description" content="侯百千文字作品集〈新說詩〉：新聞小說詩混合實驗系列。">
+<link rel="canonical" href="https://houiooiooo.github.io/hundred/archive-xinshuo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--paper:#f5f2ed;--ink:#1a1a1a;--text:#2a2a2a;--grey:#7a756f;--light-grey:#d4d0cb;}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--text);font-family:'Noto Serif TC',serif;font-weight:400;line-height:1.9;overflow-x:hidden;}
+::selection{background:var(--ink);color:var(--paper)}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
+.back{position:fixed;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .3s;}
+.back:hover{color:var(--ink)}
+.page{max-width:780px;margin:0 auto;padding:8rem 3rem 10rem;}
+.page-header{margin-bottom:5rem;opacity:0;animation:fadeUp .8s ease forwards .2s;}
+.page-title{font-size:clamp(2rem,4vw,3rem);font-weight:300;letter-spacing:.25em;color:var(--ink);margin-bottom:.3rem;}
+.page-title-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;display:block;margin-bottom:1rem;}
+.page-desc{font-size:.88rem;color:var(--grey);font-family:'Cormorant Garamond',serif;font-style:italic;line-height:1.9;min-height:1.4em;}
+.divider{width:100%;height:1px;background:var(--ink);margin-bottom:0;opacity:0;animation:fadeUp .8s ease forwards .4s;}
+.piece-list{opacity:0;animation:fadeUp .8s ease forwards .5s;}
+.piece-item{border-bottom:1px solid rgba(26,26,26,0.08);}
+.piece-item:first-child{border-top:1px solid rgba(26,26,26,0.08);}
+.piece-header{display:flex;justify-content:space-between;align-items:baseline;padding:1.1rem 0;cursor:pointer;user-select:none;transition:opacity .3s;gap:1rem;}
+.piece-header:hover{opacity:.55}
+.piece-meta{display:flex;align-items:baseline;gap:1.2rem;flex:1;min-width:0;}
+.piece-date{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.1em;color:var(--grey);white-space:nowrap;flex-shrink:0;}
+.piece-title{font-size:.95rem;font-weight:400;letter-spacing:.05em;color:var(--ink);line-height:1.5;}
+.piece-toggle{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--grey);flex-shrink:0;transition:transform .4s ease;line-height:1;}
+.piece-item.open .piece-toggle{transform:rotate(45deg);}
+.piece-body{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(0.4,0,0.2,1);}
+.piece-body.open{max-height:99999px;}
+.piece-content{font-size:1.1rem;line-height:2.3;color:var(--text);text-align:justify;max-width:640px;padding:.5rem 0 2.5rem;}
+.piece-content p{margin-bottom:1.4em;}
+.piece-content p:last-child{margin-bottom:0;}
+.page-nav{display:flex;justify-content:space-between;margin-top:6rem;padding-top:2rem;border-top:1px solid var(--light-grey);font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;}
+.page-nav a{color:var(--grey);text-decoration:none;transition:color .3s;}
+.page-nav a:hover{color:var(--ink)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.back{left:1.5rem}.page{padding:6rem 1.5rem 8rem}.piece-date{display:none}}
+.notes{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--light-grey);font-size:.85rem;line-height:1.9;color:var(--grey);text-align:left}.notes .nt{margin-bottom:.6rem}.notes li{margin:0 0 .5rem 1.2rem}.notes a{color:var(--grey)}.lede{color:var(--grey);font-size:.95rem;margin-bottom:2rem}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
+</head>
+<body>
+<a href="archive-2025.html" class="back">← 作品集</a>
+<div class="page">
+  <header class="page-header">
+    <h1 class="page-title">新說詩</h1>
+    <span class="page-title-en">News, Fiction, Poem</span>
+    <p class="page-desc">新聞小說詩混合實驗系列。</p>
+  </header>
+  <div class="divider"></div>
+  <p class="lede">把今日的新聞拆碎，變成一片片隱喻，再貼成一個故事。故事是虛構的；想回頭讀取材的新聞，入口在文末。</p>
+
+  <div class="piece-list">
+
+    <div class="piece-item">
+      <div class="piece-header" onclick="toggle(this)">
+        <div class="piece-meta"><span class="piece-date">12月10日</span><span class="piece-title">地址不詳</span></div>
+        <span class="piece-toggle">+</span>
+      </div>
+      <div class="piece-body"><div class="piece-content">
+        <p>早上，市公所把我們家退了回來。那封信封沒有破。打開以後，廚房的空氣還是溫的。</p>
+        <p>媽蹲在裡面綁鞋帶，問我鹽買了沒。</p>
+        <p>我去市場，那有人把整條河端去秤。秤上漂著一朵睡蓮。賣鹽的人說，花不算重量。</p>
+        <p>而兩岸的人，也都說那朵不是他們的。</p>
+        <p>裝滿書的車來時，我還了一本沒借過的書。司機把還書日期蓋在自己手背上。裡面寫著，十一月，天氣很熱。書裡的人也都還穿著厚羽絨衣。</p>
+        <p>傍晚，水龍頭裡吐出一截門牌。媽用筷子把它夾起來，擱在窗台上。</p>
+        <p>背面還有一截，卡在裡面。她沒再轉。</p>
+        <p>郵差在晚飯吃到一半時又來了。他說還要一個人簽收。</p>
+        <p>媽把鹽罐挪開說「你坐。」</p>
+        <div class="notes"><div class="nt">附註｜新聞素材（2026-12-10 新聞清單）</div><ol>
+          <li>被退回的家：03:11｜南非海關申報錯列中國台灣。取「地址被分到別處」的意象，並非事件重述。</li>
+          <li>端上秤的河，以及兩岸對河裡東西的說法：01:15｜泰國調查緬甸邊境礦場與河川混濁。取「河裡的東西從哪裡來」的疑問。同一則新聞見百千報第 40 期<a href="news/p/20261210-0333.html">〈清萊的辣椒，一公斤 13 泰銖〉</a>。</li>
+          <li>漂在秤上的花：03:11｜托雷多美術館珍藏登台，莫內巨幅睡蓮展出。取「睡蓮」。</li>
+          <li>把日期蓋在手背上的司機：05:06｜<a href="https://www.cna.com.tw/news/aloc/202612090240.aspx" rel="noopener">新北行動書車啟用，巡迴北海岸六行政區</a>。取「移動的書」；還書情節是虛構。</li>
+          <li>書內外的兩個季節：02:09｜清單收錄的法新社十一月高溫分析。取「不像十一月的熱」，未引用清單上的數字。</li>
+          <li>吐出門牌的水龍頭：08:15｜基輔供水與污水系統受損。取「水龍頭不再出水」。</li>
+          <li>再度送到門口、等人簽收的退件：06:12｜<a href="https://www.reuters.com/video/watch/idRW439809122026RP1/" rel="noopener">美國最高法院審理第三國遣返政策</a>。取「被送回」與「誰接收」，人物和情節均為虛構。</li>
+        </ol></div>
+      </div></div>
+    </div>
+
+  </div>
+
+  <nav class="page-nav">
+    <a href="archive-material.html">← 材料</a>
+    <a href="archive-2025.html">返回作品集 →</a>
+  </nav>
+</div>
+
+<script>
+function toggle(header) {
+  const item = header.parentElement;
+  const body = header.nextElementSibling;
+  const isOpen = item.classList.contains('open');
+  const siblings = item.parentElement.querySelectorAll('.piece-item.open');
+  siblings.forEach(s => {
+    if (s !== item) {
+      s.classList.remove('open');
+      s.querySelector('.piece-body').classList.remove('open');
+    }
+  });
+  if (isOpen) {
+    item.classList.remove('open');
+    body.classList.remove('open');
+  } else {
+    item.classList.add('open');
+    body.classList.add('open');
+    setTimeout(() => { header.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
+  }
+}
+</script>
+</body>
+</html>
