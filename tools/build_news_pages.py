@@ -28,6 +28,26 @@ def when(x):
         return x.get("date", "")
 
 
+URL_RE = re.compile(r"https?://[^\s<>\"'，。；：、（）「」『』【】《》〈〉！？\u3000]+")
+
+
+def linkify(s):
+    """附註裡的網址：照樣顯示完整網址原文，網址本身變成另開分頁的連結（2026-12-12 主編定；與滑卡 news/index.html 的 linkify 一致）。"""
+    s = str(s if s is not None else "")
+    out, last = [], 0
+    for m in URL_RE.finditer(s):
+        u = m.group(0)
+        while u and (u[-1] in ".,;:!?'\"" or (u[-1] == ")" and u.count(")") > u.count("("))):
+            u = u[:-1]
+        if len(u) <= len("https://"):
+            continue
+        out.append(esc(s[last:m.start()]))
+        out.append(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(u)}</a>')
+        last = m.start() + len(u)
+    out.append(esc(s[last:]))
+    return "".join(out)
+
+
 def paras(s):
     out = []
     for p in re.split(r"\n\s*\n", str(s or "")):
@@ -183,8 +203,8 @@ def inner(o):
     notes = o.get("notes") or []
     if notes or o.get("ednote"):  # 編按 ednote 放在附註區、不進正文（2026-11-27 主編定）
         h.append('<div class="notes"><div class="nt">' + ("Notes" if EN else "附註") + '</div>'
-                 + (f'<p class="ednote">{esc(o["ednote"])}</p>' if o.get("ednote") else "")
-                 + ("<ol>" + "".join(f"<li>{esc(n)}</li>" for n in notes) + "</ol>" if notes else "") + "</div>")
+                 + (f'<p class="ednote">{linkify(o["ednote"])}</p>' if o.get("ednote") else "")
+                 + ("<ol>" + "".join(f"<li>{linkify(n)}</li>" for n in notes) + "</ol>" if notes else "") + "</div>")
     src = o.get("source") or {}
     if re.match(r"^https?://", src.get("url") or ""):
         h.append(f'<div class="src">{"Source: " if EN else "來源："}<a href="{esc(src["url"])}" rel="noopener">{esc(src.get("title") or src["url"])}</a></div>')

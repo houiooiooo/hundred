@@ -63,6 +63,7 @@
   details.notes ol{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.75;color:var(--ink2)}
   details.notes li{margin-bottom:8px}
   details.notes p.ednote{margin:8px 0 0;font-size:14px;line-height:1.75;color:var(--ink2)}
+  details.notes a{overflow-wrap:anywhere}
   details.more>summary{color:var(--seal);font-size:14px}
   .src{font-size:13px;color:var(--ink3);margin-top:10px} .src a{color:var(--ink2)}
   .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin-top:14px} .meta a{color:var(--ink3);text-decoration:none} .meta a:first-of-type{color:var(--seal)}
@@ -163,6 +164,19 @@
   let list = [], cur = null, cache = {};
   const WD = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // 附註裡的網址：照樣顯示完整網址原文，網址本身變成另開分頁的連結（2026-12-12 主編定；與 tools/build_news_pages.py 的 linkify 一致）
+  const URL_RE = /https?:\/\/[^\s<>"'，。；：、（）「」『』【】《》〈〉！？\u3000]+/g;
+  const linkify = s => {
+    const t = String(s ?? ''); let out = '', last = 0;
+    for (const m of t.matchAll(URL_RE)) {
+      let u = m[0];
+      while (u && (".,;:!?'\"".includes(u.slice(-1)) || (u.slice(-1) === ')' && (u.match(/\)/g)||[]).length > (u.match(/\(/g)||[]).length))) u = u.slice(0, -1);
+      if (u.length <= 8) continue;
+      out += esc(t.slice(last, m.index)) + '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>';
+      last = m.index + u.length;
+    }
+    return out + esc(t.slice(last));
+  };
   const paras = s => String(s ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean)
     .map(p=>/^## /.test(p) ? '<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">'+esc(p.slice(3).trim())+'</h3>' : '<p>'+esc(p).replace(/\n/g,'<br>').replace(/\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>')+'</p>').join(''); // 「## 」章名（2026-12-08 起）
   const bodyHtml = s => {
@@ -231,7 +245,7 @@
     if(o.question) h += '<div class="q">'+esc(o.question)+'</div>';
     const nn = Array.isArray(o.notes) ? o.notes : []; // 編按 ednote 放在附註區、不進正文（2026-11-27 主編定）
     if(nn.length || o.ednote)
-      h += '<details class="notes"><summary>附註'+(nn.length?'（'+nn.length+'）':'')+'</summary>'+(o.ednote?'<p class="ednote">'+esc(o.ednote)+'</p>':'')+(nn.length?'<ol>'+nn.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'')+'</details>';
+      h += '<details class="notes"><summary>附註'+(nn.length?'（'+nn.length+'）':'')+'</summary>'+(o.ednote?'<p class="ednote">'+linkify(o.ednote)+'</p>':'')+(nn.length?'<ol>'+nn.map(t=>'<li>'+linkify(t)+'</li>').join('')+'</ol>':'')+'</details>';
     const u = o.source && safeUrl(o.source.url);
     if(u) h += '<div class="src">來源：<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(o.source.title||u)+'</a></div>';
     h += metaHtml(o, key);
