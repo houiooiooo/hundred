@@ -28,6 +28,7 @@
   body.night{ --paper:#0e0e10; --ink:#e4e0d6; --ink2:#a9a397; --ink3:#6e6a62; --line:#25242a; --seal:#c9a35a; --card:#17171b; }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+  html,.deck,.card{touch-action:manipulation} /* 關掉連點兩下放大，免得滑卡時誤觸放大；兩指縮放照常可用（2026-12-12） */
   body{font-family:"Noto Sans TC",system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;transition:background .3s}
   .top{position:fixed;top:0;left:0;right:0;z-index:5;padding:10px 16px 8px;background:linear-gradient(var(--paper) 70%,transparent)}
   .bars{display:flex;gap:4px;max-width:640px;margin:0 auto 8px}
@@ -39,7 +40,8 @@
   .brand .en{font-size:.62em;font-weight:400;letter-spacing:.1em;color:var(--ink3);margin-left:.5em}
   .deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
   .deck::-webkit-scrollbar{display:none}
-  .card{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:84px 22px 60px}
+  .card{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;padding:84px 22px 60px}
+  /* 卡片只准上下捲：長網址等內容一旦比卡片寬，卡片自己會變成可以左右捲，左右滑就被它吃掉、翻不到下一張（2026-12-12 修）。 */
   .inner{max-width:600px;margin:0 auto}
   .tag{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
   .tag b{font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;color:var(--seal);letter-spacing:.18em}
