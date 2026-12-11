@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-11",
+ "edition": "night",
+ "issue_no": 41,
+ "published": "2026-12-11T19:01:00+08:00",
+ "weekday": "星期五",
+ "items": [
+  {
+   "tag": "夜刊",
+   "sub": "策展",
+   "title": "第三格，馬沒有碰地",
+   "body": "第一排第三格。四隻蹄都離地，腿沒有往前後伸，是收在肚子底下。\n\n往右一格，其中一隻蹄子已經著地。兩格之間，紙上只隔著一條粗線。\n\n圖卡底下印著：馬每向前約 69 公分就拍一次，時間約隔 0.04 秒。最右下角，馬是站著的。\n\n背景｜創作者小記\n\nEadweard Muybridge（1830–1904）出生於英格蘭，在美國從事攝影。1870 年代初，前加州州長 Leland Stanford 請他拍奔馬，想知道馬在奔跑時會不會有四蹄同時離地的一刻。Muybridge 後來用一排相機先後拍攝，把肉眼難以分辨的姿勢留在照片裡，並繼續研究動物和人的動作。",
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261211-1901-night.webp",
+    "href": "https://www.nga.gov/artworks/206147-horse-motion",
+    "alt": "Muybridge《The Horse in Motion》圖卡：三排共十二格剪影，騎師騎著奔跑的馬，每格背後有編號的垂直格線；第三格馬的四蹄都離地、收在腹下，最後一格馬靜靜站著。圖卡下方印著標題與拍攝說明。",
+    "caption": "Eadweard Muybridge，《The Horse in Motion》（奔馬），1878 年，蛋白銀鹽相紙。National Gallery of Art，Gift of Robert B. Menschel（2022.154.13）。公眾領域。"
+   },
+   "source": {
+    "title": "National Gallery of Art：Eadweard Muybridge, The Horse in Motion",
+    "url": "https://www.nga.gov/artworks/206147-horse-motion"
+   },
+   "tags": [
+    "藝術",
+    "攝影",
+    "時間"
+   ]
+  }
+ ],
+ "art": 3
+}
