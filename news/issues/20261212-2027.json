@@ -9,9 +9,11 @@
  "opening": "臺中綠美圖《無聲噪景》現場",
  "order": [
   "news",
-  "main",
-  "lesson"
+  "main"
  ],
+ "moved": {
+  "lesson": "main"
+ },
  "news": {
   "tag": "特稿",
   "sub": "臺中綠美圖",
@@ -59,16 +61,21 @@
  "main": {
   "tag": "附記",
   "sub": "",
-  "title": "臺中綠美圖",
-  "body": "臺中綠美圖在水湳中央公園北側，把臺中市立美術館和市立圖書館總館蓋在一起。日本 SANAA 的妹島和世、西澤立衛與臺灣劉培森建築師事務所合作設計，把館舍拆成八座高低不同、彼此連通的建築。外牆有玻璃，也罩著銀白色的鋁網；有些樓體抬離地面，人在底下走，風和光也能穿過去。\n\n【圖1】\n\n綠美圖在 2025 年 12 月 13 日開館。隔年館慶以「共生風景」為題，《無聲噪景》在週年前一天演出。平常讓人上下樓的迴轉梯，那晚也成了舞台。\n\n延伸閱讀：館舍介紹[1]、開館紀錄[2]、週年節目[3]",
+  "title": "臺中綠美圖・前三組演出者",
+  "body": "## 臺中綠美圖\n\n臺中綠美圖在水湳中央公園北側，把臺中市立美術館和市立圖書館總館蓋在一起。日本 SANAA 的妹島和世、西澤立衛與臺灣劉培森建築師事務所合作設計，把館舍拆成八座高低不同、彼此連通的建築。外牆有玻璃，也罩著銀白色的鋁網；有些樓體抬離地面，人在底下走，風和光也能穿過去。\n\n【圖1】\n\n綠美圖在 2025 年 12 月 13 日開館。隔年館慶以「共生風景」為題，《無聲噪景》在週年前一天演出。平常讓人上下樓的迴轉梯，那晚也成了舞台。\n\n延伸閱讀：館舍介紹[1]、開館紀錄[2]、週年節目[3]\n\n## 前三組演出者\n\n以下是他們的過往作品，與這晚的演出分開看。\n\n戴向諶（Immanuel Dannenbring）是來自紐西蘭、在臺北創作的聲音藝術家。他在《Bell》[4]用衛星量到的太陽風數據控制振動喇叭，讓懸掛的金屬物件發出不同的共鳴。\n\nElliott Sellers 是多樂器演奏者。他與 Mid-Air! 合作的《Glasswerx》[5]，整張專輯只用玻璃發出的聲音做成。\n\n張晏慈（Yen Tzu Chang）做新媒體和聲音藝術。她和吳妍萱合作《雨城之誌山川總圖》[6]，在現場用效果器改變古箏的聲音，再把它和電子聲響疊在一起，想像一座還有山林、河流和湖泊的臺北。\n\n張欣（Sheryl Cheung）在實驗音樂與聲音創作之間工作。《一千七百步》[7]是一份聲音地圖，她讓聽者邊聽邊走，以一趟公園散步重新感覺人和周遭環境的距離。",
   "notes": [
    "館舍介紹（臺中綠美圖）：https://tgm.taichung.gov.tw/zh/about",
    "開館紀錄（臺中市立美術館）：https://www.tcam.museum/zh/news/20251213-2",
-   "週年節目（臺中市立美術館）：https://www.tcam.museum/zh/event/1st-anniversary"
+   "週年節目（臺中市立美術館）：https://www.tcam.museum/zh/event/1st-anniversary",
+   "戴向諶《Bell》：https://www.pyramidclub.org.nz/bell-immanuel-dannenbring?page=1",
+   "Mid-Air! 與 Elliott Sellers《Glasswerx》：https://mid-air.bandcamp.com/album/glasswerx",
+   "張晏慈、吳妍萱《雨城之誌山川總圖》：https://changyentzu.com/works/map-of-rain-citys-mountains-and-rivers-%E9%9B%A8%E5%9F%8E%E4%B9%8B%E8%AA%8C%E5%B1%B1%E5%B7%9D%E7%B8%BD%E5%9C%96",
+   "張欣《一千七百步》：https://jam.jutfoundation.org.tw/voc-guide/3449"
   ],
   "tags": [
    "臺中",
-   "建築"
+   "建築",
+   "聲音藝術"
   ],
   "question": "",
   "figure": [
@@ -79,21 +86,5 @@
     "caption": "臺中綠美圖的迴轉梯，從一樓往上看。侯百千攝。"
    }
   ]
- },
- "lesson": {
-  "tag": "附記",
-  "sub": "",
-  "title": "前三組演出者",
-  "body": "以下是他們的過往作品，與這晚的演出分開看。\n\n戴向諶（Immanuel Dannenbring）是來自紐西蘭、在臺北創作的聲音藝術家。他在《Bell》[1]用衛星量到的太陽風數據控制振動喇叭，讓懸掛的金屬物件發出不同的共鳴。\n\nElliott Sellers 是多樂器演奏者。他與 Mid-Air! 合作的《Glasswerx》[2]，整張專輯只用玻璃發出的聲音做成。\n\n張晏慈（Yen Tzu Chang）做新媒體和聲音藝術。她和吳妍萱合作《雨城之誌山川總圖》[3]，在現場用效果器改變古箏的聲音，再把它和電子聲響疊在一起，想像一座還有山林、河流和湖泊的臺北。\n\n張欣（Sheryl Cheung）在實驗音樂與聲音創作之間工作。《一千七百步》[4]是一份聲音地圖，她讓聽者邊聽邊走，以一趟公園散步重新感覺人和周遭環境的距離。",
-  "notes": [
-   "戴向諶《Bell》：https://www.pyramidclub.org.nz/bell-immanuel-dannenbring?page=1",
-   "Mid-Air! 與 Elliott Sellers《Glasswerx》：https://mid-air.bandcamp.com/album/glasswerx",
-   "張晏慈、吳妍萱《雨城之誌山川總圖》：https://changyentzu.com/works/map-of-rain-citys-mountains-and-rivers-%E9%9B%A8%E5%9F%8E%E4%B9%8B%E8%AA%8C%E5%B1%B1%E5%B7%9D%E7%B8%BD%E5%9C%96",
-   "張欣《一千七百步》：https://jam.jutfoundation.org.tw/voc-guide/3449"
-  ],
-  "tags": [
-   "聲音藝術"
-  ],
-  "question": ""
  }
 }

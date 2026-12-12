@@ -607,6 +607,19 @@ def build_articles(arts):
         urls.append(url)
     EN = False
 
+    # 合併掉的單篇：舊網址留一頁轉到新位置，不留死連結（issue JSON 的 "moved": {"舊欄": "新欄"}；2026-12-12 起）
+    for f in sorted(ISSUES.glob("*.json")):
+        if f.name == "index.json":
+            continue
+        for old, new in (json.loads(f.read_text("utf-8")).get("moved") or {}).items():
+            slug, to = f"{f.stem}-{old}", f"{f.stem}-{new}.html"
+            (ARTS / f"{slug}.html").write_text(
+                f'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>這篇已併入新頁面｜百千報</title>'
+                f'<link rel="canonical" href="{SITE}news/a/{to}"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0;url={to}"></head>'
+                f'<body><p><a href="{to}">這篇已併入新頁面 →</a></p></body></html>\n', "utf-8")
+            keep_a.add(f"{slug}.html")
+
     # 標籤頁：只收中文文章（英文版從中文頁的連結進入）
     groups = {}
     for a in zh:
