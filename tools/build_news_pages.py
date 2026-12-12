@@ -54,6 +54,9 @@ def paras(s):
         p = p.strip()
         if not p:
             continue
+        if p.startswith("### "):  # 章節裡的小節標題（2026-12-12《音箱搬到中央》附記起）
+            out.append(f'<h4 class="chap sec" style="font-size:1.1em;font-weight:500;line-height:1.5;margin:28px 0 12px;letter-spacing:.02em">{esc(p[4:].strip())}</h4>')
+            continue
         if p.startswith("## "):  # 正文裡的章節標題（2026-12-08《囝仔人，有耳無嘴》起）
             out.append(f'<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">{esc(p[3:].strip())}</h3>')
             continue

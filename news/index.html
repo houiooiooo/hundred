@@ -181,7 +181,7 @@
     return out + esc(t.slice(last));
   };
   const paras = s => String(s ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean)
-    .map(p=>/^## /.test(p) ? '<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">'+esc(p.slice(3).trim())+'</h3>' : '<p>'+esc(p).replace(/\n/g,'<br>').replace(/\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>')+'</p>').join(''); // 「## 」章名（2026-12-08 起）
+    .map(p=>/^### /.test(p) ? '<h4 class="chap sec" style="font-size:1.1em;font-weight:500;line-height:1.5;margin:28px 0 12px;letter-spacing:.02em">'+esc(p.slice(4).trim())+'</h4>' : /^## /.test(p) ? '<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">'+esc(p.slice(3).trim())+'</h3>' : '<p>'+esc(p).replace(/\n/g,'<br>').replace(/\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>')+'</p>').join(''); // 「## 」章名（2026-12-08 起）
   const bodyHtml = s => {
     const ps = String(s ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
     const i = ps.findIndex(p => /^背景｜/.test(p));
