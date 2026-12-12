@@ -17,14 +17,9 @@
   【提醒】比初稿少但沒少到一半；有附註在正文沒有標號（全篇都沒有、而初稿有，就擋）；附註裡像是查核紀錄或內部用語。
 定稿「刻意刪附註」也會被擋：照 meta/public 停下回報主編，主編說可以再上。
 
-三、進度卡（2026-12-12 主編同意加）：跑完把結果寫進那期 進度.md 表格「上線」那一行的「檢查」欄，只改那一格。
-  進度.md 預設找定稿同一個資料夾（editorial/issues/<期數>/進度.md）；夜刊等定稿不在期數資料夾的，用 --progress 指定。
-  找不到 進度.md 就只印一行提醒，不新建。
-
-有【擋】時結束碼是 1，否則 0。除了進度卡那一格，不改任何東西，不上網。
+有【擋】時結束碼是 1，否則 0。只讀檔案，不改任何東西，不上網。
 """
 import argparse
-import datetime
 import json
 import re
 import sys
@@ -149,26 +144,11 @@ def check_notes(site, final_text, draft):
     return block, warn
 
 
-def write_progress(path, cell):
-    """把 cell 寫進 進度.md 表格「上線」那一行的最後一格。成功回傳 True。"""
-    p = Path(path)
-    lines = p.read_text("utf-8").splitlines()
-    for i, line in enumerate(lines):
-        cols = line.split("|")
-        if len(cols) >= 6 and cols[1].strip() == "上線":
-            cols[-2] = f" {cell} "
-            lines[i] = "|".join(cols)
-            p.write_text("\n".join(lines) + "\n", "utf-8")
-            return True
-    return False
-
-
 def main():
     ap = argparse.ArgumentParser(description="百千報上線前比對（正文、附註）", usage=__doc__)
     ap.add_argument("issue")
     ap.add_argument("finals", nargs="+")
     ap.add_argument("--draft")
-    ap.add_argument("--progress", help="進度.md 路徑（預設找定稿同資料夾）")
     if len(sys.argv) < 3:
         print(__doc__)
         return 2
@@ -206,23 +186,6 @@ def main():
     if warn:
         print("【提醒】")
         print("\n".join("  " + w for w in warn))
-    prog = a.progress or next((str(Path(f).parent / "進度.md") for f in a.finals
-                               if (Path(f).parent / "進度.md").exists()), None)
-    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%m-%d %H:%M")
-    if code:
-        cell = f"check_final 擋（{now}）：" + "、".join(
-            ([f"正文 {len(miss)} 段對不上"] if miss else []) + ([f"附註 {len(block)} 處"] if block else []))
-    else:
-        cell = (f"check_final 通過（{now}）：正文 {total} 段、附註"
-                + ("含初稿比對" if draft else "沒比初稿"))
-    if warn:
-        cell += f"，提醒 {len(warn)} 處"
-    if not prog or not Path(prog).exists():
-        print("進度卡：沒找到 進度.md，沒寫。")
-    elif write_progress(prog, cell):
-        print(f"進度卡：已寫入 {prog} 上線一行的檢查欄。")
-    else:
-        print(f"進度卡：{prog} 裡沒有「上線」那一行，沒寫。")
     return code
 
 
