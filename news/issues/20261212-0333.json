@@ -27,9 +27,10 @@
    "url": "https://hyperphysics.gsu.edu/hbase/Particles/muonatm.html"
   },
   "pre": "你攤開手掌的這一秒，有粒子從高空穿了過去。",
-  "body": "此刻攤開的手掌，正被一種看不見的粒子穿過。它叫緲子（muon）。來自太空的宇宙射線撞上大氣，一連串反應；許多往地上飛的緲子，約在離地一萬五千公尺的高空生成。\n\n在海平面，一平方公分的水平面，平均每分鐘約有一顆緲子穿過。假如你平放的手掌有一百平方公分，算起來，就是每秒約一兩顆。",
+  "body": "此刻攤開的手掌，正被一種看不見的粒子穿過。它叫緲子（muon）。來自太空的宇宙射線撞上大氣，一連串反應；許多往地上飛的緲子，約在離地一萬五千公尺的高空生成。[1]\n\n在海平面，一平方公分的水平面，平均每分鐘約有一顆緲子穿過。[1][2]假如你平放的手掌有一百平方公分，算起來，就是每秒約一兩顆。",
   "notes": [
-   "海平面通量與約 15 公里高度：喬治亞州立大學 HyperPhysics https://hyperphysics.gsu.edu/hbase/Particles/muonatm.html ；柏克萊國家實驗室教材 https://cosmic.lbl.gov/SKliewer/Cosmic_Rays/Muons.htm 。每秒一兩顆是以 100 平方公分水平面估算，不是每隻手的實測值。"
+   "HyperPhysics（喬治亞州立大學）〈Atmospheric Muons〉：「Most muons are thought to be created at altitudes of about 15000 meters」，到達海平面「with a flux of about 1 muon per square centimeter per minute」。https://hyperphysics.gsu.edu/hbase/Particles/muonatm.html",
+   "勞倫斯柏克萊國家實驗室宇宙射線教材〈Muons〉：「Muons arrive at sea level with an average flux of about 1 muon per square centimeter per minute.」手掌每秒一兩顆是本報依此估算，以手掌約 10×10 公分、平放計。https://cosmic.lbl.gov/SKliewer/Cosmic_Rays/Muons.htm"
   ],
   "question": "",
   "figure": {
@@ -52,9 +53,11 @@
    "url": "https://exarc.net/issue-2022-3/ea/examining-physical-signatures-pre-electric-tattooing-tools-and-techniques"
   },
   "pre": "同一個圖案刺八次，半年後，八條線還一樣嗎？",
-  "body": "2021 年 7 月，紐西蘭 Tamahere 的刺青師 Danny Riday 把自己的一條腿交出去當實驗場。他們用八種工具、四種古老的方法，在腿上刺了八個一模一樣的圖案。圖案有單線、有交叉，也有填滿色料的地方。工具有動物骨、黑曜石、銅、野豬獠牙，也有一支現代鋼針；做法有手戳、敲擊、劃開皮膚和皮下穿線。\n\n這裡回答的是一個舊問題。1991 年在義奧邊境的阿爾卑斯山發現的冰人奧茲，距今約五千三百年，身上有 61 個刺青。黑色線條和十字留在手腕、小腿、下背，胸口也有。過去有個常見說法：先把皮膚劃開，再抹進色料。但相似的黑線，不一定是同一種做法留下的。\n\n研究團隊用數位顯微鏡，從剛刺完一路拍到六個月後，再和奧茲身上留下的痕跡比較。奧茲的線寬約一到三毫米，線上有細點，末端偏圓，色料在邊緣不規則地散開。研究團隊認為，這組特徵更像用骨尖或銅錐之類的單尖工具手戳，不像用刀片割出來。\n\n這不是找到了當年那支工具。奧茲身邊確實有骨錐等尖物，但光靠它們的形狀，不能判定它們曾用來刺青。",
+  "body": "2021 年 7 月，紐西蘭 Tamahere 的刺青師 Danny Riday 把自己的一條腿交出去當實驗場。他們用八種工具、四種古老的方法，在腿上刺了八個一模一樣的圖案。圖案有單線、有交叉，也有填滿色料的地方。工具有動物骨、黑曜石、銅、野豬獠牙，也有一支現代鋼針；做法有手戳、敲擊、劃開皮膚和皮下穿線。[1]\n\n這裡回答的是一個舊問題。1991 年在義奧邊境的阿爾卑斯山發現的冰人奧茲，距今約五千三百年，身上有 61 個刺青。[3]黑色線條和十字留在手腕、小腿、下背，胸口也有。過去有個常見說法：先把皮膚劃開，再抹進色料。但相似的黑線，不一定是同一種做法留下的。\n\n研究團隊用數位顯微鏡，從剛刺完一路拍到六個月後，再和奧茲身上留下的痕跡比較。奧茲的線寬約一到三毫米，線上有細點，末端偏圓，色料在邊緣不規則地散開。研究團隊認為，這組特徵更像用骨尖或銅錐之類的單尖工具手戳，不像用刀片割出來。[1][2]\n\n這不是找到了當年那支工具。奧茲身邊確實有骨錐等尖物，但光靠它們的形狀，不能判定它們曾用來刺青。",
   "notes": [
-   "原始實驗 2022 年刊出，但八個圖案實際刺於 2021 年 7 月，顯微記錄從當天做到六個月，不是等六個月才拍。Deter-Wolf 等，EXARC Journal https://exarc.net/issue-2022-3/ea/examining-physical-signatures-pre-electric-tattooing-tools-and-techniques ；冰人刺青的後續比較（2024） https://doi.org/10.1017/eaa.2024.5 ；遺體、年代與 61 個刺青見南提洛考古博物館 https://www.iceman.it/en/oetzi/the-body 及 https://www.iceman.it/en/oetzi/the-discovery 。未把實驗照片當成奧茲本人的照片。"
+   "原始實驗 2022 年刊出，但八個圖案實際刺於 2021 年 7 月，顯微記錄從當天做到六個月。Deter-Wolf 等，EXARC Journal https://exarc.net/issue-2022-3/ea/examining-physical-signatures-pre-electric-tattooing-tools-and-techniques",
+   "Deter-Wolf 等（2024）〈Chalcolithic Tattooing: Historical and Experimental Evaluation of the Tyrolean Iceman's Body Markings〉，European Journal of Archaeology。https://doi.org/10.1017/eaa.2024.5",
+   "遺體、年代與 61 個刺青見南提洛考古博物館 https://www.iceman.it/en/oetzi/the-body 及 https://www.iceman.it/en/oetzi/the-discovery"
   ],
   "question": "",
   "figure": {
@@ -77,9 +80,11 @@
    "url": "https://themefile.culture.tw/ntcri/quarterly/files/0a54ce9a-4f61-4187-8652-2bbb8cfea5eb.pdf"
   },
   "pre": "有人嫌紙太大，詩只需要二十個字。",
-  "body": "唐代的成都，有一個寫短詩的人嫌紙太大。北宋蘇易簡的《文房四譜》記過一則軼事：薛濤愛寫小詩，不想用那麼大的紙，就叫工匠把紙做窄一點。這種裁小、染了色的紙，後來叫「薛濤箋」。至於用什麼染，說法不一。\n\n薛濤，字洪度，出身長安，隨父入蜀，後來在成都生活。《全唐詩》小傳說，韋皋鎮蜀時曾召她作詩，她有「女校書」的稱呼。這是史料留下的稱呼，不等於她確實受聘擔任校書郎。\n\n〈春望詞〉共四首，每首二十個字。這是第三首：\n\n風花日將老，佳期猶渺渺。\n不結同心人，空結同心草。\n\n白話：風裡的花一天天老去，盼著的日子還遙遙無期。沒能和那個人結為同心，只能白白把草打成同心結。\n\n「結同心」是把東西打成一個結，當作兩人心意相連的信物。第二首也有這個動作：「攬草結同心，將以遺知音」。摘了草打成結，想送給懂她的人。",
+  "body": "唐代的成都，有一個寫短詩的人嫌紙太大。北宋蘇易簡的《文房四譜》記過一則軼事：薛濤愛寫小詩，不想用那麼大的紙，就叫工匠把紙做窄一點。這種裁小、染了色的紙，後來叫「薛濤箋」。[1]至於用什麼染，說法不一。[1][2]\n\n薛濤，字洪度，出身長安，隨父入蜀，後來在成都生活。[2]《全唐詩》小傳說，韋皋鎮蜀時曾召她作詩，她有「女校書」的稱呼。[3]這是史料留下的稱呼，不等於她確實受聘擔任校書郎。\n\n〈春望詞〉共四首，每首二十個字。這是第三首：\n\n風花日將老，佳期猶渺渺。\n不結同心人，空結同心草。\n\n白話：風裡的花一天天老去，盼著的日子還遙遙無期。沒能和那個人結為同心，只能白白把草打成同心結。\n\n「結同心」是把東西打成一個結，當作兩人心意相連的信物。第二首也有這個動作：「攬草結同心，將以遺知音」。[3]摘了草打成結，想送給懂她的人。",
   "notes": [
-   "薛濤小箋的北宋記載依國立臺灣工藝研究發展中心刊物的轉引 https://themefile.culture.tw/ntcri/quarterly/files/0a54ce9a-4f61-4187-8652-2bbb8cfea5eb.pdf ；〈春望詞〉其三及小傳已對《全唐詩》卷 803 的錄文 https://zh.wikisource.org/zh-hant/全唐詩/卷803 。不把「女校書」寫成已證實的任命，也不指定此詩寫給誰。"
+   "《文房四譜》引文轉引自連啟元〈紙的工藝進化與美化歷程〉，《生活與工藝》（國立台灣工藝研究發展中心）。文中說薛濤以井水浸胭脂木、加雲母製成小箋。https://themefile.culture.tw/ntcri/quarterly/files/0a54ce9a-4f61-4187-8652-2bbb8cfea5eb.pdf",
+   "譚繼和〈蜀女多才 薛濤秀冠〉（《巴蜀史志》2020 第 5 期，澎湃轉載 2021-07-27）：薛濤大曆年間生於長安，幼隨父薛郧入蜀，終老成都；另一說薛濤箋以木芙蓉皮加芙蓉花汁、桃花汁製成深紅小箋。生卒年各家說法不一，本報不寫。https://m.thepaper.cn/baijiahao_13759680",
+   "〈春望詞〉四首見《全唐詩》卷 803。其一：花開不同賞，花落不同悲。欲問相思處，花開花落時。其二：攬草結同心，將以遺知音。春愁正斷絕，春鳥復哀吟。其四：那堪花滿枝，翻作兩相思。玉箸垂朝鏡，春風知不知。這組詩常被說是寫給元稹，沒有確證。白話譯文為本報所譯。 https://zh.wikisource.org/zh-hant/全唐詩/卷803"
   ],
   "question": ""
  },
@@ -96,9 +101,11 @@
    "url": "https://www.whitefungus.com/interview-wang-fujui"
   },
   "pre": "那些卡帶的封面，是一張一張印出來的。",
-  "body": "1990 年代，台北公館有一家 Tianmimi Cafe。王福瑞回憶，零與聲音解放組織（Z.S.L.O）在那裡有過幾場「很瘋的演出」，他也在那裡放日本噪音音樂家 Merzbow 的作品。\n\n1993 年，他創辦刊物兼廠牌 NOISE，發行刊物、卡帶和 CD。台北數位藝術中心把它稱為台灣第一個實驗音樂廠牌。早期的卡帶大多手工錄，封面一張一張印，再組裝起來。王福瑞說，有點像台灣 1970 年代的家庭工廠。他們曾和日本噪音音樂家 Aube 交換卡帶；Aube 寫信來，說 NOISE 的封面有點像他自己的風格。\n\n王福瑞說，他最早做作品完全沒用電腦，靠的是效果器、自動混音器和多軌錄音機。後來，他做聲音裝置，反倒想把多餘的視覺元素拿掉，讓人專心聽。\n\n到了 2014 年，他在柏林 transmediale 演出《超傳波》（Hyper Transmission）。這回用的是超音波指向性喇叭：聲音集中成窄窄的一束，朝觀眾送過去。談到這種喇叭，他說他想做的是好幾層聆聽空間，器材本身沒那麼神奇。",
+  "body": "1990 年代，台北公館有一家 Tianmimi Cafe。王福瑞回憶，零與聲音解放組織（Z.S.L.O）在那裡有過幾場「很瘋的演出」，他也在那裡放日本噪音音樂家 Merzbow 的作品。[1]\n\n1993 年，他創辦刊物兼廠牌 NOISE，發行刊物、卡帶和 CD。台北數位藝術中心把它稱為台灣第一個實驗音樂廠牌。[2]早期的卡帶大多手工錄，封面一張一張印，再組裝起來。王福瑞說，有點像台灣 1970 年代的家庭工廠。[1]他們曾和日本噪音音樂家 Aube 交換卡帶；Aube 寫信來，說 NOISE 的封面有點像他自己的風格。[1]\n\n王福瑞說，他最早做作品完全沒用電腦，靠的是效果器、自動混音器和多軌錄音機。後來，他做聲音裝置，反倒想把多餘的視覺元素拿掉，讓人專心聽。[1]\n\n到了 2014 年，他在柏林 transmediale 演出《超傳波》（Hyper Transmission）。這回用的是超音波指向性喇叭：聲音集中成窄窄的一束，朝觀眾送過去。[3]談到這種喇叭，他說他想做的是好幾層聆聽空間，器材本身沒那麼神奇。[1]",
   "notes": [
-   "王福瑞 2014 年訪談 https://www.whitefungus.com/interview-wang-fujui ；台北數位藝術中心 https://dac.tw/?p=10706 ；2014 年柏林演出資料 https://archive.transmediale.de/content/hyper-transmission 。原稿「現在主持」所據為舊資料，不沿用。官方影音備用：DAF 數位藝術基金會 2015 台比聲音藝術交流版 https://www.youtube.com/watch?v=Jy8UHn2EAaw 。YouTube oEmbed 已回傳播放器；未實播，未下載音影片；不可標為 2014 柏林現場。"
+   "White Fungus〈Interview: Wang Fujui〉（Alistair Noble，2014）：「I established the zine and label NOISE in 1993, issuing publications, cassettes, and CDs.」卡帶「recorded by hand, and the covers were printed individually」，「a bit like the Taiwanese family factories of the 1970s」；「Z.S.L.O gave some wild performances there, and I also played the noise music of Merzbow」；「I didn't use computers at all in my earliest works」；指向性喇叭「it actually is not that magical in itself」。咖啡館與老闆的中文名本報未能核對，照英文寫。https://www.whitefungus.com/interview-wang-fujui",
+   "台北數位藝術中心《雲端下的聲林》展覽頁：「成立台灣首一實驗音樂廠牌NOISE，發行刊物、卡帶、CD」。https://dac.tw/?p=10706",
+   "transmediale 2014〈Hyper Transmission〉：directional hypersonic speakers。https://archive.transmediale.de/content/hyper-transmission"
   ],
   "question": "",
   "video": {
@@ -119,9 +126,10 @@
    "url": "https://www.judicial.gov.tw/tw/dl-280265-2a90225589bb4430afd3b6a15349dfbc.html"
   },
   "pre": "孩子出生第五天就住進他們家，收養為什麼還要重新找人？",
-  "body": "2022 年 8 月，花蓮一位母親認為自己無力照顧剛出生的兒子。孩子出生第五天，她就託一對夫妻照顧。滿月前，三人一起向花蓮地院聲請認可收養。家事調查發現，孩子在夫妻家得到良好照顧，彼此已建立穩定的依附關係。\n\n案子卻卡住了。當時《兒少權益保障法》第 16 條規定，除特定親屬之間或配偶收養另一方孩子等例外，原則上必須委託媒合機構找收養人。丈夫與孩子是七親等旁系血親，不在例外裡。雙方已談妥，機構卻因此拒絕提供服務，法院也就拿不到認可收養必備的評估報告。承審法官於是聲請憲法審查。\n\n12 月 11 日，憲法法庭判決：父母或監護人若已找到適當的收養人，還一律要求媒合機構重新找人，這部分違憲，自公告日起失效。不是不用評估：向法院聲請認可時，仍要檢附專業報告。找不到機構提供評估，主管機關應協助委託機構辦理。\n\n制度原來是為了保障兒少，也有防止販賣及非法媒介的用意。這次判決沒有取消把關，而是把「由誰找人」和「找到的人適不適合」分開了。\n\n到判決公告那天，這個孩子已經四歲多。憲法法庭判的是規定，沒有直接替這對夫妻認可收養。",
+  "body": "2022 年 8 月，花蓮一位母親認為自己無力照顧剛出生的兒子。孩子出生第五天，她就託一對夫妻照顧。滿月前，三人一起向花蓮地院聲請認可收養。家事調查發現，孩子在夫妻家得到良好照顧，彼此已建立穩定的依附關係。[1][2]\n\n案子卻卡住了。當時《兒少權益保障法》第 16 條規定，除特定親屬之間或配偶收養另一方孩子等例外，原則上必須委託媒合機構找收養人。丈夫與孩子是七親等旁系血親，不在例外裡。雙方已談妥，機構卻因此拒絕提供服務，法院也就拿不到認可收養必備的評估報告。承審法官於是聲請憲法審查。[1][2]\n\n12 月 11 日，憲法法庭判決：父母或監護人若已找到適當的收養人，還一律要求媒合機構重新找人，這部分違憲，自公告日起失效。不是不用評估：向法院聲請認可時，仍要檢附專業報告。找不到機構提供評估，主管機關應協助委託機構辦理。[1]\n\n制度原來是為了保障兒少，也有防止販賣及非法媒介的用意。[1]這次判決沒有取消把關，而是把「由誰找人」和「找到的人適不適合」分開了。\n\n到判決公告那天，這個孩子已經四歲多。憲法法庭判的是規定，沒有直接替這對夫妻認可收養。",
   "notes": [
-   "憲法法庭判決原文，主文及理由第 3–4、25–28、50–51 段 https://www.judicial.gov.tw/tw/dl-280265-2a90225589bb4430afd3b6a15349dfbc.html 。只是一律強制另覓收養人的部分失效；評估與法院認可仍在。原件人物沿用匿名。中央社的同日報導可供交叉核對 https://www.cna.com.tw/news/asoc/202612110181.aspx 。"
+   "憲法法庭判決原文，主文及理由第 3–4、25–28、50–51 段 https://www.judicial.gov.tw/tw/dl-280265-2a90225589bb4430afd3b6a15349dfbc.html",
+   "中央社 2026-12-11（林長順）：115 年憲判字第 8 號；幼童 111 年 8 月出生，自第 5 天起由男子夫婦照顧，滿月前聲請認可收養；男子與幼童為 7 親等旁系血親；機構因雙方已自行合意而拒絕服務，無法出具評估報告；判決由謝銘洋、呂太郎、蔡彩貞、陳忠五、尤伯祥作成，蔡宗珍、楊惠欽、朱富美未參與評議。https://www.cna.com.tw/news/asoc/202612110181.aspx"
   ],
   "question": ""
  },
@@ -134,9 +142,13 @@
   ],
   "pre": "看洛托畫裡那張地毯。同一塊花紋，有人看到的是鏡片，有人看見的是手。",
   "target": "被挑戰的立場：偉大的繪畫靠畫家的眼與手，借助光學工具，藝術的價值就打了折扣。",
-  "body": "1999 年，英國畫家大衛・霍克尼（David Hockney）在倫敦國家美術館看安格爾的鉛筆肖像。線條準得像照片，他懷疑安格爾用過描畫器（camera lucida）。這種工具用稜鏡，讓畫家看紙時，眼裡同時看見眼前的景象和筆尖。不是把影像真的投在紙上，也不用把房間弄暗。\n\n他在工作室的一面牆上，把八個世紀的西方肖像複製品按年代排開，從拜占庭鑲嵌畫一路到梵谷的自畫像。他想找：畫面從哪時候開始像照片？他和光學研究者查爾斯・法爾科（Charles Falco）把可能的轉折往前推到 15 世紀。范艾克 1434 年的〈阿諾菲尼夫婦像〉是這場爭論裡常被提到的一張。兩人主張，部分畫家可能借鏡面或透鏡，把景物真正投影出來輔助作畫。這和前面的描畫器不是同一種工具。\n\n把洛托的〈夫婦像〉打開，看桌邊的地毯。法爾科注意到，往桌子深處去的花紋，並沒有沿著同一個方向縮小。他認為這是分段投影、重新對焦留下的痕跡。研究者大衛・史托克（David Stork）等人提出別的解釋：花紋本身可能不對稱，畫家也未必照同一套透視畫到底。光憑畫裡的變形，還不能認定畫室裡架過鏡片。\n\n霍克尼：鏡片畫不出一條線，畫線的還是手。可我們看一張畫時，到底更在意畫家怎麼把那條線畫出來，還是那條線最後在畫面上做到了什麼？",
+  "body": "1999 年，英國畫家大衛・霍克尼（David Hockney）在倫敦國家美術館看安格爾的鉛筆肖像。線條準得像照片，他懷疑安格爾用過描畫器（camera lucida）。[1]這種工具用稜鏡，讓畫家看紙時，眼裡同時看見眼前的景象和筆尖。不是把影像真的投在紙上，也不用把房間弄暗。[2]\n\n他在工作室的一面牆上，把八個世紀的西方肖像複製品按年代排開，從拜占庭鑲嵌畫一路到梵谷的自畫像。他想找：畫面從哪時候開始像照片？他和光學研究者查爾斯・法爾科（Charles Falco）把可能的轉折往前推到 15 世紀。范艾克 1434 年的〈阿諾菲尼夫婦像〉是這場爭論裡常被提到的一張。[3]兩人主張，部分畫家可能借鏡面或透鏡，把景物真正投影出來輔助作畫。[4]這和前面的描畫器不是同一種工具。\n\n把洛托的〈夫婦像〉打開，看桌邊的地毯。法爾科注意到，往桌子深處去的花紋，並沒有沿著同一個方向縮小。他認為這是分段投影、重新對焦留下的痕跡。[4]研究者大衛・史托克（David Stork）等人提出別的解釋：花紋本身可能不對稱，畫家也未必照同一套透視畫到底。[5]光憑畫裡的變形，還不能認定畫室裡架過鏡片。\n\n霍克尼：鏡片畫不出一條線，畫線的還是手。[1]可我們看一張畫時，到底更在意畫家怎麼把那條線畫出來，還是那條線最後在畫面上做到了什麼？",
   "notes": [
-   "描畫器原理見牛津科學史博物館 https://www.mhs.ox.ac.uk/cameras/item16.html ；范艾克年代見英國國家美術館 https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait ；法爾科的地毯論證 https://wp.optics.arizona.edu/falco/art-optics/thesis/ ；史托克等著作 https://saraschechner.scholars.harvard.edu/sites/g/files/omnuum1416/files/saraschechner/files/storketalcrcbook.pdf 。霍克尼回顧與引語出處 https://news.artnet.com/art-world/art-bites-theory-named-after-david-hockney-2512343 。不把單方的倍數算式寫成共識。"
+   "霍克尼回顧與引語出處 https://news.artnet.com/art-world/art-bites-theory-named-after-david-hockney-2512343",
+   "描畫器原理見牛津科學史博物館 https://www.mhs.ox.ac.uk/cameras/item16.html",
+   "范艾克年代見英國國家美術館 https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait",
+   "Charles Falco（亞利桑那大學）Hockney-Falco Thesis 網頁：「We published our first paper in 2000, and David Hockney published his book in 2001.」洛托地毯分析（放大率 0.56 倍、重新對焦兩次）為 Falco 自述；反駁見 Tyler〈Rosetta Stone?〉Leonardo 37 (2004) 與 Stork 2005 SPIE 論文〈Asymmetry in Lotto carpets〉。https://wp.optics.arizona.edu/falco/art-optics/thesis/",
+   "史托克等著作 https://saraschechner.scholars.harvard.edu/sites/g/files/omnuum1416/files/saraschechner/files/storketalcrcbook.pdf"
   ],
   "question": "",
   "figure": {
