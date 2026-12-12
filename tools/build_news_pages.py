@@ -157,6 +157,14 @@ def audio_html(a):
             f'<figcaption>{cap}</figcaption></figure>')
 
 
+def sound_html(a):
+    """現場錄音小播放器（2026-12-12《音箱搬到中央》起）：正文單獨一段「【音N】」＝該篇 sounds 第 N 段，只放本站 news/snd/ 的 mp3。"""
+    if not isinstance(a, dict) or not re.match(r"^https://houiooiooo\.github\.io/hundred/news/snd/[\w.-]+\.mp3$", a.get("src") or ""):
+        return ""
+    return (f'<figure class="work snd"><audio controls preload="none" src="{esc(a["src"])}" title="{esc(a.get("title") or "現場錄音")}" '
+            f'style="width:100%;display:block"></audio><figcaption>{esc(a.get("caption") or "")}</figcaption></figure>')
+
+
 def inner(o):
     """一篇的內文（副標、正文、提問、附註、來源）；每期頁和單篇頁共用。"""
     h = []
@@ -177,11 +185,19 @@ def inner(o):
         h.append(f'<figure class="work vid"><div class="vf"><iframe src="{esc(vid["embed"])}" title="{esc(vid.get("title") or "影片")}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{cap}</figcaption></figure>')
     if o.get("pre"):  # 讀前小卡：正文前的獨立導讀（2026-11-18《世界的晶片》兩集試行）
         h.append(f'<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>{paras(o["pre"])}</aside>')
-    if inline or re.search(r"(?m)^【播放器】$", str(o.get("body") or "")):
+    snds = o.get("sounds") or []
+    if inline or re.search(r"(?m)^【(播放器|音\d{1,2})】$", str(o.get("body") or "")):
         chunk = []
         for p in re.split(r"\n\s*\n", str(o.get("body") or "")):
             m = re.fullmatch(r"【圖(\d{1,2})】", p.strip())
-            if p.strip() == "【播放器】":  # 正文中間的混音播放器（2026-12-08 起，只嵌 Mixcloud 官方小播放器；資料在該篇 audio 欄）
+            ms = re.fullmatch(r"【音(\d{1,2})】", p.strip())
+            if ms:  # 現場錄音小播放器（2026-12-12 起；資料在該篇 sounds 欄）
+                if chunk:
+                    h.append(body_html("\n\n".join(chunk)))
+                    chunk = []
+                k = int(ms.group(1))
+                h.append(sound_html(snds[k - 1]) if 0 < k <= len(snds) else "")
+            elif p.strip() == "【播放器】":  # 正文中間的混音播放器（2026-12-08 起，只嵌 Mixcloud 官方小播放器；資料在該篇 audio 欄）
                 if chunk:
                     h.append(body_html("\n\n".join(chunk)))
                     chunk = []
