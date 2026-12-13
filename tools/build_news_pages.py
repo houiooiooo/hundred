@@ -69,7 +69,7 @@ def paras(s):
 def body_html(s):
     """正文；有「背景｜標題」段落時，從那段到結尾顯示成獨立方框（與滑卡 news/index.html 的 bodyHtml 一致）。"""
     ps = [p.strip() for p in re.split(r"\n\s*\n", str(s or "")) if p.strip()]
-    i = next((k for k, p in enumerate(ps) if p.startswith("背景｜")), -1)
+    i = next((k for k, p in enumerate(ps) if re.match(r"(背景|小筆記|一眼看懂)｜", p)), -1)
     if i < 0:
         return f'<div class="body">{paras(s)}</div>'
     head = re.sub(r"\[(\d{1,2})\]", r'<sup class="fn">\1</sup>', esc(ps[i]))
