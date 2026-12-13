@@ -432,6 +432,14 @@ document.addEventListener('click', async function(e){
 </script>
 <script>
 var SITE = 'https://houiooiooo.github.io/hundred/';
+// 畫作的幾組每次打開隨機換順序（組內不動），刺青那區留在最後。
+(function() {
+  var box = document.getElementById('gallery');
+  var tattoo = box.querySelector('.gallery-grid[data-cat="tattoo"]');
+  var groups = Array.from(box.querySelectorAll('.gallery-grid[data-cat="paint"]'));
+  for (var i = groups.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = groups[i]; groups[i] = groups[j]; groups[j] = x; }
+  groups.forEach(function(g) { box.insertBefore(g, tattoo); });
+})();
 hundredStoryPreload(document.querySelector('.page-header'));
 
 function filter(cat, btn) {
