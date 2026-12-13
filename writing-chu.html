@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初 — 文字作品集 — 百 Hundred</title>
+<link rel="canonical" href="https://houiooiooo.github.io/hundred/writing-chu.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
+<meta name="description" content="侯百千 2020 年劇本《初》選讀：創作自述，與 0728、1203 兩版的開場節選和末幕；1203 版與林靖雁共同創作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--paper:#f5f2ed;--ink:#1a1a1a;--text:#2a2a2a;--grey:#7a756f;--light-grey:#d4d0cb;}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--paper);color:var(--text);font-family:'Noto Serif TC',serif;font-weight:400;line-height:1.9;overflow-x:hidden;}
+::selection{background:var(--ink);color:var(--paper)}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
+a{color:inherit}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.back{position:fixed;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;color:var(--grey);text-decoration:none;transition:color .3s;background:var(--paper);padding:.2rem .4rem;}
+.back:hover{color:var(--ink)}
+.page{max-width:780px;margin:0 auto;padding:8rem 3rem 10rem;}
+.page-header{margin-bottom:5rem;animation:fadeUp .8s ease both .2s;}
+.page-title{font-size:clamp(2rem,4vw,3rem);font-weight:300;letter-spacing:.25em;color:var(--ink);margin-bottom:.3rem;}
+.page-title-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;display:block;margin-bottom:1rem;}
+.page-desc{font-size:.88rem;color:var(--grey);line-height:1.9;}
+.divider{width:100%;height:1px;background:var(--ink);}
+.sub-label{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:.78rem;letter-spacing:.25em;color:var(--grey);display:block;margin:0 0 1.2rem;}
+.stmt{padding:3.5rem 0 1rem;}
+.stmt-q{font-size:1.15rem;font-weight:400;letter-spacing:.08em;color:var(--ink);margin-bottom:1.6rem;}
+.stmt p{font-size:1.05rem;line-height:2.2;text-align:justify;margin-bottom:1.1em;}
+.versions{display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;padding:2.5rem 0 3rem;border-bottom:1px solid rgba(26,26,26,.08);}
+.versions a{text-decoration:none;font-size:1rem;letter-spacing:.15em;color:var(--ink);border-bottom:1px solid var(--light-grey);padding-bottom:.2rem;transition:opacity .3s;}
+.versions a:hover{opacity:.55}
+.play{padding-top:4rem;}
+.ver+.ver{margin-top:6rem;padding-top:4rem;border-top:1px solid rgba(26,26,26,.08);}
+.ver-title{font-size:1.5rem;font-weight:300;letter-spacing:.3em;color:var(--ink);margin-bottom:2.5rem;}
+.ver-by{font-size:.85rem;color:var(--grey);letter-spacing:.15em;margin:-1.8rem 0 2.5rem;}
+.part{font-size:1.02rem;line-height:2;}
+.part p{overflow-wrap:anywhere;}
+.sp{margin-bottom:.55em;break-inside:avoid;}
+.who{font-weight:500;color:var(--ink);letter-spacing:.04em;}
+.cont{margin-top:.55em;}
+.sd{color:var(--grey);font-size:.94rem;margin:1.1em 0;}
+.scene{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-weight:400;font-size:1.05rem;letter-spacing:.2em;color:var(--ink);margin:0 0 1.2rem;}
+.sub-label+.scene{margin-top:-.4rem}
+.part .sub-label:not(:first-child){margin-top:3rem}
+.end{text-align:center;letter-spacing:.3em;color:var(--ink);margin-top:2.5rem;}
+.omit{text-align:center;color:var(--grey);letter-spacing:.5em;font-size:.88rem;margin:3rem 0 2.5rem;}
+.omit::before,.omit::after{content:'';display:inline-block;width:2rem;height:1px;background:var(--light-grey);vertical-align:middle;margin:0 1rem;}
+.jump,.again{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:.85rem;letter-spacing:.15em;color:var(--grey);text-decoration:none;transition:color .3s;display:inline-block;padding:.4rem 0;}
+.jump:hover,.again:hover{color:var(--ink)}
+.again{margin-top:2rem}
+.part-end{padding-top:1rem}
+.page-nav{display:flex;justify-content:space-between;margin-top:6rem;padding-top:2rem;border-top:1px solid var(--light-grey);font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;}
+.page-nav a{color:var(--grey);text-decoration:none;transition:color .3s;}
+.page-nav a:hover{color:var(--ink)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page-header{animation:none}}
+@media(min-width:1000px){
+ .page{max-width:1160px}
+ .page-header,.divider,.stmt,.versions{max-width:780px}
+ .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:5rem;}
+ .ver{display:grid;grid-row:1 / span 3;grid-template-rows:subgrid;}
+ .ver+.ver{margin-top:0;padding-top:0;border-top:0;padding-left:5rem;margin-left:-5rem;border-left:1px solid rgba(26,26,26,.08);}
+ .part-end{border-top:1px solid rgba(26,26,26,.08);margin-top:3rem;padding-top:0}
+ .jump{display:none}
+}
+@media(max-width:768px){.back{left:1.5rem}.page{padding:6rem 1.5rem 8rem}.stmt p{font-size:1rem}}
+</style>
+</head>
+<body>
+<a href="writing.html" class="back">← 文字</a>
+<div class="page">
+  <header class="page-header">
+    <h1 class="page-title">初</h1>
+    <span class="page-title-en">Chu · A Script, 2020</span>
+    <p class="page-desc">侯百千，2020<br>同一齣戲，兩個結尾</p>
+  </header>
+  <div class="divider"></div>
+
+  <section class="stmt" aria-labelledby="stmt-label">
+    <span class="sub-label" id="stmt-label">創作自述</span>
+<h3 class="stmt-q">這齣戲是怎麼來的？</h3>
+<p>嗨我是百千。今年初時，我在想幾件事，包括創作的原因，生命的意義以及要帶狗狗去哪玩的事情。我看著他的眼睛，單純清澈，渴望著雞肉點心，我羨慕他不用像我一樣總是無謂的擔心。</p>
+<p>那時突然意識到，所謂信仰的開端。大概是某隻猴子發現的，他與我一樣會害怕。害怕多變的天氣、空洞的理想，以及無法預料的死亡。</p>
+<p>猴子們用音樂與舞蹈祈禱著。想像著比自己更巨大存在的可能性，與心中的恐懼對抗，度過原先不可能度過的挑戰。儀式是這樣，戲劇是這樣，派對也是這樣吧！</p>
+<p>因果的作用下，我也對於自己的生命，燃起追尋可能性與挑戰的渴望。想碰觸真實的臨界點。</p>
+<p>於是，在現實中的抗爭與看不見的瘟疫持續發生著的同時，我寫了劇本，找了幾個朋友一起來實驗製作《初》，希望眾人都能藉由這齣戲，有勇氣去面對生命中的難題（或是說將這齣戲本身當成難題）而前進到更遠的地方。</p>
+<p>是這樣。希望大家會喜歡！</p>
+  </section>
+
+  <nav class="versions" aria-label="版本">
+    <a href="#v0728">0728 版</a>
+    <a href="#v1203">1203 版</a>
+  </nav>
+
+  <div class="play">
+    <article class="ver" id="v0728" aria-labelledby="v0728-t">
+      <header><h2 class="ver-title" id="v0728-t">0728 版</h2></header>
+      <section class="part" id="v0728-open">
+        <span class="sub-label">開場・節選</span>
+<div class="sp">
+<p><b class="who">夏雨：</b> 外送</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 送什麼呢</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 我也不知道，這個包裹，有人給...我的？</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 來請坐請坐</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 你好像很困惑</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 正常的正常的</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 我剛剛...然後...記不得了。</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 記憶本來就不可靠</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 目的地就是過程阿</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 你們在說什麼，聽不懂，我要走了</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 從哪裏來？</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 要去哪裡？</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> ...我不知道。</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 我是誰？</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 這是好問題</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 也是大問題</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 以為知道答案</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 卻發現just a story</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> ...你們在講什麼，可不可以跟我說怎麼回事？</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 想知道嗎？</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 當然會告訴你啊</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 本來就要跟你說的</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 那就快說阿，這裡是哪裡</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 你覺得這裡是哪裡</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 我怎麼知道</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 你知道的</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 就一個房間阿</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 再觀察一下</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 我好像來過很多次了</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 很多次</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 就好像...家一樣</p>
+</div>
+<div class="sp">
+<p><b class="who">DD&amp;EE：</b> 歡迎回家！</p>
+</div>
+      </section>
+      <section class="part part-end" id="v0728-end">
+        <a class="jump" href="#v1203-end">看另一版結尾 →</a>
+        <p class="omit">中略</p>
+<h4 class="scene">第三幕</h4>
+<p class="sd">(夏雨手持包裹，開始獨白的同時將包裝紙一片片拆掉)</p>
+<div class="sp">
+<p><b class="who">夏雨：</b> 事實上，我真的不知道自己是誰，或許他們說的是真的，也有可能他們都是演員，一切只是劇情安排而已，只是我忘記了。還是說這只是廣告，我是商品？</p>
+<p class="cont">...也有可能，是想找出一個可以接受的，合理的故事，是不是這樣的想法，讓我沒辦法走出去？</p>
+<p class="cont">我猜想其中一個可能性，然後再猜想另外一個劇情走向，但我害怕的是，其實我早就已經知道答案了，卻還是無法控制的期待，希望答案不是我想的那樣。</p>
+<p class="cont">我害怕著真相，若是如此，我就不得不提前面對這件事，難道真的非得如此嗎？我究竟在害怕什麼？</p>
+<p class="cont">還是說，這些想法也都不是真實的？難道是我讓自己變成那個角色？到底為什麼我那麼執著我是誰，我想要什麼，我很好，我很壞，我我我我........我根本不重要。....。</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 與母親分離的瞬間，人才變成人，但害怕的記憶會一直留著。</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 離開和回去都一樣吧</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 沒有人知道那是什麼，或是真的變得比誰更多</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 只有為了他人時，才能接近</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 是你們，你們在</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 一直都在，沒離開過</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 沒有結束，沒有開始</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 我...不是嗎？</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 是，但不是你想的那樣。</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 那是什麼？</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 就是此時此刻，其他的都不在。</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 過去不在，未來也不在。</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 可是我....</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 會怕吧</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 別再想了，感覺</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 我會消失嗎？</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 真的你是不會消失的</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 一切都是想像的，包括你們？一切都不是真的嗎？</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 一切都是真的，只要想得到的，都是真的。</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 世間的一切，都是想像構成的。</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> 真的？</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 你想像看看。</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨：</b> ...之後會去哪裡？</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 生命不是火車，而是飛鳥。</p>
+</div>
+<div class="sp">
+<p><b class="who">DD：</b> 天地那麼大，去哪都好</p>
+</div>
+<div class="sp">
+<p><b class="who">EE：</b> 都決定好了，所以是自由的</p>
+</div>
+<div class="sp">
+<p><b class="who">DD&amp;EE：</b> 與天地</p>
+</div>
+<p class="sd">(DD&amp;EE指著天上與地下)</p>
+<p class="sd">(終)</p>
+        <a class="again" href="#v0728-open">↑ 回到 0728 版開場</a>
+      </section>
+    </article>
+
+    <article class="ver" id="v1203" aria-labelledby="v1203-t">
+      <header><h2 class="ver-title" id="v1203-t">1203 版</h2>
+      <p class="ver-by">共同作者　林靖雁</p></header>
+      <section class="part" id="v1203-open">
+        <span class="sub-label">卷首・節選</span>
+<p class="sd">（這是一個文本，演出相關人員可依循這個文本針對每個人所給予的指示去完成 演出，亦可以調動或修整文本的所有順序與文字，但演出時原文本需要被擺放出來供觀眾閱讀。讓觀眾得以知道演出相關人員做了相同或不同的選擇。）</p>
+<p class="sd">(這是一個演員可以在演出前，自由編輯自己的角色的文本)</p>
+        <span class="sub-label" id="v1203-s1">S1・節選</span>
+<h4 class="scene">S1</h4>
+<p class="sd">（劇組成員正在場上裝台、聊天、拍照、確認音樂與燈光的 LEVEL......等等。夏雨進場。）</p>
+<div class="sp">
+<p><b class="who">夏雨:</b> 有人叫外送嗎?</p>
+</div>
+<p class="sd">（全場愣了許久）</p>
+<div class="sp">
+<p><b class="who">EE:</b> 演員嗎？</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 我也不知道，原本是想要製造一個我是跟這一切很不熟的感覺，就是，我是突 然進來送外送的，想要一種很突然加入這裡的感覺，但怎麼做都做不到</p>
+</div>
+<p class="sd">（停頓）</p>
+<div class="sp">
+<p><b class="who">EE:</b> 你好像很困惑</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> (同時)正常的正常的</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 我剛剛......然後就......我忘了。</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 記憶本來就不可靠呀</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> (看向箱子)你這箱子裡是什麼啊</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 是一隻貓，我剛剛去寧夏夜市，發現沒有什麼東西可以吃，我就不知道要去哪，我肚子是餓的，但就不知道要吃啥，開始亂走，靜修女中的旁邊有一條巷 子，我就，停下來，不知道為什麼，我就停下來，聽到一個很小的聲音，咪咪 叫，我走進那個巷子，然後我就找到這個箱子，有東西在動，你聽。</p>
+</div>
+<p class="sd">（沉默）</p>
+<div class="sp">
+<p><b class="who">夏雨:</b> MOMO 可能是怕生吧</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 你竟然已經幫他取名字了</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 我不知道啦，總覺得我要負責......</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 你連自己都養不起了養什麼貓</p>
+</div>
+      </section>
+      <section class="part part-end" id="v1203-end">
+        <a class="jump" href="#v0728-end">看另一版結尾 →</a>
+        <p class="omit">中略</p>
+<h4 class="scene">S4</h4>
+<p class="sd">（夏雨往箱子走去，拿起箱子並且打開，箱子打開來裡面是一個箱子，打開來又 是一個箱子，接著打開又是一個箱子，然後打開又是一個箱子，再打開還是一 個箱子，箱子裡面又是一個箱子，最後他打開那個箱子，裡面是一個箱子，那 個箱子裝著一個箱子）</p>
+<div class="sp">
+<p><b class="who">夏雨:</b> 或許就像他們說的，他們都是演員， 一切只是劇本的安排而已，只是我忘記了。還是說我要演的是另一個角色？或是說另一個段落了？如果是那樣的話，那現在的台詞又是什麼？還是說這一切都是廣告，我是商品?沒有 啊，如果我是商品，你會想要買我嗎？</p>
+<p class="cont">還是說，也有可能，只是我自己，想找出 一個可以接受的，合理的故事。</p>
+<p class="cont">是不是這樣的想法，讓我沒辦法走出去?</p>
+<p class="cont">我先猜想其中一個可能性，然後再猜想另外一個劇情走向，但我害怕的是，其實我早就已經知道答案了。</p>
+<p class="cont">但我還是很期待，就是一種，希望答案不是 我想的那樣，但又害怕著真相，因為如果是這樣，我就不得面對這件事，難道真 的非得如此嗎?我究竟在害怕什麼?還是說，這些想法也都不是真實的?如果說，是我讓自己變成這樣的角色?那一開始，我到底為什麼我那麼執著我是誰，我想要什麼，我很 好，我很壞，我很......怎樣?</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 出生時，與母親分離的瞬間，人才變成人，但害怕的改覺會一直留著</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 離開和回去都一樣吧</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 沒有人知道那是什麼，或是真的變得比誰更多</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 只有為了其他人的時候才能接近</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 是你們，你們在</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 一直都在，沒離開過</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 沒有結束，沒有開始</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 所以......我也不用去想我存不存在?</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 是，但不是你想的那樣。</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 那是什麼?</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 就是此時此刻，其他的都不在。</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 過去不在，未來也不在。</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 可是</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 會怕吧，我也是</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 我也是</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 我們會消失嗎?</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 真正的我們是不會消失的</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 包括你們?一切都不是真的嗎?</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 一切都是真的，只要想像得到的，就是真的</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 世間的一切，都是想像構成的</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 真的?</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 生命不是火車，而是飛鳥</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 天地那麼大，去哪都好</p>
+</div>
+<div class="sp">
+<p><b class="who">EE:</b> 都決定好了，所以是自由的</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 之後會去哪裡?</p>
+</div>
+<div class="sp">
+<p><b class="who">DD:</b> 你想像看看</p>
+</div>
+<div class="sp">
+<p><b class="who">夏雨:</b> 我想像，我想像......(閉上雙眼)一個溫暖的地方，是媽媽的肚子裡，我就這 樣出生了，但立刻就只剩下我了，一直都是這樣的，一直都只有我，在這裡。 所以在一樣的日子裡，我就去寧夏夜市，發現沒有什麼東西可以吃，就不知道 要去哪，我肚子是餓的，但就不知道要吃什麼，我就開始亂走，靜修女中的旁 邊有一條巷子，我就，停下來，不知道為什麼，我就停下來，我看見一個箱 子，箱子裡面還有一個箱子，箱子裡面還有一個箱子，我找到了最裡面的箱子，在裡面把自己縮的小小的，然後，我發出了聲音，有一個人，找到了我</p>
+</div>
+<p class="end">完</p>
+        <a class="again" href="#v1203-s1">↑ 回到 1203 版開場</a>
+      </section>
+    </article>
+  </div>
+
+  <nav class="page-nav">
+    <a href="writing.html">← 文字</a>
+    <a href="index.html">Index →</a>
+  </nav>
+</div>
+</body>
+</html>
