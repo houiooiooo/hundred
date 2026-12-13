@@ -45,6 +45,8 @@ def paras(text):
             continue
         if HEAD.match(p) and len(p) <= 30:  # 小標本身，兩邊寫法常不同
             continue
+        if re.fullmatch(r"【(圖|音)\d{1,2}】|【播放器】", p):  # 放圖、播放器的位置標記，不是正文（2026-12-14 第 44 期起）
+            continue
         yield p
 
 
