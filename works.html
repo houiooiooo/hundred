@@ -312,8 +312,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 <div class="gallery-item" data-cat="paint"><img src="img/gallery/paint-239.jpg" alt="畫作" loading="lazy" onclick="openLightbox(this.src)"></div>
 <div class="gallery-item" data-cat="paint"><img src="img/gallery/paint-240.jpg" alt="畫作" loading="lazy" onclick="openLightbox(this.src)"></div>
 <div class="gallery-item" data-cat="paint"><img src="img/gallery/paint-241.jpg" alt="畫作" loading="lazy" onclick="openLightbox(this.src)"></div>
-    <div class="gallery-item" data-cat="tattoo"><img src="img/gallery/tattoo-28.jpg" alt="刺青" loading="lazy" onclick="openLightbox(this.src)"></div>
-    <div class="gallery-item" data-cat="tattoo"><img src="img/gallery/tattoo-28b.jpg" alt="刺青" loading="lazy" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item" data-cat="tattoo" data-piece="t028"><img src="img/gallery/tattoo-28.jpg" alt="刺青" loading="lazy" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item" data-cat="tattoo" data-piece="t028"><img src="img/gallery/tattoo-28b.jpg" alt="刺青" loading="lazy" onclick="openLightbox(this.src)"></div>
     <div class="gallery-item" data-cat="tattoo"><img src="img/gallery/tattoo-3.jpg" alt="刺青" loading="lazy" onclick="openLightbox(this.src)"></div>
     <div class="gallery-item" data-cat="tattoo"><img src="img/gallery/tattoo-6.jpg" alt="刺青" loading="lazy" onclick="openLightbox(this.src)"></div>
     <div class="gallery-item" data-cat="tattoo"><img src="img/gallery/tattoo-8.jpg" alt="刺青" loading="lazy" onclick="openLightbox(this.src)"></div>
@@ -352,8 +352,16 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 function shuffleGallery() {
   var grid = document.getElementById('gallery-grid');
   var items = Array.from(grid.querySelectorAll('.gallery-item'));
-  items.sort(function() { return Math.random() - 0.5; });
-  items.forEach(function(item) { grid.appendChild(item); });
+  // Photos of the same piece share data-piece and stay next to each other.
+  var groups = [], byPiece = {};
+  items.forEach(function(item) {
+    var key = item.getAttribute('data-piece');
+    if (key && byPiece[key]) { byPiece[key].push(item); return; }
+    var g = [item]; groups.push(g);
+    if (key) byPiece[key] = g;
+  });
+  groups.sort(function() { return Math.random() - 0.5; });
+  groups.forEach(function(g) { g.forEach(function(item) { grid.appendChild(item); }); });
 }
 
 shuffleGallery();
