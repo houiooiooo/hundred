@@ -193,15 +193,15 @@ body{background:var(--paper);color:var(--text);font-family:'Noto Serif TC',serif
 .piece{max-width:1100px;margin:0 auto;padding:6rem 3rem 6rem;display:flex;flex-direction:column;align-items:center}
 .imgs{display:flex;gap:12px;justify-content:center;align-items:flex-start;width:100%}
 .imgs img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;min-width:0}
-.imgs.n2 img{max-width:calc(50% - 6px)}
-.no{margin-top:2rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.3em;color:var(--ink)}
+.imgs.n2 img{max-width:calc(50% - 6px);max-height:none;height:min(78vh,42vw);width:auto;object-fit:contain}
+.no{margin-top:2rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.3em;color:var(--ink);font-variant-numeric:lining-nums}
 .share{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:1.2rem;flex-wrap:wrap}
 .sh{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1px solid var(--light-grey);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:border-color .3s}
 .sh:hover{border-color:var(--ink)}
-.shm{font-size:13px;color:var(--grey);min-height:1em}
+.shm{flex-basis:100%;text-align:center;font-size:13px;color:var(--grey);min-height:1.6em}
 .all{margin-top:3.5rem;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);text-decoration:none;border-bottom:1px solid var(--light-grey);padding-bottom:2px}
 .all:hover{color:var(--ink);border-color:var(--ink)}
-@media(max-width:768px){.back{left:1.5rem}.piece{padding:5rem 1.2rem 4rem}.imgs img{max-height:70vh}}"""
+@media(max-width:768px){.back{left:1.5rem}.piece{padding:5rem 1.2rem 4rem}.imgs img{max-height:70vh}.imgs.n2 img{height:auto;max-height:70vh}}"""
 
 HEAD_TAIL = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400&family=Cormorant+Garamond:wght@400&display=swap" rel="stylesheet">
