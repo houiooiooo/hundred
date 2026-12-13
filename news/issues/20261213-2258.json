@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-13",
+ "edition": "night",
+ "issue_no": 43,
+ "published": "2026-12-13T22:58:00+08:00",
+ "weekday": "星期日",
+ "items": [
+  {
+   "tag": "夜刊",
+   "sub": "策展",
+   "title": "除夕，狐狸在樹下集合",
+   "body": "先看樹下，再往右看。近處還看得見狐狸的耳朵和尾巴，遠處的狐狸已經看不見，剩幾點火光，從暗處一路過來。\n\n傳說每到除夕，狐狸會聚在王子一棵老榎樹下，準備去參拜稻荷神社。牠們沿途點起狐火，農人就數那些火光，猜來年的稻米收成。",
+   "notes": [
+    "歌川廣重（1797–1858）是江戶末期的浮世繪畫家，擅長風景。他在晚年畫的《名所江戶百景》，從橋、市街畫到神社，把江戶人熟悉的地方刻進一張張彩色木版畫。這幅畫的王子，在今天的東京北區。https://www.metmuseum.org/art/collection/search/57651",
+    "在稻荷信仰裡，狐狸是稻荷神的使者，不是神本身。這幅畫裡，狐火跟收成連在一起，因為稻荷信仰原本就和稻作有關。https://inari.jp/zh-tw/faq/ ；https://www.metmuseum.org/art/collection/search/55553",
+    "一個小細節：東京北區從 1993 年開始辦「王子狐之行列」。除夕夜，換人戴上狐狸面具、提著燈籠，從裝束稻荷神社走到王子稻荷神社。https://www.city.kita.tokyo.jp/toshikeikaku/pabukome/documents/270320keikandukurikeikaku1-2.pdf#page=26 ；https://www.city.kita.tokyo.jp/koho/kuse/koho/news/documents/051120.pdf#page=3"
+   ],
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261213-2258-night.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/55553",
+    "alt": "歌川廣重的木版畫：深藍夜空下一棵枝椏光禿的老樹，樹下聚著二十多隻白狐，有的蹲坐、有的抬頭，頭邊各有一團小火。右方遠處的田野上，一長串狐火從暗處排過來，只看得見火點和模糊的身影。右上角與右下角有紅色題簽與落款。",
+    "caption": "歌川廣重〈王子裝束榎木除夕狐火〉，約 1857 年，《名所江戶百景》。大都會藝術博物館藏，JP1470（公有領域）。"
+   },
+   "source": {
+    "title": "大都會藝術博物館：歌川廣重〈王子裝束榎木除夕狐火〉",
+    "url": "https://www.metmuseum.org/art/collection/search/55553"
+   },
+   "tags": [
+    "藝術史",
+    "浮世繪",
+    "日本"
+   ]
+  }
+ ],
+ "art": 122
+}
