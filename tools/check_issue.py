@@ -135,8 +135,10 @@ def check(doc):
         for m in seen:
             if m < 1 or m > len(notes):
                 block.append(f"{name}：正文有 [{m}]，附註只有 {len(notes)} 則")
+        # 新說詩的附註是文末「新聞素材」，正文本來不標號（2026-12-16 主編准）
+        xinshuo = key == "own" and (col.get("kind") == "新說詩" or "新說詩" in (col.get("tags") or []))
         for i in range(1, len(notes) + 1):
-            if i not in seen:
+            if i not in seen and not xinshuo:
                 block.append(f"{name}：附註 {i} 在正文沒有標號")
         if seen != sorted(seen):
             warn.append(f"{name}：標號沒有照出現次序（{'、'.join(map(str, seen))}），附註要重編")
