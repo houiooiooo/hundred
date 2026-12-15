@@ -816,7 +816,9 @@ def main():
     urls += [SITE + "news/", SITE + "news/archive.html", SITE + "news/about.html"]
     urls += [f"{SITE}news/p/{i['id']}.html" for i in issues]
     urls += build_articles(arts)
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    # 作品單頁 w/*.html（由 build_works.py 產生）：照磁碟上現有的檔案寫進來，重建時才不會被洗掉（2026-12-15）
+    urls += [f"{SITE}w/{p.name}" for p in sorted((ROOT / "w").glob("*.html"))]
+    sm ='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, "utf-8")
     print(f"{len(issues)} 期，sitemap {len(urls)} 個網址")
