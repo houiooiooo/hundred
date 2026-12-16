@@ -65,8 +65,6 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .lb-bar .shm{flex-basis:100%;text-align:center;min-height:1.6em;}
 .page-header .share{margin-top:-1rem;}
 .lightbox .sh.lb-ref{display:none;text-decoration:none;font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:.15em;padding:0 18px;white-space:nowrap;}.lb-ref .e{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.12em;margin-left:.45em;}.lightbox .sh.lb-ref.on{display:inline-flex;}
-.lightbox-close{position:absolute;top:2rem;right:2rem;color:var(--grey);font-family:'Cormorant Garamond',serif;font-size:1.5rem;cursor:pointer;transition:color .3s;line-height:1;}
-.lightbox-close:hover{color:var(--white);}
 
 .page-cta{margin-top:5rem;padding-top:3rem;border-top:1px solid var(--light-grey);text-align:center;}
 .page-cta p{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:1rem;color:var(--grey);font-style:italic;margin-bottom:1.5rem;}
@@ -93,7 +91,6 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 <body>
 
 <div class="lightbox" id="lightbox">
-  <span class="lightbox-close" aria-label="關閉">×</span>
   <div class="lb-inner">
     <img id="lightbox-img" src="" alt="">
     <div class="lb-bar" id="lb-bar">
@@ -629,8 +626,17 @@ function closeLightbox() {
 
 document.getElementById('lightbox').addEventListener('click', function(e) {
   var t = e.target;
-  if (t === this || t.classList.contains('lightbox-close') || t.classList.contains('lb-inner')) closeLightbox();
+  if (t === this || t.classList.contains('lb-inner') || t.id === 'lb-bar') closeLightbox();
 });
+
+(function(){
+  var lb=document.getElementById('lightbox'), y0=null, x0=0;
+  lb.addEventListener('touchstart',function(e){ if(e.touches.length===1){ y0=e.touches[0].clientY; x0=e.touches[0].clientX; } },{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(y0===null) return; var t=e.changedTouches[0], dy=t.clientY-y0, dx=Math.abs(t.clientX-x0); y0=null;
+    if(dy>70 && dy>dx) closeLightbox();
+  },{passive:true});
+})();
 
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeLightbox();
