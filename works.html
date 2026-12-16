@@ -64,6 +64,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .lb-bar .share{justify-content:center;}
 .lb-bar .shm{flex-basis:100%;text-align:center;min-height:1.6em;}
 .page-header .share{margin-top:-1rem;}
+.lb-ref{display:none;margin-top:.4rem;padding:.6rem 1.4rem;border:1px solid rgba(245,242,237,.55);color:var(--white);text-decoration:none;font-family:'Noto Serif TC',serif;font-size:.85rem;letter-spacing:.15em;cursor:pointer;transition:background .3s,color .3s;}.lb-ref{text-align:center;line-height:1.5;}.lb-ref .e{display:block;font-family:'Cormorant Garamond',serif;letter-spacing:.15em;}.lb-ref:hover{background:var(--white);color:#1a1a1a;}.lb-ref.on{display:inline-block;}
 .lightbox-close{position:absolute;top:2rem;right:2rem;color:var(--grey);font-family:'Cormorant Garamond',serif;font-size:1.5rem;cursor:pointer;transition:color .3s;line-height:1;}
 .lightbox-close:hover{color:var(--white);}
 
@@ -98,6 +99,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
     <div class="lb-bar" id="lb-bar">
       <a class="lb-no" id="lb-no" href="works.html"></a>
       <div class="share"><button type="button" class="sh" id="lb-sh" data-t="" data-u="" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" id="lb-ig" data-u="" data-img="" data-name="" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
+      <a class="lb-ref" id="lb-ref" href="tattoo-booking.html">預約<span class="e">Book</span></a>
     </div>
   </div>
 </div>
@@ -468,6 +470,7 @@ function openLightbox(a) {
   var sh = document.getElementById('lb-sh'); sh.dataset.t = id + ' — 百 Hundred'; sh.dataset.u = url;
   var ig = document.getElementById('lb-ig'); ig.dataset.u = url; ig.dataset.img = 'w/s/' + low + '.jpg'; ig.dataset.name = 'hundred-' + low + '.jpg';
   document.querySelector('#lb-bar .shm').textContent = '';
+  var rf = document.getElementById('lb-ref'); if (a.dataset.cat === 'paint') { rf.href = 'tattoo-booking.html?ref=' + id; rf.classList.add('on'); } else rf.classList.remove('on');
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
   hundredStoryPreload(document.getElementById('lb-bar'));
