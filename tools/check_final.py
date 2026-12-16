@@ -28,7 +28,7 @@ from pathlib import Path
 HEAD = re.compile(r"^(背景|編者附註|編按)｜")
 MARK = re.compile(r"\[(\d{1,2})\]")
 NOTE_LINE = re.compile(r"^\s*(\d{1,2})[.．、]\s*(.*)$")
-KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now"]
+KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro"]
 # 附註裡不該出現的查核紀錄、內部用語（只提醒，寫法太多，程式擋不完）
 INTERNAL = re.compile(r"未實播|晨審|預審|初稿|【[^】]{0,6}查[^】]{0,6}】|不把.{1,20}寫成|已對.{0,10}(核對|比對)")
 

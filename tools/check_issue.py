@@ -29,13 +29,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ISSUES = ROOT / "news" / "issues"
 
-KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now"]
+KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro"]
 NAME = {"news": "新聞", "main": "反方", "lesson": "意識科學", "tattoo": "刺青", "music": "音樂",
-        "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻"}
+        "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星"}
 # 每欄字數（下限, 上限）。own 是侯百千的原作，不數。
 LIMITS = {"main": (450, 650), "lesson": (450, 650), "craft": (450, 650),
           "news": (300, 450), "far": (300, 450), "tattoo": (300, 450), "music": (300, 450),
-          "lit": (300, 500), "now": (100, 200)}
+          "lit": (300, 500), "now": (100, 200), "astro": (300, 450)}
 OVER = 1.1  # 超過上限一成才擋
 ROTATE = {2: "far", 0: "lit", 1: "craft"}  # issue_no 除以 3 的餘數 → 輪替欄
 
@@ -171,7 +171,7 @@ def check(doc):
             got = [k for k in ("far", "lit", "craft") if k in cols]
             if got != [want]:
                 warn.append(f"第 {no} 期輪替欄應該是{NAME[want]}，這期有的是：{'、'.join(NAME[k] for k in got) or '沒有'}")
-        for k in ("news", "main", "lesson", "tattoo", "music", "own"):
+        for k in ("news", "main", "lesson", "tattoo", "music", "own", "astro"):
             if k not in cols:
                 if k == "news":  # 2026-11-17 主編批准新聞空欄試行（meta/rules.morning.news_trial）
                     warn.append("新聞空欄：試行期間可以，why.cols.news 要寫一句為什麼空")

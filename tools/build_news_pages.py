@@ -82,8 +82,8 @@ EN = False  # 英文版（每期 JSON 的 lang 為 "en"）時切換介面文字
 
 CUR = None  # 正在產生的那一期 id；section() 用它組出單篇網址
 
-KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now"]
-COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻"}
+KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro"]
+COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星"}
 CON = ("反方", "Counterpoint")
 
 
@@ -130,12 +130,12 @@ SVC = {"tattoo": ("預約刺青", SITE + "#booking"), "tarot": ("十一塔羅占
 
 def svc(o, key):
     """服務小連結（2026-12-16 主編定）：主題是刺青或塔羅的文章，底下一行小字連到預約區／塔羅頁，不寫進稿件。
-    預設：刺青欄（key tattoo）→ 刺青；標籤有「塔羅」→ 塔羅。上線時判斷，該篇 JSON 可寫 "service": "tattoo"／"tarot"／"none" 改掉預設。只放中文版。"""
+    預設：刺青欄（key tattoo）→ 刺青；塔羅與占星欄（key astro，2026-12-16 起每期固定）與標籤有「塔羅」→ 塔羅。上線時判斷，該篇 JSON 可寫 "service": "tattoo"／"tarot"／"none" 改掉預設。只放中文版。"""
     if EN:
         return ""
     k = o.get("service")
     if k is None:
-        k = "tattoo" if key == "tattoo" else ("tarot" if "塔羅" in (o.get("tags") or []) else None)
+        k = "tattoo" if key == "tattoo" else ("tarot" if key == "astro" or "塔羅" in (o.get("tags") or []) else None)
     if k not in SVC:
         return ""
     t, u = SVC[k]
@@ -258,9 +258,9 @@ def sections(x):
     sub = (les.get("series") or "") + (f"・第 {les['no']} 課" if les.get("no") else "")
     g = lambda k, f, d="": (x.get(k) or {}).get(f) or d
     T = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Electronic music",
-          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now"} if EN else
+          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology"} if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
-          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻"})
+          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星"})
     parts = [
         ("news", section(T["news"], "Worth knowing" if EN else "值得知道", x.get("news"), "news")),
         ("main", section(T["main"], g("main", "label", "反方"), x.get("main"), "main")),  # 特輯的主食可另標（如「入門」）
@@ -272,6 +272,7 @@ def sections(x):
         ("lit", section(T["lit"], g("lit", "kind", "讀"), x.get("lit"), "lit")),
         ("far", section(T["far"], "遠方", x.get("far"), "far")),
         ("now", section(T["now"], "", x.get("now"), "now")),
+        ("astro", section(T["astro"], g("astro", "domain"), x.get("astro"), "astro")),  # 2026-12-16 起每期固定欄
     ]
     # 期數 JSON 有 order 時照它排；沒有 order 的舊期維持原順序
     order = x.get("order")
@@ -477,7 +478,7 @@ def lab(i):
 # ───────── 單篇頁與標籤 ─────────
 ARTS = NEWS / "a"
 TAGS = NEWS / "t"
-COL_ORDER = ["新聞", "反方", "入門", "意識科學", "刺青", "音樂", "百千", "文學", "興趣的藝術", "遠方"]
+COL_ORDER = ["新聞", "反方", "入門", "意識科學", "刺青", "音樂", "塔羅與占星", "百千", "文學", "興趣的藝術", "遠方"]
 
 
 def labels(x, key, o):
@@ -485,13 +486,13 @@ def labels(x, key, o):
     if re.fullmatch(r"n\d+", key):
         return o.get("tag", ""), o.get("sub", "")
     T = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Electronic music",
-          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now"} if EN else
+          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology"} if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
-          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻"})
+          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星"})
     sub = {"news": "Worth knowing" if EN else "值得知道", "main": o.get("label") or "反方",
            "lesson": (o.get("series") or "") + (f"・第 {o['no']} 課" if o.get("no") else ""),
            "tattoo": o.get("topic") or "", "music": o.get("topic") or "", "own": o.get("kind") or "自己寫的",
-           "craft": o.get("domain") or "", "lit": o.get("kind") or "讀", "far": "遠方", "now": ""}[key]
+           "craft": o.get("domain") or "", "lit": o.get("kind") or "讀", "far": "遠方", "now": "", "astro": o.get("domain") or ""}[key]
     label = o.get("tag") or T[key]
     sub = o.get("sub") if o.get("sub") is not None else sub
     return label, sub
@@ -823,7 +824,7 @@ def main():
                  '<a class="brand" href="./">百千報<span class="en">The Hundred</span></a><h1>關於本報</h1>'
                  + share_btn("關於本報", f"{SITE}news/about.html", story="og/s/about.jpg") +
                  '<div class="about">'
-                 '<p><b>立意100%私人報</b></p><div class="intro"><p>本報起源自侯百千每天早上醒來之後，<br>希望醒來的意識，可以自由選擇自己決定好的內容，<br>而非讓演算法任意決定侯百千的意識資訊飲食健康。</p><p>於是每天早上編輯此報，<br>以照顧侯百千本人的意識健康。</p><p>就是那麼個人的理由，<br>所以是100%私人報。</p><p>公開的原因是因為</p><p>可以。</p><p>內容包含但不限：</p><ul><li><b>新聞</b>：一件值得知道的事。問題照實寫，也寫誰在回應、有沒有用。</li><li><b>反方</b>：挑一個常見的信念，整理反對它的理由，也講支持的一方怎麼回應。</li><li><b>意識科學</b>：一堂連載的課，問意識是什麼。</li><li><b>刺青</b>：技法、美學、工具與身體，每期一個具體的細節。</li><li><b>音樂</b>：以電子音樂為主，每期一個具體的細節。</li><li><b>此刻</b>：讀這段文字的當下，正在發生卻沒察覺的一件事。</li><li><b>百千</b>：侯百千自己寫的一篇作品。</li></ul><p>另外三欄輪流，每期一篇：<b>文學</b>、<b>興趣的藝術</b>（畫、占卜與身心靈、電影）、<b>遠方</b>（很遠的地方發生的真事）。</p></div><h3 class="sub">核心與募款</h3><p>不是以公眾服務出發<br>但若服務到了<br>那也很好</p><p>收受資金<br>以本報編者的客家節儉精神<br>節省行政成本<br>依法律最低限度公開</p><p>不保證任何有形或無形的對價關係</p><p>唯一保障的就是本報本身<br>自由捐款（請來信）<br>自由閱讀<br>自由略過<br>自由提供你的看法</p><p>百千報內容<br>觀者自由詮釋<br>自由考證<br>自由負責</p><p>本報觀自在</p>'
+                 '<p><b>立意100%私人報</b></p><div class="intro"><p>本報起源自侯百千每天早上醒來之後，<br>希望醒來的意識，可以自由選擇自己決定好的內容，<br>而非讓演算法任意決定侯百千的意識資訊飲食健康。</p><p>於是每天早上編輯此報，<br>以照顧侯百千本人的意識健康。</p><p>就是那麼個人的理由，<br>所以是100%私人報。</p><p>公開的原因是因為</p><p>可以。</p><p>內容包含但不限：</p><ul><li><b>新聞</b>：一件值得知道的事。問題照實寫，也寫誰在回應、有沒有用。</li><li><b>反方</b>：挑一個常見的信念，整理反對它的理由，也講支持的一方怎麼回應。</li><li><b>意識科學</b>：一堂連載的課，問意識是什麼。</li><li><b>刺青</b>：技法、美學、工具與身體，每期一個具體的細節。</li><li><b>音樂</b>：以電子音樂為主，每期一個具體的細節。</li><li><b>此刻</b>：讀這段文字的當下，正在發生卻沒察覺的一件事。</li><li><b>塔羅與占星</b>：一張牌、一顆行星、一個星座或一個宮位，它的圖像、隱喻與在文學、電影、藝術裡的身影。</li><li><b>百千</b>：侯百千自己寫的一篇作品。</li></ul><p>另外三欄輪流，每期一篇：<b>文學</b>、<b>興趣的藝術</b>（畫、電影）、<b>遠方</b>（很遠的地方發生的真事）。</p></div><h3 class="sub">核心與募款</h3><p>不是以公眾服務出發<br>但若服務到了<br>那也很好</p><p>收受資金<br>以本報編者的客家節儉精神<br>節省行政成本<br>依法律最低限度公開</p><p>不保證任何有形或無形的對價關係</p><p>唯一保障的就是本報本身<br>自由捐款（請來信）<br>自由閱讀<br>自由略過<br>自由提供你的看法</p><p>百千報內容<br>觀者自由詮釋<br>自由考證<br>自由負責</p><p>本報觀自在</p>'
                  '</div>'
                  + share_btn("關於本報", f"{SITE}news/about.html", end=True, story="og/s/about.jpg")
                  + letter_form("關於本報", "about", head="來信給侯百千")
