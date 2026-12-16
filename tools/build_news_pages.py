@@ -81,14 +81,31 @@ EN = False  # 英文版（每期 JSON 的 lang 為 "en"）時切換介面文字
 
 
 CUR = None  # 正在產生的那一期 id；section() 用它組出單篇網址
+SPECIAL = None  # 正在產生的那一期若是特輯（中文版），放特輯名；column()／article_tags() 用它給特輯的文章掛特輯標籤
 
 KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro"]
 COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星"}
 CON = ("反方", "Counterpoint")
 
 
+# 固定欄位（標籤頁「欄位」區照這個順序）。每篇的第一個標籤就是它所在的欄（2026-12-16 主編：想看同一欄的人要能一次看到全部）
+COLUMNS = ["新聞", "反方", "入門", "意識科學", "刺青", "音樂", "此刻", "塔羅與占星", "百千", "文學", "興趣的藝術", "遠方", "夜刊"]
+
+
+def series(sp):
+    """特輯名去掉副標：「rave 特輯：SUB」→「rave 特輯」、「世界的晶片（一）・兩道門之間」→「世界的晶片」。"""
+    return re.split(r"[：:（(・]", str(sp))[0].strip() or str(sp)
+
+
 def column(key, o):
-    """欄位標籤：讀者在頁面上看到的欄名（特輯另標的照特輯）。"""
+    """欄位標籤：讀者在頁面上看到的欄名。特輯裡不是固定欄的卡（如「1933」「水盤」）歸到那個特輯。"""
+    c = _column(key, o)
+    if SPECIAL and c not in COLUMNS:
+        return series(SPECIAL)
+    return c
+
+
+def _column(key, o):
     if re.fullmatch(r"n\d+", key):  # 夜刊
         return {"回顧": "意識科學", "聽": "音樂"}.get(o.get("tag"), o.get("tag") or "夜刊")
     if o.get("sub") in CON or o.get("series") in CON or o.get("label") in CON:
@@ -104,6 +121,8 @@ def column(key, o):
 
 def article_tags(o, key):
     ts = [column(key, o)]
+    if SPECIAL and series(SPECIAL) not in ts:  # 特輯的每一篇都掛特輯標籤
+        ts.append(series(SPECIAL))
     for t in o.get("tags") or []:
         t = str(t).strip()
         if t and t not in ts:
@@ -315,7 +334,7 @@ h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:22px;line-height:
 .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:14px;color:var(--ink3)}.meta a{color:var(--ink3);text-decoration:none}.meta a:first-child{color:var(--seal)}
 .chip{white-space:nowrap}a.chip:hover,.meta a:hover{text-decoration:underline}
 .crumb{font-size:14px;color:var(--ink2);margin:6px 0 18px}.crumb a{color:var(--ink2)}
-.cloud{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 22px}.cloud a{text-decoration:none;color:var(--ink)}.cloud small{color:var(--ink3);margin-left:3px}
+.cloud{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 22px}.cloud.cols{gap:10px 18px}.cloud.cols a{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px}.cloud a{text-decoration:none;color:var(--ink)}.cloud small{color:var(--ink3);margin-left:3px}
 h3.sub{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;color:var(--ink3);letter-spacing:.12em;margin:26px 0 6px}
 input.find{display:block;width:100%;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;margin:6px 0 4px}
 ul.list li .tg{font-size:12px;color:var(--ink3)}
@@ -478,7 +497,7 @@ def lab(i):
 # ───────── 單篇頁與標籤 ─────────
 ARTS = NEWS / "a"
 TAGS = NEWS / "t"
-COL_ORDER = ["新聞", "反方", "入門", "意識科學", "刺青", "音樂", "塔羅與占星", "百千", "文學", "興趣的藝術", "遠方"]
+COL_ORDER = COLUMNS
 
 
 def labels(x, key, o):
@@ -513,7 +532,7 @@ def collect(x, meta, headline, L, og):
             continue
         lab_, sub = labels(x, k, o)
         out.append({"slug": f"{meta['id']}-{k}", "iid": meta["id"], "key": k, "o": o, "label": lab_, "sub": sub,
-                    "col": column(k, o), "tags": article_tags(o, k), "published": x.get("published") or meta.get("published"),
+                    "col": column(k, o), "tags": article_tags(o, k), "sp": series(SPECIAL) if SPECIAL else None, "published": x.get("published") or meta.get("published"),
                     "when": when(x), "L": L, "en": EN, "og": og, "n": n, "alt": (x.get("alt") or {}).get("id")})
     return out
 
@@ -573,8 +592,8 @@ hundredStoryPreload();
 
 
 def build_articles(arts):
-    global EN, CUR
-    CUR = None
+    global EN, CUR, SPECIAL
+    CUR = SPECIAL = None
     ARTS.mkdir(exist_ok=True)
     TAGS.mkdir(exist_ok=True)
     arts.sort(key=lambda a: (str(a["published"]), a["n"]))
@@ -661,9 +680,12 @@ def build_articles(arts):
         keep_t.add(f"{t}.html")
         urls.append(url)
 
-    cols = [t for t in COL_ORDER if t in groups] + sorted(t for t in groups if t not in COL_ORDER and any(a["col"] == t for a in groups[t]))
-    topics = sorted((t for t in groups if t not in cols), key=lambda t: (-len(groups[t]), t))
-    cloud = lambda ts: '<div class="cloud">' + "".join(
+    cols = [t for t in COL_ORDER if t in groups]
+    # 特輯：每個特輯一個標籤，新的在前
+    sps = {a["sp"] for a in zh if a.get("sp")}
+    sps = sorted(sps, key=lambda t: max(str(a["published"]) for a in groups[t]), reverse=True)
+    topics = sorted((t for t in groups if t not in cols and t not in sps), key=lambda t: (-len(groups[t]), t))
+    cloud = lambda ts, c="cloud": f'<div class="{c}">' + "".join(
         f'<a href="t/{quote(t)}.html">#{esc(t)}<small>{len(groups[t])}</small></a>' for t in ts) + "</div>"
     rows = "".join(
         f'<li data-s="{esc((a["o"]["title"] + " " + " ".join(a["tags"]) + " " + a["L"]).lower())}">'
@@ -681,7 +703,9 @@ q.addEventListener('input',f);var h=decodeURIComponent(location.hash.slice(1));i
             '<p class="open">每一篇都有自己的網址。用欄位或主題找，也可以直接搜標題。</p>'
             '<input class="find" id="q" type="search" placeholder="搜尋標題或標籤，例如：女性　刺青" aria-label="搜尋">'
             '<div class="tg" id="n" style="font-size:13px;color:var(--ink3)"></div>'
-            f'<h3 class="sub">欄位</h3>{cloud(cols)}<h3 class="sub">主題</h3>{cloud(topics)}'
+            f'<h3 class="sub">欄位</h3>{cloud(cols, "cloud cols")}'
+            + (f'<h3 class="sub">特輯</h3>{cloud(sps)}' if sps else "") +
+            f'<h3 class="sub">主題</h3>{cloud(topics)}'
             f'<h3 class="sub">所有文章</h3><ul class="list" id="all">{rows}</ul>'
             '<nav class="pn"><a href="./">最新一期</a><a href="archive.html">所有期數</a><a href="feed.xml">RSS 訂閱</a></nav>' + find_js)
     html_ = page("標籤索引｜百千報 The Hundred", "百千報所有文章的標籤索引與搜尋：新聞、反方、意識科學、刺青、音樂、文學與侯百千的作品。",
@@ -744,7 +768,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     keep = set()
     INTRO = intro_html()
-    global EN, CUR
+    global EN, CUR, SPECIAL
     sync_night_art(issues)
     arts = []
     for n, meta in enumerate(issues):
@@ -752,6 +776,7 @@ def main():
         x = json.loads((ISSUES / f"{iid}.json").read_text("utf-8"))
         EN = x.get("lang") == "en" or meta.get("lang") == "en"
         CUR = iid
+        SPECIAL = None if EN else meta.get("special")
         alt = x.get("alt") or {}
         alt_link = (f'<div class="swipe"><a href="{esc(alt["id"])}.html">{esc(alt.get("label") or alt["id"])} →</a></div>'
                     if alt.get("id") else "")
