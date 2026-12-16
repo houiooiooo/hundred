@@ -83,6 +83,8 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .credits dt{flex:0 0 4.5em;letter-spacing:.1em;}
 .credits dd{margin:0;color:var(--ink);}
 .synopsis{margin:1.8rem 0 0;padding-left:1.2rem;border-left:1px solid var(--grey);font-size:.92rem;line-height:2;color:var(--ink);}
+.video-lead{position:relative;aspect-ratio:16/9;}
+.video-lead iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
 </style>
 </head>
 <body>
@@ -103,8 +105,9 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
   </header>
   <div class="divider"></div>
 
-  <figure class="still still-lead"><img src="img/chu/chu-lead.jpg" alt="《初》演出劇照：三位演員在藍光裡彎腰向前，長髮垂到地面" width="1400" height="933"></figure>
+  <figure class="still still-lead"><div class="video-lead"><iframe src="https://www.youtube-nocookie.com/embed/2tKARWbDZ1Q" title="《初》演出影片" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
   <div class="gallery" aria-label="劇照">
+    <figure><img src="img/chu/chu-lead.jpg" alt="《初》演出劇照：三位演員在藍光裡彎腰向前，長髮垂到地面" width="1400" height="933" loading="lazy"></figure>
     <figure><img src="img/chu/s-0821.jpg" alt="《初》演出劇照：白衣演員站在青綠色燈管的光裡" width="1400" height="933" loading="lazy"></figure>
     <figure><img src="img/chu/s-0769.jpg" alt="《初》演出劇照：短髮演員的近照" width="1400" height="933" loading="lazy"></figure>
     <figure><img src="img/chu/s-0781.jpg" alt="《初》演出劇照：樂手操作效果器，演員在前方" width="1400" height="933" loading="lazy"></figure>
