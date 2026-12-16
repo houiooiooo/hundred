@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>網站架設 — 百 Hundred</title>
+<meta name="description" content="侯百千的網站架設服務：自由工作者作品集網站、線上購物網站。依需求報價。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--paper:#f5f2ed;--ink:#1a1a1a;--text:#2a2a2a;--grey:#7a756f;--light-grey:#d4d0cb;}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#e8e4df;font-family:'Noto Serif TC',serif;font-weight:400;line-height:1.9;overflow-x:hidden;}
+::selection{background:#e8e4df;color:var(--ink)}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
+.back{position:fixed;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:#5a5650;text-decoration:none;transition:color .3s;}
+.back:hover{color:#e8e4df}
+.page{max-width:780px;margin:0 auto;padding:8rem 3rem 10rem;}
+.page-header{margin-bottom:5rem;opacity:0;animation:fadeUp .8s ease forwards .2s;}
+.page-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:300;letter-spacing:.25em;color:#e8e4df;margin-bottom:.3rem;}
+.page-title-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:#5a5650;text-transform:uppercase;display:block;margin-bottom:2rem;}
+.divider{width:100%;height:1px;background:#2a2a2a;opacity:0;animation:fadeUp .8s ease forwards .4s;}
+
+.section{margin-top:5rem;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s;}
+.section.visible{opacity:1;transform:translateY(0);}
+.section-label{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:#5a5650;margin-bottom:1rem;display:block;}
+.section-title{font-size:1.3rem;font-weight:300;letter-spacing:.15em;color:#e8e4df;padding-bottom:1rem;border-bottom:1px solid #2a2a2a;margin-bottom:2rem;}
+
+.philosophy{font-size:1rem;line-height:2.3;color:#b0a99f;max-width:620px;}
+.philosophy p{margin-bottom:1.5rem;}
+.philosophy .en{font-family:'Cormorant Garamond',serif;font-size:.92rem;color:#5a5650;font-style:italic;line-height:1.9;}
+
+.price-block{margin-top:2rem;padding:2rem;border:1px solid #2a2a2a;}
+.price-line{display:flex;justify-content:space-between;align-items:baseline;padding:.8rem 0;border-bottom:1px solid #1a1a1a;}
+.price-line:last-child{border-bottom:none;}
+.price-item{font-size:.9rem;color:#b0a99f;}
+.price-value{font-family:'Cormorant Garamond',serif;font-size:1rem;color:#e8e4df;letter-spacing:.05em;}
+
+.booking-block{margin-top:3rem;text-align:center;}
+.booking-desc{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:#5a5650;font-style:italic;margin-bottom:2rem;}
+.book-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.book-btn{display:inline-block;padding:.9rem 2.5rem;border:1px solid #5a5650;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#e8e4df;transition:all .4s;}
+.book-btn:hover{background:#e8e4df;color:var(--ink);}
+.plan{padding:2rem;border:1px solid #2a2a2a;margin-bottom:1.5rem;}
+.plan-name{font-size:1.05rem;font-weight:400;letter-spacing:.1em;color:#e8e4df;}
+.plan-name-en{font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#5a5650;display:block;margin-bottom:1rem;}
+.plan-for{font-size:.9rem;color:#b0a99f;margin-bottom:1rem;}
+.plan-for .en{display:block;font-family:'Cormorant Garamond',serif;font-size:.88rem;color:#5a5650;font-style:italic;}
+.plan ul{list-style:none;}
+.plan li{font-size:.88rem;color:#b0a99f;padding:.35rem 0 .35rem 1.2rem;position:relative;}
+.plan li::before{content:'·';position:absolute;left:.3rem;color:#5a5650;}
+.steps{list-style:none;counter-reset:step;}
+.steps li{counter-increment:step;display:flex;gap:1.2rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid #222;font-size:.92rem;color:#b0a99f;}
+.steps li:last-child{border-bottom:none;}
+.steps li::before{content:'0' counter(step);font-family:'Cormorant Garamond',serif;font-size:.85rem;color:#5a5650;letter-spacing:.1em;}
+.steps .en{font-family:'Cormorant Garamond',serif;font-size:.85rem;color:#5a5650;font-style:italic;margin-left:auto;}
+.work-links a{color:#e8e4df;text-decoration:none;border-bottom:1px solid #3a3530;transition:border-color .3s;}
+.work-links a:hover{border-color:#e8e4df;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.back{left:1.5rem}.page{padding:6rem 1.5rem 8rem}}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
+</head>
+<body>
+<a href="index.html" class="back">← Index</a>
+<div class="page">
+
+  <header class="page-header">
+    <h1 class="page-title">網站架設</h1>
+    <span class="page-title-en">Websites</span>
+  </header>
+  <div class="divider"></div>
+
+  <section class="section">
+    <span class="section-label">Plans</span>
+    <h2 class="section-title">方案</h2>
+    <div class="plan">
+      <p class="plan-name">自由工作者作品集網站</p>
+      <span class="plan-name-en">Portfolio Website</span>
+      <p class="plan-for">給想把作品、經歷與聯絡方式放在同一個地方的自由工作者。<span class="en">For freelancers who want their work, background and contact in one place.</span></p>
+      <ul>
+        <li>首頁與自我介紹</li>
+        <li>作品集頁面</li>
+        <li>聯絡方式與預約入口</li>
+        <li>手機與電腦都好讀</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <p class="plan-name">線上交易購物車平台</p>
+      <span class="plan-name-en">Online Shop</span>
+      <p class="plan-for">給想在網路上賣商品或服務的人。<span class="en">For anyone who wants to sell products or services online.</span></p>
+      <ul>
+        <li>商品頁面</li>
+        <li>購物車與結帳</li>
+        <li>品牌介紹與聯絡方式</li>
+        <li>手機與電腦都好讀</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="section-label">Process</span>
+    <h2 class="section-title">流程</h2>
+    <ol class="steps">
+      <li>聊需求<span class="en">Talk it through</span></li>
+      <li>整理素材<span class="en">Gather materials</span></li>
+      <li>製作<span class="en">Build</span></li>
+      <li>修改<span class="en">Revise</span></li>
+      <li>上線<span class="en">Launch</span></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <span class="section-label">Works</span>
+    <h2 class="section-title">實際作品</h2>
+    <div class="philosophy work-links">
+      <p><a href="news/">《百千報》</a>　每日更新的個人報紙<br><a href="index.html">百 Hundred</a>　你現在看的這個網站</p>
+      <p class="en">The Hundred, a daily personal paper, and this site.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="section-label">Price</span>
+    <h2 class="section-title">價格</h2>
+    <div class="price-block">
+      <div class="price-line">
+        <span class="price-item">依需求報價</span>
+        <span class="price-value">Quote on request</span>
+      </div>
+    </div>
+    <div class="booking-block">
+      <p class="booking-desc">透過 Line、Instagram 或 Email 聊聊你想做的網站。<br>Tell me about the site you have in mind via Line, Instagram or email.</p>
+      <div class="book-buttons">
+        <a href="https://line.me/ti/p/o5Do5sV27j" target="_blank" class="book-btn">Line</a>
+        <a href="https://instagram.com/houiooiooo" target="_blank" class="book-btn">Instagram</a>
+        <a href="mailto:monbaician@gmail.com" class="book-btn">Email</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.05 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

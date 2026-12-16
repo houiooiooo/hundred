@@ -132,6 +132,15 @@ section{padding:8rem 3rem;max-width:1200px;margin:0 auto}
 .booking-cta{display:inline-block;padding:1rem 2.5rem;border:1px solid var(--ink);font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:all .4s}
 .booking-cta:hover{background:var(--ink);color:var(--paper)}
 
+.services-section{text-align:center;padding:6rem 3rem 8rem;max-width:1200px;margin:0 auto}
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:760px;margin:0 auto}
+.service-card{display:block;padding:2.5rem 2rem;border:1px solid var(--light-grey);text-decoration:none;color:var(--ink);transition:border-color .4s}
+.service-card:hover{border-color:var(--ink)}
+.service-name{font-size:1.2rem;font-weight:300;letter-spacing:.2em;margin-bottom:.3rem}
+.service-name-en{font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);margin-bottom:1.2rem}
+.service-desc{font-size:.85rem;font-weight:300;line-height:2;color:var(--grey)}
+.service-desc-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;font-style:italic;color:var(--grey);line-height:1.8;margin-top:.4rem}
+
 footer{padding:4rem 3rem;display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--light-grey);max-width:1200px;margin:0 auto}
 .footer-left{font-size:.75rem;color:var(--grey);font-family:'Cormorant Garamond',serif;letter-spacing:.15em}
 .footer-right{display:flex;gap:2rem}
@@ -185,6 +194,8 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
 .vertical-accent{display:none}
 .sound-section{padding:4rem 1.5rem}
 .booking-buttons{flex-direction:column;align-items:center}
+.services-section{padding:4rem 1.5rem 6rem}
+.service-grid{grid-template-columns:1fr}
 .cta-buttons{flex-direction:column;align-items:center}
 }
 </style>
@@ -424,6 +435,29 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
   </div>
   <button type="submit" style="background:transparent;border:1px solid var(--ink);color:var(--ink);padding:.9rem 2.5rem;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .4s;">送出</button>
 </form>
+  </div>
+</section>
+
+<!-- Other Services -->
+<section class="services-section" id="services">
+  <div class="reveal">
+    <p class="section-label">06</p>
+    <h2 class="section-title-zh">其他服務</h2>
+    <p class="section-title-en">Other Services</p>
+    <div class="service-grid">
+      <a href="tarot.html" class="service-card">
+        <p class="service-name">塔羅</p>
+        <p class="service-name-en">Tarot</p>
+        <p class="service-desc">現場與線上占卜，一對一塔羅教學</p>
+        <p class="service-desc-en">Readings in person or online, one-on-one lessons</p>
+      </a>
+      <a href="web.html" class="service-card">
+        <p class="service-name">網站架設</p>
+        <p class="service-name-en">Websites</p>
+        <p class="service-desc">作品集網站，線上購物網站</p>
+        <p class="service-desc-en">Portfolio sites and online shops</p>
+      </a>
+    </div>
   </div>
 </section>
 
