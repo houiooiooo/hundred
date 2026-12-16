@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字體預覽 — 百 Hundred</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f2ed;--text:#2a2a2a;--grey:#7a756f;--line:#d4d0cb;--ink:#1a1a1a;--zh:'Noto Serif TC'}
+html.sans{--zh:'Noto Sans TC'}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--text);font-family:var(--zh),serif;line-height:1.9;padding:2rem 1.5rem 5rem}
+.top{max-width:680px;margin:0 auto 2rem}
+.top h1{font-size:1.3rem;font-weight:400;letter-spacing:.1em}
+.top p{font-size:.85rem;color:var(--grey);margin-top:.5rem}
+.switch{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:.5rem;justify-content:center;padding:.8rem 0;border-bottom:1px solid var(--line);margin:0 -1.5rem 2rem}
+.switch button{font:inherit;font-size:.85rem;padding:.4rem 1rem;border:1px solid var(--line);background:transparent;color:var(--grey);cursor:pointer}
+.switch button.on{border-color:var(--ink);color:var(--ink)}
+.card{max-width:680px;margin:0 auto 3rem;padding:2rem 0 2.5rem;border-bottom:1px solid var(--line)}
+.tag{font-size:.9rem;font-weight:500;letter-spacing:.05em;color:var(--ink)}
+.desc{font-size:.8rem;color:var(--grey);margin-bottom:2rem}
+.hero{font-size:4.5rem;font-weight:300;line-height:1.2;text-align:center;color:var(--ink)}
+.sub{font-family:var(--t),serif;font-size:.75rem;letter-spacing:.3em;text-align:center;color:var(--grey);margin:.5rem 0 3rem}
+.tzh{font-size:2rem;font-weight:300;letter-spacing:.2em;color:var(--ink)}
+.ten{font-family:var(--t),serif;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);margin-bottom:2rem}
+.zh{font-size:.95rem;line-height:2.1;margin-bottom:1.2rem}
+.en{font-family:var(--b),var(--zh),serif;font-size:var(--sz);line-height:1.9;margin-top:1.5rem;padding-top:1.5rem;border-top:1px dashed var(--line)}
+</style></head><body>
+<div class="top"><h1>字體預覽</h1><p>用首頁「關於」的真實內容排。每組上面是中文，虛線下面是切到 EN 時會看到的英文。上方按鈕可以把中文換成黑體一起比。這頁沒有連到正式網站。</p></div>
+<div class="switch"><button id="b1" class="on" onclick="z(0)">中文：思源宋體</button><button id="b2" onclick="z(1)">中文：思源黑體</button></div>
+<section class="card" style="--t:'Cormorant Garamond';--b:'Cormorant Garamond';--sz:1.05rem">
+<p class="tag">A｜現在的組合</p><p class="desc">英文標題、內文都是 Cormorant Garamond</p>
+<div class="hero">百</div><p class="sub">HOU BAI-CIAN · TATTOO · WRITING · SOUND</p>
+<h2 class="tzh">關於</h2><p class="ten">About</p>
+<p class="zh">侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p><p class="zh">也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《百千報》。</p>
+<p class="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報).</p>
+</section>
+<section class="card" style="--t:'Newsreader';--b:'Newsreader';--sz:1rem">
+<p class="tag">B｜Newsreader</p><p class="desc">報紙用的襯線字，字身較大，小字也好讀</p>
+<div class="hero">百</div><p class="sub">HOU BAI-CIAN · TATTOO · WRITING · SOUND</p>
+<h2 class="tzh">關於</h2><p class="ten">About</p>
+<p class="zh">侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p><p class="zh">也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《百千報》。</p>
+<p class="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報).</p>
+</section>
+<section class="card" style="--t:'Source Serif 4';--b:'Source Serif 4';--sz:.98rem">
+<p class="tag">C｜Source Serif 4</p><p class="desc">Adobe 的書本襯線字，穩、清楚</p>
+<div class="hero">百</div><p class="sub">HOU BAI-CIAN · TATTOO · WRITING · SOUND</p>
+<h2 class="tzh">關於</h2><p class="ten">About</p>
+<p class="zh">侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p><p class="zh">也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《百千報》。</p>
+<p class="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報).</p>
+</section>
+<section class="card" style="--t:'Fraunces';--b:'Fraunces';--sz:.98rem">
+<p class="tag">D｜Fraunces</p><p class="desc">有點復古、比較有個性的襯線字</p>
+<div class="hero">百</div><p class="sub">HOU BAI-CIAN · TATTOO · WRITING · SOUND</p>
+<h2 class="tzh">關於</h2><p class="ten">About</p>
+<p class="zh">侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p><p class="zh">也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《百千報》。</p>
+<p class="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報).</p>
+</section>
+<section class="card" style="--t:'Cormorant Garamond';--b:'Newsreader';--sz:1rem">
+<p class="tag">E｜標題 Cormorant＋內文 Newsreader</p><p class="desc">保留現在標題的味道，只換內文</p>
+<div class="hero">百</div><p class="sub">HOU BAI-CIAN · TATTOO · WRITING · SOUND</p>
+<h2 class="tzh">關於</h2><p class="ten">About</p>
+<p class="zh">侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p><p class="zh">也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《百千報》。</p>
+<p class="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報).</p>
+</section>
+<section class="card" style="--t:'Cormorant Garamond';--b:'Source Serif 4';--sz:.98rem">
+<p class="tag">F｜標題 Cormorant＋內文 Source Serif 4</p><p class="desc">保留現在標題的味道，只換內文</p>
+<div class="hero">百</div><p class="sub">HOU BAI-CIAN · TATTOO · WRITING · SOUND</p>
+<h2 class="tzh">關於</h2><p class="ten">About</p>
+<p class="zh">侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p><p class="zh">也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《百千報》。</p>
+<p class="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報).</p>
+</section>
+<section class="card" style="--t:'Inter';--b:'Inter';--sz:.95rem">
+<p class="tag">G｜Inter</p><p class="desc">無襯線，乾淨現代，常配黑體</p>
+<div class="hero">百</div><p class="sub">HOU BAI-CIAN · TATTOO · WRITING · SOUND</p>
+<h2 class="tzh">關於</h2><p class="ten">About</p>
+<p class="zh">侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p><p class="zh">也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《百千報》。</p>
+<p class="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報).</p>
+</section>
+
+<script>function z(s){document.documentElement.classList.toggle('sans',!!s);document.getElementById('b1').classList.toggle('on',!s);document.getElementById('b2').classList.toggle('on',!!s);}</script>
+</body></html>
