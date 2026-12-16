@@ -164,7 +164,7 @@ footer{padding:4rem 3rem;display:flex;justify-content:space-between;align-items:
 .lightbox{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,10,.95);z-index:1000;align-items:center;justify-content:center;cursor:pointer}
 .lightbox.open{display:flex}
 .lightbox img{max-width:90vw;max-height:90vh;object-fit:contain}
-.lb-inner{display:flex;flex-direction:column;align-items:center;max-width:92vw}.lightbox .lb-inner img{max-height:80vh}.lb-ref{display:none;margin-top:1.2rem;padding:.6rem 1.4rem;border:1px solid rgba(245,242,237,.55);color:var(--white);text-decoration:none;font-family:'Noto Serif TC',serif;font-size:.85rem;letter-spacing:.15em;cursor:pointer;transition:background .3s,color .3s}.lb-ref .e{font-family:'Cormorant Garamond',serif;letter-spacing:.12em;margin-left:.5em}.lb-ref:hover{background:var(--white);color:#1a1a1a}.lb-ref.on{display:inline-block}.lightbox-close{position:absolute;top:2rem;right:2rem;color:var(--grey);font-family:'Cormorant Garamond',serif;font-size:1.5rem;cursor:pointer;transition:color .3s;line-height:1}
+.lb-inner{display:flex;flex-direction:column;align-items:center;max-width:92vw}.lightbox .lb-inner img{max-height:80vh}.lb-ref{display:none;margin-top:1.2rem;padding:.6rem 1.4rem;border:1px solid rgba(245,242,237,.55);color:var(--white);text-decoration:none;font-family:'Noto Serif TC',serif;font-size:.85rem;letter-spacing:.15em;cursor:pointer;transition:background .3s,color .3s}.lb-ref{text-align:center;line-height:1.5}.lb-ref .e{display:block;font-family:'Cormorant Garamond',serif;letter-spacing:.15em}.lb-ref:hover{background:var(--white);color:#1a1a1a}.lb-ref.on{display:inline-block}.lightbox-close{position:absolute;top:2rem;right:2rem;color:var(--grey);font-family:'Cormorant Garamond',serif;font-size:1.5rem;cursor:pointer;transition:color .3s;line-height:1}
 .lightbox-close:hover{color:var(--white)}
 
 @keyframes fadeIn{to{opacity:1}}
@@ -215,7 +215,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <span class="lightbox-close">×</span>
-  <div class="lb-inner"><img id="lightbox-img" src="" alt=""><a onclick="event.stopPropagation()" class="lb-ref" id="lb-ref" href="lp-tattoo-booking.html">以此為參考預約<span class="e">Book with this</span></a></div>
+  <div class="lb-inner"><img id="lightbox-img" src="" alt=""><a onclick="event.stopPropagation()" class="lb-ref" id="lb-ref" href="lp-tattoo-booking.html">預約<span class="e">Book</span></a></div>
 </div>
 
 <div class="vertical-accent">HUNDRED — TAIPEI</div>
