@@ -144,7 +144,7 @@ def tag_chips(o, key, prefix="../"):
     return f'<div class="meta"><a href="{prefix}a/{esc(CUR)}-{esc(key)}.html">{one}</a>{chips}</div>'
 
 
-SVC = {"tattoo": ("預約刺青", SITE + "#booking"), "tarot": ("十一塔羅占卜與教學", SITE + "tarot.html")}
+SVC = {"tattoo": ("預約刺青", SITE + "tattoo-booking.html"), "tarot": ("十一塔羅占卜與教學", SITE + "tarot.html")}
 
 
 def svc(o, key):
