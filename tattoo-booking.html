@@ -115,9 +115,10 @@ footer a{color:var(--mute);text-decoration:none;}
     </div>
 
     <div class="field">
-      <label class="label" for="f-idea">想刺的內容與想法<span class="req">選填</span></label>
+      <label class="label" for="f-idea">想刺的內容與想法<span class="req">必填</span></label>
       <span class="label-en">What you'd like, and why</span>
-      <textarea id="f-idea" name="想刺的內容" rows="5" placeholder="圖案、主題、感覺，或背後的故事。還沒想清楚也沒關係，寫你現在想到的。"></textarea>
+      <textarea id="f-idea" name="想刺的內容" rows="5" required placeholder="圖案、主題、感覺，或背後的故事。"></textarea>
+      <p class="hint">還沒想好也沒關係，寫「不知道」就可以送出，我們再一起討論。<br>Not sure yet? Just write "not sure" and we'll figure it out together.</p>
     </div>
 
     <div class="field">
@@ -219,7 +220,7 @@ footer a{color:var(--mute);text-decoration:none;}
     return lines.join('\n');
   }
   function missing(){
-    var req = [['稱呼','f-name'],['聯絡方式','f-contact']];
+    var req = [['稱呼','f-name'],['聯絡方式','f-contact'],['想刺的內容','f-idea']];
     var miss = req.filter(function(r){ return !val(r[0]); });
     var em = document.getElementById('f-email');
     if(em.value.trim() && !em.checkValidity()) miss.push(['Email 格式','f-email']);

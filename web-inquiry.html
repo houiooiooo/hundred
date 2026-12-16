@@ -107,12 +107,12 @@ footer a{color:var(--mute);text-decoration:none;}
   <form id="booking" novalidate>
     <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 
-    <div class="field" data-label="稱呼">
+    <div class="field" data-label="稱呼" data-required="1">
       <label class="label" for="f-name">稱呼<span class="req">必填</span></label>
       <span class="label-en">Name</span>
       <input type="text" id="f-name" name="稱呼" required autocomplete="name" placeholder="怎麼稱呼你">
     </div>
-    <div class="field" data-label="聯絡方式">
+    <div class="field" data-label="聯絡方式" data-required="1">
       <label class="label" for="f-contact">聯絡方式<span class="req">必填</span></label>
       <span class="label-en">How to reach you</span>
       <input type="text" id="f-contact" name="聯絡方式" required placeholder="LINE ID、IG 帳號或電話">
@@ -134,10 +134,11 @@ footer a{color:var(--mute);text-decoration:none;}
       </div>
       <p class="hint">可以複選。Choose one or more.</p>
     </div>
-    <div class="field" data-label="想做什麼">
-      <label class="label" for="f-idea">想做什麼<span class="req">選填</span></label>
+    <div class="field" data-label="想做什麼" data-required="1">
+      <label class="label" for="f-idea">想做什麼<span class="req">必填</span></label>
       <span class="label-en">What you have in mind</span>
-      <textarea id="f-idea" name="想做什麼" rows="5" placeholder="你是誰、做什麼創作或生意、希望網站或課程幫你做到什麼。想到什麼寫什麼。"></textarea>
+      <textarea id="f-idea" name="想做什麼" rows="5" required placeholder="你是誰、做什麼創作或生意、希望網站或課程幫你做到什麼。"></textarea>
+      <p class="hint">還沒想清楚也沒關係，寫「還不確定」就可以送出，我們再一起聊。<br>Not sure yet? Just write "not sure" and we'll talk it through.</p>
     </div>
     <div class="field" data-label="現有作品或資料">
       <label class="label" for="f-ref">現有的作品或資料<span class="req">選填</span></label>
@@ -211,7 +212,7 @@ footer a{color:var(--mute);text-decoration:none;}
   f.addEventListener('change', sync); sync();
   function missing(){
     var miss = [];
-    fields().forEach(function(d){ var r = d.querySelector('[required]'); if(r && !valOf(d)) miss.push([d.dataset.label, r]); });
+    fields().forEach(function(d){ if(d.dataset.required && !valOf(d)) miss.push([d.dataset.label, d.querySelector('input,textarea')]); });
     var em = f.querySelector('input[type=email]'); if(em && em.value.trim() && !em.checkValidity()) miss.push(['Email 格式', em]);
     return miss;
   }
@@ -227,7 +228,7 @@ footer a{color:var(--mute);text-decoration:none;}
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var miss = missing();
-    if(miss.length){ st.className='status err'; st.textContent='還差：'+miss.map(function(m){return m[0];}).join('、'); miss[0][1].focus(); return; }
+    if(miss.length){ st.className='status err'; st.textContent='還差：'+miss.map(function(m){return m[0];}).join('、'); miss[0][1].scrollIntoView({block:'center',behavior:'smooth'}); try{ miss[0][1].focus({preventScroll:true}); }catch(x){} return; }
     var fd = new FormData(f);
     var name = (f.querySelector('[name="稱呼"]').value||'').trim();
     fd.append('_subject', TITLE+'｜'+name);
