@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>刺青預約 — 百 Hundred</title>
+<meta name="description" content="侯百千・百 Hundred 刺青預約。台北信義安和，預約制。填好表單送出，他會用你留的聯絡方式回覆。">
+<link rel="canonical" href="https://houiooiooo.github.io/hundred/tattoo-booking.html">
+<meta property="og:title" content="刺青預約 — 百 Hundred">
+<meta property="og:description" content="台北信義安和，預約制。填好表單送出，就會寄到侯百千那裡。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://houiooiooo.github.io/hundred/tattoo-booking.html">
+<meta property="og:image" content="https://houiooiooo.github.io/hundred/img/og/tattoo-booking.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="刺青預約 Tattoo Booking — 百 Hundred">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://houiooiooo.github.io/hundred/img/og/tattoo-booking.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#1a1a1a;--line:#2a2a2a;--mute:#5a5650;--soft:#b0a99f;--hi:#e8e4df;}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--hi);font-family:'Noto Serif TC',serif;font-weight:400;line-height:1.9;overflow-x:hidden;}
+::selection{background:var(--hi);color:var(--ink)}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
+.back{position:fixed;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);text-decoration:none;transition:color .3s;}
+.back:hover{color:var(--hi)}
+.page{max-width:780px;margin:0 auto;padding:8rem 3rem 10rem;}
+.page-header{margin-bottom:4rem;opacity:0;animation:fadeUp .8s ease forwards .2s;}
+.page-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:300;letter-spacing:.25em;color:var(--hi);margin-bottom:.3rem;}
+.page-title-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;display:block;margin-bottom:2rem;}
+.lead{font-size:1rem;line-height:2.2;color:var(--soft);max-width:620px;}
+.lead a{color:var(--soft);text-underline-offset:.2em;}
+.lead .en{display:block;font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.92rem;color:var(--mute);font-style:italic;line-height:1.9;margin-top:.6rem;}
+.divider{width:100%;height:1px;background:var(--line);margin-top:3rem;opacity:0;animation:fadeUp .8s ease forwards .4s;}
+
+form{margin-top:4rem;}
+.field{margin-bottom:2.4rem;}
+.label{display:block;font-size:.95rem;color:var(--hi);letter-spacing:.08em;margin-bottom:.15rem;}
+.label .req{color:var(--mute);font-size:.8rem;margin-left:.4rem;letter-spacing:0;}
+.label-en{display:block;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.15em;color:var(--mute);font-style:italic;margin-bottom:.6rem;}
+input[type=text],input[type=email],textarea{width:100%;background:transparent;border:none;border-bottom:1px solid #3a3632;padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:1rem;color:var(--hi);outline:none;border-radius:0;transition:border-color .3s;-webkit-appearance:none;}
+input:focus,textarea:focus{border-bottom-color:var(--soft);}
+textarea{resize:vertical;line-height:1.8;}
+::placeholder{color:#4a4640;}
+.choices{display:flex;flex-wrap:wrap;gap:.7rem;}
+.choices label{cursor:pointer;}
+.choices input{position:absolute;opacity:0;pointer-events:none;}
+.choices span{display:inline-block;padding:.5rem 1.3rem;border:1px solid #3a3632;font-size:.88rem;color:var(--soft);transition:all .3s;}
+.choices input:checked+span{background:var(--hi);color:var(--ink);border-color:var(--hi);}
+.choices input:focus-visible+span{outline:1px solid var(--soft);outline-offset:3px;}
+.hint{font-size:.8rem;color:var(--mute);margin-top:.6rem;line-height:1.8;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+.submit-row{margin-top:3.5rem;text-align:center;}
+.btn{display:inline-block;padding:.95rem 2.8rem;background:transparent;border:1px solid var(--mute);font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:.85rem;letter-spacing:.2em;color:var(--hi);text-decoration:none;cursor:pointer;transition:all .4s;}
+.btn:hover{background:var(--hi);color:var(--ink);}
+.btn[disabled]{opacity:.5;cursor:default;}
+.status{margin-top:1.2rem;font-size:.88rem;color:var(--soft);min-height:1.6em;}
+.err{color:#c9a59a;}
+
+.done{display:none;margin-top:4rem;}
+.done.show{display:block;animation:fadeUp .8s ease forwards;}
+.done-title{font-size:1.6rem;font-weight:300;letter-spacing:.2em;margin-bottom:.3rem;}
+.done-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;display:block;margin-bottom:2rem;}
+.done p{color:var(--soft);line-height:2.1;margin-bottom:1rem;}
+.done .en{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.92rem;color:var(--mute);font-style:italic;}
+.copybox{margin-top:2rem;padding:1.5rem;border:1px solid var(--line);white-space:pre-wrap;font-size:.85rem;color:var(--soft);line-height:1.9;}
+.done-actions{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;}
+.backup{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute);line-height:2;}
+.backup a,.backup button{color:var(--soft);background:none;border:none;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;padding:0;}
+.backup .en{font-family:'Source Serif 4','Noto Serif TC',serif;font-style:italic;}
+footer{margin-top:6rem;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.1em;color:#3a3530;}
+footer a{color:var(--mute);text-decoration:none;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.back{left:1.5rem}.page{padding:6rem 1.5rem 8rem}.choices span{padding:.5rem 1rem}}
+.share{display:flex;align-items:center;gap:10px;margin-top:2.2rem;flex-wrap:wrap}.sh{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--soft);cursor:pointer;transition:border-color .3s,color .3s}.sh:hover{border-color:var(--soft);color:var(--hi)}.shm{flex-basis:100%;font-size:13px;color:var(--mute);min-height:1.6em}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
+</head>
+<body>
+<a href="index.html" class="back">← Index</a>
+<div class="page">
+
+  <header class="page-header">
+    <h1 class="page-title">刺青預約</h1>
+    <span class="page-title-en">Tattoo Booking</span>
+    <p class="lead"><span data-l="zh">刺青地點在台北市信義安和，採預約制。把想法寫下來送出，我會用你留的聯絡方式回覆，一起討論圖、報價和日期。想先看看可認領的刺青圖與畫作，可以到<a href="works.html">作品集</a>。
+      </span><span class="en" data-l="en">Tattoos near Xinyi Anhe, Taipei, by appointment only. Fill in the form and I'll get back to you to talk through the design, quote and date. To see tattoo designs and paintings you can claim first, visit the <a href="works.html">works</a> page.</span>
+    </p>
+    <div class="share"><button type="button" class="sh" data-t="刺青預約 — 百 Hundred" data-u="https://houiooiooo.github.io/hundred/tattoo-booking.html" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="https://houiooiooo.github.io/hundred/tattoo-booking.html" data-img="img/story/tattoo-booking.jpg" data-name="hundred-tattoo-booking.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
+  </header>
+  <div class="divider"></div>
+
+  <form id="booking" novalidate>
+    <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="field">
+      <label class="label" for="f-name">稱呼<span class="req">必填</span></label>
+      <span class="label-en">Name</span>
+      <input type="text" id="f-name" name="稱呼" required autocomplete="name" placeholder="怎麼稱呼你" data-ph-en="What should I call you?">
+    </div>
+
+    <div class="field">
+      <span class="label">怎麼聯絡你<span class="req">必填</span></span>
+      <span class="label-en">Contact via</span>
+      <div class="choices">
+        <label><input type="radio" name="聯絡管道" value="LINE" id="f-via"><span>LINE</span></label>
+        <label><input type="radio" name="聯絡管道" value="Instagram"><span>Instagram</span></label>
+        <label><input type="radio" name="聯絡管道" value="電話"><span>電話</span></label>
+        <label><input type="radio" name="聯絡管道" value="Email"><span>Email</span></label>
+        <label><input type="radio" name="聯絡管道" value="其他"><span>其他</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-contact">聯絡方式<span class="req">必填</span></label>
+      <span class="label-en">How to reach you</span>
+      <input type="text" id="f-contact" name="聯絡方式" required placeholder="ID、帳號、電話或 Email" data-ph-en="ID, handle, phone or email">
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-email">Email<span class="req">選填</span></label>
+      <span class="label-en">Email</span>
+      <input type="email" id="f-email" name="email" autocomplete="email" placeholder="想用 Email 聯絡就留這裡" data-ph-en="Leave it here if you prefer email">
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-idea">想刺的內容與想法<span class="req">必填</span></label>
+      <span class="label-en">What you'd like, and why</span>
+      <textarea id="f-idea" name="想刺的內容" rows="5" required placeholder="圖案、主題、感覺，或背後的故事。" data-ph-en="The image, theme, feeling, or the story behind it."></textarea>
+      <p class="hint"><span data-l="zh">還沒想好也沒關係，寫「不知道」就可以送出，我們再一起討論。</span><br data-l="zh"><span data-l="en">Not sure yet? Just write "not sure" and we'll figure it out together.</span></p>
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-place">部位<span class="req">選填</span></label>
+      <span class="label-en">Placement</span>
+      <input type="text" id="f-place" name="部位" placeholder="例如：左前臂內側、右肩後" data-ph-en="e.g. inner left forearm, back of right shoulder">
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-size">大概尺寸（公分）<span class="req">選填</span></label>
+      <span class="label-en">Approximate size, cm</span>
+      <input type="text" id="f-size" name="大概尺寸" placeholder="例如：8 × 10，不確定可以寫「手掌大」" data-ph-en="e.g. 8 × 10. If unsure, write “palm-sized”">
+    </div>
+
+    <div class="field">
+      <span class="label">黑白或彩色<span class="req">選填</span></span>
+      <span class="label-en">Black &amp; grey or colour</span>
+      <div class="choices">
+        <label><input type="radio" name="黑白或彩色" value="黑白"><span>黑白</span></label>
+        <label><input type="radio" name="黑白或彩色" value="彩色"><span>彩色</span></label>
+        <label><input type="radio" name="黑白或彩色" value="還不確定"><span>還不確定</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">有沒有參考圖<span class="req">選填</span></span>
+      <span class="label-en">Reference images</span>
+      <div class="choices">
+        <label><input type="radio" name="參考圖" value="有，之後傳"><span>有，之後傳</span></label>
+        <label><input type="radio" name="參考圖" value="沒有"><span>沒有</span></label>
+      </div>
+      <p class="hint"><span data-l="zh">這裡不能上傳圖片。送出後，可以用 LINE 或 IG 私訊把參考圖傳給我。</span><br data-l="zh"><span data-l="en">Images can't be uploaded here. Send them by LINE or Instagram after you submit.</span></p>
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-time">方便的日期與時段<span class="req">選填</span></label>
+      <span class="label-en">When suits you</span>
+      <textarea id="f-time" name="方便的時間" rows="2" placeholder="例如：一月平日晚上、週末下午" data-ph-en="e.g. weekday evenings in January, weekend afternoons"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-budget">預算範圍<span class="req">選填</span></label>
+      <span class="label-en">Budget</span>
+      <input type="text" id="f-budget" name="預算範圍" placeholder="例如：五千左右" data-ph-en="e.g. around NT$5,000">
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-note">其他想說的<span class="req">選填</span></label>
+      <span class="label-en">Anything else</span>
+      <textarea id="f-note" name="其他備註" rows="3" placeholder="過敏、疤痕、想遮蓋舊刺青，或任何問題" data-ph-en="Allergies, scars, covering an old tattoo, or any questions"></textarea>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn" id="send">送出預約 Send</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <h2 class="done-title">收到了</h2>
+    <span class="done-en">Received</span>
+    <p><span data-l="zh">謝謝你，我會用你留的聯絡方式回覆你。有參考圖的話，可以先用 LINE 傳給我。</span><br data-l="zh"><span class="en" data-l="en">Thank you. I'll get back to you soon. If you have reference images, send them on LINE.</span></p>
+    <div class="done-actions">
+      <a href="https://line.me/ti/p/o5Do5sV27j" target="_blank" rel="noopener" class="btn">用 LINE 傳參考圖</a>
+      <a href="index.html" class="btn">回首頁</a>
+    </div>
+  </section>
+
+  <div class="backup" id="backup"><span data-l="zh">
+    送不出去，或想直接傳訊息？<button type="button" id="copyline">複製填好的內容並打開 LINE</button>，貼上傳給我就好。</span><br data-l="zh">
+    <span class="en" data-l="en">Prefer messaging? Copy your answers and paste them to me on LINE.</span>
+    <p class="status" id="copystatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <footer><a href="index.html">© 2026 侯百千・百 Hundred 刺青</a></footer>
+</div>
+
+<script>
+(function(){
+  var LINE = 'https://line.me/ti/p/o5Do5sV27j';
+  var ENDPOINT = 'https://formspree.io/f/mreyadad';
+  var f = document.getElementById('booking');
+  var REF = (function(){ var m = /[?&]ref=(P\d{3})(?:&|$)/i.exec(location.search); return m ? m[1].toUpperCase() : ''; })();
+  if (REF) {
+    var idea = document.getElementById('f-idea');
+    if (idea && !idea.value) idea.value = (window.hundredLang && hundredLang.t ? hundredLang.t('以作品 ' + REF + ' 為參考：', 'Using ' + REF + ' as reference: ') : '以作品 ' + REF + ' 為參考：');
+  }
+  var st = document.getElementById('status');
+  var btn = document.getElementById('send');
+  var ORDER = [['稱呼','稱呼'],['聯絡方式','聯絡方式'],['email','Email'],['想刺的內容','想刺的內容'],['部位','部位'],['大概尺寸','尺寸（公分）'],['黑白或彩色','黑白或彩色'],['參考圖','參考圖'],['方便的時間','方便的時間'],['預算範圍','預算'],['其他備註','其他']];
+
+  function val(name){
+    var els = f.elements[name];
+    if(!els) return '';
+    if(els.length !== undefined && els.tagName === undefined){
+      for(var i=0;i<els.length;i++) if(els[i].checked) return els[i].value;
+      return '';
+    }
+    return (els.value || '').trim();
+  }
+  function summary(){
+    var lines = ['刺青預約'];
+    ORDER.forEach(function(p){ var v = val(p[0]); if(!v) return; var k = p[1]; if(p[0]==='聯絡方式' && val('聯絡管道')) k += '（'+val('聯絡管道')+'）'; lines.push(k+'：'+v); });
+    return lines.join('\n');
+  }
+  function missing(){
+    var req = [['稱呼','f-name'],['聯絡管道','f-via'],['聯絡方式','f-contact'],['想刺的內容','f-idea']];
+    var miss = req.filter(function(r){ return !val(r[0]); });
+    var em = document.getElementById('f-email');
+    if(em.value.trim() && !em.checkValidity()) miss.push(['Email 格式','f-email']);
+    return miss;
+  }
+  function copyText(t){
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).catch(function(){}); ok = true; }
+    return ok;
+  }
+
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var miss = missing();
+    if(miss.length){
+      st.className = 'status err';
+      st.textContent = '還差：' + miss.map(function(m){return m[0]==='聯絡管道'?'怎麼聯絡你':m[0];}).join('、');
+      document.getElementById(miss[0][1]).focus();
+      return;
+    }
+    var fd = new FormData(f);
+    var name = val('稱呼');
+    fd.append('_subject', '刺青預約｜' + name + (REF ? '｜參考 ' + REF : ''));
+    fd.append('整理', summary());
+    btn.disabled = true; st.className = 'status'; st.textContent = '送出中⋯';
+    fetch(ENDPOINT, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
+      .then(function(r){
+        if(!r.ok) throw new Error(r.status);
+        f.style.display = 'none';
+        document.getElementById('backup').style.display = 'none';
+        var d = document.getElementById('done'); d.classList.add('show');
+        window.scrollTo({top:0, behavior:'smooth'});
+      })
+      .catch(function(){
+        btn.disabled = false;
+        st.className = 'status err';
+        st.textContent = '沒送出去。可以用下面的按鈕複製內容，用 LINE 傳給我；或寄信到 monbaician@gmail.com。';
+      });
+  });
+
+  document.getElementById('copyline').addEventListener('click', function(){
+    var cs = document.getElementById('copystatus');
+    var t = summary();
+    if(t === '刺青預約'){ cs.className='status err'; cs.textContent = '先填一下上面的表單。'; return; }
+    var ok = copyText(t);
+    cs.className = 'status';
+    cs.textContent = ok ? '已複製，到 LINE 貼上傳給我。' : '沒辦法自動複製，請手動選取上面的內容。';
+    window.open(LINE, '_blank', 'noopener');
+  });
+})();
+</script>
+<script>
+document.addEventListener('click', async function(e){
+  var b = e.target.closest && e.target.closest('button.sh:not(.ig)'); if(!b) return;
+  var t=b.dataset.t,u=b.dataset.u,m=b.parentNode.querySelector('.shm');
+  if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return;}catch(err){if(err&&err.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(t+' '+u);m.textContent='已複製連結';}
+  catch(err){window.prompt('複製這個連結',u);}
+  setTimeout(function(){m.textContent='';},2500);
+});
+(function(){
+  var cache = {};
+  function load(src){ if(!cache[src]) cache[src] = fetch(src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ cache[src+'#b'] = b; return b; }); return cache[src]; }
+  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(b.dataset.img) load(b.dataset.img).catch(function(){}); }); };
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button.ig'); if(!b) return;
+    var u = b.dataset.u, src = b.dataset.img, name = b.dataset.name || 'hundred-story.jpg';
+    var m = b.parentNode.querySelector('.shm');
+    var say = function(t){ if(m){ m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function(){ m.textContent=''; }, 6000); } };
+    try{ navigator.clipboard.writeText(u); }catch(err){}
+    var blob = cache[src+'#b'];
+    if(!blob){ say('圖片準備中，請再按一次'); load(src).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
+    var file = new File([blob], name, {type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      say('網址已複製：選 Instagram →「限時動態」，再加「連結」貼紙貼上');
+      navigator.share({files:[file]}).catch(function(err){ if(!err || err.name !== 'AbortError') say('沒分享出去，可以再試一次'); });
+    } else {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      say('已下載限動圖，網址也複製好了');
+    }
+  });
+})();
+</script>
+<script>hundredStoryPreload();</script>
+</body>
+</html>
