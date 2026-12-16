@@ -27,7 +27,7 @@ body{background:var(--paper);color:var(--text);font-family:'Noto Serif TC',serif
 ::selection{background:var(--ink);color:var(--paper)}
 body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
 
-.back{position:fixed;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .3s;}
+.back{position:absolute;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .3s;}
 .back:hover{color:var(--ink)}
 
 .page{max-width:1200px;margin:0 auto;padding:8rem 3rem 10rem;}
@@ -72,6 +72,9 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
 .cta-btn{display:inline-block;padding:.7rem 1.8rem;border:1px solid var(--ink);font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:all .4s;}
 .cta-btn:hover{background:var(--ink);color:var(--paper);}
+.cta-btn.primary{background:var(--ink);color:var(--paper)}
+.cta-btn.primary:hover{background:transparent;color:var(--ink)}
+.cta-buttons.cta-main{margin-bottom:1.2rem}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 
@@ -386,6 +389,9 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 
   <div class="page-cta">
     <p>有興趣？</p>
+    <div class="cta-buttons cta-main">
+      <a href="tattoo-booking.html" class="cta-btn primary">預約刺青 Book</a>
+    </div>
     <div class="cta-buttons">
       <a href="https://instagram.com/houiooiooo" target="_blank" class="cta-btn">Instagram</a>
       <a href="https://line.me/ti/p/o5Do5sV27j" target="_blank" class="cta-btn">Line</a>
