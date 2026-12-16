@@ -3,7 +3,8 @@
    中文標 data-l="zh"，對應的英文標 data-l="en"；沒標的內容兩種語言都顯示（例如只有中文的作品）。
    輸入框的英文提示寫在 data-ph-en；按鈕、標籤之外的英文文字寫在 data-en（只換純文字）。
    選擇存在 localStorage「hundred-lang」；沒選過時看瀏覽器語言，任何一個是 zh 開頭就先顯示中文。
-   頁面 JS 可用 hundredLang.t('中文','English') 取目前語言的字，或聽 document 的 hundredlang 事件。 */
+   頁面 JS 可用 hundredLang.t('中文','English') 取目前語言的字，或聽 document 的 hundredlang 事件。
+   原則（2026-12-16 他定）：大標、小標維持中英並列，不標；只有比較長的說明段落才標 data-l 切換。 */
 (function(){
   var K = 'hundred-lang', d = document.documentElement, l = null;
   try { l = localStorage.getItem(K); } catch (e) {}
@@ -42,11 +43,33 @@
       if (t.getAttribute('data-zh') === null) t.setAttribute('data-zh', t.textContent);
       t.textContent = l === 'en' ? t.getAttribute('data-en') : t.getAttribute('data-zh');
     }
+    if (l === 'en') matchText();
     if (btn) {
       btn.children[0].className = l === 'zh' ? 'on' : '';
       btn.children[2].className = l === 'en' ? 'on' : '';
       btn.setAttribute('aria-label', l === 'en' ? '切換成中文' : 'Switch to English');
       btn.title = btn.getAttribute('aria-label');
+    }
+  }
+  // 英文模式：英文段落改成跟它取代的中文同樣大小、顏色，不再是斜體小字
+  var matched = false;
+  function matchText(){
+    if (matched || document.readyState === 'loading') return;
+    matched = true;
+    var en = document.querySelectorAll('[data-l=en]');
+    for (var i = 0; i < en.length; i++) {
+      var e = en[i], z = e.previousElementSibling;
+      while (z && (z.tagName === 'BR' || z.getAttribute('data-l') !== 'zh')) {
+        if (z.getAttribute('data-l') === 'en') { z = null; break; }
+        z = z.previousElementSibling;
+      }
+      if (!z) continue;
+      var cs = getComputedStyle(z);
+      e.style.fontSize = (parseFloat(cs.fontSize) * 1.1).toFixed(2) + 'px';
+      e.style.color = cs.color;
+      e.style.lineHeight = cs.lineHeight;
+      e.style.fontStyle = 'normal';
+      if (e.tagName !== 'SPAN' || getComputedStyle(e).display === 'block') e.style.marginTop = cs.marginTop;
     }
   }
   function matchBack(){
