@@ -144,10 +144,10 @@ STORY_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true
               '<circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg>')
 
 
-def share_bar(title, url, story, name):
+def share_bar(title, url, story, name, extra=""):
     return (f'<div class="share"><button type="button" class="sh" data-t="{esc(title)}" data-u="{esc(url)}" aria-label="分享" title="分享">{SHARE_ICON}</button>'
             f'<button type="button" class="sh ig" data-u="{esc(url)}" data-img="{esc(story)}" data-name="{esc(name)}" aria-label="分享到 IG 限動" title="分享到 IG 限動">{STORY_ICON}</button>'
-            '<span class="shm"></span></div>')
+            f'{extra}<span class="shm"></span></div>')
 
 
 # 和百千報單篇頁同一套：分享鍵叫出手機的分享選單，不支援就複製連結；限動鍵複製網址，再把直式圖交給分享選單（不支援就下載）。
@@ -201,9 +201,8 @@ body{background:var(--paper);color:var(--text);font-family:'Noto Serif TC',serif
 .shm{flex-basis:100%;text-align:center;font-size:13px;color:var(--grey);min-height:1.6em}
 .all{margin-top:3.5rem;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);text-decoration:none;border-bottom:1px solid var(--light-grey);padding-bottom:2px}
 .all:hover{color:var(--ink);border-color:var(--ink)}
-.ref{display:inline-block;margin-top:2.2rem;padding:.7rem 1.6rem;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:.9rem;letter-spacing:.15em;text-align:center;line-height:1.5;transition:background .3s,color .3s}
-.ref .e{display:block;font-family:'Cormorant Garamond',serif;letter-spacing:.15em}
-.ref:hover{background:var(--ink);color:var(--paper)}
+.sh.bk{text-decoration:none;font-size:13px;letter-spacing:.15em;padding:0 18px;white-space:nowrap}
+.bk .e{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.12em;margin-left:.45em}
 @media(max-width:768px){.back{left:1.5rem}.piece{padding:5rem 1.2rem 4rem}.imgs img{max-height:70vh}.imgs.n2 img{height:auto;max-height:70vh}}"""
 
 HEAD_TAIL = """<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,8 +217,8 @@ def piece_page(pid, cat, files):
     og = f"{SITE}w/og/{low}.jpg"
     title = f"{pid} — 百 Hundred"
     alt = CAT_ALT.get(cat, "作品")
-    # 畫作單頁底部有「預約 Book」，點了進刺青預約頁並帶入編號；刺青不放（2026-12-17 他定）
-    book = f'<a class="ref" href="../tattoo-booking.html?ref={pid}">預約<span class="e">Book</span></a>\n' if cat == "paint" else ""
+    # 畫作單頁的分享、限動旁邊多一顆「預約 Book」，點了進刺青預約頁並帶入編號；刺青不放（2026-12-17 他定）
+    book = f'<a class="sh bk" href="../tattoo-booking.html?ref={pid}">預約<span class="e">Book</span></a>' if cat == "paint" else ""
     imgs = "".join(f'<img src="../img/gallery/{esc(f)}" alt="{alt}">' for f in files)
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -249,8 +248,8 @@ def piece_page(pid, cat, files):
 <main class="piece">
 <div class="imgs n{len(files)}">{imgs}</div>
 <div class="no">{pid}</div>
-{share_bar(title, url, f"s/{low}.jpg", f"hundred-{low}.jpg")}
-{book}<a class="all" href="../works.html">所有作品</a>
+{share_bar(title, url, f"s/{low}.jpg", f"hundred-{low}.jpg", book)}
+<a class="all" href="../works.html">所有作品</a>
 </main>
 {SHARE_JS}
 <script>hundredStoryPreload();</script>
