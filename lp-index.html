@@ -206,52 +206,9 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
 .service-grid{grid-template-columns:1fr}
 .cta-buttons{flex-direction:column;align-items:center}
 }
-/* 開關燈（沿用百千報日夜：跟著台北日出日落，手動切換到下次日出或日落為止，選擇跟百千報共用） */
-html.dark{--paper:#121110;--text:#ebe6dc;--ink:#ebe6dc;--grey:#b3ac9f;--light-grey:#4a4741}
-html.dark .writing-section{--paper:#ebe6dc;--ink:#1a1917}
-html.dark .faq-a-en,html.dark .sound-desc-en,html.dark .step-num,html.dark .cal-day,html.dark .vertical-accent{color:#7a7469}
-body{transition:background .3s,color .3s}
 #lang-slot{display:inline-flex;align-items:center;margin-left:1.4rem;color:var(--white)}
-html.dark p a:not([class]){color:inherit;text-underline-offset:.2em}
-.mode-btn{width:14px;height:14px;padding:0;margin:0 0 0 2rem;border:1.3px solid var(--white);border-radius:50%;background:transparent;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent}
-html.dark .mode-btn{background:var(--white)}
-@media(max-width:768px){#lang-slot{order:1;margin-left:0;margin-right:.75rem}.hamburger{order:2}.mode-btn{order:1;margin:0 1rem 0 0}}
+@media(max-width:768px){#lang-slot{order:1;margin-left:0;margin-right:.75rem}.hamburger{order:2}}
 </style>
-<script>
-/* 開關燈：同百千報（news/index.html），共用 localStorage「hundred-mode」 */
-(function(){
-  var LAT=25.04, LON=121.56, R=Math.PI/180;
-  function sun(dayMs){ // dayMs: 該日任一時刻；回傳 [日出ms, 日落ms]
-    var jd=Math.floor((dayMs+28800000)/86400000)+2440588;
-    var n=Math.ceil(jd-2451545.0+0.0008), js=n-LON/360;
-    var M=(357.5291+0.98560028*js)%360, C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R);
-    var L=(M+C+180+102.9372)%360, jt=2451545+js+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R);
-    var d=Math.asin(Math.sin(L*R)*Math.sin(23.4397*R));
-    var w=Math.acos((Math.sin(-0.833*R)-Math.sin(LAT*R)*Math.sin(d))/(Math.cos(LAT*R)*Math.cos(d)))/R;
-    var ms=function(j){return (j-2440587.5)*86400000;};
-    return [ms(jt-w/360), ms(jt+w/360)];
-  }
-  function state(now){
-    var t=sun(now), r=t[0], s=t[1];
-    if(now<r){ var y=sun(now-86400000); if(now<y[1]) return {day:true,next:y[1]}; return {day:false,next:r}; }
-    if(now<s) return {day:true,next:s};
-    return {day:false,next:sun(now+86400000)[0]};
-  }
-  function get(){ try{ return JSON.parse(localStorage.getItem('hundred-mode')||'null'); }catch(e){ return null; } }
-  function put(v){ try{ localStorage.setItem('hundred-mode',JSON.stringify(v)); }catch(e){} }
-  function apply(){
-    var now=Date.now(), st=state(now), o=get(), day=st.day;
-    if(o && now<o.until) day=(o.m==='day'); else if(o) put(null);
-    document.documentElement.classList.toggle('dark',!day);
-    var b=document.getElementById('modebtn');
-    if(b){ b.setAttribute('aria-label',day?'目前日間，按一下切換到夜間':'目前夜間，按一下切換到日間'); b.title=b.getAttribute('aria-label'); }
-    window.hundredDay=day;
-  }
-  window.hundredMode=function(m){ if(m==='toggle') m=window.hundredDay?'night':'day'; put({m:m,until:state(Date.now()).next}); apply(); };
-  apply();
-  document.addEventListener('DOMContentLoaded',function(){ apply(); setInterval(apply,60000); });
-})();
-</script>
 </head>
 <body>
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -275,7 +232,6 @@ html.dark .mode-btn{background:var(--white)}
     <a href="#booking" onclick="closeMenu()">Book</a>
     <a href="news/" onclick="closeMenu()">News</a>
   </div>
-  <button type="button" class="mode-btn" id="modebtn" onclick="hundredMode('toggle')" aria-label="切換日夜"></button>
   <span id="lang-slot"></span>
 </nav>
 
@@ -382,7 +338,7 @@ html.dark .mode-btn{background:var(--white)}
       </div>
 
       <div class="faq-item">
-        <p class="faq-q" data-en="How much does it cost?">價格範圍？</p>
+        <p class="faq-q" data-en="What is the price range?">價格範圍？</p>
         <p class="faq-a" data-l="zh">依尺寸、題材、複雜度有所不同，需預約評估討論。</p>
         <p class="faq-a-en" data-l="en">Pricing varies by size, subject, and complexity. Book a consultation to discuss.</p>
       </div>
@@ -390,13 +346,13 @@ html.dark .mode-btn{background:var(--white)}
       <div class="faq-item">
         <p class="faq-q" data-en="Can I bring a reference image?">可以帶圖嗎？</p>
         <p class="faq-a" data-l="zh">可以。帶圖、帶想法都行，一起討論怎麼刺。</p>
-        <p class="faq-a-en" data-l="en">Yes. Bring references or just an idea, and we'll figure it out together.</p>
+        <p class="faq-a-en" data-l="en">Yes. Bring a picture or just an idea, and we'll work out how to tattoo it together.</p>
       </div>
 
       <div class="faq-item">
         <p class="faq-q" data-en="Where do you tattoo?">在哪裡刺青？</p>
         <p class="faq-a" data-l="zh">台北市信義安和（信義安和站附近），採預約制。</p>
-        <p class="faq-a-en" data-l="en">Near Xinyi Anhe Station, Taipei, by appointment only.</p>
+        <p class="faq-a-en" data-l="en">Xinyi–Anhe, Taipei (near Xinyi Anhe Station), by appointment only.</p>
       </div>
     </div>
 
@@ -485,13 +441,13 @@ html.dark .mode-btn{background:var(--white)}
     </div>
 <form action="https://formspree.io/f/mreyadad" method="POST" style="margin-top:3rem;max-width:500px;margin-left:auto;margin-right:auto;text-align:left;">
   <div style="margin-bottom:1.2rem;">
-    <input type="text" name="name" placeholder="你的名字" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;">
+    <input type="text" name="name" placeholder="你的名字" data-ph-en="Your name" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;">
   </div>
   <div style="margin-bottom:1.2rem;">
     <input type="email" name="email" placeholder="Email" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;">
   </div>
   <div style="margin-bottom:2rem;">
-    <textarea name="message" placeholder="想說的事" rows="4" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;resize:none;"></textarea>
+    <textarea name="message" placeholder="想說的事" data-ph-en="Your message" rows="4" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;resize:none;"></textarea>
   </div>
   <button type="submit" style="background:transparent;border:1px solid var(--ink);color:var(--ink);padding:.9rem 2.5rem;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .4s;">送出</button>
 </form>
