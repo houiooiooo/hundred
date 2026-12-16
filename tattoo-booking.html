@@ -109,21 +109,21 @@ footer a{color:var(--mute);text-decoration:none;}
     </div>
 
     <div class="field">
-      <label class="label" for="f-email">Email<span class="req">選填</span></label>
-      <span class="label-en">Email, optional</span>
+      <label class="label" for="f-email">Email</label>
+      <span class="label-en">Email</span>
       <input type="email" id="f-email" name="email" autocomplete="email" placeholder="想用 Email 聯絡就留這裡">
     </div>
 
     <div class="field">
-      <label class="label" for="f-idea">想刺的內容與想法<span class="req">必填</span></label>
+      <label class="label" for="f-idea">想刺的內容與想法</label>
       <span class="label-en">What you'd like, and why</span>
-      <textarea id="f-idea" name="想刺的內容" rows="5" required placeholder="圖案、主題、感覺，或背後的故事。還沒想清楚也沒關係，寫你現在想到的。"></textarea>
+      <textarea id="f-idea" name="想刺的內容" rows="5" placeholder="圖案、主題、感覺，或背後的故事。還沒想清楚也沒關係，寫你現在想到的。"></textarea>
     </div>
 
     <div class="field">
-      <label class="label" for="f-place">部位<span class="req">必填</span></label>
+      <label class="label" for="f-place">部位</label>
       <span class="label-en">Placement</span>
-      <input type="text" id="f-place" name="部位" required placeholder="例如：左前臂內側、右肩後">
+      <input type="text" id="f-place" name="部位" placeholder="例如：左前臂內側、右肩後">
     </div>
 
     <div class="field">
@@ -159,18 +159,9 @@ footer a{color:var(--mute);text-decoration:none;}
     </div>
 
     <div class="field">
-      <label class="label" for="f-budget">預算範圍<span class="req">選填</span></label>
-      <span class="label-en">Budget, optional</span>
+      <label class="label" for="f-budget">預算範圍</label>
+      <span class="label-en">Budget</span>
       <input type="text" id="f-budget" name="預算範圍" placeholder="例如：五千左右">
-    </div>
-
-    <div class="field">
-      <span class="label">是不是第一次刺青</span>
-      <span class="label-en">First tattoo?</span>
-      <div class="choices">
-        <label><input type="radio" name="第一次刺青" value="是"><span>是</span></label>
-        <label><input type="radio" name="第一次刺青" value="不是"><span>不是</span></label>
-      </div>
     </div>
 
     <div class="field">
@@ -211,7 +202,7 @@ footer a{color:var(--mute);text-decoration:none;}
   var f = document.getElementById('booking');
   var st = document.getElementById('status');
   var btn = document.getElementById('send');
-  var ORDER = [['稱呼','稱呼'],['聯絡方式','聯絡方式'],['email','Email'],['想刺的內容','想刺的內容'],['部位','部位'],['大概尺寸','尺寸（公分）'],['黑白或彩色','黑白或彩色'],['參考圖','參考圖'],['方便的時間','方便的時間'],['預算範圍','預算'],['第一次刺青','第一次刺青'],['其他備註','其他']];
+  var ORDER = [['稱呼','稱呼'],['聯絡方式','聯絡方式'],['email','Email'],['想刺的內容','想刺的內容'],['部位','部位'],['大概尺寸','尺寸（公分）'],['黑白或彩色','黑白或彩色'],['參考圖','參考圖'],['方便的時間','方便的時間'],['預算範圍','預算'],['其他備註','其他']];
 
   function val(name){
     var els = f.elements[name];
@@ -228,7 +219,7 @@ footer a{color:var(--mute);text-decoration:none;}
     return lines.join('\n');
   }
   function missing(){
-    var req = [['稱呼','f-name'],['聯絡方式','f-contact'],['想刺的內容','f-idea'],['部位','f-place']];
+    var req = [['稱呼','f-name'],['聯絡方式','f-contact']];
     var miss = req.filter(function(r){ return !val(r[0]); });
     var em = document.getElementById('f-email');
     if(em.value.trim() && !em.checkValidity()) miss.push(['Email 格式','f-email']);
