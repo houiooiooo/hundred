@@ -8,7 +8,7 @@
 <meta name="description" content="十一宇宙 Eleven Universe：侯百千一套以語氣為物理法則的創作作業系統。">
 <link rel="canonical" href="https://houiooiooo.github.io/hundred/universe.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{--paper:#f5f2ed;--ink:#1a1a1a;--text:#2a2a2a;--grey:#7a756f;--light-grey:#d4d0cb;--dark:#0d0d0d;--dark-surface:#161616;--dark-border:#2a2a2a;}
@@ -25,7 +25,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .page-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:300;letter-spacing:.2em;color:var(--ink);margin-bottom:.5rem;}
 .page-title-en{font-family:'Cormorant Garamond',serif;font-size:clamp(.85rem,1.2vw,1rem);letter-spacing:.25em;color:var(--grey);text-transform:uppercase;display:block;margin-bottom:2rem;}
 .page-intro{font-size:.95rem;font-weight:400;line-height:2.1;margin-bottom:1.5rem;max-width:620px;}
-.page-intro-en{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--grey);line-height:1.9;max-width:620px;}
+.page-intro-en{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.9rem;color:var(--grey);line-height:1.9;max-width:620px;}
 
 /* Sections */
 .section{margin-bottom:6rem;opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;}
@@ -55,7 +55,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .god-meta{display:flex;align-items:baseline;gap:1.2rem;flex:1;}
 .god-num{font-family:'Cormorant Garamond',serif;font-size:.75rem;color:var(--light-grey);flex-shrink:0;}
 .god-name{font-size:.95rem;font-weight:400;color:var(--ink);}
-.god-vibe{font-family:'Cormorant Garamond',serif;font-size:.78rem;color:var(--grey);font-style:italic;}
+.god-vibe{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.78rem;color:var(--grey);font-style:italic;}
 .god-toggle{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--grey);flex-shrink:0;transition:transform .4s ease;}
 .god-item.open .god-toggle{transform:rotate(45deg);}
 .god-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(0.4,0,0.2,1);}
@@ -65,7 +65,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 
 /* 色詩文 */
 .seishi-block{border-left:1px solid var(--light-grey);padding-left:1.5rem;}
-.seishi-block p{font-size:.9rem;color:var(--grey);line-height:2;font-family:'Cormorant Garamond',serif;font-style:italic;}
+.seishi-block p{font-size:.9rem;color:var(--grey);line-height:2;font-family:'Source Serif 4','Noto Serif TC',serif;font-style:italic;}
 
 /* Closing quote */
 .closing{font-size:.9rem;font-weight:300;color:var(--grey);line-height:2;font-style:italic;margin-top:2rem;}
@@ -75,22 +75,22 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .summon-section::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;}
 .summon-label{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:#5a5650;margin-bottom:1rem;display:block;}
 .summon-title{font-size:1.4rem;font-weight:300;letter-spacing:.15em;color:#e8e4df;margin-bottom:.5rem;}
-.summon-desc{font-family:'Cormorant Garamond',serif;font-size:.88rem;color:#5a5650;margin-bottom:2rem;font-style:italic;}
+.summon-desc{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.88rem;color:#5a5650;margin-bottom:2rem;font-style:italic;}
 
 /* Chat UI */
 #chat-container{display:none;}
 #god-select-screen{margin-top:1rem;}
-.bridge-intro{font-size:.95rem;line-height:2;color:#b0a99f;margin-bottom:2rem;max-width:560px;font-family:'Cormorant Garamond',serif;font-style:italic;}
+.bridge-intro{font-size:.95rem;line-height:2;color:#b0a99f;margin-bottom:2rem;max-width:560px;font-family:'Source Serif 4','Noto Serif TC',serif;font-style:italic;}
 .god-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.5rem;}
 .god-btn{background:transparent;border:1px solid #2a2a2a;padding:.8rem 1rem;cursor:pointer;text-align:left;transition:all .3s;color:#e8e4df;font-family:'Noto Serif TC',serif;}
 .god-btn:hover{border-color:#5a5650;background:#1a1a1a;}
 .god-btn-name{font-size:.85rem;display:block;margin-bottom:.2rem;}
-.god-btn-vibe{font-family:'Cormorant Garamond',serif;font-size:.72rem;color:#5a5650;font-style:italic;display:block;}
+.god-btn-vibe{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.72rem;color:#5a5650;font-style:italic;display:block;}
 
 #chat-screen{display:none;}
 .chat-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--dark-border);margin-bottom:1.5rem;}
 .chat-god-name{font-size:1rem;font-weight:300;letter-spacing:.1em;}
-.chat-god-vibe{font-family:'Cormorant Garamond',serif;font-size:.78rem;color:#5a5650;font-style:italic;margin-left:.8rem;}
+.chat-god-vibe{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.78rem;color:#5a5650;font-style:italic;margin-left:.8rem;}
 .chat-change-btn{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.1em;color:#5a5650;background:none;border:none;cursor:pointer;text-transform:uppercase;transition:color .3s;}
 .chat-change-btn:hover{color:#e8e4df;}
 .chat-messages{min-height:200px;max-height:420px;overflow-y:auto;margin-bottom:1.5rem;display:flex;flex-direction:column;gap:1.2rem;}
@@ -107,7 +107,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 #chat-send{background:transparent;border:1px solid #5a5650;color:#e8e4df;padding:.8rem 1.5rem;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;transition:all .3s;white-space:nowrap;}
 #chat-send:hover{background:#e8e4df;color:var(--dark);}
 #chat-send:disabled{opacity:.4;cursor:not-allowed;}
-.chat-counter{font-family:'Cormorant Garamond',serif;font-size:.72rem;color:#3a3530;margin-top:.5rem;text-align:right;}
+.chat-counter{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.72rem;color:#3a3530;margin-top:.5rem;text-align:right;}
 .summon-btn{background:transparent;border:1px solid #5a5650;color:#e8e4df;padding:1rem 2.5rem;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;transition:all .4s;}
 .summon-btn:hover{background:#e8e4df;color:var(--dark);}
 .typing-indicator{display:none;align-self:flex-start;}

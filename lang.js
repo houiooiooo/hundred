@@ -65,7 +65,7 @@
       }
       if (!z) continue;
       var cs = getComputedStyle(z);
-      e.style.fontSize = (parseFloat(cs.fontSize) * 1.1).toFixed(2) + 'px';
+      e.style.fontSize = (parseFloat(cs.fontSize) * 1.03).toFixed(2) + 'px';
       e.style.color = cs.color;
       e.style.lineHeight = cs.lineHeight;
       e.style.fontStyle = 'normal';
