@@ -63,6 +63,7 @@ def news():
         tag = " ".join(x for x in (first(r'<div class="tag"><b>(.*?)</b>', m), first(r'<div class="tag"><b>.*?</b><span>(.*?)</span>', m)) if x)
         crumb = first(r'<div class="crumb">(.*?)</div>', m)
         body = m.split('<div class="body">', 1)[-1] if '<div class="body">' in m else m
+        body = re.sub(r'<p class="svc">.*?</p>', "", body)  # 服務小連結不進搜尋內文（2026-12-16）
         out.append({"k": "news", "t": title, "s": tag, "d": crumb, "u": f"news/a/{p.name}", "x": text(body)})
     return out
 

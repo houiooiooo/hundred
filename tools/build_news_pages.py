@@ -125,6 +125,23 @@ def tag_chips(o, key, prefix="../"):
     return f'<div class="meta"><a href="{prefix}a/{esc(CUR)}-{esc(key)}.html">{one}</a>{chips}</div>'
 
 
+SVC = {"tattoo": ("預約刺青", SITE + "#booking"), "tarot": ("十一塔羅占卜與教學", SITE + "tarot.html")}
+
+
+def svc(o, key):
+    """服務小連結（2026-12-16 主編定）：主題是刺青或塔羅的文章，底下一行小字連到預約區／塔羅頁，不寫進稿件。
+    預設：刺青欄（key tattoo）→ 刺青；標籤有「塔羅」→ 塔羅。上線時判斷，該篇 JSON 可寫 "service": "tattoo"／"tarot"／"none" 改掉預設。只放中文版。"""
+    if EN:
+        return ""
+    k = o.get("service")
+    if k is None:
+        k = "tattoo" if key == "tattoo" else ("tarot" if "塔羅" in (o.get("tags") or []) else None)
+    if k not in SVC:
+        return ""
+    t, u = SVC[k]
+    return f'<p class="svc"><a href="{esc(u)}">{esc(t)}</a></p>'
+
+
 def section(label, sub, o, key=None):
     if not o:
         return ""
@@ -135,6 +152,7 @@ def section(label, sub, o, key=None):
     if o.get("title"):
         h.append(f"<h2>{esc(o['title'])}</h2>")
     h.append(inner(o))
+    h.append(svc(o, key))
     h.append(tag_chips(o, key))
     h.append("</section>")
     return "".join(h)
@@ -292,6 +310,7 @@ h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:22px;line-height:
 .q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:"Noto Serif TC",serif}.q::before{content:"問　";color:var(--seal);font-weight:900}.q.en::before{content:"Q  "}
 .notes{font-size:14px;color:var(--ink2);margin-top:14px}.nt{color:var(--ink3);font-size:13px}.notes ol{padding-left:20px;margin:6px 0}.notes p.ednote{margin:6px 0}.notes a{color:inherit;text-decoration:none}.notes a:hover,.notes a:active{text-decoration:underline}
 .src{font-size:13px;color:var(--ink3);margin-top:10px}
+.svc{font-size:13px;color:var(--ink3);margin:12px 0 0}.svc a{color:var(--ink3);text-decoration:none}.svc a:hover,.svc a:active{text-decoration:underline}
 .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:14px;color:var(--ink3)}.meta a{color:var(--ink3);text-decoration:none}.meta a:first-child{color:var(--seal)}
 .chip{white-space:nowrap}a.chip:hover,.meta a:hover{text-decoration:underline}
 .crumb{font-size:14px;color:var(--ink2);margin:6px 0 18px}.crumb a{color:var(--ink2)}
@@ -590,7 +609,7 @@ def build_articles(arts):
         body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>'
                 f'<div class="crumb"><a href="../p/{esc(a["iid"])}.html">{esc(a["L"])}</a>　{esc(a["when"])}</div>'
                 f'<div class="tag"><b>{esc(a["label"])}</b><span>{esc(a["sub"])}</span></div>'
-                f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story)}{alt}{inner(o)}<div class="meta">{chips}</div>'
+                f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story)}{alt}{inner(o)}{svc(o, a["key"])}<div class="meta">{chips}</div>'
                 f'{share_btn(o["title"], url, end=True, story=story)}{SHARE_JS}'
                 f'{nav}{form}{FORM_JS}')
         title = (f'{o["title"]}｜百千報 The Hundred {a["L"]}' if not EN else f'{o["title"]} | The Hundred (百千報)')
