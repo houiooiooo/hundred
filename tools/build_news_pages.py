@@ -144,11 +144,11 @@ def tag_chips(o, key, prefix="../"):
     return f'<div class="meta"><a href="{prefix}a/{esc(CUR)}-{esc(key)}.html">{one}</a>{chips}</div>'
 
 
-SVC = {"tattoo": ("預約刺青", SITE + "tattoo-booking.html"), "tarot": ("十一塔羅占卜與教學", SITE + "tarot.html")}
+SVC = {"tattoo": ("預約刺青", SITE + "tattoo-booking.html"), "tarot": ("十一塔羅占卜與教學", SITE + "tarot-booking.html")}
 
 
 def svc(o, key):
-    """服務小連結（2026-12-16 主編定）：主題是刺青或塔羅的文章，底下一行小字連到預約區／塔羅頁，不寫進稿件。
+    """服務小連結（2026-12-16 主編定）：主題是刺青或塔羅的文章，底下一行小字連到刺青預約頁／塔羅占星預約頁，不寫進稿件。
     預設：刺青欄（key tattoo）→ 刺青；塔羅與占星欄（key astro，2026-12-16 起每期固定）與標籤有「塔羅」→ 塔羅。上線時判斷，該篇 JSON 可寫 "service": "tattoo"／"tarot"／"none" 改掉預設。只放中文版。"""
     if EN:
         return ""
@@ -865,6 +865,8 @@ def main():
     urls += [f"{SITE}w/{p.name}" for p in sorted((ROOT / "w").glob("*.html"))]
     # 文字作品單篇 writing/*.html（由 build_writing.py 產生，2026-12-16）
     urls += [f"{SITE}writing/{p.name}" for p in sorted((ROOT / "writing").glob("*.html"))]
+    # 聲音單頁 sound/*.html（2026-12-16 補進 sitemap）
+    urls += [f"{SITE}sound/{p.name}" for p in sorted((ROOT / "sound").glob("*.html"))]
     sm ='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, "utf-8")
