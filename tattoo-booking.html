@@ -105,9 +105,21 @@ footer a{color:var(--mute);text-decoration:none;}
     </div>
 
     <div class="field">
+      <span class="label">怎麼聯絡你<span class="req">必填</span></span>
+      <span class="label-en">Contact via</span>
+      <div class="choices">
+        <label><input type="radio" name="聯絡管道" value="LINE" id="f-via"><span>LINE</span></label>
+        <label><input type="radio" name="聯絡管道" value="Instagram"><span>Instagram</span></label>
+        <label><input type="radio" name="聯絡管道" value="電話"><span>電話</span></label>
+        <label><input type="radio" name="聯絡管道" value="Email"><span>Email</span></label>
+        <label><input type="radio" name="聯絡管道" value="其他"><span>其他</span></label>
+      </div>
+    </div>
+
+    <div class="field">
       <label class="label" for="f-contact">聯絡方式<span class="req">必填</span></label>
       <span class="label-en">How to reach you</span>
-      <input type="text" id="f-contact" name="聯絡方式" required placeholder="LINE ID、IG 帳號或電話">
+      <input type="text" id="f-contact" name="聯絡方式" required placeholder="ID、帳號、電話或 Email">
     </div>
 
     <div class="field">
@@ -218,11 +230,11 @@ footer a{color:var(--mute);text-decoration:none;}
   }
   function summary(){
     var lines = ['刺青預約'];
-    ORDER.forEach(function(p){ var v = val(p[0]); if(v) lines.push(p[1]+'：'+v); });
+    ORDER.forEach(function(p){ var v = val(p[0]); if(!v) return; var k = p[1]; if(p[0]==='聯絡方式' && val('聯絡管道')) k += '（'+val('聯絡管道')+'）'; lines.push(k+'：'+v); });
     return lines.join('\n');
   }
   function missing(){
-    var req = [['稱呼','f-name'],['聯絡方式','f-contact'],['想刺的內容','f-idea']];
+    var req = [['稱呼','f-name'],['聯絡管道','f-via'],['聯絡方式','f-contact'],['想刺的內容','f-idea']];
     var miss = req.filter(function(r){ return !val(r[0]); });
     var em = document.getElementById('f-email');
     if(em.value.trim() && !em.checkValidity()) miss.push(['Email 格式','f-email']);
@@ -244,7 +256,7 @@ footer a{color:var(--mute);text-decoration:none;}
     var miss = missing();
     if(miss.length){
       st.className = 'status err';
-      st.textContent = '還差：' + miss.map(function(m){return m[0];}).join('、');
+      st.textContent = '還差：' + miss.map(function(m){return m[0]==='聯絡管道'?'怎麼聯絡你':m[0];}).join('、');
       document.getElementById(miss[0][1]).focus();
       return;
     }
