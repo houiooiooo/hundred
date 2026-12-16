@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>網站與教學洽詢 — 百 Hundred</title>
+<meta name="description" content="作品集網站、訪談與內容撰寫、會自己更新的網站、線上購物網站，以及藝術創作者 AI 協作教學的洽詢表單。">
+<link rel="canonical" href="https://houiooiooo.github.io/hundred/web-inquiry.html">
+<meta property="og:title" content="網站與教學洽詢 — 百 Hundred">
+<meta property="og:description" content="作品集網站、訪談與內容撰寫、會自己更新的網站、線上購物網站，以及藝術創作者 AI 協作教學的洽詢表單。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://houiooiooo.github.io/hundred/web-inquiry.html">
+<meta property="og:image" content="https://houiooiooo.github.io/hundred/img/og/web-inquiry.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="網站與教學洽詢 Websites &amp; AI Lessons — 百 Hundred">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://houiooiooo.github.io/hundred/img/og/web-inquiry.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#1a1a1a;--line:#2a2a2a;--mute:#5a5650;--soft:#b0a99f;--hi:#e8e4df;}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--hi);font-family:'Noto Serif TC',serif;font-weight:400;line-height:1.9;overflow-x:hidden;}
+::selection{background:var(--hi);color:var(--ink)}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
+.back{position:fixed;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);text-decoration:none;transition:color .3s;}
+.back:hover{color:var(--hi)}
+.page{max-width:780px;margin:0 auto;padding:8rem 3rem 10rem;}
+.page-header{margin-bottom:4rem;opacity:0;animation:fadeUp .8s ease forwards .2s;}
+.page-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:300;letter-spacing:.25em;color:var(--hi);margin-bottom:.3rem;}
+.page-title-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;display:block;margin-bottom:2rem;}
+.lead{font-size:1rem;line-height:2.2;color:var(--soft);max-width:620px;}
+.lead .en{display:block;font-family:'Cormorant Garamond',serif;font-size:.92rem;color:var(--mute);font-style:italic;line-height:1.9;margin-top:.6rem;}
+.divider{width:100%;height:1px;background:var(--line);margin-top:3rem;opacity:0;animation:fadeUp .8s ease forwards .4s;}
+
+form{margin-top:4rem;}
+.field{margin-bottom:2.4rem;}
+.label{display:block;font-size:.95rem;color:var(--hi);letter-spacing:.08em;margin-bottom:.15rem;}
+.label .req{color:var(--mute);font-size:.8rem;margin-left:.4rem;letter-spacing:0;}
+.label-en{display:block;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.15em;color:var(--mute);font-style:italic;margin-bottom:.6rem;}
+input[type=text],input[type=email],textarea{width:100%;background:transparent;border:none;border-bottom:1px solid #3a3632;padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:1rem;color:var(--hi);outline:none;border-radius:0;transition:border-color .3s;-webkit-appearance:none;}
+input:focus,textarea:focus{border-bottom-color:var(--soft);}
+textarea{resize:vertical;line-height:1.8;}
+::placeholder{color:#4a4640;}
+.choices{display:flex;flex-wrap:wrap;gap:.7rem;}
+.choices label{cursor:pointer;}
+.choices input{position:absolute;opacity:0;pointer-events:none;}
+.choices span{display:inline-block;padding:.5rem 1.3rem;border:1px solid #3a3632;font-size:.88rem;color:var(--soft);transition:all .3s;}
+.choices input:checked+span{background:var(--hi);color:var(--ink);border-color:var(--hi);}
+.choices input:focus-visible+span{outline:1px solid var(--soft);outline-offset:3px;}
+.hint{font-size:.8rem;color:var(--mute);margin-top:.6rem;line-height:1.8;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+.submit-row{margin-top:3.5rem;text-align:center;}
+.btn{display:inline-block;padding:.95rem 2.8rem;background:transparent;border:1px solid var(--mute);font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:.85rem;letter-spacing:.2em;color:var(--hi);text-decoration:none;cursor:pointer;transition:all .4s;}
+.btn:hover{background:var(--hi);color:var(--ink);}
+.btn[disabled]{opacity:.5;cursor:default;}
+.status{margin-top:1.2rem;font-size:.88rem;color:var(--soft);min-height:1.6em;}
+.err{color:#c9a59a;}
+
+.done{display:none;margin-top:4rem;}
+.done.show{display:block;animation:fadeUp .8s ease forwards;}
+.done-title{font-size:1.6rem;font-weight:300;letter-spacing:.2em;margin-bottom:.3rem;}
+.done-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;display:block;margin-bottom:2rem;}
+.done p{color:var(--soft);line-height:2.1;margin-bottom:1rem;}
+.done .en{font-family:'Cormorant Garamond',serif;font-size:.92rem;color:var(--mute);font-style:italic;}
+.copybox{margin-top:2rem;padding:1.5rem;border:1px solid var(--line);white-space:pre-wrap;font-size:.85rem;color:var(--soft);line-height:1.9;}
+.done-actions{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;}
+.backup{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute);line-height:2;}
+.backup a,.backup button{color:var(--soft);background:none;border:none;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;padding:0;}
+.backup .en{font-family:'Cormorant Garamond',serif;font-style:italic;}
+footer{margin-top:6rem;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.1em;color:#3a3530;}
+footer a{color:var(--mute);text-decoration:none;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.back{left:1.5rem}.page{padding:6rem 1.5rem 8rem}.choices span{padding:.5rem 1rem}}
+
+.cond{display:none;}
+.cond.on{display:block;}
+.choices.multi span{position:relative;}
+.price-block{margin-top:2.5rem;padding:1.5rem 2rem;border:1px solid var(--line);}
+.price-line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-bottom:1px solid #222;}
+.price-line:last-child{border-bottom:none;}
+.price-item{font-size:.88rem;color:var(--soft);}
+.price-value{white-space:nowrap;font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--hi);}
+.lead a{color:var(--soft);text-underline-offset:.2em;}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
+</head>
+<body>
+<a href="web.html" class="back">← Websites</a>
+<div class="page">
+
+  <header class="page-header">
+    <h1 class="page-title">網站與教學洽詢</h1>
+    <span class="page-title-en">Websites &amp; AI Lessons</span>
+    <p class="lead">想做網站、請我訪談撰寫，或想上 AI 協作教學，先在這裡寫下你的想法。我看完會用你留的聯絡方式回覆，再一起聊細節。方案與價格在<a href="web.html">網站架設頁</a>。
+      <span class="en">Planning a website, an interview and writing project, or an AI lesson? Tell me about it here and I'll get back to you to talk it through. Plans and prices are on the Websites page.</span>
+    </p>
+
+  </header>
+  <div class="divider"></div>
+
+  <form id="booking" novalidate>
+    <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="field" data-label="稱呼">
+      <label class="label" for="f-name">稱呼<span class="req">必填</span></label>
+      <span class="label-en">Name</span>
+      <input type="text" id="f-name" name="稱呼" required autocomplete="name" placeholder="怎麼稱呼你">
+    </div>
+    <div class="field" data-label="聯絡方式">
+      <label class="label" for="f-contact">聯絡方式<span class="req">必填</span></label>
+      <span class="label-en">How to reach you</span>
+      <input type="text" id="f-contact" name="聯絡方式" required placeholder="LINE ID、IG 帳號或電話">
+    </div>
+    <div class="field" data-label="Email">
+      <label class="label" for="f-email">Email<span class="req">選填</span></label>
+      <span class="label-en">Email</span>
+      <input type="email" id="f-email" name="email" autocomplete="email" placeholder="想用 Email 聯絡就留這裡">
+    </div>
+    <div class="field" data-label="服務">
+      <span class="label">想洽詢的服務<span class="req">選填</span></span>
+      <span class="label-en">Service</span>
+      <div class="choices">
+        <label><input type="checkbox" name="服務" value="作品集網站"><span>作品集網站</span></label>
+        <label><input type="checkbox" name="服務" value="訪談與內容撰寫"><span>訪談與內容撰寫</span></label>
+        <label><input type="checkbox" name="服務" value="會自己更新的網站"><span>會自己更新的網站</span></label>
+        <label><input type="checkbox" name="服務" value="線上購物網站"><span>線上購物網站</span></label>
+        <label><input type="checkbox" name="服務" value="AI 協作教學"><span>AI 協作教學</span></label>
+      </div>
+      <p class="hint">可以複選。Choose one or more.</p>
+    </div>
+    <div class="field" data-label="想做什麼">
+      <label class="label" for="f-idea">想做什麼<span class="req">選填</span></label>
+      <span class="label-en">What you have in mind</span>
+      <textarea id="f-idea" name="想做什麼" rows="5" placeholder="你是誰、做什麼創作或生意、希望網站或課程幫你做到什麼。想到什麼寫什麼。"></textarea>
+    </div>
+    <div class="field" data-label="現有作品或資料">
+      <label class="label" for="f-ref">現有的作品或資料<span class="req">選填</span></label>
+      <span class="label-en">Existing work or materials</span>
+      <textarea id="f-ref" name="現有作品或資料" rows="3" placeholder="作品集、IG、舊網站或雲端資料夾的連結，或喜歡的參考網站"></textarea>
+    </div>
+    <div class="field" data-label="預算">
+      <label class="label" for="f-budget">預算範圍<span class="req">選填</span></label>
+      <span class="label-en">Budget</span>
+      <input type="text" id="f-budget" name="預算範圍" placeholder="例如：兩萬左右">
+    </div>
+    <div class="field" data-label="希望時程">
+      <label class="label" for="f-when">希望時程<span class="req">選填</span></label>
+      <span class="label-en">Timeline</span>
+      <input type="text" id="f-when" name="希望時程" placeholder="例如：三月底前上線、課程想在一月">
+    </div>
+    <div class="field" data-label="其他">
+      <label class="label" for="f-note">其他想說的<span class="req">選填</span></label>
+      <span class="label-en">Anything else</span>
+      <textarea id="f-note" name="其他備註" rows="3" placeholder="任何問題都可以寫"></textarea>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn" id="send">送出洽詢 Send</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <h2 class="done-title">收到了</h2>
+    <span class="done-en">Received</span>
+    <p>謝謝你，我看完會用你留的聯絡方式回覆你，再一起聊。<br><span class="en">Thank you. I'll read it and get back to you.</span></p>
+    <div class="done-actions">
+      <a href="web.html" class="btn">回網站架設頁</a>
+      <a href="index.html" class="btn">回首頁</a>
+    </div>
+  </section>
+
+  <div class="backup" id="backup">
+    送不出去，或想直接傳訊息？<button type="button" id="copyline">複製填好的內容並打開 LINE</button>，貼上傳給我就好。<br>
+    <span class="en">Prefer messaging? Copy your answers and paste them to me on LINE.</span>
+    <p class="status" id="copystatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <footer><a href="index.html">© 2026 侯百千・百 Hundred</a></footer>
+</div>
+
+<script>
+(function(){
+  var ENDPOINT = 'https://formspree.io/f/mreyadad';
+  var LINE = 'https://line.me/ti/p/o5Do5sV27j';
+  var TITLE = '網站與教學洽詢';
+  var f = document.getElementById('booking'), st = document.getElementById('status'), btn = document.getElementById('send');
+  function fields(){ return Array.prototype.slice.call(f.querySelectorAll('.field[data-label]')).filter(function(d){ return !d.classList.contains('cond') || d.classList.contains('on'); }); }
+  function valOf(d){
+    var els = d.querySelectorAll('input,textarea'), vals = [];
+    for(var i=0;i<els.length;i++){ var e = els[i];
+      if(e.type==='checkbox'||e.type==='radio'){ if(e.checked) vals.push(e.value); }
+      else if(e.value.trim()) vals.push(e.value.trim()); }
+    return vals.join('、');
+  }
+  function summary(){ var lines=[TITLE]; fields().forEach(function(d){ var v=valOf(d); if(v) lines.push(d.dataset.label+'：'+v); }); return lines.join('\n'); }
+  function sync(){
+    Array.prototype.forEach.call(f.querySelectorAll('.cond'), function(d){
+      var w = d.dataset.when.split('='), on = false;
+      Array.prototype.forEach.call(f.querySelectorAll('input[name="'+w[0]+'"]'), function(e){ if(e.checked && e.value===w[1]) on = true; });
+      d.classList.toggle('on', on);
+      Array.prototype.forEach.call(d.querySelectorAll('input,textarea'), function(e){ e.disabled = !on; });
+    });
+  }
+  f.addEventListener('change', sync); sync();
+  function missing(){
+    var miss = [];
+    fields().forEach(function(d){ var r = d.querySelector('[required]'); if(r && !valOf(d)) miss.push([d.dataset.label, r]); });
+    var em = f.querySelector('input[type=email]'); if(em && em.value.trim() && !em.checkValidity()) miss.push(['Email 格式', em]);
+    return miss;
+  }
+  function copyText(t){
+    var ok=false, ta=document.createElement('textarea');
+    ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,t.length);
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).catch(function(){}); ok=true; }
+    return ok;
+  }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var miss = missing();
+    if(miss.length){ st.className='status err'; st.textContent='還差：'+miss.map(function(m){return m[0];}).join('、'); miss[0][1].focus(); return; }
+    var fd = new FormData(f);
+    var name = (f.querySelector('[name="稱呼"]').value||'').trim();
+    fd.append('_subject', TITLE+'｜'+name);
+    fd.append('整理', summary());
+    btn.disabled=true; st.className='status'; st.textContent='送出中⋯';
+    fetch(ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error(r.status);
+        f.style.display='none'; document.getElementById('backup').style.display='none';
+        document.getElementById('done').classList.add('show'); window.scrollTo({top:0,behavior:'smooth'}); })
+      .catch(function(){ btn.disabled=false; st.className='status err'; st.textContent='沒送出去。可以用下面的按鈕複製內容，用 LINE 傳給我；或寄信到 monbaician@gmail.com。'; });
+  });
+  document.getElementById('copyline').addEventListener('click', function(){
+    var cs=document.getElementById('copystatus'), t=summary();
+    if(t===TITLE){ cs.className='status err'; cs.textContent='先填一下上面的表單。'; return; }
+    var ok=copyText(t); cs.className='status';
+    cs.textContent = ok ? '已複製，到 LINE 貼上傳給我。' : '沒辦法自動複製，請手動選取上面的內容。';
+    window.open(LINE,'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>

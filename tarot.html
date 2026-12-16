@@ -41,6 +41,9 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .book-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
 .book-btn{display:inline-block;padding:.9rem 2.5rem;border:1px solid #5a5650;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#e8e4df;transition:all .4s;}
 .book-btn:hover{background:#e8e4df;color:var(--ink);}
+.book-btn.primary{background:#e8e4df;color:var(--ink);border-color:#e8e4df;}
+.book-btn.primary:hover{background:transparent;color:#e8e4df;}
+.book-alt{margin-top:1.8rem;font-family:'Cormorant Garamond',serif;font-size:.85rem;color:#5a5650;font-style:italic;}
 
 .blog-grid{display:grid;gap:1.5rem;margin-top:1rem;}
 .blog-item{padding:1.5rem;border:1px solid #2a2a2a;transition:border-color .3s;}
@@ -100,7 +103,11 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
     </div>
     <p class="location">台北市中正區青年公園附近（預約後提供詳細地點）<br><span class="en">Near Youth Park, Zhongzheng District, Taipei. Exact location shared after booking.</span></p>
     <div class="booking-block">
-      <p class="booking-desc">透過 Line、Instagram 或 Email 預約，說明想占卜的主題或想學的內容即可。<br>Book via Line, Instagram or email. Just share what you'd like to explore or learn.</p>
+      <p class="booking-desc">填好預約表單就會直接寄給我，說明想占卜的主題或想學的內容即可。<br>Fill in the booking form and it comes straight to me. Just share what you'd like to explore or learn.</p>
+      <div class="book-buttons">
+        <a href="tarot-booking.html" class="book-btn primary">填寫預約表單 Book</a>
+      </div>
+      <p class="book-alt">也可以透過 Line、Instagram 或 Email 預約 · Or via Line, Instagram or email</p>
       <div class="book-buttons">
         <a href="https://line.me/ti/p/o5Do5sV27j" target="_blank" class="book-btn">Book via Line</a>
         <a href="https://instagram.com/houiooiooo" target="_blank" class="book-btn">Instagram</a>

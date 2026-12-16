@@ -42,6 +42,9 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .book-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
 .book-btn{display:inline-block;padding:.9rem 2.5rem;border:1px solid #5a5650;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#e8e4df;transition:all .4s;}
 .book-btn:hover{background:#e8e4df;color:var(--ink);}
+.book-btn.primary{background:#e8e4df;color:var(--ink);border-color:#e8e4df;}
+.book-btn.primary:hover{background:transparent;color:#e8e4df;}
+.book-alt{margin-top:1.8rem;font-family:'Cormorant Garamond',serif;font-size:.85rem;color:#5a5650;font-style:italic;}
 .plan{padding:2rem;border:1px solid #2a2a2a;margin-bottom:1.5rem;}
 .plan-name{font-size:1.05rem;font-weight:400;letter-spacing:.1em;color:#e8e4df;}
 .plan-name-en{font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#5a5650;display:block;margin-bottom:1rem;}
@@ -197,7 +200,11 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
       </div>
     </div>
     <div class="booking-block">
-      <p class="booking-desc">透過 Line、Instagram 或 Email 聊聊你想做的網站或課程。<br>Tell me about the site or lesson you have in mind via Line, Instagram or email.</p>
+      <p class="booking-desc">填好洽詢表單就會直接寄給我，聊聊你想做的網站或課程。<br>Fill in the inquiry form and it comes straight to me. Tell me about the site or lesson you have in mind.</p>
+      <div class="book-buttons">
+        <a href="web-inquiry.html" class="book-btn primary">填寫洽詢表單 Inquire</a>
+      </div>
+      <p class="book-alt">也可以透過 Line、Instagram 或 Email 聯絡 · Or via Line, Instagram or email</p>
       <div class="book-buttons">
         <a href="https://line.me/ti/p/o5Do5sV27j" target="_blank" class="book-btn">Line</a>
         <a href="https://instagram.com/houiooiooo" target="_blank" class="book-btn">Instagram</a>
