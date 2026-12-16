@@ -19,8 +19,8 @@
 
   var css = 'html[data-lang=zh] [data-l=en],html[data-lang=en] [data-l=zh]{display:none!important}'
     + '.lang-btn{position:fixed;top:1.5rem;right:3rem;z-index:100;background:none;border:0;padding:0;margin:0;cursor:pointer;'
-    + 'font-family:"Cormorant Garamond",serif;font-size:.85rem;letter-spacing:.15em;line-height:1.6;color:inherit;-webkit-tap-highlight-color:transparent}'
-    + '.lang-btn span{opacity:.45;transition:opacity .3s}.lang-btn span.on{opacity:1}.lang-btn:hover span{opacity:1}.lang-btn .sep{opacity:.35;margin:0 .35em}'
+    + 'font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:.85rem;letter-spacing:.15em;line-height:1.6;color:inherit;-webkit-tap-highlight-color:transparent}'
+    + '.lang-btn span{opacity:.75;transition:opacity .3s}.lang-btn:hover span{opacity:1}'
     + '.lang-btn.in-nav{position:static;margin-right:1.5rem}'
     + '@media(max-width:768px){.lang-btn{right:1.5rem}.lang-btn.in-nav{margin-right:.75rem}}';
   var st = document.createElement('style');
@@ -45,8 +45,7 @@
     }
     if (l === 'en') matchText();
     if (btn) {
-      btn.children[0].className = l === 'zh' ? 'on' : '';
-      btn.children[2].className = l === 'en' ? 'on' : '';
+      btn.children[0].textContent = l === 'en' ? '中' : 'EN';
       btn.setAttribute('aria-label', l === 'en' ? '切換成中文' : 'Switch to English');
       btn.title = btn.getAttribute('aria-label');
     }
@@ -89,7 +88,7 @@
     btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'lang-btn';
-    btn.innerHTML = '<span>中</span><span class="sep">/</span><span>EN</span>';
+    btn.innerHTML = '<span></span>';
     var slot = document.getElementById('lang-slot');
     if (slot) { btn.classList.add('in-nav'); slot.appendChild(btn); }
     else document.body.appendChild(btn);
