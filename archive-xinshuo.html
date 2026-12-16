@@ -41,6 +41,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .page-nav{display:flex;justify-content:space-between;margin-top:6rem;padding-top:2rem;border-top:1px solid var(--light-grey);font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;}
 .page-nav a{color:var(--grey);text-decoration:none;transition:color .3s;}
 .page-nav a:hover{color:var(--ink)}
+a.piece-link{text-decoration:none;color:inherit;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:768px){.back{left:1.5rem}.page{padding:6rem 1.5rem 8rem}.piece-meta{flex-direction:column;gap:.2rem}}
 .notes{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--light-grey);font-size:.85rem;line-height:1.9;color:var(--grey);text-align:left}.notes .nt{margin-bottom:.6rem}.notes li{margin:0 0 .5rem 1.2rem}.notes a{color:var(--grey)}.lede{color:var(--grey);font-size:.95rem;margin-bottom:2rem}
@@ -60,100 +61,26 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
   <p class="lede">把今日的新聞拆碎，變成一片片隱喻，再貼成一個故事。故事是虛構的；想回頭讀取材的新聞，入口在文末。</p>
 
   <div class="piece-list">
-
+    <!-- pieces:start -->
     <div class="piece-item">
-      <div class="piece-header" onclick="toggle(this)">
+      <a class="piece-link piece-header" href="writing/xinshuo-01.html">
         <div class="piece-meta"><span class="piece-date">2026年12月12日</span><span class="piece-title">還剩一分鐘</span></div>
-        <span class="piece-toggle">+</span>
-      </div>
-      <div class="piece-body"><div class="piece-content">
-        <p>洗衣店的鐵門沒有全拉。雨打在外面那排空的塑膠椅上，有人把一頂帳篷折進三號機。拉鍊沒拉好，一截營繩垂在滾筒外。</p>
-        <p>取衣要改到對街。於是這裡洗的衣服，要到對街領。對街洗的，要到這裡領。</p>
-        <p>老闆在牌子底下寫了，請走行人穿越道。</p>
-        <p>我去洗兩人的被單。櫃台說，兩個女人的名字不能印在同一張取件單上。我說那就印她的。他把打好的單子翻給我看。上面沒有她的名字，只剩一格空白，比其他字都寬。</p>
-        <p>旁邊有個男孩抱著一件制服。店裡今天起算他成人，得投四枚。他把口袋翻出來，掉了一顆牙。我替他補一枚。他把牙撿回去，跑走了。沒跟我說謝謝。</p>
-        <p>我那台六號機剩一分鐘，一直剩一分鐘。老闆指著牆上的紙，說過節那幾天會停。我問能不能先把被單領回去。他試了兩次密碼，機器把他的名字也抹掉了。</p>
-        <p>修洗衣機的人拆開紙箱，裡面那個新門扣，足足比舊的寬一指。他把紙箱折扁，墊在地上，讓男孩趴下去伸手。成人的費率照收，但小孩的手還伸得進去。</p>
-        <p>門開了。男孩把制服往裡一塞，換走我的被單。他袖口沾到一塊水印，舉起來給我看，水印與我的視線齊平。</p>
-        <p>我抱著濕被被走到門口。雨還在下，被被很長。另一頭拖在店裡。</p>
-        <p>以前她會在那一頭說，妳慢一點。</p>
-        <p>我全抱了起來，沒走行人道。</p>
-        <div class="notes"><div class="nt">附註｜新聞素材</div><ol>
-          <li>濕帳篷、營繩：05:11｜<a href="https://www.reuters.com/business/environment/rainstorm-kills-three-including-child-gaza-floods-wash-away-tents-displaced-2026-12-10/" rel="noopener">加薩冬季暴雨與寒冷威脅流離失所者，新生兒失溫死亡</a>（清單第二來源）</li>
-          <li>兩家店互換取衣、必須過街：00:12｜<a href="https://www.cna.com.tw/news/acn/202612110273.aspx" rel="noopener">台港策進會規劃2027年經貿及觀光交流</a>（清單原連結未獨立核實）</li>
-          <li>同一張取件單不能寫兩個女人：03:15｜<a href="https://www.reuters.com/world/japanese-same-sex-couples-vow-fight-marriage-equality-supreme-court-sets-march-2026-12-10/" rel="noopener">日本同性婚姻禁令將由最高法院審理</a>（同題文字報導）</li>
-          <li>單子上不見的名字：00:12｜<a href="https://www.cna.com.tw/news/aopl/202612110272.aspx" rel="noopener">泰國人權參議員呼籲落實反強迫失蹤法律</a>（中央社）</li>
-          <li>用小孩的手、付成人的費率：01:15｜<a href="https://www.cna.com.tw/news/aopl/202612110012.aspx" rel="noopener">美國推動重罪少年以成人身分起訴</a>（同題文字報導）</li>
-          <li>一直剩一分鐘的倒數：05:11｜<a href="https://www.cna.com.tw/news/afe/202612120002.aspx" rel="noopener">英國經濟成長停滯，歐洲股市收黑</a>（清單原連結未獨立核實）</li>
-          <li>過節才停機的告示：02:13｜<a href="https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/" rel="noopener">川普稱普丁同意節日期間停火</a>（報導所述是當時對外說法）</li>
-          <li>門鎖用密碼，輸入後反而失去名字：06:08｜<a href="https://www.cna.com.tw/news/ait/202612120007.aspx" rel="noopener">OpenAI推出新模型並強化安全性，因應AI對數位加密的威脅</a>（清單原連結未獨立核實；只取密碼和鎖的意象）</li>
-          <li>紙箱裡送來不合尺寸的新門扣：04:06｜<a href="https://www.cna.com.tw/news/acn/202612110286.aspx" rel="noopener">路透：OpenAI在上海設立首家中國子公司</a>（清單原連結未獨立核實；只取零件供應的意象）</li>
-        </ol></div>
-      </div></div>
+        <span class="piece-toggle">→</span>
+      </a>
     </div>
-
     <div class="piece-item">
-      <div class="piece-header" onclick="toggle(this)">
+      <a class="piece-link piece-header" href="writing/xinshuo-02.html">
         <div class="piece-meta"><span class="piece-date">2026年12月11日</span><span class="piece-title">第四排的鞋</span></div>
-        <span class="piece-toggle">+</span>
-      </div>
-      <div class="piece-body"><div class="piece-content">
-        <p>父親來看我跳舞，他坐在第三排。鞋子放在第四排。兩隻鞋裡各有一隻魚，一隻比目魚，另一隻則是櫻花鉤吻鮭。</p>
-        <p>散場後，驗票員把票根倒在地上重數，他每數一次，椅子就少一張。</p>
-        <p>我認得少掉的那些，小時候家裡來客人，爸就去隔壁球場借長凳。</p>
-        <p>還的時候我坐在上面，他和球隊的孩子在長凳兩邊，把我抬過馬路。</p>
-        <p>今天的地板漆了我們舊家的格局。</p>
-        <p>廚房、客廳，一個方框套著一個方框，瓦斯爐的位置比我記得的靠窗。</p>
-        <p>我看見爸爸脫下羊毛襪，卻還是往沒有門的那一邊走。</p>
-        <p>「這裡才是門。」他說。</p>
-        <p>館方貼了張紙，說換燈的錢要到一月才談。</p>
-        <p>管理員找出九顆舊燈泡，把九顆接在一起，只亮了一顆。那一顆亮著照他的襪子。兩隻都在滴水。</p>
-        <p>台口有兩台攝影機。工作人員說一台拍給寫字的人，一台拍給做影片的人。我去看螢幕，兩台都拍到整座台，只有地上那道門沒拍到。</p>
-        <p>爸爸從馬靴裡倒出一顆小石頭，塞給我。</p>
-        <p>那顆石頭在掌心震動，好像有誰隔著一面牆拉著我的手。爸爸把鞋子穿回去，魚還在裡面。</p>
-        <p>「從哪裡？」他問。</p>
-        <p>我指了指門。第一步就踩在我的腳背上。好重。我沒有把腳抽開。</p>
-        <div class="notes"><div class="nt">附註｜新聞素材（2026-12-11 新聞清單）</div><ol>
-          <li>鞋裡的魚與滴水的襪子：00:08｜<a href="https://money.udn.com/money/amp/story/5648/9932845" rel="noopener">桃園水圳出現死魚，疑與工程滲漏有關</a></li>
-          <li>父女、舊館與舞台上的一支舞：00:08｜<a href="https://www.cna.com.tw/news/acul/202612100308.aspx" rel="noopener">中山堂落成90週年推出舞台劇</a></li>
-          <li>地板上畫回被拆掉的家：00:08｜<a href="https://www.cna.com.tw/news/acul/202612100304.aspx" rel="noopener">人權館發表台文繪本，書寫家族拆遷記憶</a></li>
-          <li>驗票員把票根倒下來重數：00:08｜<a href="https://www.cna.com.tw/news/aloc/202612100305.aspx" rel="noopener">雲林縣長選舉驗票引發選務爭議</a></li>
-          <li>換燈的錢等到一月再談：02:12｜<a href="https://www.cna.com.tw/news/aopl/202612110021.aspx" rel="noopener">歐盟延後長期預算談判至一月</a></li>
-          <li>攝影機分給寫字的人與做影片的人：02:12｜<a href="https://www.cna.com.tw/news/acul/202612100311.aspx" rel="noopener">吳舜文新聞獎改制，區分文字及影音融媒體類</a></li>
-          <li>九顆燈泡和一顆的亮度：02:12｜<a href="https://www.cna.com.tw/news/afe/202612100303.aspx" rel="noopener">台灣企業綠電採購量十年估增至近九倍</a></li>
-          <li>球場長凳與抬著長凳過馬路的孩子：11:14｜<a href="https://www.cna.com.tw/news/aipl/202612110024.aspx" rel="noopener">台南與菲律賓擬擴大交換學生及球隊交流</a></li>
-          <li>在掌心震動、像有人在拉的小石頭：13:09｜<a href="https://www.atpress.ne.jp/news/7409536" rel="noopener">大阪世博觸覺互動裝置移至枚方公園展出</a></li>
-        </ol></div>
-      </div></div>
+        <span class="piece-toggle">→</span>
+      </a>
     </div>
-
     <div class="piece-item">
-      <div class="piece-header" onclick="toggle(this)">
+      <a class="piece-link piece-header" href="writing/xinshuo-03.html">
         <div class="piece-meta"><span class="piece-date">2026年12月10日</span><span class="piece-title">地址：（&nbsp;&nbsp;&nbsp;）</span></div>
-        <span class="piece-toggle">+</span>
-      </div>
-      <div class="piece-body"><div class="piece-content">
-        <p>早上，市公所把我們家退了回來。那封信封沒有破。打開以後，廚房的空氣還是溫的。</p>
-        <p>媽蹲在裡面綁鞋帶，問我鹽買了沒。</p>
-        <p>我去市場，那有人把整條河端去秤。秤上漂著一朵睡蓮。賣鹽的人說，花不算重量。</p>
-        <p>而兩岸的人，也都說那朵不是他們的。</p>
-        <p>裝滿書的車來時，我還了一本沒借過的書。司機把還書日期蓋在自己手背上。裡面寫著，十一月，天氣很熱。書裡的人也都還穿著厚羽絨衣。</p>
-        <p>傍晚，水龍頭裡吐出一截門牌。媽用筷子把它夾起來，擱在窗台上。</p>
-        <p>背面還有一截，卡在裡面。她沒再轉。</p>
-        <p>郵差在晚飯吃到一半時又來了。他說還要一個人簽收。</p>
-        <p>媽把鹽罐挪開說「你坐。」</p>
-        <div class="notes"><div class="nt">附註｜新聞素材（2026-12-10 新聞清單）</div><ol>
-          <li>被退回的家：03:11｜南非海關申報錯列中國台灣。取「地址被分到別處」的意象，並非事件重述。</li>
-          <li>端上秤的河，以及兩岸對河裡東西的說法：01:15｜泰國調查緬甸邊境礦場與河川混濁。取「河裡的東西從哪裡來」的疑問。同一則新聞見百千報第 40 期<a href="news/p/20261210-0333.html">〈清萊的辣椒，一公斤 13 泰銖〉</a>。</li>
-          <li>漂在秤上的花：03:11｜托雷多美術館珍藏登台，莫內巨幅睡蓮展出。取「睡蓮」。</li>
-          <li>把日期蓋在手背上的司機：05:06｜<a href="https://www.cna.com.tw/news/aloc/202612090240.aspx" rel="noopener">新北行動書車啟用，巡迴北海岸六行政區</a>。取「移動的書」；還書情節是虛構。</li>
-          <li>書內外的兩個季節：02:09｜清單收錄的法新社十一月高溫分析。取「不像十一月的熱」，未引用清單上的數字。</li>
-          <li>吐出門牌的水龍頭：08:15｜基輔供水與污水系統受損。取「水龍頭不再出水」。</li>
-          <li>再度送到門口、等人簽收的退件：06:12｜<a href="https://www.reuters.com/video/watch/idRW439809122026RP1/" rel="noopener">美國最高法院審理第三國遣返政策</a>。取「被送回」與「誰接收」，人物和情節均為虛構。</li>
-        </ol></div>
-      </div></div>
+        <span class="piece-toggle">→</span>
+      </a>
     </div>
-
+    <!-- pieces:end -->
   </div>
 
   <nav class="page-nav">
@@ -162,27 +89,5 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
   </nav>
 </div>
 
-<script>
-function toggle(header) {
-  const item = header.parentElement;
-  const body = header.nextElementSibling;
-  const isOpen = item.classList.contains('open');
-  const siblings = item.parentElement.querySelectorAll('.piece-item.open');
-  siblings.forEach(s => {
-    if (s !== item) {
-      s.classList.remove('open');
-      s.querySelector('.piece-body').classList.remove('open');
-    }
-  });
-  if (isOpen) {
-    item.classList.remove('open');
-    body.classList.remove('open');
-  } else {
-    item.classList.add('open');
-    body.classList.add('open');
-    setTimeout(() => { header.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
-  }
-}
-</script>
 </body>
 </html>

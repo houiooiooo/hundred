@@ -23,14 +23,16 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .page-title-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;display:block;margin-bottom:1rem;}
 .page-desc{font-size:.88rem;color:var(--grey);font-family:'Cormorant Garamond',serif;font-style:italic;line-height:1.9;}
 .divider{width:100%;height:1px;background:var(--ink);opacity:0;animation:fadeUp .8s ease forwards .4s;}
-.piece-stream{opacity:0;animation:fadeUp .8s ease forwards .5s;}
-.piece{margin:4rem 0;max-width:640px;}
-.piece-date{font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.15em;color:var(--light-grey);display:block;margin-bottom:.6rem;}
-.piece-title{font-size:1rem;font-weight:400;letter-spacing:.08em;color:var(--grey);display:block;margin-bottom:1.2rem;font-family:'Cormorant Garamond',serif;font-style:italic;}
-.piece-body{font-size:1.1rem;line-height:2.3;color:var(--text);text-align:justify;}
-.piece-body p{margin-bottom:1.2em;}
-.piece-body p:last-child{margin-bottom:0;}
-.piece-sep{width:1px;height:3rem;background:var(--light-grey);margin:0;}
+.piece-list{opacity:0;animation:fadeUp .8s ease forwards .5s;}
+.piece-item{border-bottom:1px solid rgba(26,26,26,0.08);}
+.piece-item:first-child{border-top:1px solid rgba(26,26,26,0.08);}
+.piece-header{display:flex;justify-content:space-between;align-items:baseline;padding:1.1rem 0;cursor:pointer;user-select:none;transition:opacity .3s;gap:1rem;}
+.piece-header:hover{opacity:.55}
+.piece-meta{display:flex;align-items:baseline;gap:1.2rem;flex:1;min-width:0;}
+.piece-date{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.1em;color:var(--grey);white-space:nowrap;flex-shrink:0;}
+.piece-title{font-size:.95rem;font-weight:400;letter-spacing:.05em;color:var(--ink);line-height:1.5;}
+.piece-toggle{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--grey);flex-shrink:0;line-height:1;}
+a.piece-link{text-decoration:none;color:inherit;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:768px){.back{left:1.5rem}.page{padding:6rem 1.5rem 8rem}}
 </style>
@@ -47,71 +49,39 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
   </header>
   <div class="divider"></div>
 
-  <div class="piece-stream">
-
-    <div class="piece">
-      <span class="piece-date">2月8日</span>
-      <span class="piece-title">dj rum</span>
-      <div class="piece-body">
-        <p>前兩天去朋友家拿花，知道他要來就決定要去了，刮了鬍子，穿了牛仔褲與外套，在柏油發亮的復興南路吸著寒流雨水的氣味前進，到了之後寒暄，有一個穿著綠色外套的外國人不明原因的在發啤酒，然後等著留容人數消化的過程，跟著人群排隊，玩不能用成語的成語接龍，接到富達片搭過後不久在2:40進入舞池，dubstep、drum and bass、breakcore、garage，再加上爵士和一點點古典、ambient、trip-hop還有聽到一個post punk樂團，結束後與人聊天，說agi的時代說不定快要降臨，到時說不定會有超厲害的ai dj，屆時所有現在還聽得到接歌時的失誤都會彌足珍貴，因為那都是人味⋯⋯</p>
-      </div>
+  <div class="piece-list">
+    <!-- pieces:start -->
+    <div class="piece-item">
+      <a class="piece-link piece-header" href="writing/essay26-01.html">
+        <div class="piece-meta"><span class="piece-date">2月8日</span><span class="piece-title">dj rum</span></div>
+        <span class="piece-toggle">→</span>
+      </a>
     </div>
-
-    <div class="piece-sep"></div>
-
-    <div class="piece">
-      <span class="piece-date">1月30日</span>
-      <span class="piece-title">Smooth（思慕）</span>
-      <div class="piece-body">
-        <p>去美術館，山與海約定，不看作者資訊，不管脈絡、背景與策展主題，然後自己幫他們取名。</p>
-        <p>「神風模擬器」</p>
-        <p>「吹玻璃製人馬座星獸器官處理器」</p>
-        <p>「哇有妖氣的人造花，作者精氣都被吸光」</p>
-        <p>「⋯⋯情慾襪襪週年慶？」</p>
-        <p>「死亡。」</p>
-        <p>一個小時後，他們走完想像力的馬拉松，於是在角落寫下紙條向他們告別。是兩行短詩。</p>
-        <p>如果你要的是我不曾看過的視角，那麼請去看我的後腦勺。</p>
-      </div>
+    <div class="piece-item">
+      <a class="piece-link piece-header" href="writing/essay26-02.html">
+        <div class="piece-meta"><span class="piece-date">1月30日</span><span class="piece-title">Smooth（思慕）</span></div>
+        <span class="piece-toggle">→</span>
+      </a>
     </div>
-
-    <div class="piece-sep"></div>
-
-    <div class="piece">
-      <span class="piece-date">1月28日</span>
-      <span class="piece-title">語法</span>
-      <div class="piece-body">
-        <p>我所選擇的語法是，每個字都有重量的，不容質疑的，無法說謊的，擁有情緒的，存在。</p>
-        <p>是一月旅途中的雁鴨，二月離開溫帶區的小貓熊，沒有多餘的心情，存在字句之間的間縫裡，容不下撤離的路線，只能勇敢的承接，世界的意義。</p>
-        <p>因為語法是規則，是指令，是美麗的地基。</p>
-        <p>而我卻決定，保持沈默。</p>
-      </div>
+    <div class="piece-item">
+      <a class="piece-link piece-header" href="writing/essay26-03.html">
+        <div class="piece-meta"><span class="piece-date">1月28日</span><span class="piece-title">語法</span></div>
+        <span class="piece-toggle">→</span>
+      </a>
     </div>
-
-    <div class="piece-sep"></div>
-
-    <div class="piece">
-      <span class="piece-date">1月3日</span>
-      <span class="piece-title">月光</span>
-      <div class="piece-body">
-        <p>新年的第一個滿月，月光在太平洋一片無人海域，對齊</p>
-      </div>
+    <div class="piece-item">
+      <a class="piece-link piece-header" href="writing/essay26-04.html">
+        <div class="piece-meta"><span class="piece-date">1月3日</span><span class="piece-title">月光</span></div>
+        <span class="piece-toggle">→</span>
+      </a>
     </div>
-
-    <div class="piece-sep"></div>
-
-    <div class="piece">
-      <span class="piece-date">1月2日</span>
-      <span class="piece-title">Free rave party</span>
-      <div class="piece-body">
-        <p>凌晨，河堤橋下的sub邊</p>
-        <p>她點燃今晚第七根藍莓</p>
-        <p>看遠方的煙火爆炸</p>
-        <p>感覺到，心臟自己在跳</p>
-      </div>
+    <div class="piece-item">
+      <a class="piece-link piece-header" href="writing/essay26-05.html">
+        <div class="piece-meta"><span class="piece-date">1月2日</span><span class="piece-title">Free rave party</span></div>
+        <span class="piece-toggle">→</span>
+      </a>
     </div>
-
-  
-
+    <!-- pieces:end -->
   </div>
 </div>
 </body>

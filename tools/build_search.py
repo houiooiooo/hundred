@@ -68,19 +68,13 @@ def news():
 
 
 def writing():
+    """文字作品：每篇一頁 writing/<代號>.html（2026-12-16 起，資料在 writing/data/*.json，見 tools/build_writing.py）"""
     out = []
-    for p in sorted(ROOT.glob("*.html")):
-        s = p.read_text("utf-8")
-        if 'class="piece-title"' not in s:
-            continue
-        page = first(r"<title>(.*?)</title>", s).split("｜")[0].split(" — ")[0]
-        chunks = re.split(r'<span class="piece-date">', s)[1:]
-        for c in chunks:
-            date = unescape(c.split("</span>", 1)[0]).strip()
-            title = first(r'<span class="piece-title">(.*?)</span>', c)
-            m = re.search(r'<div class="piece-(?:body|content)">(.*)', c, re.S)
-            body = text(m.group(1)) if m else ""
-            out.append({"k": "writing", "t": title, "s": page, "d": date, "u": p.name, "x": body})
+    for p in sorted((ROOT / "writing" / "data").glob("*.json")):
+        col = json.loads(p.read_text("utf-8"))
+        for x in col["pieces"]:
+            out.append({"k": "writing", "t": unescape(x["title"]), "s": col["name"], "d": x["date"],
+                        "u": f"writing/{x['slug']}.html", "x": text(x["body"])})
     return out
 
 
