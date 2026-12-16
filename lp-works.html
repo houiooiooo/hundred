@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>作品 — 百 Hundred</title>
+<meta name="description" content="侯百千的刺青與畫作作品集。刺青地點在台北市信義安和，採預約制。">
+<!-- works-og -->
+<meta property="og:title" content="作品 — 百 Hundred">
+<meta property="og:description" content="侯百千的刺青與畫作作品集。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://houiooiooo.github.io/hundred/works.html">
+<meta property="og:image" content="https://houiooiooo.github.io/hundred/w/og/works.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://houiooiooo.github.io/hundred/w/og/works.jpg">
+<!-- /works-og -->
+<link rel="canonical" href="https://houiooiooo.github.io/hundred/works.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0a0a0a;--white:#f5f2ed;--text:#2a2a2a;--grey:#7a756f;--light-grey:#d4d0cb;--ink:#1a1a1a;--paper:#f5f2ed}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--text);font-family:'Noto Serif TC',serif;font-weight:400;line-height:1.9;overflow-x:hidden}
+::selection{background:var(--ink);color:var(--paper)}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+.back{position:absolute;top:1.5rem;left:3rem;z-index:100;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .3s;}
+.back:hover{color:var(--ink)}
+
+.page{max-width:1200px;margin:0 auto;padding:8rem 3rem 10rem;}
+
+.page-header{margin-bottom:4rem;opacity:0;animation:fadeUp .8s ease forwards .2s;}
+.page-title{font-size:clamp(2rem,4vw,3.5rem);font-weight:300;letter-spacing:.2em;color:var(--ink);margin-bottom:.3rem;}
+.page-title-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;display:block;margin-bottom:2rem;}
+
+.filter-bar{display:flex;gap:1rem;margin-bottom:3rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease forwards .3s;}
+.filter-btn{background:transparent;border:1px solid var(--light-grey);color:var(--grey);padding:.5rem 1.5rem;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.filter-btn:hover{border-color:var(--ink);color:var(--ink);}
+.filter-btn.active{border-color:var(--ink);color:var(--ink);background:var(--ink);color:var(--paper);}
+
+.gallery{display:flex;flex-direction:column;gap:6rem;opacity:0;animation:fadeUp .8s ease forwards .4s;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.gallery-grid.hidden{display:none;}
+.gallery-item{display:block;aspect-ratio:1;overflow:hidden;position:relative;cursor:pointer;background:#111;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,0,.25,1),opacity .5s;opacity:.92;}
+.gallery-item:hover img{transform:scale(1.05);opacity:1;}
+
+.lightbox{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,10,.96);z-index:1000;align-items:center;justify-content:center;cursor:pointer;}
+.lightbox.open{display:flex;}
+.lb-inner{display:flex;flex-direction:column;align-items:center;max-width:92vw;}
+.lightbox img{max-width:90vw;max-height:80vh;object-fit:contain;cursor:default;}
+.lb-bar{display:flex;flex-direction:column;align-items:center;gap:.8rem;margin-top:1rem;cursor:default;}
+.lb-no{font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.3em;color:var(--light-grey);text-decoration:none;border-bottom:1px solid rgba(212,208,203,.35);padding-bottom:1px;font-variant-numeric:lining-nums;}
+.lb-no:hover{color:var(--white);border-color:var(--white);}
+.share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.sh{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:1px solid var(--light-grey);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:border-color .3s;}
+.sh:hover{border-color:var(--ink);}
+.shm{font-size:13px;color:var(--grey);}
+.lightbox .sh{color:var(--white);border-color:rgba(245,242,237,.3);}
+.lightbox .sh:hover{border-color:var(--white);}
+.lb-bar .share{justify-content:center;}
+.lb-bar .shm{flex-basis:100%;text-align:center;min-height:1.6em;}
+.page-header .share{margin-top:-1rem;}
+.lb-ref{display:none;margin-top:.4rem;padding:.6rem 1.4rem;border:1px solid rgba(245,242,237,.55);color:var(--white);text-decoration:none;font-family:'Noto Serif TC',serif;font-size:.85rem;letter-spacing:.15em;cursor:pointer;transition:background .3s,color .3s;}.lb-ref .e{font-family:'Cormorant Garamond',serif;letter-spacing:.12em;margin-left:.5em;}.lb-ref:hover{background:var(--white);color:#1a1a1a;}.lb-ref.on{display:inline-block;}
+.lightbox-close{position:absolute;top:2rem;right:2rem;color:var(--grey);font-family:'Cormorant Garamond',serif;font-size:1.5rem;cursor:pointer;transition:color .3s;line-height:1;}
+.lightbox-close:hover{color:var(--white);}
+
+.page-cta{margin-top:5rem;padding-top:3rem;border-top:1px solid var(--light-grey);text-align:center;}
+.page-cta p{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:1rem;color:var(--grey);font-style:italic;margin-bottom:1.5rem;}
+.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.cta-btn{display:inline-block;padding:.7rem 1.8rem;border:1px solid var(--ink);font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:all .4s;}
+.cta-btn:hover{background:var(--ink);color:var(--paper);}
+.cta-btn.primary{background:var(--ink);color:var(--paper)}
+.cta-btn.primary:hover{background:transparent;color:var(--ink)}
+.cta-buttons.cta-main{margin-bottom:1.2rem}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:768px){
+  .back{left:1.5rem}
+  .page{padding:6rem 1.5rem 8rem}
+  .gallery{gap:4rem}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-buttons{flex-direction:column;align-items:center}
+}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
+</head>
+<body>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" aria-label="關閉">×</span>
+  <div class="lb-inner">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lb-bar" id="lb-bar">
+      <a class="lb-no" id="lb-no" href="works.html"></a>
+      <div class="share"><button type="button" class="sh" id="lb-sh" data-t="" data-u="" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" id="lb-ig" data-u="" data-img="" data-name="" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
+      <a class="lb-ref" id="lb-ref" href="lp-tattoo-booking.html">以此為參考預約<span class="e">Book with this</span></a>
+    </div>
+  </div>
+</div>
+
+<a href="index.html" class="back">&#x2190; Index</a>
+
+<div class="page">
+
+  <header class="page-header">
+    <h1 class="page-title">作品</h1>
+    <span class="page-title-en">Works · Ink · Tattoo</span>
+    <div class="share"><button type="button" class="sh" data-t="作品 — 百 Hundred" data-u="https://houiooiooo.github.io/hundred/works.html" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="https://houiooiooo.github.io/hundred/works.html" data-img="w/s/works.jpg" data-name="hundred-works.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
+  </header>
+  <!-- 畫作分成幾組排列，組與組之間只留空白，不寫組名、不放圖說（主編 2026-12-13）。新增作品：把一行放進對的那一組，再在 repo 根目錄跑 python3 tools/build_works.py，產生 w/ 單獨頁、分享圖與限動圖 -->
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filter('all', this)">全部 All</button>
+    <button class="filter-btn" onclick="filter('paint', this)">畫作 Painting</button>
+    <button class="filter-btn" onclick="filter('tattoo', this)">刺青 Tattoo</button>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <div class="gallery-grid" data-cat="paint">
+      <a class="gallery-item" data-cat="paint" data-id="P003" href="w/p003.html"><img src="img/gallery/paint-3.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P013" href="w/p013.html"><img src="img/gallery/paint-13.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P011" href="w/p011.html"><img src="img/gallery/paint-11.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P016" href="w/p016.html"><img src="img/gallery/paint-16.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P014" href="w/p014.html"><img src="img/gallery/paint-14.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P019" href="w/p019.html"><img src="img/gallery/paint-19.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P012" href="w/p012.html"><img src="img/gallery/paint-12.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P240" href="w/p240.html"><img src="img/gallery/paint-240.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P004" href="w/p004.html"><img src="img/gallery/paint-4.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P010" href="w/p010.html"><img src="img/gallery/paint-10.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P015" href="w/p015.html"><img src="img/gallery/paint-15.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P239" href="w/p239.html"><img src="img/gallery/paint-239.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P020" href="w/p020.html"><img src="img/gallery/paint-20.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P023" href="w/p023.html"><img src="img/gallery/paint-23.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P025" href="w/p025.html"><img src="img/gallery/paint-25.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P018" href="w/p018.html"><img src="img/gallery/paint-18.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P021" href="w/p021.html"><img src="img/gallery/paint-21.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P241" href="w/p241.html"><img src="img/gallery/paint-241.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P026" href="w/p026.html"><img src="img/gallery/paint-26.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P022" href="w/p022.html"><img src="img/gallery/paint-22.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P024" href="w/p024.html"><img src="img/gallery/paint-24.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P017" href="w/p017.html"><img src="img/gallery/paint-17.jpg" alt="畫作" loading="lazy"></a>
+    </div>
+    <div class="gallery-grid" data-cat="paint">
+      <a class="gallery-item" data-cat="paint" data-id="P001" href="w/p001.html"><img src="img/gallery/paint-1.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P006" href="w/p006.html"><img src="img/gallery/paint-6.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P206" href="w/p206.html"><img src="img/gallery/paint-206.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P002" href="w/p002.html"><img src="img/gallery/paint-2.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P008" href="w/p008.html"><img src="img/gallery/paint-8.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P005" href="w/p005.html"><img src="img/gallery/paint-5.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P007" href="w/p007.html"><img src="img/gallery/paint-7.jpg" alt="畫作" loading="lazy"></a>
+    </div>
+    <div class="gallery-grid" data-cat="paint">
+      <a class="gallery-item" data-cat="paint" data-id="P067" href="w/p067.html"><img src="img/gallery/paint-67.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P036" href="w/p036.html"><img src="img/gallery/paint-36.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P042" href="w/p042.html"><img src="img/gallery/paint-42.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P080" href="w/p080.html"><img src="img/gallery/paint-80.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P061" href="w/p061.html"><img src="img/gallery/paint-61.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P081" href="w/p081.html"><img src="img/gallery/paint-81.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P068" href="w/p068.html"><img src="img/gallery/paint-68.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P054" href="w/p054.html"><img src="img/gallery/paint-54.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P227" href="w/p227.html"><img src="img/gallery/paint-227.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P056" href="w/p056.html"><img src="img/gallery/paint-56.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P084" href="w/p084.html"><img src="img/gallery/paint-84.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P027" href="w/p027.html"><img src="img/gallery/paint-27.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P038" href="w/p038.html"><img src="img/gallery/paint-38.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P086" href="w/p086.html"><img src="img/gallery/paint-86.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P093" href="w/p093.html"><img src="img/gallery/paint-93.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P032" href="w/p032.html"><img src="img/gallery/paint-32.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P049" href="w/p049.html"><img src="img/gallery/paint-49.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P070" href="w/p070.html"><img src="img/gallery/paint-70.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P094" href="w/p094.html"><img src="img/gallery/paint-94.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P030" href="w/p030.html"><img src="img/gallery/paint-30.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P065" href="w/p065.html"><img src="img/gallery/paint-65.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P091" href="w/p091.html"><img src="img/gallery/paint-91.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P095" href="w/p095.html"><img src="img/gallery/paint-95.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P029" href="w/p029.html"><img src="img/gallery/paint-29.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P064" href="w/p064.html"><img src="img/gallery/paint-64.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P047" href="w/p047.html"><img src="img/gallery/paint-47.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P066" href="w/p066.html"><img src="img/gallery/paint-66.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P142" href="w/p142.html"><img src="img/gallery/paint-142.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P063" href="w/p063.html"><img src="img/gallery/paint-63.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P046" href="w/p046.html"><img src="img/gallery/paint-46.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P075" href="w/p075.html"><img src="img/gallery/paint-75.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P148" href="w/p148.html"><img src="img/gallery/paint-148.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P048" href="w/p048.html"><img src="img/gallery/paint-48.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P044" href="w/p044.html"><img src="img/gallery/paint-44.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P073" href="w/p073.html"><img src="img/gallery/paint-73.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P078" href="w/p078.html"><img src="img/gallery/paint-78.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P057" href="w/p057.html"><img src="img/gallery/paint-57.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P052" href="w/p052.html"><img src="img/gallery/paint-52.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P092" href="w/p092.html"><img src="img/gallery/paint-92.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P079" href="w/p079.html"><img src="img/gallery/paint-79.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P058" href="w/p058.html"><img src="img/gallery/paint-58.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P053" href="w/p053.html"><img src="img/gallery/paint-53.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P139" href="w/p139.html"><img src="img/gallery/paint-139.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P069" href="w/p069.html"><img src="img/gallery/paint-69.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P060" href="w/p060.html"><img src="img/gallery/paint-60.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P072" href="w/p072.html"><img src="img/gallery/paint-72.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P159" href="w/p159.html"><img src="img/gallery/paint-159.jpg" alt="畫作" loading="lazy"></a>
+    </div>
+    <div class="gallery-grid" data-cat="paint">
+      <a class="gallery-item" data-cat="paint" data-id="P031" href="w/p031.html"><img src="img/gallery/paint-31.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P087" href="w/p087.html"><img src="img/gallery/paint-87.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P140" href="w/p140.html"><img src="img/gallery/paint-140.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P146" href="w/p146.html"><img src="img/gallery/paint-146.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P034" href="w/p034.html"><img src="img/gallery/paint-34.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P089" href="w/p089.html"><img src="img/gallery/paint-89.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P141" href="w/p141.html"><img src="img/gallery/paint-141.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P147" href="w/p147.html"><img src="img/gallery/paint-147.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P083" href="w/p083.html"><img src="img/gallery/paint-83.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P138" href="w/p138.html"><img src="img/gallery/paint-138.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P143" href="w/p143.html"><img src="img/gallery/paint-143.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P149" href="w/p149.html"><img src="img/gallery/paint-149.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P150" href="w/p150.html"><img src="img/gallery/paint-150.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P154" href="w/p154.html"><img src="img/gallery/paint-154.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P158" href="w/p158.html"><img src="img/gallery/paint-158.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P163" href="w/p163.html"><img src="img/gallery/paint-163.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P151" href="w/p151.html"><img src="img/gallery/paint-151.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P156" href="w/p156.html"><img src="img/gallery/paint-156.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P161" href="w/p161.html"><img src="img/gallery/paint-161.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P164" href="w/p164.html"><img src="img/gallery/paint-164.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P152" href="w/p152.html"><img src="img/gallery/paint-152.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P157" href="w/p157.html"><img src="img/gallery/paint-157.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P162" href="w/p162.html"><img src="img/gallery/paint-162.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P165" href="w/p165.html"><img src="img/gallery/paint-165.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P166" href="w/p166.html"><img src="img/gallery/paint-166.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P228" href="w/p228.html"><img src="img/gallery/paint-228.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P168" href="w/p168.html"><img src="img/gallery/paint-168.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P231" href="w/p231.html"><img src="img/gallery/paint-231.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P226" href="w/p226.html"><img src="img/gallery/paint-226.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P232" href="w/p232.html"><img src="img/gallery/paint-232.jpg" alt="畫作" loading="lazy"></a>
+    </div>
+    <div class="gallery-grid" data-cat="paint">
+      <a class="gallery-item" data-cat="paint" data-id="P096" href="w/p096.html"><img src="img/gallery/paint-96.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P098" href="w/p098.html"><img src="img/gallery/paint-98.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P100" href="w/p100.html"><img src="img/gallery/paint-100.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P105" href="w/p105.html"><img src="img/gallery/paint-105.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P106" href="w/p106.html"><img src="img/gallery/paint-106.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P109" href="w/p109.html"><img src="img/gallery/paint-109.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P101" href="w/p101.html"><img src="img/gallery/paint-101.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P110" href="w/p110.html"><img src="img/gallery/paint-110.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P097" href="w/p097.html"><img src="img/gallery/paint-97.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P099" href="w/p099.html"><img src="img/gallery/paint-99.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P102" href="w/p102.html"><img src="img/gallery/paint-102.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P103" href="w/p103.html"><img src="img/gallery/paint-103.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P116" href="w/p116.html"><img src="img/gallery/paint-116.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P107" href="w/p107.html"><img src="img/gallery/paint-107.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P117" href="w/p117.html"><img src="img/gallery/paint-117.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P115" href="w/p115.html"><img src="img/gallery/paint-115.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P104" href="w/p104.html"><img src="img/gallery/paint-104.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P113" href="w/p113.html"><img src="img/gallery/paint-113.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P111" href="w/p111.html"><img src="img/gallery/paint-111.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P118" href="w/p118.html"><img src="img/gallery/paint-118.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P114" href="w/p114.html"><img src="img/gallery/paint-114.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P108" href="w/p108.html"><img src="img/gallery/paint-108.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P112" href="w/p112.html"><img src="img/gallery/paint-112.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P119" href="w/p119.html"><img src="img/gallery/paint-119.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P120" href="w/p120.html"><img src="img/gallery/paint-120.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P123" href="w/p123.html"><img src="img/gallery/paint-123.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P126" href="w/p126.html"><img src="img/gallery/paint-126.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P129" href="w/p129.html"><img src="img/gallery/paint-129.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P121" href="w/p121.html"><img src="img/gallery/paint-121.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P124" href="w/p124.html"><img src="img/gallery/paint-124.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P127" href="w/p127.html"><img src="img/gallery/paint-127.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P130" href="w/p130.html"><img src="img/gallery/paint-130.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P122" href="w/p122.html"><img src="img/gallery/paint-122.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P125" href="w/p125.html"><img src="img/gallery/paint-125.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P128" href="w/p128.html"><img src="img/gallery/paint-128.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P131" href="w/p131.html"><img src="img/gallery/paint-131.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P132" href="w/p132.html"><img src="img/gallery/paint-132.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P135" href="w/p135.html"><img src="img/gallery/paint-135.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P133" href="w/p133.html"><img src="img/gallery/paint-133.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P136" href="w/p136.html"><img src="img/gallery/paint-136.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P134" href="w/p134.html"><img src="img/gallery/paint-134.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P137" href="w/p137.html"><img src="img/gallery/paint-137.jpg" alt="畫作" loading="lazy"></a>
+    </div>
+    <div class="gallery-grid" data-cat="paint">
+      <a class="gallery-item" data-cat="paint" data-id="P171" href="w/p171.html"><img src="img/gallery/paint-171.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P190" href="w/p190.html"><img src="img/gallery/paint-190.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P179" href="w/p179.html"><img src="img/gallery/paint-179.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P221" href="w/p221.html"><img src="img/gallery/paint-221.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P172" href="w/p172.html"><img src="img/gallery/paint-172.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P180" href="w/p180.html"><img src="img/gallery/paint-180.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P219" href="w/p219.html"><img src="img/gallery/paint-219.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P200" href="w/p200.html"><img src="img/gallery/paint-200.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P174" href="w/p174.html"><img src="img/gallery/paint-174.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P184" href="w/p184.html"><img src="img/gallery/paint-184.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P194" href="w/p194.html"><img src="img/gallery/paint-194.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P222" href="w/p222.html"><img src="img/gallery/paint-222.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P082" href="w/p082.html"><img src="img/gallery/paint-82.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P173" href="w/p173.html"><img src="img/gallery/paint-173.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P177" href="w/p177.html"><img src="img/gallery/paint-177.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P182" href="w/p182.html"><img src="img/gallery/paint-182.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P169" href="w/p169.html"><img src="img/gallery/paint-169.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P175" href="w/p175.html"><img src="img/gallery/paint-175.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P178" href="w/p178.html"><img src="img/gallery/paint-178.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P183" href="w/p183.html"><img src="img/gallery/paint-183.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P170" href="w/p170.html"><img src="img/gallery/paint-170.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P176" href="w/p176.html"><img src="img/gallery/paint-176.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P181" href="w/p181.html"><img src="img/gallery/paint-181.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P185" href="w/p185.html"><img src="img/gallery/paint-185.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P186" href="w/p186.html"><img src="img/gallery/paint-186.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P189" href="w/p189.html"><img src="img/gallery/paint-189.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P193" href="w/p193.html"><img src="img/gallery/paint-193.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P197" href="w/p197.html"><img src="img/gallery/paint-197.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P187" href="w/p187.html"><img src="img/gallery/paint-187.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P191" href="w/p191.html"><img src="img/gallery/paint-191.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P195" href="w/p195.html"><img src="img/gallery/paint-195.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P198" href="w/p198.html"><img src="img/gallery/paint-198.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P188" href="w/p188.html"><img src="img/gallery/paint-188.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P192" href="w/p192.html"><img src="img/gallery/paint-192.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P196" href="w/p196.html"><img src="img/gallery/paint-196.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P199" href="w/p199.html"><img src="img/gallery/paint-199.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P201" href="w/p201.html"><img src="img/gallery/paint-201.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P218" href="w/p218.html"><img src="img/gallery/paint-218.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P225" href="w/p225.html"><img src="img/gallery/paint-225.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P202" href="w/p202.html"><img src="img/gallery/paint-202.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P220" href="w/p220.html"><img src="img/gallery/paint-220.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P238" href="w/p238.html"><img src="img/gallery/paint-238.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P203" href="w/p203.html"><img src="img/gallery/paint-203.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P223" href="w/p223.html"><img src="img/gallery/paint-223.jpg" alt="畫作" loading="lazy"></a>
+    </div>
+    <div class="gallery-grid" data-cat="paint">
+      <a class="gallery-item" data-cat="paint" data-id="P028" href="w/p028.html"><img src="img/gallery/paint-28.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P085" href="w/p085.html"><img src="img/gallery/paint-85.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P144" href="w/p144.html"><img src="img/gallery/paint-144.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P037" href="w/p037.html"><img src="img/gallery/paint-37.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P233" href="w/p233.html"><img src="img/gallery/paint-233.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P074" href="w/p074.html"><img src="img/gallery/paint-74.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P167" href="w/p167.html"><img src="img/gallery/paint-167.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P035" href="w/p035.html"><img src="img/gallery/paint-35.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P033" href="w/p033.html"><img src="img/gallery/paint-33.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P153" href="w/p153.html"><img src="img/gallery/paint-153.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P071" href="w/p071.html"><img src="img/gallery/paint-71.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P229" href="w/p229.html"><img src="img/gallery/paint-229.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P009" href="w/p009.html"><img src="img/gallery/paint-9.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P230" href="w/p230.html"><img src="img/gallery/paint-230.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P076" href="w/p076.html"><img src="img/gallery/paint-76.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P235" href="w/p235.html"><img src="img/gallery/paint-235.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P043" href="w/p043.html"><img src="img/gallery/paint-43.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P039" href="w/p039.html"><img src="img/gallery/paint-39.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P237" href="w/p237.html"><img src="img/gallery/paint-237.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P145" href="w/p145.html"><img src="img/gallery/paint-145.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P059" href="w/p059.html"><img src="img/gallery/paint-59.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P040" href="w/p040.html"><img src="img/gallery/paint-40.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P234" href="w/p234.html"><img src="img/gallery/paint-234.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P236" href="w/p236.html"><img src="img/gallery/paint-236.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P041" href="w/p041.html"><img src="img/gallery/paint-41.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P051" href="w/p051.html"><img src="img/gallery/paint-51.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P090" href="w/p090.html"><img src="img/gallery/paint-90.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P062" href="w/p062.html"><img src="img/gallery/paint-62.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P045" href="w/p045.html"><img src="img/gallery/paint-45.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P077" href="w/p077.html"><img src="img/gallery/paint-77.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P160" href="w/p160.html"><img src="img/gallery/paint-160.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P050" href="w/p050.html"><img src="img/gallery/paint-50.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P088" href="w/p088.html"><img src="img/gallery/paint-88.jpg" alt="畫作" loading="lazy"></a>
+      <a class="gallery-item" data-cat="paint" data-id="P055" href="w/p055.html"><img src="img/gallery/paint-55.jpg" alt="畫作" loading="lazy"></a>
+    </div>
+    <div class="gallery-grid" data-cat="tattoo">
+      <a class="gallery-item" data-cat="tattoo" data-id="T003" href="w/t003.html"><img src="img/gallery/tattoo-3.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T006" href="w/t006.html"><img src="img/gallery/tattoo-6.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T008" href="w/t008.html"><img src="img/gallery/tattoo-8.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T010" href="w/t010.html"><img src="img/gallery/tattoo-10.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T011" href="w/t011.html"><img src="img/gallery/tattoo-11.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T012" href="w/t012.html"><img src="img/gallery/tattoo-12.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T013" href="w/t013.html"><img src="img/gallery/tattoo-13.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T014" href="w/t014.html"><img src="img/gallery/tattoo-14.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T015" href="w/t015.html"><img src="img/gallery/tattoo-15.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T016" href="w/t016.html"><img src="img/gallery/tattoo-16.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T017" href="w/t017.html"><img src="img/gallery/tattoo-17.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T018" href="w/t018.html"><img src="img/gallery/tattoo-18.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T019" href="w/t019.html"><img src="img/gallery/tattoo-19.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T020" href="w/t020.html"><img src="img/gallery/tattoo-20.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T021" href="w/t021.html"><img src="img/gallery/tattoo-21.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T022" href="w/t022.html"><img src="img/gallery/tattoo-22.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T023" href="w/t023.html"><img src="img/gallery/tattoo-23.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T024" href="w/t024.html"><img src="img/gallery/tattoo-24.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T025" href="w/t025.html"><img src="img/gallery/tattoo-25.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T026" href="w/t026.html"><img src="img/gallery/tattoo-26.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T027" href="w/t027.html"><img src="img/gallery/tattoo-27.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T028" href="w/t028.html"><img src="img/gallery/tattoo-28.jpg" alt="刺青" loading="lazy"></a>
+      <a class="gallery-item" data-cat="tattoo" data-id="T028" href="w/t028.html"><img src="img/gallery/tattoo-28b.jpg" alt="刺青" loading="lazy"></a>
+    </div>
+  </div>
+
+  <div class="page-cta">
+    <p>有興趣？</p>
+    <div class="cta-buttons cta-main">
+      <a href="tattoo-booking.html" class="cta-btn primary">預約刺青 Book</a>
+    </div>
+    <div class="cta-buttons">
+      <a href="https://instagram.com/houiooiooo" target="_blank" class="cta-btn">Instagram</a>
+      <a href="https://line.me/ti/p/o5Do5sV27j" target="_blank" class="cta-btn">Line</a>
+      <a href="mailto:monbaician@gmail.com" class="cta-btn">Email</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('click', async function(e){
+  var b = e.target.closest && e.target.closest('button.sh:not(.ig)'); if(!b) return;
+  var t=b.dataset.t,u=b.dataset.u,m=b.parentNode.querySelector('.shm');
+  if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return;}catch(err){if(err&&err.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(t+' '+u);m.textContent='已複製連結';}
+  catch(err){window.prompt('複製這個連結',u);}
+  setTimeout(function(){m.textContent='';},2500);
+});
+(function(){
+  var cache = {};
+  function load(src){ if(!cache[src]) cache[src] = fetch(src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ cache[src+'#b'] = b; return b; }); return cache[src]; }
+  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(b.dataset.img) load(b.dataset.img).catch(function(){}); }); };
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button.ig'); if(!b) return;
+    var u = b.dataset.u, src = b.dataset.img, name = b.dataset.name || 'hundred-story.jpg';
+    var m = b.parentNode.querySelector('.shm');
+    var say = function(t){ if(m){ m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function(){ m.textContent=''; }, 6000); } };
+    try{ navigator.clipboard.writeText(u); }catch(err){}
+    var blob = cache[src+'#b'];
+    if(!blob){ say('圖片準備中，請再按一次'); load(src).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
+    var file = new File([blob], name, {type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      say('網址已複製：選 Instagram →「限時動態」，再加「連結」貼紙貼上');
+      navigator.share({files:[file]}).catch(function(err){ if(!err || err.name !== 'AbortError') say('沒分享出去，可以再試一次'); });
+    } else {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      say('已下載限動圖，網址也複製好了');
+    }
+  });
+})();
+</script>
+<script>
+var SITE = 'https://houiooiooo.github.io/hundred/';
+// 畫作的幾組每次打開隨機換順序（組內不動），刺青那區留在最後。
+(function() {
+  var box = document.getElementById('gallery');
+  var tattoo = box.querySelector('.gallery-grid[data-cat="tattoo"]');
+  var groups = Array.from(box.querySelectorAll('.gallery-grid[data-cat="paint"]'));
+  for (var i = groups.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = groups[i]; groups[i] = groups[j]; groups[j] = x; }
+  groups.forEach(function(g) { box.insertBefore(g, tattoo); });
+})();
+hundredStoryPreload(document.querySelector('.page-header'));
+
+function filter(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-grid').forEach(function(grid) {
+    grid.classList.toggle('hidden', !(cat === 'all' || grid.dataset.cat === cat));
+  });
+}
+
+// 點作品：放大看，下面是編號（連到單獨頁）和這件作品自己的分享鍵、限動鍵。
+document.getElementById('gallery').addEventListener('click', function(e) {
+  var a = e.target.closest && e.target.closest('a.gallery-item');
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  openLightbox(a);
+});
+
+function openLightbox(a) {
+  var id = a.dataset.id, low = id.toLowerCase(), page = 'w/' + low + '.html', url = SITE + page;
+  document.getElementById('lightbox-img').src = a.querySelector('img').src;
+  var no = document.getElementById('lb-no'); no.textContent = id; no.href = page;
+  var sh = document.getElementById('lb-sh'); sh.dataset.t = id + ' — 百 Hundred'; sh.dataset.u = url;
+  var ig = document.getElementById('lb-ig'); ig.dataset.u = url; ig.dataset.img = 'w/s/' + low + '.jpg'; ig.dataset.name = 'hundred-' + low + '.jpg';
+  document.querySelector('#lb-bar .shm').textContent = '';
+  var rf = document.getElementById('lb-ref'); if (a.dataset.cat === 'paint') { rf.href = 'lp-tattoo-booking.html?ref=' + id; rf.classList.add('on'); } else rf.classList.remove('on');
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  hundredStoryPreload(document.getElementById('lb-bar'));
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  var t = e.target;
+  if (t === this || t.classList.contains('lightbox-close') || t.classList.contains('lb-inner')) closeLightbox();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>
