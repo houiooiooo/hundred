@@ -20,7 +20,7 @@
   var css = 'html[data-lang=zh] [data-l=en],html[data-lang=en] [data-l=zh]{display:none!important}'
     + '.lang-btn{position:fixed;top:1.5rem;right:3rem;z-index:100;background:none;border:0;padding:0;margin:0;cursor:pointer;'
     + 'font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:.85rem;letter-spacing:.15em;line-height:1.6;color:inherit;-webkit-tap-highlight-color:transparent}'
-    + '.lang-btn span{opacity:.75;transition:opacity .3s}.lang-btn:hover span{opacity:1}'
+    + '.lang-btn span{opacity:1}'
     + '.lang-btn.in-nav{position:static;margin-right:1.5rem}'
     + '@media(max-width:768px){.lang-btn{right:1.5rem}.lang-btn.in-nav{margin-right:.75rem}}';
   var st = document.createElement('style');
