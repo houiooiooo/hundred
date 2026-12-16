@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script src="lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>網站與教學洽詢 — 百 Hundred</title>
 <meta name="description" content="作品集網站、訪談與內容撰寫、會自己更新的網站、線上購物網站，以及藝術創作者 AI 協作教學的洽詢表單。">
@@ -98,8 +99,8 @@ footer a{color:var(--mute);text-decoration:none;}
   <header class="page-header">
     <h1 class="page-title">網站與教學洽詢</h1>
     <span class="page-title-en">Websites &amp; AI Lessons</span>
-    <p class="lead">想做網站、請我訪談撰寫，或想上 AI 協作教學，先在這裡寫下你的想法。我看完會用你留的聯絡方式回覆，再一起聊細節。方案與價格在<a href="web.html">網站架設頁</a>。
-      <span class="en">Planning a website, an interview and writing project, or an AI lesson? Tell me about it here and I'll get back to you to talk it through. Plans and prices are on the Websites page.</span>
+    <p class="lead"><span data-l="zh">想做網站、請我訪談撰寫，或想上 AI 協作教學，先在這裡寫下你的想法。我看完會用你留的聯絡方式回覆，再一起聊細節。方案與價格在<a href="web.html">網站架設頁</a>。
+      </span><span class="en" data-l="en">Planning a website, an interview and writing project, or an AI lesson? Tell me about it here and I'll get back to you to talk it through. Plans and prices are on the Websites page.</span>
     </p>
 
     <div class="share"><button type="button" class="sh" data-t="網站與教學洽詢 — 百 Hundred" data-u="https://houiooiooo.github.io/hundred/web-inquiry.html" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="https://houiooiooo.github.io/hundred/web-inquiry.html" data-img="img/story/web-inquiry.jpg?v=20261216" data-name="hundred-web-inquiry.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
@@ -112,7 +113,7 @@ footer a{color:var(--mute);text-decoration:none;}
     <div class="field" data-label="稱呼" data-required="1">
       <label class="label" for="f-name">稱呼<span class="req">必填</span></label>
       <span class="label-en">Name</span>
-      <input type="text" id="f-name" name="稱呼" required autocomplete="name" placeholder="怎麼稱呼你">
+      <input type="text" id="f-name" name="稱呼" required autocomplete="name" placeholder="怎麼稱呼你" data-ph-en="What should I call you?">
     </div>
     <div class="field" data-label="怎麼聯絡你" data-required="1" data-via="1">
       <span class="label">怎麼聯絡你<span class="req">必填</span></span>
@@ -128,12 +129,12 @@ footer a{color:var(--mute);text-decoration:none;}
     <div class="field" data-label="聯絡方式" data-required="1">
       <label class="label" for="f-contact">聯絡方式<span class="req">必填</span></label>
       <span class="label-en">How to reach you</span>
-      <input type="text" id="f-contact" name="聯絡方式" required placeholder="ID、帳號、電話或 Email">
+      <input type="text" id="f-contact" name="聯絡方式" required placeholder="ID、帳號、電話或 Email" data-ph-en="ID, handle, phone or email">
     </div>
     <div class="field" data-label="Email">
       <label class="label" for="f-email">Email<span class="req">選填</span></label>
       <span class="label-en">Email</span>
-      <input type="email" id="f-email" name="email" autocomplete="email" placeholder="想用 Email 聯絡就留這裡">
+      <input type="email" id="f-email" name="email" autocomplete="email" placeholder="想用 Email 聯絡就留這裡" data-ph-en="Leave it here if you prefer email">
     </div>
     <div class="field" data-label="服務">
       <span class="label">想洽詢的服務<span class="req">選填</span></span>
@@ -150,28 +151,28 @@ footer a{color:var(--mute);text-decoration:none;}
     <div class="field" data-label="想做什麼" data-required="1">
       <label class="label" for="f-idea">想做什麼<span class="req">必填</span></label>
       <span class="label-en">What you have in mind</span>
-      <textarea id="f-idea" name="想做什麼" rows="5" required placeholder="你是誰、做什麼創作或生意、希望網站或課程幫你做到什麼。"></textarea>
-      <p class="hint">還沒想清楚也沒關係，寫「還不確定」就可以送出，我們再一起聊。<br>Not sure yet? Just write "not sure" and we'll talk it through.</p>
+      <textarea id="f-idea" name="想做什麼" rows="5" required placeholder="你是誰、做什麼創作或生意、希望網站或課程幫你做到什麼。" data-ph-en="Who you are, what you make or sell, and what you want the site or lesson to do for you."></textarea>
+      <p class="hint"><span data-l="zh">還沒想清楚也沒關係，寫「還不確定」就可以送出，我們再一起聊。</span><br data-l="zh"><span data-l="en">Not sure yet? Just write "not sure" and we'll talk it through.</span></p>
     </div>
     <div class="field" data-label="現有作品或資料">
       <label class="label" for="f-ref">現有的作品或資料<span class="req">選填</span></label>
       <span class="label-en">Existing work or materials</span>
-      <textarea id="f-ref" name="現有作品或資料" rows="3" placeholder="作品集、IG、舊網站或雲端資料夾的連結，或喜歡的參考網站"></textarea>
+      <textarea id="f-ref" name="現有作品或資料" rows="3" placeholder="作品集、IG、舊網站或雲端資料夾的連結，或喜歡的參考網站" data-ph-en="Links to your portfolio, IG, old site or cloud folder, or sites you like"></textarea>
     </div>
     <div class="field" data-label="預算">
       <label class="label" for="f-budget">預算範圍<span class="req">選填</span></label>
       <span class="label-en">Budget</span>
-      <input type="text" id="f-budget" name="預算範圍" placeholder="例如：兩萬左右">
+      <input type="text" id="f-budget" name="預算範圍" placeholder="例如：兩萬左右" data-ph-en="e.g. around NT$20,000">
     </div>
     <div class="field" data-label="希望時程">
       <label class="label" for="f-when">希望時程<span class="req">選填</span></label>
       <span class="label-en">Timeline</span>
-      <input type="text" id="f-when" name="希望時程" placeholder="例如：三月底前上線、課程想在一月">
+      <input type="text" id="f-when" name="希望時程" placeholder="例如：三月底前上線、課程想在一月" data-ph-en="e.g. live by the end of March, lessons in January">
     </div>
     <div class="field" data-label="其他">
       <label class="label" for="f-note">其他想說的<span class="req">選填</span></label>
       <span class="label-en">Anything else</span>
-      <textarea id="f-note" name="其他備註" rows="3" placeholder="任何問題都可以寫"></textarea>
+      <textarea id="f-note" name="其他備註" rows="3" placeholder="任何問題都可以寫" data-ph-en="Any questions are welcome"></textarea>
     </div>
 
     <div class="submit-row">
@@ -183,16 +184,16 @@ footer a{color:var(--mute);text-decoration:none;}
   <section class="done" id="done" aria-live="polite">
     <h2 class="done-title">收到了</h2>
     <span class="done-en">Received</span>
-    <p>謝謝你，我看完會用你留的聯絡方式回覆你，再一起聊。<br><span class="en">Thank you. I'll read it and get back to you.</span></p>
+    <p><span data-l="zh">謝謝你，我看完會用你留的聯絡方式回覆你，再一起聊。</span><br data-l="zh"><span class="en" data-l="en">Thank you. I'll read it and get back to you.</span></p>
     <div class="done-actions">
       <a href="web.html" class="btn">回網站架設頁</a>
       <a href="index.html" class="btn">回首頁</a>
     </div>
   </section>
 
-  <div class="backup" id="backup">
-    送不出去，或想直接傳訊息？<button type="button" id="copyline">複製填好的內容並打開 LINE</button>，貼上傳給我就好。<br>
-    <span class="en">Prefer messaging? Copy your answers and paste them to me on LINE.</span>
+  <div class="backup" id="backup"><span data-l="zh">
+    送不出去，或想直接傳訊息？<button type="button" id="copyline">複製填好的內容並打開 LINE</button>，貼上傳給我就好。</span><br data-l="zh">
+    <span class="en" data-l="en">Prefer messaging? Copy your answers and paste them to me on LINE.</span>
     <p class="status" id="copystatus" role="status" aria-live="polite"></p>
   </div>
 

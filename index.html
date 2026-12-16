@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script src="lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>侯百千｜刺青・寫作</title>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -205,6 +206,8 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
 .service-grid{grid-template-columns:1fr}
 .cta-buttons{flex-direction:column;align-items:center}
 }
+#lang-slot{display:inline-flex;align-items:center;margin-left:1.4rem;color:var(--white)}
+@media(max-width:768px){#lang-slot{order:1;margin-left:0;margin-right:.75rem}.hamburger{order:2}}
 </style>
 </head>
 <body>
@@ -230,6 +233,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
     <a href="#booking" onclick="closeMenu()">Book</a>
     <a href="news/" onclick="closeMenu()">News</a>
   </div>
+  <span id="lang-slot"></span>
 </nav>
 
 <section class="hero">
@@ -251,10 +255,10 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
   </div>
   <div class="about-content reveal">
     <div class="about-text">
-      <p>侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p>
-      <p>也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《<a href="news/">百千報</a>》。</p>
-      <p>做過五年調查記者，在《<a href="https://www.eventsinfocus.org/news/2997" target="_blank">焦點事件</a>》寫勞動、土地、移工、原住民和環境保護運動。後來在民間劇場團體「小劇場學校」學了三年，之後一直演戲、也導戲，編導過《<a href="writing-chu.html">初</a>》與《<a href="writing-chu-1203.html">關於一齣叫做《初》的戲再次演出</a>》。</p>
-      <p class="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報). Spent five years as an investigative journalist at <a href="https://www.eventsinfocus.org/news/2997" target="_blank">Events in Focus</a> (焦點事件), writing about labor, land, migrant workers, Indigenous peoples and environmental movements. Later studied for three years at 小劇場學校, an independent theatre school, and has kept acting and directing since, including <a href="writing-chu.html">初 (Chu)</a> and <a href="writing-chu-1203.html">關於一齣叫做《初》的戲再次演出 (Chu, Performed Again)</a>, which he wrote and directed.</p>
+      <p data-l="zh">侯百千，本名侯百謙，生於台灣，住台北。刺青師，刺青地點在台北市信義安和，採預約制。</p>
+      <p data-l="zh">也畫畫，寫散文、小說與詩，以 DJ IOO 之名放電子音樂，主編並發行私人報《<a href="news/">百千報</a>》。</p>
+      <p data-l="zh">做過五年調查記者，在《<a href="https://www.eventsinfocus.org/news/2997" target="_blank">焦點事件</a>》寫勞動、土地、移工、原住民和環境保護運動。後來在民間劇場團體「小劇場學校」學了三年，之後一直演戲、也導戲，編導過《<a href="writing-chu.html">初</a>》與《<a href="writing-chu-1203.html">關於一齣叫做《初》的戲再次演出</a>》。</p>
+      <p class="en" data-l="en">Hou Bai-Cian (pen name 侯百千), born in Taiwan, based in Taipei. Tattoo artist in Xinyi–Anhe, Taipei, by appointment only. He also paints, writes essays, fiction and poetry, plays electronic music as DJ IOO, and edits and publishes the private newspaper The Hundred (百千報). Spent five years as an investigative journalist at <a href="https://www.eventsinfocus.org/news/2997" target="_blank">Events in Focus</a> (焦點事件), writing about labor, land, migrant workers, Indigenous peoples and environmental movements. Later studied for three years at 小劇場學校, an independent theatre school, and has kept acting and directing since, including <a href="writing-chu.html">初 (Chu)</a> and <a href="writing-chu-1203.html">關於一齣叫做《初》的戲再次演出 (Chu, Performed Again)</a>, which he wrote and directed.</p>
     </div>
     <div class="about-right">
       <div class="portrait-wrap">
@@ -329,27 +333,27 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
       <p class="faq-title">常見問題 FAQ</p>
 
       <div class="faq-item">
-        <p class="faq-q">風格是什麼？</p>
-        <p class="faq-a">不限風格。帶著想法來，我們一起討論。</p>
-        <p class="faq-a-en">No fixed style. Bring your idea and we'll work it out together.</p>
+        <p class="faq-q" data-en="What style do you work in?">風格是什麼？</p>
+        <p class="faq-a" data-l="zh">不限風格。帶著想法來，我們一起討論。</p>
+        <p class="faq-a-en" data-l="en">No fixed style. Bring your idea and we'll work it out together.</p>
       </div>
 
       <div class="faq-item">
-        <p class="faq-q">價格範圍？</p>
-        <p class="faq-a">依尺寸、題材、複雜度有所不同，需預約評估討論。</p>
-        <p class="faq-a-en">Pricing varies by size, subject, and complexity. Book a consultation to discuss.</p>
+        <p class="faq-q" data-en="What is the price range?">價格範圍？</p>
+        <p class="faq-a" data-l="zh">依尺寸、題材、複雜度有所不同，需預約評估討論。</p>
+        <p class="faq-a-en" data-l="en">Pricing varies by size, subject, and complexity. Book a consultation to discuss.</p>
       </div>
 
       <div class="faq-item">
-        <p class="faq-q">可以帶圖嗎？</p>
-        <p class="faq-a">可以。帶圖、帶想法都行，一起討論怎麼刺。</p>
-        <p class="faq-a-en">Yes. Bring references or just an idea, and we'll figure it out together.</p>
+        <p class="faq-q" data-en="Can I bring a reference image?">可以帶圖嗎？</p>
+        <p class="faq-a" data-l="zh">可以。帶圖、帶想法都行，一起討論怎麼刺。</p>
+        <p class="faq-a-en" data-l="en">Yes. Bring a picture or just an idea, and we'll work out how to tattoo it together.</p>
       </div>
 
       <div class="faq-item">
-        <p class="faq-q">在哪裡刺青？</p>
-        <p class="faq-a">台北市信義安和（信義安和站附近），採預約制。</p>
-        <p class="faq-a-en">Near Xinyi Anhe Station, Taipei, by appointment only.</p>
+        <p class="faq-q" data-en="Where do you tattoo?">在哪裡刺青？</p>
+        <p class="faq-a" data-l="zh">台北市信義安和（信義安和站附近），採預約制。</p>
+        <p class="faq-a-en" data-l="en">Xinyi–Anhe, Taipei (near Xinyi Anhe Station), by appointment only.</p>
       </div>
     </div>
 
@@ -359,22 +363,22 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
       <div class="step-item">
         <span class="step-num">01</span>
         <div>
-          <p class="step-text"><a href="tattoo-booking.html">填寫刺青預約表單</a>。也可以透過 IG 私訊、Line 或 Email：monbaician@gmail.com 聯繫</p>
-          <p class="step-text-en">Fill in the <a href="tattoo-booking.html">booking form</a>, or contact me via Instagram DM, Line, or email: monbaician@gmail.com</p>
+          <p class="step-text" data-l="zh"><a href="tattoo-booking.html">填寫刺青預約表單</a>。也可以透過 IG 私訊、Line 或 Email：monbaician@gmail.com 聯繫</p>
+          <p class="step-text-en" data-l="en">Fill in the <a href="tattoo-booking.html">booking form</a>, or contact me via Instagram DM, Line, or email: monbaician@gmail.com</p>
         </div>
       </div>
       <div class="step-item">
         <span class="step-num">02</span>
         <div>
-          <p class="step-text">我們討論部位、大小與想法，或合作創作、<a href="works.html">認領現有圖案</a></p>
-          <p class="step-text-en">We talk through placement, size and your idea, or a collaborative design, or <a href="works.html">claim an existing piece</a></p>
+          <p class="step-text" data-l="zh">我們討論部位、大小與想法，或合作創作、<a href="works.html">認領現有圖案</a></p>
+          <p class="step-text-en" data-l="en">We talk through placement, size and your idea, or a collaborative design, or <a href="works.html">claim an existing piece</a></p>
         </div>
       </div>
       <div class="step-item">
         <span class="step-num">03</span>
         <div>
-          <p class="step-text">討論後報價，支付訂金，預約日期來店完成刺青作品</p>
-          <p class="step-text-en">Discuss, receive a quote, pay deposit, and schedule your appointment</p>
+          <p class="step-text" data-l="zh">討論後報價，支付訂金，預約日期來店完成刺青作品</p>
+          <p class="step-text-en" data-l="en">Discuss, receive a quote, pay deposit, and schedule your appointment</p>
         </div>
       </div>
     </div>
@@ -409,8 +413,8 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
     <p class="section-label">04</p>
     <h2 class="section-title-zh">聲音</h2>
     <p class="section-title-en">Sound</p>
-    <p class="sound-desc">DJ IOO（侯百千）自2023年開始放歌，與恩師 Wayland（已故）一起辦活動。曲風不特定，詳見<a href="news/" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">《百千報》</a>。</p>
-    <p class="sound-desc-en">DJ IOO (Hou Bai-Cian) has been playing since 2023. Began with the late DJ Wayland — teacher and collaborator. No fixed genre: see <a href="news/" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">The Hundred</a>.</p>
+    <p class="sound-desc" data-l="zh">DJ IOO（侯百千）自2023年開始放歌，與恩師 Wayland（已故）一起辦活動。曲風不特定，詳見<a href="news/" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">《百千報》</a>。</p>
+    <p class="sound-desc-en" data-l="en">DJ IOO (Hou Bai-Cian) has been playing since 2023. Began with the late DJ Wayland — teacher and collaborator. No fixed genre: see <a href="news/" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">The Hundred</a>.</p>
     <div class="sound-links">
       <a href="sound.html" class="sound-link">Sound 主頁</a>
     </div>
@@ -427,7 +431,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
       刺青｜僅限預約<br><br>
       Tattoo · By appointment only
     </p>
-    <p class="booking-info">填好刺青預約表單就會直接寄給我，也可以透過 IG 私訊、Line 或 Email 討論安排<br><span style="font-family:'Cormorant Garamond',serif;font-size:.8rem;">Fill in the booking form, or reach me via Instagram DM, Line, or email</span></p>
+    <p class="booking-info"><span data-l="zh">填好刺青預約表單就會直接寄給我，也可以透過 IG 私訊、Line 或 Email 討論安排</span><br data-l="zh"><span data-l="en" style="font-family:'Cormorant Garamond',serif;font-size:.8rem;">Fill in the booking form, or reach me via Instagram DM, Line, or email</span></p>
     <div class="booking-buttons booking-form-row">
       <a href="tattoo-booking.html" class="booking-cta primary">填寫刺青預約表單 Book</a>
     </div>
@@ -438,13 +442,13 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
     </div>
 <form action="https://formspree.io/f/mreyadad" method="POST" style="margin-top:3rem;max-width:500px;margin-left:auto;margin-right:auto;text-align:left;">
   <div style="margin-bottom:1.2rem;">
-    <input type="text" name="name" placeholder="你的名字" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;">
+    <input type="text" name="name" placeholder="你的名字" data-ph-en="Your name" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;">
   </div>
   <div style="margin-bottom:1.2rem;">
     <input type="email" name="email" placeholder="Email" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;">
   </div>
   <div style="margin-bottom:2rem;">
-    <textarea name="message" placeholder="想說的事" rows="4" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;resize:none;"></textarea>
+    <textarea name="message" placeholder="想說的事" data-ph-en="Your message" rows="4" required style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--light-grey);padding:.6rem 0;font-family:'Noto Serif TC',serif;font-size:.9rem;color:var(--text);outline:none;resize:none;"></textarea>
   </div>
   <button type="submit" style="background:transparent;border:1px solid var(--ink);color:var(--ink);padding:.9rem 2.5rem;font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .4s;">送出</button>
 </form>
@@ -461,20 +465,20 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
       <a href="tarot.html" class="service-card">
         <p class="service-name">塔羅</p>
         <p class="service-name-en">Tarot</p>
-        <p class="service-desc">現場與線上占卜，塔羅基礎與進階課程，現代占星星盤解析</p>
-        <p class="service-desc-en">Readings in person or online, beginner and advanced tarot courses, astrology chart readings</p>
+        <p class="service-desc" data-l="zh">現場與線上占卜，塔羅基礎與進階課程，現代占星星盤解析</p>
+        <p class="service-desc-en" data-l="en">Readings in person or online, beginner and advanced tarot courses, astrology chart readings</p>
       </a>
       <a href="web.html" class="service-card">
         <p class="service-name">網站架設</p>
         <p class="service-name-en">Websites</p>
-        <p class="service-desc">作品集網站，線上購物網站</p>
-        <p class="service-desc-en">Portfolio sites and online shops</p>
+        <p class="service-desc" data-l="zh">作品集網站，線上購物網站</p>
+        <p class="service-desc-en" data-l="en">Portfolio sites and online shops</p>
       </a>
       <a href="web.html#ai" class="service-card">
         <p class="service-name">AI 協作教學</p>
         <p class="service-name-en">AI for Artists</p>
-        <p class="service-desc">給藝術創作者，一對一現場或線上</p>
-        <p class="service-desc-en">For artists, one-on-one in person or online</p>
+        <p class="service-desc" data-l="zh">給藝術創作者，一對一現場或線上</p>
+        <p class="service-desc-en" data-l="en">For artists, one-on-one in person or online</p>
       </a>
     </div>
   </div>
