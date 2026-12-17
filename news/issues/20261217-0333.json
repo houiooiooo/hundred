@@ -10,7 +10,6 @@
   "now",
   "tattoo",
   "music",
-  "news",
   "main",
   "astro",
   "own"
@@ -109,32 +108,6 @@
    "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-0333-music.webp",
    "alt": "三條橫條：原曲 5:05、Fast Mix 7:34、Slow Mix 9:30；標題「一首歌，三個長度」。",
    "caption": "原曲及兩個混音的曲長；樂團官方試聽入口見附註 3。《百千報》示意。"
-  }
- },
- "news": {
-  "body": "2010 年 11 月 19 日，紐西蘭南島西岸的派克河煤礦發生爆炸，29 名男性死在地底[1]。16 年後的 12 月 16 日，紐西蘭警方宣布：一名男子前一天在海外被捕，面對 29 項過失殺人罪名，對應那 29 條人命[2]。\n\n這名男子到底做了什麼？警方目前只公布他被控對這 29 人的死亡負刑事責任，沒有說他做了什麼、或哪件該做的事沒做。警方 9 月 3 日就已向基督城地方法院提出指控並取得逮捕令，但受法院命令限制，等到他在海外被捕才公布。法院暫時禁止公開他的姓名，指控也還沒開庭審理[2][3]。\n\n第一次調查，警方認為證據不足，沒有起訴。主管職場安全的 WorkSafe 走的是另一個案子：他們曾控告當時的礦場公司執行長 Peter Whittall，2013 年 12 月卻撤告。Whittall 那一方提出，由他安排支付法院原先判公司應付的 341 萬紐幣賠償，條件是撤回對他的起訴[4]。\n\nAnna Osborne 和 Sonya Rockhouse 都在礦難裡失去家人。她們把 WorkSafe 一路告到最高法院。2017 年 11 月，最高法院一致認定，撤告出自一筆「扼殺起訴」的非法約定[4]。政府決定再進礦坑通道後，警方於 2018 年 6 月重啟調查。警察總長 Richard Chambers 說，那次重查找到關於爆炸原因的新證據，要證明過失殺人，這一塊不能少[3]。\n\n上個月 19 日，礦難 16 週年，兒子 Ben 21 歲死在礦裡的 Rockhouse 還在說：「在這個國家，你不能害死 29 個人，然後就這樣走掉。」[5] 這一次，Chambers 對家屬說，離結果「還有一段距離」，引渡可能要花一段時間[2][3]。",
-  "notes": [
-   "爆炸日期與 29 名罹難者：紐西蘭警方 2026-12-16 新聞稿；RNZ 記者 Samantha Gee 2026-11-19 報導（1News 轉載）。https://www.police.govt.nz/news/release/manslaughter-charges-laid-relation-pike-river-mine-deaths ；https://www.1news.co.nz/2026/11/19/its-a-disgrace-pike-river-families-on-16-year-wait-for-justice/",
-   "紐西蘭警方 2026-12-16 新聞稿：29 項過失殺人罪名依《刑法》（Crimes Act）第 156、160(2)(b)、171、177 條提出；9 月 3 日在基督城地方法院提出並取得逮捕令；暫時禁止公開姓名，到被告第一次在紐西蘭出庭為止。警察總長 Chambers 原話是 there is「still some distance to go」。https://www.police.govt.nz/news/release/manslaughter-charges-laid-relation-pike-river-mine-deaths",
-   "Chris Lynch Media（基督城，記者 Chris Lynch）與 Times（奧克蘭東區）2026-12-16 報導：男子 12 月 15 日在海外被捕；第一次調查證據不足；2018 年 6 月重啟；新證據與專家小組的分析；調查費用 4,950 萬紐幣，其中 3,560 萬在 2018 年後；Chambers 說告知家屬時「very, very emotional」，引渡可能要一段時間。https://www.chrislynchmedia.com/news-items/overseas-arrest-and-29-manslaughter-charges-laid-over-pike-river-mine-disaster/ ；https://www.times.co.nz/homepage-top-section/manslaughter-charges-laid-over-pike-river-deaths/",
-   "紐西蘭最高法院 Osborne and Rockhouse v WorkSafe New Zealand [2017] NZSC 175，2017-11-23：341 萬紐幣是法院判派克河煤礦公司付的賠償，由 Whittall 的辯護保險出錢，條件是撤銷對他的起訴；WorkSafe 2013 年 12 月不提證據，起訴被駁回；法院一致認定這是「unlawful agreement to stifle the prosecution」，只給確認判決，因時間已久沒有其他救濟。https://www.courtsofnz.govt.nz/assets/cases/2017/MR-2017-NZSC-175.pdf",
-   "原話「You can't kill 29 men in this country and just walk away.」RNZ 記者 Samantha Gee 2026-11-19 報導，1News 轉載。https://www.1news.co.nz/2026/11/19/its-a-disgrace-pike-river-families-on-16-year-wait-for-justice/"
-  ],
-  "question": "",
-  "source": {
-   "title": "New Zealand Police：Manslaughter charges laid in relation to Pike River Mine deaths",
-   "url": "https://www.police.govt.nz/news/release/manslaughter-charges-laid-relation-pike-river-mine-deaths"
-  },
-  "tags": [
-   "勞動",
-   "法律",
-   "警察"
-  ],
-  "title": "派克河礦坑的二十九個罪名",
-  "figure": {
-   "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-0333-news.webp",
-   "alt": "時間軸四個點：2010 礦難、2017 最高法院判決、2018 警方重啟調查、2026 公布新指控；標題「從礦難到新指控」。",
-   "caption": "案件年份，不推定被告有罪。《百千報》示意。"
   }
  },
  "main": {
