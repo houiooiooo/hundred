@@ -586,6 +586,16 @@ var SITE = 'https://houiooiooo.github.io/hundred/';
   var groups = Array.from(box.querySelectorAll('.gallery-grid[data-cat="paint"]'));
   for (var i = groups.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = groups[i]; groups[i] = groups[j]; groups[j] = x; }
   groups.forEach(function(g) { box.insertBefore(g, tattoo); });
+  // 最上面一排選集：七組各隨機抽兩張，每次打開重抽（主編 2026-12-17）。
+  var picks = [];
+  groups.forEach(function(g) {
+    var items = Array.from(g.querySelectorAll('a.gallery-item'));
+    for (var k = 0; k < 2 && items.length; k++) { picks.push(items.splice(Math.floor(Math.random() * items.length), 1)[0].cloneNode(true)); }
+  });
+  for (var p = picks.length - 1; p > 0; p--) { var q = Math.floor(Math.random() * (p + 1)); var y = picks[p]; picks[p] = picks[q]; picks[q] = y; }
+  var sel = document.createElement('div'); sel.className = 'gallery-grid picks'; sel.dataset.cat = 'paint';
+  picks.forEach(function(a) { var im = a.querySelector('img'); if (im) im.removeAttribute('loading'); sel.appendChild(a); });
+  box.insertBefore(sel, box.firstChild);
 })();
 hundredStoryPreload(document.querySelector('.page-header'));
 
