@@ -17,6 +17,13 @@
   【提醒】比初稿少但沒少到一半；有附註在正文沒有標號（全篇都沒有、而初稿有，就擋）；附註裡像是查核紀錄或內部用語。
 定稿「刻意刪附註」也會被擋：照 meta/public 停下回報主編，主編說可以再上。
 
+三、圖影音（2026-12-19 主編同意加：第 049 期音樂欄只有 Apple Music 連結、網站上沒有能聽的東西，上線檢查沒擋下）：
+  【擋】日刊與特輯每一欄（〈百千〉不算）至少要有一份網站上看得到、聽得到的圖影音：圖、影片播放器、
+        Spotify、Bandcamp、SoundCloud、Mixcloud 或本站錄音；附註裡的外部連結不算。
+  【擋】音樂欄至少要有一個能在網站播放的聲音：Spotify、官方 YouTube 播放器、Bandcamp 或 SoundCloud；
+        只有 Apple Music 等外部連結不算。
+  夜刊不查這一項。判斷方式跟網站產生器 tools/build_news_pages.py 一樣：網址格式不對、網站不會畫出來的，也算沒有。
+
 有【擋】時結束碼是 1，否則 0。只讀檔案，不改任何東西，不上網。
 """
 import argparse
@@ -146,6 +153,60 @@ def check_notes(site, final_text, draft):
     return block, warn
 
 
+def _bnp():
+    """網站產生器（同一個資料夾），用它的判斷式看一份圖影音網站會不會真的畫出來。"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_news_pages
+    return build_news_pages
+
+
+def media_of(o):
+    """一篇在網站上真的會出現的圖影音：[(種類, 是不是聲音)]。"""
+    b = _bnp()
+    out = []
+    figs = o.get("figure") or []
+    for f in (figs if isinstance(figs, list) else [figs]):
+        if b.fig_html(f):
+            out.append(("圖", False))
+    vid = o.get("video") or {}
+    e = vid.get("embed") or "" if isinstance(vid, dict) else ""
+    if re.match(r"^https://(www\.nfb\.ca|www\.youtube-nocookie\.com|player\.vimeo\.com)/", e):
+        out.append(("影片", "youtube-nocookie.com" in e))
+    for sp in b.spotify_list(o):
+        if b.spotify_html(sp):
+            out.append(("Spotify", True))
+    for key, fn in (("bandcamp", b.bandcamp_html), ("soundcloud", b.soundcloud_html)):
+        v = o.get(key) or []
+        for it in (v if isinstance(v, list) else [v]):
+            if fn(it):
+                out.append((key, True))
+    if isinstance(o.get("audio"), dict) and b.audio_html(o["audio"]):
+        out.append(("Mixcloud", False))
+    for a in o.get("sounds") or []:
+        if b.sound_html(a):
+            out.append(("錄音", False))
+    return out
+
+
+def check_media(doc):
+    """日刊、特輯：每欄（百千除外）至少一份圖影音；音樂欄至少一個能播的聲音。夜刊不查。"""
+    if isinstance(doc.get("data"), dict):
+        doc = doc["data"]
+    if doc.get("items") is not None or doc.get("edition") == "night":
+        return []
+    block = []
+    for key, o in articles(doc):
+        if key == "own":
+            continue
+        name = f"〈{o.get('title') or key}〉"
+        got = media_of(o)
+        if not got:
+            block.append(f"{name}（{key}）網站上沒有任何圖影音：要補一張圖、一支影片播放器或一個聲音播放器，附註裡的連結不算")
+        elif key == "music" and not any(snd for _, snd in got):
+            block.append(f"{name}（音樂）沒有能在網站播放的聲音：要補 Spotify、官方 YouTube、Bandcamp 或 SoundCloud，只有外部連結不算")
+    return block
+
+
 def main():
     ap = argparse.ArgumentParser(description="百千報上線前比對（正文、附註）", usage=__doc__)
     ap.add_argument("issue")
@@ -185,6 +246,14 @@ def main():
         code = 1
     else:
         print("附註通過" + ("（含初稿比對）。" if draft else "（沒給初稿，未比初稿）。"))
+    mblock = check_media(issue)
+    if mblock:
+        print(f"【擋】圖影音 {len(mblock)} 處：")
+        print("\n".join("  " + b for b in mblock))
+        print("補好圖影音再上線。")
+        code = 1
+    elif not (issue.get("items") is not None or issue.get("edition") == "night"):
+        print("圖影音通過：每欄都有，音樂欄有能播的聲音。")
     if warn:
         print("【提醒】")
         print("\n".join("  " + w for w in warn))
