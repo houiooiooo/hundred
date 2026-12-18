@@ -229,6 +229,34 @@ def spotify_html(sp):
             + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
 
 
+def _listen_fig(src, title, hgt, cap, href=""):
+    cap = esc(cap or "")
+    if re.match(r"^https?://", href or ""):
+        cap += f'　<a href="{esc(href)}" rel="noopener">官方頁面</a>'
+    return (f'<figure class="work snd"><iframe src="{esc(src)}" title="{esc(title)}" width="100%" height="{hgt}" '
+            f'loading="lazy" allow="autoplay; encrypted-media" style="border:0;display:block;border-radius:6px"></iframe>'
+            + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
+
+
+def bandcamp_html(it):
+    """bandcamp 欄：{embed: Bandcamp 分享選單給的 https://bandcamp.com/EmbeddedPlayer/... 網址, href: 歌曲頁, title, caption}。"""
+    it = {"embed": it} if isinstance(it, str) else (it or {})
+    e = it.get("embed") or ""
+    if not re.match(r"^https://bandcamp\.com/EmbeddedPlayer/(?:album|track)=\d+[\w=/#.-]*$", e):
+        return ""
+    return _listen_fig(e, it.get("title") or "Bandcamp", 120, it.get("caption"), it.get("href"))
+
+
+def soundcloud_html(it):
+    """soundcloud 欄：歌曲網址字串，或 {url, title, caption}。"""
+    it = {"url": it} if isinstance(it, str) else (it or {})
+    u = (it.get("url") or "").split("?")[0]
+    if not re.match(r"^https://soundcloud\.com/[\w-]+/[\w-]+(?:/s-[\w]+)?/?$", u):
+        return ""
+    src = "https://w.soundcloud.com/player/?url=" + quote(u, safe="") + "&color=%23b0342a&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&visual=false"
+    return _listen_fig(src, it.get("title") or "SoundCloud", 166, it.get("caption"), u)
+
+
 def inner(o):
     """一篇的內文（副標、正文、提問、附註、來源）；每期頁和單篇頁共用。"""
     h = []
@@ -247,8 +275,12 @@ def inner(o):
         if re.match(r"^https?://", vid.get("href") or ""):
             cap += f'　<a href="{esc(vid["href"])}" rel="noopener">官方頁面</a>'
         h.append(f'<figure class="work vid"><div class="vf"><iframe src="{esc(vid["embed"])}" title="{esc(vid.get("title") or "影片")}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{cap}</figcaption></figure>')
-    for sp in spotify_list(o):  # Spotify 官方播放器（2026-12-19 主編定：音樂欄要有聲音，先 YouTube、再 Spotify；欄位 spotify 放歌曲網址即可）
+    for sp in spotify_list(o):  # Spotify 官方播放器（2026-12-19 主編定：音樂欄要有聲音，Spotify 常駐；欄位 spotify 放歌曲網址即可）
         h.append(spotify_html(sp))
+    for key, fn in (("bandcamp", bandcamp_html), ("soundcloud", soundcloud_html)):  # Bandcamp、SoundCloud 官方播放器（2026-12-19 主編同意）
+        v = o.get(key) or []
+        for it in (v if isinstance(v, list) else [v]):
+            h.append(fn(it))
     if o.get("pre"):  # 讀前小卡：正文前的獨立導讀（2026-11-18《世界的晶片》兩集試行）
         h.append(f'<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>{paras(o["pre"])}</aside>')
     snds = o.get("sounds") or []

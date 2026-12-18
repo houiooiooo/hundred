@@ -258,6 +258,17 @@
       if(!m) return;
       h += '<figure class="work snd"><iframe src="https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'" title="'+esc(sp.title||'Spotify')+'" width="100%" height="'+(m[1]==='track'?152:352)+'" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;display:block;border-radius:12px"></iframe>'+(sp.caption?'<figcaption>'+esc(sp.caption)+'</figcaption>':'')+'</figure>';
     });
+    const lf = (src, title, hgt, cap, href) => '<figure class="work snd"><iframe src="'+esc(src)+'" title="'+esc(title)+'" width="100%" height="'+hgt+'" loading="lazy" allow="autoplay; encrypted-media" style="border:0;display:block;border-radius:6px"></iframe>'+((cap||href)?'<figcaption>'+esc(cap||'')+(href?'　<a href="'+esc(href)+'" target="_blank" rel="noopener">官方頁面</a>':'')+'</figcaption>':'')+'</figure>';
+    [].concat(o.bandcamp||[]).forEach(it => { // Bandcamp 官方播放器（2026-12-19 起，與 tools/build_news_pages.py 一致）
+      if(typeof it === 'string') it = {embed: it};
+      const e = String((it||{}).embed||'');
+      if(/^https:\/\/bandcamp\.com\/EmbeddedPlayer\/(?:album|track)=\d+[\w=\/#.-]*$/.test(e)) h += lf(e, it.title||'Bandcamp', 120, it.caption, safeUrl(it.href));
+    });
+    [].concat(o.soundcloud||[]).forEach(it => { // SoundCloud 官方播放器（2026-12-19 起）
+      if(typeof it === 'string') it = {url: it};
+      const u = String((it||{}).url||'').split('?')[0];
+      if(/^https:\/\/soundcloud\.com\/[\w-]+\/[\w-]+(?:\/s-[\w]+)?\/?$/.test(u)) h += lf('https://w.soundcloud.com/player/?url='+encodeURIComponent(u)+'&color=%23b0342a&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&visual=false', it.title||'SoundCloud', 166, it.caption, u);
+    });
     if(o.pre) h += '<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>'+paras(o.pre)+'</aside>'; // 讀前小卡（2026-11-18 試行）
     if(hasMark){
       let chunk = [];
