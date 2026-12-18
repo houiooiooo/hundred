@@ -447,6 +447,8 @@ MODE_JS = """<script>
 </script>"""
 
 MODE_HTML = '<div class="mode"><a class="ic" href="../../search.html" title="搜尋" aria-label="搜尋"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></a><button type="button" id="modebtn" onclick="hundredMode(\'toggle\')" aria-label="切換日夜">日</button></div>'
+# 單篇頁右上角多一個 # 標籤按鈕，連到標籤頁（主編 2026-12-19 要，跟滑卡整期頁一樣）
+MODE_HTML_TAGS = MODE_HTML.replace('</a><button', '</a><a class="ic" href="../tags.html" title="欄位與標籤" aria-label="欄位與標籤"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 4.8 13.5M11.2 2.5 10 13.5M2.5 5.8h11M2 10.2h11"/></svg></a><button', 1)
 
 
 def intro_html():
@@ -509,7 +511,7 @@ def ld_tag(ld):
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
 
-def page(title, desc, canonical, body, og=None, ld=None):
+def page(title, desc, canonical, body, og=None, ld=None, tags_btn=False):
     if og:
         img = (f'<meta property="og:image" content="{esc(og["url"])}">\n'
                f'<meta property="og:image:width" content="1200">\n'
@@ -539,7 +541,7 @@ def page(title, desc, canonical, body, og=None, ld=None):
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
 {MODE_JS}
 </head>
-<body>{MODE_HTML}<main>
+<body>{MODE_HTML_TAGS if tags_btn else MODE_HTML}<main>
 {body}
 <footer><a href="../../">侯百千</a>主編、發行。・<a href="{SITE}news/about.html">關於本報</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a></footer>
 </main></body>
@@ -702,7 +704,7 @@ def build_articles(arts):
             og = {"url": f"{SITE}news/og/a/{a['slug']}.jpg", "alt": f"百千報 The Hundred {a['L']}：{o['title']}"}
         if og:
             ld["image"] = og["url"]
-        (ARTS / f"{a['slug']}.html").write_text(page(title, desc, url, body, og, ld), "utf-8")
+        (ARTS / f"{a['slug']}.html").write_text(page(title, desc, url, body, og, ld, tags_btn=True), "utf-8")
         keep_a.add(f"{a['slug']}.html")
         urls.append(url)
     EN = False
