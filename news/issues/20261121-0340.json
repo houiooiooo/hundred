@@ -35,7 +35,14 @@
       "女性",
       "實驗音樂"
     ],
-    "topic": "器材"
+    "topic": "器材",
+    "spotify": [
+      {
+        "url": "https://open.spotify.com/album/2xKN9n6ocYAPKePP3AyGUp",
+        "title": "Clara Rockmore《The Art of the Theremin》",
+        "caption": "Clara Rockmore《The Art of the Theremin》（Spotify）"
+      }
+    ]
   },
   "tattoo": {
     "title": "膚色網衣",

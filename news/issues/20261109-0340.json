@@ -94,6 +94,23 @@
     "tags": [
       "器材",
       "嘻哈"
+    ],
+    "spotify": [
+      {
+        "url": "https://open.spotify.com/track/6ysWHPbTCVuBPweb20rYpD",
+        "title": "坂本龍一〈Riot in Lagos〉",
+        "caption": "坂本龍一〈Riot in Lagos〉，專輯《B-2 Unit》（Spotify）"
+      },
+      {
+        "url": "https://open.spotify.com/track/3VZmChrnVW8JK6ano4gSED",
+        "title": "馬文蓋〈Sexual Healing〉",
+        "caption": "馬文蓋〈Sexual Healing〉，專輯《Midnight Love》（Spotify）"
+      },
+      {
+        "url": "https://open.spotify.com/track/5aD3fAa1fy8XUesj3lgr19",
+        "title": "Afrika Bambaataa & the Soulsonic Force〈Planet Rock〉（原版 12 吋）",
+        "caption": "Afrika Bambaataa & the Soulsonic Force〈Planet Rock〉（原版 12 吋）（Spotify）"
+      }
     ]
   },
   "own": {

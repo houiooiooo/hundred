@@ -138,7 +138,19 @@
    "科技"
   ],
   "topic": "唱片",
-  "pre": "一張以電腦為主題的唱片，竟然是在沒有電腦的錄音室製作的。這篇從德國樂團 Kraftwerk 的《Computer World》，聽見人們如何想像電腦的聲音，也看見電腦如何開始改變社會。"
+  "pre": "一張以電腦為主題的唱片，竟然是在沒有電腦的錄音室製作的。這篇從德國樂團 Kraftwerk 的《Computer World》，聽見人們如何想像電腦的聲音，也看見電腦如何開始改變社會。",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/5eLluqLzN5Yj3uOsnUuDOc",
+    "title": "Kraftwerk〈Numbers〉",
+    "caption": "Kraftwerk〈Numbers〉，專輯《Computer World》（Spotify）"
+   },
+   {
+    "url": "https://open.spotify.com/track/5aD3fAa1fy8XUesj3lgr19",
+    "title": "Afrika Bambaataa & the Soulsonic Force〈Planet Rock〉（原版 12 吋）",
+    "caption": "Afrika Bambaataa & the Soulsonic Force〈Planet Rock〉（原版 12 吋）（Spotify）"
+   }
+  ]
  },
  "lit": {
   "title": "三個房間，同一個數字",

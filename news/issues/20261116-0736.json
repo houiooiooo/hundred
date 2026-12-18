@@ -70,7 +70,14 @@
       "殖民",
       "rave"
     ],
-    "sub": "音響系統"
+    "sub": "音響系統",
+    "spotify": [
+      {
+        "url": "https://open.spotify.com/track/4UUv8Wj8PrJUqKhH6wxqdb",
+        "title": "The Skatalites〈Guns of Navarone〉",
+        "caption": "The Skatalites〈Guns of Navarone〉（Spotify）"
+      }
+    ]
   },
   "lesson": {
     "title": "聽不到的低音，讓人多跳了一成",

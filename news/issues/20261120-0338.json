@@ -36,7 +36,14 @@
       "女性",
       "DJ"
     ],
-    "topic": "唱片"
+    "topic": "唱片",
+    "spotify": [
+      {
+        "url": "https://open.spotify.com/track/6dwCn6DV1Fbw46BC7VDZqp",
+        "title": "POiSON GiRL FRiEND〈Hardly Ever Smile (Without You)〉",
+        "caption": "POiSON GiRL FRiEND〈Hardly Ever Smile (Without You)〉，專輯《MELTING MOMENT》（Spotify）"
+      }
+    ]
   },
   "far": {
     "title": "拳頭大的房子",
