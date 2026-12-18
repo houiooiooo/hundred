@@ -36,7 +36,7 @@
   ]
  },
  "music": {
-  "title": "松武秀樹與 MC-8：樂團裡打數字的人",
+  "title": "在〈Behind the Mask〉裡打數字的人",
   "body": "1977 年，Roland 推出音序器 MC-8，定價 120 萬日圓。松武秀樹一上市就買，他說那價錢「可以買好幾台車」。[1]\n\n音序器就是會自己演奏的樂譜：用計算機般的數字鍵，把每個音的音高、長短逐一打進去，按下開始，它就照譜指揮合成器，最多送出八組訊號。[2] 一個音要打三個數值，錯一個，後面整段都錯。Yellow Magic Orchestra（YMO）第一張專輯的程式，就是松武用 MC-8 編的。\n\nYMO 出國巡演，機器跟著上台，沒有備份。松武說他每場都在祈禱別出事。紐約那場〈Behind the Mask〉，一按開始，機器五秒左右就把整段跑完；他向矢野顯子比手勢說救不回來，樂手只好自己接手演奏。[3]\n\n「第四位成員」是坂本龍一取的，說第四個人在做人做不到的事。松武從不這樣自稱，只說自己是技術人員。細野晴臣說，當年他們沒人會操作這些機器，後來都學會了；器材變便宜，他們和松武也就慢慢分開。\n\n這個位置只存在於機器又貴又難的那幾年，後來分到了每個做音樂的人手上。\n\n值得聽：現場雙專輯《Faker Holic》同時收了歐洲和紐約的〈Behind the Mask〉。松武回憶歐洲版有音序器、紐約版沒有，可以對照著聽；這是他的回憶，不是逐軌比對的結果。[4]",
   "notes": [
    "MC-8 是 Roland「第一台以微處理器為基礎的音序器」（Roland 官方沿革）。Sound On Sound（Chris Carter，1997 年 3 月）：8 組 CV/gate 輸出、十鍵計算機式鍵盤輸入、美國定價 4,795 美元、初版 4k 記憶體約可存 1,100 個音；原型是加拿大的 Ralph Dyck 1971 年做的單聲部數位音序器，梯郁太郎 1976 年看到後交由 Roland 量產。120 萬日圓與「YMO 第一張專輯、〈千のナイフ〉由松武編程」見 ITmedia 松尾公也（2016 年 6 月 24 日）。松武另在 Mikiki（2026 年 7 月 22 日）說他第一次用 MC-8 是矢野顯子 1978 年的《ときめき》，與 ITmedia 的「最初」說法不同，正文不寫誰是第一個。https://www.roland.com/uk/company/history-1 https://www.soundonsound.com/reviews/roland-mc8 https://www.itmedia.co.jp/news/article/1606/24/1160624111/ https://mikiki.tokyo.jp/articles/-/45321",
@@ -53,6 +53,13 @@
   "tags": [
    "器材",
    "日本"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/6fcvo9Gfgx5V4XfMbWtUOZ",
+    "title": "YMO〈Behind the Mask〉錄音室版",
+    "caption": "YMO〈Behind the Mask〉錄音室版，專輯《Solid State Survivor》；正文對照的《Faker Holic》歐洲、紐約現場版，平台上找不到（Spotify）"
+   }
   ]
  },
  "tattoo": {

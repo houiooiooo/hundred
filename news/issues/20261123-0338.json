@@ -38,7 +38,7 @@
   "question": ""
  },
  "music": {
-  "title": "十八個木箱",
+  "title": "十八個木箱和〈Corale〉",
   "pre": "一百多年前，有人用十八個不插電的木箱演奏噪音。當轟鳴、摩擦與滑音成為樂器，音樂的邊界是怎麼被推開的？",
   "source": {
    "title": "Teatro Dal Verme 1914 節目單（memofonte）",
@@ -59,7 +59,14 @@
    "1921 年錄音是 Russolo 與弟弟 Antonio 錄的《Corale》《Serenata》，見 Peter Tracy，Public Domain Review，2022-03-24。2009 年紐約藝術節 Performa 委託作曲家 Luciano Chessa 重建，由班卓琴製作者 Keith Cary 打造，10 月 16 日在舊金山現代藝術博物館首演。原件下落有二戰毀損等不同說法，這裡只寫沒留下。https://publicdomainreview.org/essay/luigi-russolos-cacophonous-futures/ ； https://www.sfmoma.org/event/music-for-16-futurist-noise-intoners/ 延伸閱讀：Jean-Michel Jarre《Machines: A History of Electronic Music》美國版預定 2026 年 11 月 24 日出版。官方介紹以 Russolo 1913 年的宣言作為電子音樂史的起點；未讀到書籍全文，不推述書中內容。https://www.thamesandhudsonusa.com/books/machines-a-history-of-electronic-music-by-jean-michel-jarre-hardcover ； https://jeanmicheljarre.com/news/machines-a-history-of-electronic-music"
   ],
   "question": "",
-  "topic": "器材"
+  "topic": "器材",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/2NNzyBJn0Z6NkoW3vT6RKB",
+    "title": "Antonio Russolo〈Corale〉",
+    "caption": "Antonio Russolo〈Corale〉，噪音機伴奏的早期錄音，收在《A Young Person's Guide to the Avant-Garde》；各版標的錄音年份不一（Spotify）"
+   }
+  ]
  },
  "tattoo": {
   "title": "門口沒有招牌",

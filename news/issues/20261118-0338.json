@@ -8,7 +8,7 @@
   "opening": "一個電台主持人把正在播的唱片抬起來，因為另一卷帶子更好聽。",
   "order": ["music", "tattoo", "news", "main", "lit", "lesson", "own"],
   "music": {
-    "title": "抬起來的唱針",
+    "title": "為〈Alleys of Your Mind〉抬起來的唱針",
     "topic": "場景",
     "body": "據 Juan Atkins 回憶，1980 年代初的一個深夜，底特律電台主持人 The Electrifying Mojo 正在放一張雷鬼唱片。朋友帶來 Atkins 的音樂，放進去，兩首歌疊在一起。Mojo 把雷鬼的唱針抬了起來。[1]\n\n那是 Atkins 的 Cybotron 錄的〈Alleys of Your Mind〉，兩天後上了電台。Mojo 的標準很簡單：能讓他拿掉正在播的唱片的，就是好歌。[1]\n\nAtkins 和高中同學 Derrick May、Kevin Saunderson，是聽 Mojo 同一晚放 Kraftwerk、Prince、P-Funk 長大的。他們早期的演出，很多在地下同志俱樂部和高中社團的派對。[2]\n\n「techno」這個名字傳到歐洲，靠的是 1988 年一張英國合輯。同年夏天，英國攝影師到底特律替六個製作人拍了一張合照，紀錄片《God Said Give 'Em Drum Machines》拍了 12 年，一再回到這張照片，把 techno 的起源追回底特律的黑人社群，而不是德國。[3]\n\nAtkins 10 月 31 日在墨西哥城過世，64 歲。[4] 當年唱片公司懷疑大眾會相信兩個黑人做得出這麼未來的聲音，〈Clear〉的封面放了一個看起來像白人的人物。他後來說：「沒有人知道，做這張唱片的是一群底特律的黑人小孩。」[4]",
     "notes": [
@@ -18,8 +18,20 @@
       "死因未公布。RA（11 月 1 日）與 SPIN 說他在演出前被發現在飯店房內無反應，送醫不治；NPR 說是星期六。封面一事見 Metro Times；Atkins 2011 年對 NPR 的原話：「Nobody knew that this was some Black kids from Detroit making this record, man.」https://www.spinmagazine.com/2026/11/juan-atkins-obituary/ ；https://www.wypr.org/2026-11-02/remembering-juan-atkins-known-as-the-originator-of-techno"
     ],
     "question": "",
-    "source": {"title": "Resident Advisor：Juan Atkins dies aged 64（2026-11-01）", "url": "https://ra.co/news/86327"},
-    "tags": ["DJ", "電影"]
+    "source": {
+      "title": "Resident Advisor：Juan Atkins dies aged 64（2026-11-01）",
+      "url": "https://ra.co/news/86327"
+    },
+    "tags": [
+      "DJ",
+      "電影"
+    ],
+    "video": {
+      "embed": "https://www.youtube-nocookie.com/embed/yUt0SqmNCkw",
+      "href": "https://www.youtube.com/watch?v=yUt0SqmNCkw",
+      "title": "Cybotron - Alleys Of Your Mind",
+      "caption": "Cybotron〈Alleys of Your Mind〉，Craft Recordings 官方音檔（收在 1983 年專輯《Enter》的版本）"
+    }
   },
   "tattoo": {
     "title": "沒縫完的那段線",
@@ -31,8 +43,15 @@
       "SAPIENS 指名那位刺青師是 Elle Festin，並寫她 2016 年開始學；Juneau Empire 寫 2015 年 8 月，年份不一。原話：「The healer, the person tattooing, is transferring positive energy and releasing the negative energy」。同文也記錄人類學家 Lars Krutak 對聖勞倫斯島尤皮克人關節刺青的研究。https://sapiens.org/body/native-american-tattoos"
     ],
     "question": "",
-    "source": {"title": "Juneau Empire：Inupiaq woman joins traditional tattooing movement（2015-10-26）", "url": "https://juneauempire.com/news/inupiaq-woman-joins-traditional-tattooing-movement"},
-    "tags": ["原住民", "女性", "刺青史"]
+    "source": {
+      "title": "Juneau Empire：Inupiaq woman joins traditional tattooing movement（2015-10-26）",
+      "url": "https://juneauempire.com/news/inupiaq-woman-joins-traditional-tattooing-movement"
+    },
+    "tags": [
+      "原住民",
+      "女性",
+      "刺青史"
+    ]
   },
   "news": {
     "title": "松江路，七十歲的方向盤",
@@ -43,8 +62,14 @@
       "五項訴求：反對 70 歲不得任職業駕駛、改革車行制度、保障司機自主營業權、建立公平的計程車保險制度、公平管理 Uber 與計程車。https://www.cna.com.tw/news/ahel/202611170262.aspx"
     ],
     "question": "",
-    "source": {"title": "中央社：上百輛小黃佔據勞動部前 抗議70歲不能開計程車（2026-11-17）", "url": "https://www.cna.com.tw/news/ahel/202611170262.aspx"},
-    "tags": ["台灣", "勞動"]
+    "source": {
+      "title": "中央社：上百輛小黃佔據勞動部前 抗議70歲不能開計程車（2026-11-17）",
+      "url": "https://www.cna.com.tw/news/ahel/202611170262.aspx"
+    },
+    "tags": [
+      "台灣",
+      "勞動"
+    ]
   },
   "main": {
     "target": "被挑戰的立場：塔羅",
@@ -56,7 +81,11 @@
       "樣本為 2,400 多人。受試者評兩種 AI「一樣客觀」。Cheng 等，〈Sycophantic AI decreases prosocial intentions and promotes dependence〉，《Science》2026 年 3 月 26 日。AI 肯定使用者的比例平均比人類高 49%；使用者描述有害或違法行為時，AI 仍有 47% 予以支持。Cheng 說：「By default, AI advice does not tell people that they're wrong nor give them 'tough love.'」背景：Pew 2024 年調查，11% 的美國成人一年至少用一次塔羅牌；算命、占星、塔羅合計，只有 1% 說做重大決定時很依賴。https://www.livescience.com/technology/artificial-intelligence/ai-for-breakup-texts-how-sycophantic-chatbots-are-messing-with-our-ability-to-handle-difficult-social-situations ；https://techcrunch.com/2026/03/28/stanford-study-outlines-dangers-of-asking-ai-chatbots-for-personal-advice/ ；https://www.pewresearch.org/wp-content/uploads/sites/20/2025/05/PR_2025.05.21_astrology-tarot-cards-fortune-tellers_report.pdf"
     ],
     "question": "一面可以任你轉動的鏡子，還照得出你沒看到的東西嗎？",
-    "tags": ["塔羅", "AI", "心理學"]
+    "tags": [
+      "塔羅",
+      "AI",
+      "心理學"
+    ]
   },
   "lit": {
     "kind": "寫",
@@ -73,8 +102,14 @@
       "支持原稿的看法見 The Millions〈It’s All Right to Cry: Restoring Raymond Carver’s Voice〉；《紐約書評》則說《新手》長了一倍，有趣程度大約只有一半；PopMatters 的評論也認為多半是 Lish 的版本較好。https://themillions.com/?p=8867 https://nybooks.com/?p=36430 https://www.popmatters.com/115901-collected-stories-by-raymond-carver-2496122462.html"
     ],
     "question": "",
-    "source": {"title": "The New York Review of Books：The Two Raymond Carvers（2010）", "url": "https://nybooks.com/?p=36430"},
-    "tags": ["小說", "創作"]
+    "source": {
+      "title": "The New York Review of Books：The Two Raymond Carvers（2010）",
+      "url": "https://nybooks.com/?p=36430"
+    },
+    "tags": [
+      "小說",
+      "創作"
+    ]
   },
   "lesson": {
     "series": "意識科學",
@@ -88,7 +123,11 @@
       "Siclari 等 2017，《Nature Neuroscience》20(6): 872–878，團隊包括 Giulio Tononi；46 人戴 256 個電極，用鈴聲叫醒。「熱區」包括枕葉、楔前葉與後扣帶迴；正文的「慢波變少」指低頻活動減少。快速動眼期與非快速動眼期都適用；只看熱區，預測有夢的準確率 92%、無夢 81%。Tononi 說：「Dreams are forms of consciousness that occur during sleep.」https://news.wisc.edu/research-shows-hot-zone-thats-active-during-dreaming/"
     ],
     "question": "",
-    "tags": ["意識理論", "大腦", "心理學"]
+    "tags": [
+      "意識理論",
+      "大腦",
+      "心理學"
+    ]
   },
   "own": {
     "kind": "散文",
@@ -96,7 +135,13 @@
     "body": "他夢見了一個夢，關於夢在做著夢的夢。他夢見自己是沙漠中的綠鬣蜥，雨林中的紅毛猩猩，是鯨魚也是身體裡的蝦米。他夢見自己是桌上的羊小排，也是期待著大餐的小孩。\n\n他夢見他是家對面鴿舍的鴿子，繞著紅旗飛行，也夢見他是載著鴿子出海的船長，哨聲一響，所有鳥振動翅膀，他們要穿越數百公里才能回到岸上。他夢見他是包裹鴿子身體的海，是每一滴水氣，也是成為雨的雲。他夢見他是昨晚下過雨的公園，樹下的吐司屑，是麻雀也是熟睡的貓咪。\n\n他夢見他是一個人類，有著煩惱，說著謊。他夢著所有時間，同時夢著昨天、今天與明天的他。夢裡的他六歲、十七歲，以及二十九歲。\n\n他夢見了他在戀愛，渴望並充滿了慾望，他為了愛在掙扎，在傷害，在煩惱，在說謊。他夢見他在害怕，害怕著孤獨，害怕著受傷，害怕著死亡。他夢見了他在出生之前死亡，在死去之後出生了。他夢見了原諒以及被原諒。接納以及被接納。愛。\n\n他夢見了所有人都在做夢，他夢見了所有人的夢。夢見了他就是夢，在做著所有夢的夢。",
     "notes": [],
     "public": true,
-    "source": {"title": "侯百千・材料", "url": "https://houiooiooo.github.io/hundred/writing/material-05.html"},
-    "tags": ["散文", "材料"]
+    "source": {
+      "title": "侯百千・材料",
+      "url": "https://houiooiooo.github.io/hundred/writing/material-05.html"
+    },
+    "tags": [
+      "散文",
+      "材料"
+    ]
   }
 }

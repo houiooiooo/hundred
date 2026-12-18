@@ -77,7 +77,7 @@
  },
  "music": {
   "topic": "DJ",
-  "title": "一場返校派對，和兩張一樣的唱片",
+  "title": "一場返校派對和兩張〈Apache〉",
   "body": "1973 年 8 月 11 日，紐約布朗克斯區塞奇威克大道 1520 號一樓的交誼廳，有一場返校派對。\n\n主辦的是 Cindy Campbell。她想在開學前買新衣服，於是租下交誼廳，印傳單，女生入場 25 美分，男生 50 美分。她後來說：「我們是製作人。辦派對、宣傳、找場地，全是我們做的。」[1] 放音樂的是她 18 歲的哥哥 Clive，DJ 名叫 Kool Herc。兄妹倆是從牙買加金斯敦來的移民。\n\nHerc 注意到一件事。他說：「我在看人群，每個人都在等 break 進來。」break 是一首歌裡人聲停下、只剩鼓和貝斯的那幾小節，通常很短，舞池在這時候最熱。\n\n他的辦法是準備兩張同樣的唱片，放在兩台唱盤上。一張播到 break，另一張就停在同一段的開頭；這張的 break 一結束，馬上切到另一張，再把前一張轉回去。他叫它「旋轉木馬」。那時他沒有耳機，他說：「看得到。唱片上顏色比較暗的那一段就是 break，不用聽。」[2]\n\n用今天的話說，他是用兩張黑膠，手工做出 loop。原本很短的一段，被拉成一首可以一直跳下去的新音樂。後來 Grandmaster Flash 在唱片標籤上做記號，精準找回 break 的起點；Grand Wizzard Theodore 在 1975 年發現了刷碟 [3]。\n\nDJ 從播歌的人，變成重新剪接歌曲的人，是從這兩張一樣的唱片開始的。\n\n推薦聆聽｜James Brown〈Give It Up or Turnit a Loose〉（1969）：Herc 早期旋轉木馬的第一張唱片，聽鼓點獨立出來的那段。Babe Ruth〈The Mexican〉（1972）：Herc 自己點名放過的歌，聽吉他停下、鼓接上的地方。Incredible Bongo Band〈Apache〉（1973）：他約從 1975 年起常放，聽邦哥鼓的 break，也是 Theodore 發現刷碟時在放的歌。",
   "notes": [
    "入場費見 NPR 2023 年 7 月 11 日報導；Cindy Campbell 的話見 SPIN 2023 年專訪（Boing Boing 轉述）。她在另一次訪問中說，交誼廳租金 25 美元。https://www.npr.org/2023/07/11/1186407223/50-years-ago-teenagers-partied-in-the-bronx-and-gave-rise-to-hip-hop https://boingboing.net/2023/08/04/interview-with-dj-kool-herc-and-cindy-campbell-about-the-1973-party-where-hip-hop-began.html",
@@ -106,7 +106,13 @@
     "title": "Incredible Bongo Band〈Apache〉",
     "caption": "Incredible Bongo Band〈Apache〉，專輯《Bongo Rock》（Spotify）"
    }
-  ]
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/U0sXTTHZMp8",
+   "href": "https://www.youtube.com/watch?v=U0sXTTHZMp8",
+   "title": "Give It Up Or Turnit A Loose",
+   "caption": "James Brown〈Give It Up or Turnit a Loose〉（James Brown 官方頻道音檔）"
+  }
  },
  "own": {
   "kind": "散文",

@@ -69,7 +69,7 @@
   }
  },
  "music": {
-  "title": "大阪目錄上的七首曲子",
+  "title": "大阪目錄上的〈少女的祈禱〉",
   "question": "",
   "topic": "歷史與場景",
   "pre": "台灣垃圾車最熟悉的兩首旋律，原本就在日本廠商的七首標準曲目裡。後來幾十年，多次換曲的嘗試反而留下了一段台灣的聲音史。",
@@ -97,7 +97,19 @@
    "href": "https://commons.wikimedia.org/wiki/File:DEPCT_Waste_Collection_Trucks_Collection_Garbage_in_Xindong_Street,_Taipei_20160829.jpg",
    "alt": "傍晚的台北街口，一輛黃色垃圾車停在路邊，後方是資源回收車，居民提著垃圾等候",
    "caption": "2016 年 8 月 29 日，台北松山區新東街傍晚清運的垃圾車與資源回收車，不是 1967 年的影像。玄史生，CC0。"
-  }
+  },
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/0lQHabcgqgHbQzsvvTNOKx",
+    "title": "Bądarzewska〈少女的祈禱〉",
+    "caption": "本報補選｜Bądarzewska〈少女的祈禱〉，The Piano Foundation 演奏（Spotify）"
+   },
+   {
+    "url": "https://open.spotify.com/track/1XHhQF5XaSWVDKpdXnSVdY",
+    "title": "北原山貓〈長得不一樣〉",
+    "caption": "本報補選｜北原山貓〈長得不一樣〉（Spotify）"
+   }
+  ]
  },
  "tattoo": {
   "title": "十七毫秒之後",

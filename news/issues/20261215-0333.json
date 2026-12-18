@@ -68,7 +68,7 @@
   }
  },
  "music": {
-  "title": "兩首歌之間的斜線",
+  "title": "〈Rez / Cowgirl〉兩首歌之間的斜線",
   "pre": "布魯塞爾的現場錄音裡，兩首歌不是一首放完才換下一首。",
   "source": {
    "title": "The Quietus：Underworld dubnobasswithmyheadman 二十週年訪談",
@@ -91,6 +91,12 @@
    "src": "https://houiooiooo.github.io/hundred/news/fig/20261215-0333-music.webp",
    "alt": "兩條波浪線，紅色標 REZ、黑色標 COWGIRL，中段重疊在一塊淺色方框裡，框下寫「兩首歌的聲部重疊」。",
    "caption": "兩首歌的聲部可以同時出現；《百千報》概念示意，非錄音波形或分軌。"
+  },
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/hRo4U_VHsYo",
+   "href": "https://www.youtube.com/watch?v=hRo4U_VHsYo",
+   "title": "Rez / Cowgirl (Live / Brussels, Belgium / 1999)",
+   "caption": "Underworld〈Rez / Cowgirl〉（Live / Brussels, Belgium / 1999），Underworld 官方頻道音檔"
   }
  },
  "news": {
