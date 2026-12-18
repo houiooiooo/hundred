@@ -252,6 +252,12 @@
       let cap = esc(o.video.caption||''); const vu = safeUrl(o.video.href); if(vu) cap += '　<a href="'+esc(vu)+'" target="_blank" rel="noopener">官方頁面</a>';
       h += '<figure class="work vid"><div class="vf"><iframe src="'+esc(o.video.embed)+'" title="'+esc(o.video.title||'影片')+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>'+cap+'</figcaption></figure>';
     }
+    [].concat(o.spotify||[]).forEach(sp => { // Spotify 官方播放器（2026-12-19 起，與 tools/build_news_pages.py 一致）
+      if(typeof sp === 'string') sp = {url: sp};
+      const m = String((sp||{}).url||'').match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-z]{2})?\/)?(track|album|episode)\/([A-Za-z0-9]{22})(?:[\/?#].*)?$/);
+      if(!m) return;
+      h += '<figure class="work snd"><iframe src="https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'" title="'+esc(sp.title||'Spotify')+'" width="100%" height="'+(m[1]==='track'?152:352)+'" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;display:block;border-radius:12px"></iframe>'+(sp.caption?'<figcaption>'+esc(sp.caption)+'</figcaption>':'')+'</figure>';
+    });
     if(o.pre) h += '<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>'+paras(o.pre)+'</aside>'; // 讀前小卡（2026-11-18 試行）
     if(hasMark){
       let chunk = [];

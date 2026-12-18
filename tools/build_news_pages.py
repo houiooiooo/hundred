@@ -205,6 +205,30 @@ def sound_html(a):
             f'style="width:100%;display:block"></audio><figcaption>{esc(a.get("caption") or "")}</figcaption></figure>')
 
 
+def spotify_list(o):
+    """該篇 spotify 欄：歌曲網址字串，或 {url, caption}；可放多首。"""
+    v = o.get("spotify") or []
+    return v if isinstance(v, list) else [v]
+
+
+SPOTIFY_RE = re.compile(r"^https://open\.spotify\.com/(?:intl-[a-z]{2}(?:-[a-z]{2})?/)?(track|album|episode)/([A-Za-z0-9]{22})(?:[/?#].*)?$")
+
+
+def spotify_html(sp):
+    if isinstance(sp, str):
+        sp = {"url": sp}
+    m = SPOTIFY_RE.match((sp or {}).get("url") or "")
+    if not m:
+        return ""
+    kind, sid = m.groups()
+    src = f"https://open.spotify.com/embed/{kind}/{sid}"
+    hgt = 152 if kind == "track" else 352
+    cap = esc(sp.get("caption") or "")
+    return (f'<figure class="work snd"><iframe src="{esc(src)}" title="{esc(sp.get("title") or "Spotify")}" width="100%" height="{hgt}" '
+            f'loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;display:block;border-radius:12px"></iframe>'
+            + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
+
+
 def inner(o):
     """一篇的內文（副標、正文、提問、附註、來源）；每期頁和單篇頁共用。"""
     h = []
@@ -223,6 +247,8 @@ def inner(o):
         if re.match(r"^https?://", vid.get("href") or ""):
             cap += f'　<a href="{esc(vid["href"])}" rel="noopener">官方頁面</a>'
         h.append(f'<figure class="work vid"><div class="vf"><iframe src="{esc(vid["embed"])}" title="{esc(vid.get("title") or "影片")}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{cap}</figcaption></figure>')
+    for sp in spotify_list(o):  # Spotify 官方播放器（2026-12-19 主編定：音樂欄要有聲音，先 YouTube、再 Spotify；欄位 spotify 放歌曲網址即可）
+        h.append(spotify_html(sp))
     if o.get("pre"):  # 讀前小卡：正文前的獨立導讀（2026-11-18《世界的晶片》兩集試行）
         h.append(f'<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>{paras(o["pre"])}</aside>')
     snds = o.get("sounds") or []
