@@ -69,6 +69,7 @@
   details.notes a:hover,details.notes a:active{text-decoration:underline}
   details.more>summary{color:var(--seal);font-size:14px}
   .src{font-size:13px;color:var(--ink3);margin-top:10px} .src a{color:var(--ink2)}
+  .bk{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px 18px;margin:22px 0 0} .bk .bkt{font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;color:var(--seal);letter-spacing:.18em} .bk a.bkb{display:inline-block;margin-top:12px;height:36px;line-height:34px;padding:0 18px;border:1px solid var(--seal);border-radius:999px;color:var(--seal);text-decoration:none;font-size:14px;letter-spacing:.06em}
   .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin-top:14px} .meta a{color:var(--ink3);text-decoration:none} .meta a:first-of-type{color:var(--seal)}
   .meta{align-items:center} button.sh{font:inherit;font-size:12px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);cursor:pointer} button.sh{display:inline-flex;align-items:center;gap:3px;height:26px;line-height:1} button.sh{padding:0 10px;color:var(--seal)} button.sh svg{width:14px;height:14px} .shm{color:var(--ink3)}
   .cover{display:flex;flex-direction:column;justify-content:center;min-height:calc(100% - 40px)}
@@ -229,6 +230,15 @@
     try{ await navigator.clipboard.writeText(t+' '+u); if(m) m.textContent = '已複製連結'; }catch(err){ window.prompt('複製這個連結', u); }
     setTimeout(() => { if(m) m.textContent = ''; }, 2500);
   });
+  // 文末預約卡（2026-12-19 主編定）：規則照 tools/build_news_pages.py 的 svc_kind()／svc()，改一邊要改另一邊
+  const SVC = {tattoo:['百 Hundred 刺青','預約刺青','https://houiooiooo.github.io/hundred/tattoo-booking.html'], tarot:['十一塔羅','預約塔羅與占星','https://houiooiooo.github.io/hundred/tarot-booking.html']};
+  function svcHtml(o, key){
+    if(curX.lang === 'en') return '';
+    let k = o.service;
+    if(k == null){ const ts = Array.isArray(o.tags) ? o.tags : []; k = key === 'tattoo' ? 'tattoo' : ((key === 'astro' || ts.includes('塔羅') || ts.includes('占星')) ? 'tarot' : null); }
+    if(!SVC[k]) return '';
+    return '<aside class="bk"><div class="bkt">'+esc(SVC[k][0])+'</div><a class="bkb" href="'+esc(SVC[k][2])+'">'+esc(SVC[k][1])+' →</a></aside>';
+  }
   function card(label, sub, o, key){
     if(!o) return null;
     if(o.tag) label = o.tag; if(o.sub != null) sub = o.sub; // 特輯可在欄位裡改卡片標籤
@@ -293,6 +303,7 @@
       h += '<details class="notes"><summary>附註'+(nn.length?'（'+nn.length+'）':'')+'</summary>'+(o.ednote?'<p class="ednote">'+linkify(o.ednote)+'</p>':'')+(nn.length?'<ol>'+nn.map(t=>'<li>'+linkify(t)+'</li>').join('')+'</ol>':'')+'</details>';
     const u = o.source && safeUrl(o.source.url);
     if(u) h += '<div class="src">來源：<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(o.source.title||u)+'</a></div>';
+    h += svcHtml(o, key);
     h += metaHtml(o, key);
     return {label, html:h};
   }
