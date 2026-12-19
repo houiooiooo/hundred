@@ -145,19 +145,25 @@ def tag_chips(o, key, prefix="../"):
 
 
 SVC = {"tattoo": ("百 Hundred 刺青", "預約刺青", SITE + "tattoo-booking.html"),
-       "tarot": ("十一塔羅", "預約塔羅與占星", SITE + "tarot-booking.html")}
+       "tarot": ("十一塔羅", "預約塔羅與占星", SITE + "tarot-booking.html"),
+       "music": ("DJ IOO", "Sound 頁", SITE + "sound.html")}
 
 
 def svc_kind(o, key):
     """文末預約卡要放哪一種（規則與滑卡 news/index.html 的 svcKind 一致，改一邊要改另一邊）。
-    刺青欄（key tattoo）→ 刺青；塔羅與占星欄（key astro）或標籤有「塔羅」「占星」→ 塔羅與占星。人類圖不放。
+    刺青欄（key tattoo）→ 刺青；音樂欄 → DJ IOO／Sound 頁；塔羅與占星欄（key astro）或標籤有「塔羅」「占星」→ 塔羅與占星。人類圖不放。
     該篇 JSON 可寫 "service": "tattoo"／"tarot"／"none" 改掉預設。只放中文版。"""
     if EN:
         return None
     k = o.get("service")
     if k is None:
         ts = o.get("tags") or []
-        k = "tattoo" if key == "tattoo" else ("tarot" if key == "astro" or "塔羅" in ts or "占星" in ts else None)
+        if key == "tattoo":
+            k = "tattoo"
+        elif column(key, o) == "音樂":  # 音樂欄（2026-12-19 主編定）：連 Sound 頁
+            k = "music"
+        elif key == "astro" or "塔羅" in ts or "占星" in ts:
+            k = "tarot"
     return k if k in SVC else None
 
 

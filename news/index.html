@@ -231,11 +231,11 @@
     setTimeout(() => { if(m) m.textContent = ''; }, 2500);
   });
   // 文末預約卡（2026-12-19 主編定）：規則照 tools/build_news_pages.py 的 svc_kind()／svc()，改一邊要改另一邊
-  const SVC = {tattoo:['百 Hundred 刺青','預約刺青','https://houiooiooo.github.io/hundred/tattoo-booking.html'], tarot:['十一塔羅','預約塔羅與占星','https://houiooiooo.github.io/hundred/tarot-booking.html']};
+  const SVC = {tattoo:['百 Hundred 刺青','預約刺青','https://houiooiooo.github.io/hundred/tattoo-booking.html'], tarot:['十一塔羅','預約塔羅與占星','https://houiooiooo.github.io/hundred/tarot-booking.html'], music:['DJ IOO','Sound 頁','https://houiooiooo.github.io/hundred/sound.html']};
   function svcHtml(o, key){
     if(curX.lang === 'en') return '';
     let k = o.service;
-    if(k == null){ const ts = Array.isArray(o.tags) ? o.tags : []; k = key === 'tattoo' ? 'tattoo' : ((key === 'astro' || ts.includes('塔羅') || ts.includes('占星')) ? 'tarot' : null); }
+    if(k == null){ const ts = Array.isArray(o.tags) ? o.tags : []; k = key === 'tattoo' ? 'tattoo' : (colOf(key, o) === '音樂' ? 'music' : ((key === 'astro' || ts.includes('塔羅') || ts.includes('占星')) ? 'tarot' : null)); }
     if(!SVC[k]) return '';
     return '<aside class="bk"><div class="bkt">'+esc(SVC[k][0])+'</div><a class="bkb" href="'+esc(SVC[k][2])+'">'+esc(SVC[k][1])+' →</a></aside>';
   }
