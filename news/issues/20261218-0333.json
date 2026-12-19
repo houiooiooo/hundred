@@ -36,9 +36,9 @@
   "title": "耳朵裡自己響起的細音",
   "pre": "把一支夠靈敏的麥克風放到外耳道，室內不必先放聲音，也可能錄到一道窄窄的訊號。麥克風聽見的，和人自己聽見的，是兩回事。",
   "figure": {
-   "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-now.webp",
-   "alt": "三個方框以箭頭相連：耳蝸 → 外耳道 → 麥克風；標題「沒有播放聲音，也能錄到細音」。",
-   "caption": "從內耳到外耳道的量測位置。示意圖，非實測波形。《百千報》製圖。"
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-now-v2.webp",
+   "alt": "頻譜中一道狹窄的尖峰高於背景雜訊。",
+   "caption": "自發性耳聲傳射的頻譜：背景雜訊上的一道窄頻尖峰。《百千報》製圖。"
   }
  },
  "music": {
@@ -64,11 +64,6 @@
   "pre": "要在管弦樂團裡做出合成音色，可以先不寫旋律。Hugh Brunt 提到三件東西：塑膠袋、壓住鋼琴弦的黏土，以及碰豎琴弦的奶泡器。",
   "ednote": "試聽｜Actress 與 London Contemporary Orchestra〈Hubble〉，官方 Bandcamp：https://actress.bandcamp.com/track/hubble",
   "figure": [
-   {
-    "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-music.webp",
-    "alt": "左邊「塑膠袋：人手做聲」，箭頭標「模仿」，指向右邊「經等化的 hi-hat：想模仿的聲音」；標題「塑膠袋模仿的是一種聲音」。",
-    "caption": "塑膠袋用於模仿等化後的 hi-hat；依 Hugh Brunt 所述製成的示意圖，非演出現場。《百千報》製圖。"
-   },
    {
     "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-music-2.webp",
     "alt": "黑底上一顆金屬圓球，表面佈滿一圈圈圓形的反射鏡。",
@@ -106,15 +101,10 @@
   "pre": "相紙上看得到兩個背影和一個號碼，卻未必看得見刺下去的原色。照片印出來之後，還有一雙替它上色的手。",
   "figure": [
    {
-    "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-tattoo.webp",
-    "alt": "三欄並列：01 皮膚「圖案怎麼排」、02 鏡頭「哪一面入鏡」、03 相紙「印出後才上色」；標題「讀一張手工上色照片的三層」。",
-    "caption": "讀手工上色刺青照的三層：皮膚、鏡頭、相紙。非 1378 原件。《百千報》製圖。"
-   },
-   {
-    "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-tattoo-2.webp",
-    "alt": "老照片：頭綁藍布的男子背對鏡頭、倚在粗樹枝上，滿背與手臂是龍與人物的刺青，紅、藍兩色是後來手工上的。",
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-tattoo-v2.webp",
+    "alt": "左邊是一張手工上色老照片的全幅：男子背對鏡頭倚著樹枝，背部框起；右邊是框內局部放大，龍與人物刺青上的紅、藍兩色。",
     "href": "https://commons.wikimedia.org/wiki/File:Japanese_Tattoo.jpg",
-    "caption": "十九世紀後半的另一張手工上色蛋白相紙，攝影歸於日下部金兵衛或 Baron Raimund von Stillfried，J. Paul Getty Museum 藏；非史密森尼 1378。Wikimedia Commons，公有領域。"
+    "caption": "J. Paul Getty Museum 藏手工上色蛋白相紙〈Japanese Tattoo〉（108NMN）全幅與背部局部，只裁切放大、未調色。攝影歸於日下部金兵衛或 Baron Raimund von Stillfried，十九世紀後半；另一件館藏，非史密森尼 1378。Wikimedia Commons，公有領域。"
    }
   ]
  },
@@ -138,9 +128,9 @@
   "title": "不丹，邊境入口的瘧疾篩檢",
   "pre": "不丹拿到世衛認證以後，邊境的篩檢仍得做。判斷一例瘧疾是否在境內感染，關係到如何計算多年沒有本土傳播。",
   "figure": {
-   "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-news.webp",
-   "alt": "一條時間軸三個點：當天「開始免費治療」、24–48 小時內「開始周邊逐戶篩檢」、1–3 天「多數疫調完成」；標題「確診之後，去病人家附近找」。",
-   "caption": "確診後治療、周邊篩檢與疫調的時間。依 WHO 公告繪製，非病例統計。《百千報》示意。"
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-news-v2.webp",
+   "alt": "同一條時間刻度上三列：確診當天開始免費治療；24 到 48 小時住處周邊挨家篩檢；24 到 72 小時多數疫調完成。",
+   "caption": "不丹確診後治療、周邊篩檢與疫調的時間範圍，畫在同一條時間刻度上；不是工時、病例數或境外移入統計。《百千報》製圖。"
   }
  },
  "main": {
@@ -159,9 +149,9 @@
   "title": "問卷上「二十五歲」那一題",
   "pre": "同一份問卷交給家長和孩子，問他們二十五歲想做什麼工作。研究還能對照一件事：各村的議會主席席位，有沒有抽到保留給女性。",
   "figure": {
-   "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-main.webp",
-   "alt": "兩條橫條：未保留過 76%、保留兩屆 65%；標題「有多少家長認為姻親該替女兒選工作？」。",
-   "caption": "76% 與 65% 是不同組家長的回答比較，不是追蹤同一戶前後。依 Beaman 等（2012）。《百千報》製圖。"
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261218-0333-main-v2.webp",
+   "alt": "兩條從 0% 起的橫條：未保留主席席位的村 76%，兩屆保留給女性的村 65%。",
+   "caption": "76% 與 65% 是不同組家長的回答，不是追蹤同一戶前後。依 Beaman 等（2012）。《百千報》製圖。"
   }
  },
  "lit": {
