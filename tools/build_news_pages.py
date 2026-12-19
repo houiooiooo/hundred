@@ -666,6 +666,36 @@ hundredStoryPreload();
 </script>"""
 
 
+
+SOUND = ROOT / "sound.html"
+SOUND_MARK = ("<!-- hundred-music:start -->", "<!-- hundred-music:end -->")
+
+
+def build_sound_list(arts, n=5):
+    """Sound 頁「百千報・音樂」（2026-12-19 主編定）：混音下面列最新 5 篇音樂欄，只有日期與標題，下面「看全部 →」連 #音樂 標籤頁。
+    每次產生頁面時改寫 sound.html 兩個標記之間的內容，以後新的音樂欄自動進來。"""
+    if not SOUND.exists():
+        return
+    s = SOUND.read_text("utf-8")
+    a0, a1 = SOUND_MARK
+    if a0 not in s or a1 not in s:
+        return
+    ms = sorted((a for a in arts if not a["en"] and a["col"] == "音樂"), key=lambda a: str(a["published"]), reverse=True)[:n]
+    rows = []
+    for a in ms:
+        t = datetime.fromisoformat(a["published"]).astimezone(TPE)
+        rows.append(f'      <div class="piece-item"><a class="piece-link piece-header" href="news/a/{esc(a["slug"])}.html">'
+                    f'<div class="piece-meta"><span class="piece-date">{t.month}月{t.day}日</span>'
+                    f'<span class="piece-title">{esc(a["o"].get("title"))}</span></div><span class="piece-toggle">→</span></a></div>')
+    block = (a0 + '\n  <section class="section">\n    <span class="section-label">The Hundred</span>\n'
+             '    <h2 class="section-title">百千報・音樂</h2>\n    <div class="piece-list">\n' + "\n".join(rows) + '\n    </div>\n'
+             f'    <div class="links-block"><a href="news/{tag_href("音樂", "")}" class="ext-link">看全部 →</a></div>\n  </section>\n  ' + a1)
+    i, j = s.index(a0), s.index(a1) + len(a1)
+    new = s[:i] + block + s[j:]
+    if new != s:
+        SOUND.write_text(new, "utf-8")
+
+
 def build_articles(arts):
     global EN, CUR, SPECIAL
     CUR = SPECIAL = None
@@ -936,6 +966,7 @@ def main():
     urls += [SITE + "news/", SITE + "news/archive.html", SITE + "news/about.html"]
     urls += [f"{SITE}news/p/{i['id']}.html" for i in issues]
     urls += build_articles(arts)
+    build_sound_list(arts)
     # 作品單頁 w/*.html（由 build_works.py 產生）：照磁碟上現有的檔案寫進來，重建時才不會被洗掉（2026-12-15）
     urls += [f"{SITE}w/{p.name}" for p in sorted((ROOT / "w").glob("*.html"))]
     # 文字作品單篇 writing/*.html（由 build_writing.py 產生，2026-12-16）
