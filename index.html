@@ -212,7 +212,7 @@ nav.menu-open .hamburger span{background:var(--ink)}
 .hamburger.active span:last-child{transform:rotate(-45deg) translate(2px,-3px)}
 section{padding:5rem 1.5rem}
 .world-band{padding:0;grid-template-columns:1fr}
-.world-film{order:-1;height:auto;min-height:0;aspect-ratio:780/860}
+.world-film{order:-1;height:calc(100vw * 860 / 780);min-height:0}
 .world-text{margin:0;max-width:none;padding:2.4rem 1.5rem 4.5rem}
 .world-go{display:block;text-align:center}
 .about-content{grid-template-columns:1fr;gap:2rem}
@@ -278,10 +278,10 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
     <a class="world-go" href="world/">進百千世界 Enter</a>
     <p class="world-tools"><a href="try/" data-en="Try a tattoo on">刺青試貼</a><a href="dj/" data-en="DJ decks">DJ 台</a><a href="draw/" data-en="Draw tarot">抽塔羅</a><a href="stars/" data-en="Birth chart">星盤</a></p>
   </div>
-  <a class="world-film" href="world/" aria-label="進百千世界"><video id="world-film" muted loop playsinline preload="none" poster="world/film/drive.webp" src="world/film/drive.mp4"></video></a>
+  <a class="world-film" href="world/" aria-label="進百千世界"><video id="world-film" muted loop playsinline autoplay preload="auto" poster="world/film/drive.webp" src="world/film/drive.mp4"></video></a>
   <script>
   // 看得到才放，離開就停；使用者關掉動態效果時只放靜止畫面
-  (function(){ var v = document.getElementById('world-film'); if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  (function(){ var v = document.getElementById('world-film'); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; } if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function(e){ if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function(){}); } else v.pause(); }, {threshold:.15}).observe(v); })();
   </script>
 </section>
