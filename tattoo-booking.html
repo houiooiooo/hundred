@@ -222,6 +222,10 @@ footer a{color:var(--mute);text-decoration:none;}
     var idea = document.getElementById('f-idea');
     if (idea && !idea.value) idea.value = (window.hundredLang && hundredLang.t ? hundredLang.t('以作品 ' + REF + ' 為參考：', 'Using ' + REF + ' as reference: ') : '以作品 ' + REF + ' 為參考：');
   }
+  // 從百千世界過來：帶入部位、尺寸、日期（只存在訪客自己的瀏覽器，用一次就刪）
+  (function(){ try { var b = JSON.parse(localStorage.getItem('hundred-book') || 'null'); if (!b) return; localStorage.removeItem('hundred-book'); if (b.kind !== 'tattoo' || Date.now() - b.t > 6e5) return;
+    [['f-place', b.place], ['f-size', b.size], ['f-time', b.time], ['f-note', b.note]].forEach(function(p){ var e = document.getElementById(p[0]); if (e && p[1] && !e.value) e.value = p[1]; });
+    if (b.own) { var r = f.querySelector('input[name="參考圖"][value="有，之後傳"]'); if (r) r.checked = true; } } catch(e){} })();
   var st = document.getElementById('status');
   var btn = document.getElementById('send');
   var ORDER = [['稱呼','稱呼'],['聯絡方式','聯絡方式'],['email','Email'],['想刺的內容','想刺的內容'],['部位','部位'],['大概尺寸','尺寸（公分）'],['黑白或彩色','黑白或彩色'],['參考圖','參考圖'],['方便的時間','方便的時間'],['預算範圍','預算'],['其他備註','其他']];

@@ -1,0 +1,194 @@
+import * as T from '../vendor/three.js';
+import { stage, clamp } from './stage.js';
+import { WorldView, skyAt } from './world.js';
+import { MonthView } from './month.js';
+import { store, today, pad, BASE, LIVE, J } from './store.js';
+import { PARTS, XRAY } from './parts-info.js';
+import { SITE, label } from './press.js';
+import { album, fill, view } from './photos.js';
+import { read, isOpen as reading, close as shutReader } from './reader.js';
+import { book, calendar, track, md } from './book.js';
+
+const $ = s => document.querySelector(s), app = $('#app');
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mem = { get(k) { try { return localStorage.getItem('bwp.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('bwp.' + k, v); } catch { } } };
+const nf = n => Math.round(n).toLocaleString('en-US');
+let toastT; export const toast = (m, ms = 2200) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); };
+export async function share(title, url) { track('world_share', { url }); if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e?.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(url); toast('連結複製好了'); } catch { prompt('複製這個連結', url); } }
+
+stage.init($('#gl'));
+const S = { page: 'today', date: today(), mode: 'road', events: [] };
+const world = new WorldView(stage.r, { hud: hud }), month = new MonthView({ labels });
+
+// ── 底部面板 ──
+const sheet = $('#sheet'), sbody = sheet.querySelector('.body'); let onClose = null;
+export function openSheet(html, close) { sbody.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add('on'); onClose = close || null; sbody.querySelectorAll('[data-book]').forEach(b => { b.onclick = () => book(b.dataset.book); }); const h = Math.min(sheet.offsetHeight, app.clientHeight * .56); world.sheet = innerWidth < 900 ? h * .5 + 8 : 0; stage.draw(); return sbody; }
+export function closeSheet(run = true) { if (!sheet.classList.contains('on')) return; sheet.classList.remove('on'); const f = onClose; onClose = null; if (run) f?.(); }
+sheet.querySelector('.x').onclick = () => closeSheet();
+
+// ── 抬頭 ──
+const MZ = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+function head() { if (!$('#d-num')) return; const [y, m, d] = S.date.split('-').map(Number); $('#d-num').textContent = S.mode === 'month' ? m : d; $('#d-txt').textContent = S.mode === 'month' ? `${y}\n月` : `${MZ[m - 1]}月\n星期${'日一二三四五六'[new Date(y, m - 1, d).getDay()]}`; }
+let lastFg = null, capAt = null;
+function hud(h, p, sky) {
+  const L = .2126 * sky.bg.r + .7152 * sky.bg.g + .0722 * sky.bg.b, dark = L < .22; if (dark !== lastFg) { lastFg = dark; app.style.setProperty('--fg', dark ? '#f7f2e8' : '#1a1a1a'); app.style.setProperty('--fg2', dark ? 'rgba(247,242,232,.7)' : 'rgba(26,26,26,.6)'); }
+  const hx = '#' + sky.bg.getHexString(); if (hx !== hud.x) { hud.x = hx; app.style.setProperty('--sky', hx); }
+  $('#scrub i').style.top = clamp(p, 0, 1) * 100 + '%'; if (S.car && world.f > .5) placeDots(); caption();
+}
+function caption() { // 開到哪裡，下面就寫那裡是什麼
+  const D = world.day; if (!D) return; let e = null, bd = 1.9; for (const q of D.spots) { const d = Math.abs(q.z - world.s - .4); if (d < bd) { bd = d; e = q; } } const end = world.s > world.max() - 1.6, k = end ? 'home' : e ? S.date + e.e.id : null; if (k === capAt) return; capAt = k; const c = $('#cap'); c.classList.toggle('on', !!k); if (!k) return;
+  c.innerHTML = end ? '<b>丸之屋</b><span>進來坐</span>' : `<b>${esc(e.e.press ? label(e.e.press) : e.e.sec || '')}</b><span>${esc(e.e.press ? e.e.press.o || e.e.n : e.e.n)}</span>`; c.onclick = () => end ? openHome() : openSpot(e);
+}
+function paintScrub() { const D = world.day, st = []; for (let i = 0; i <= 14; i++) { const z = world.max() * i / 14; st.push('#' + skyAt(D.hourAt(z)).bg.clone().lerp(new T.Color('#8a7a66'), .18).getHexString() + ' ' + (i / 14 * 100).toFixed(0) + '%'); } $('#scrub').style.setProperty('--g', `linear-gradient(${st})`); }
+
+// ── 換日子：往前是隔天那一期，往回是舊的 ──
+async function go(date, dir = 0, opts = {}) { S.date = date; const ev = S.events = store.day(date); S.n = store.issues.length; capAt = null; world.setDay(date, ev, opts, dir); head(); paintScrub(); }
+const reach = () => { world.reach = [store.near(S.date, -1) ? 7 : .6, store.near(S.date, 1) ? 7 : .6]; };
+async function pass(n) { // 一路開：過了家就是隔天早上，往回就是前一天的家
+  const d = store.near(S.date, n); if (S.passing || !d) return; S.passing = true; closeSheet(); try { world.roll(world.s, n > 0 ? world.max() + 13 : -11, .42); gl.style.opacity = 0; await new Promise(r => setTimeout(r, 230)); await go(d, 0, {}); const m = world.max(); n > 0 ? world.roll(-9, 1.2, 1.25) : world.roll(m + 7, m, 1.1); } finally { requestAnimationFrame(() => { gl.style.opacity = 1; }); setTimeout(() => { S.passing = false; }, 260); }
+}
+function shift(n) { const d = store.near(S.date, n); if (!d) return; closeSheet(); go(d, n); }
+
+// ── 點到東西 ──
+const quick = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const arts = () => S.events.filter(e => e.art).map(e => ({ ...e.art, t: e.n, z: e.id }));
+const back = a => { const q = world.day?.spots.find(s => s.e.id === a?.z); world.focusOn(null); if (q && !S.home) world.goto(q.z, .5); };
+export function openArt(id) { const L = arts(), i = L.findIndex(a => a.z === id); if (i >= 0) read(L, i, back); }
+export const pressHtml = q => `<h2>百千報　${esc(label(q))}</h2>${q.o ? `<p>${esc(q.o)}</p>` : ''}<div class="p-list">${q.it.map(([k, s, t]) => `<a href="${SITE}a/${q.id}-${k}.html" data-a="${q.id}-${k}"><span>${esc(s)}</span>${esc(t)}</a>`).join('')}<a class="all" href="${SITE}p/${q.id}.html" target="_blank" rel="noopener">在網站上看整期</a></div>`;
+export const bindPress = b => b.querySelectorAll('[data-a]').forEach(a => { a.onclick = e => { e.preventDefault(); openArt(a.dataset.a); }; });
+function openSpot(p) {
+  const e = p.e; closeSheet(false); world.focusOn({ spot: p }); const off = () => world.focusOn(null);
+  if (e.art) return void setTimeout(() => openArt(e.id), quick() ? 0 : 420);
+  if (e.press) return bindPress(openSheet(pressHtml(e.press), off));
+  if (e.dog) return dogSheet(() => true, off, e.pic ? null : S.date);
+  if (e.pic) { const b = openSheet(`<img class="big" alt="侯百千的畫" src="${BASE}img/gallery/${e.pic[1]}"><div class="lib-top" style="margin-top:14px;padding:0"><button class="pill dark" data-try>試貼這張</button><button class="pill" data-all>看所有畫作</button></div>`, off); b.querySelector('[data-try]').onclick = () => openPage('tattoo', { work: e.pic[0] }); b.querySelector('[data-all]').onclick = () => openPage('art'); return; }
+  openSheet(`<h2>${esc(e.n)}</h2><p>${esc(e.sec)}　${md(S.date)}</p>${e.url ? `<div class="lib-top" style="margin-top:14px"><a class="pill dark" href="${BASE + e.url}" target="_blank" rel="noopener">打開來聽</a></div>` : ''}`, off);
+}
+const DOG = [['bath', '洗澡'], ['walk', '散步'], ['feed', '買飼料']];
+async function dogSheet(ok, close, day) { // 丸丸：照片，和跟他有關的句子
+  await new Promise(r => setTimeout(r, quick() || day ? 0 : 1250)); if (!ok()) return; const D = store.dog, G = D.log; let by = null; const last = k => G.find(q => q[k])?.d;
+  const top = DOG.filter(([k]) => last(k)).map(([k, t]) => `<button data-k="${k}" aria-pressed="false"><b>${md(last(k))}</b><span>${t}</span></button>`).join('');
+  const list = () => { let m = ''; return G.filter(q => !by || q[by]).map(q => { const h = q.d.slice(0, 7) !== m ? `<h3>${+q.d.slice(5, 7)} 月</h3>` : ''; m = q.d.slice(0, 7); return `${h}<div class="ln"><time>${md(q.d)}</time><span>${esc(q.x)}</span><b></b></div>`; }).join(''); };
+  const b = openSheet(`<h2>丸丸</h2><div class="nums pick dog3">${top}</div>${album(D.pics).replace('class="album"', 'class="album row"')}<div class="dlog">${list()}</div>`, close); fill(b, D.pics);
+  b.querySelectorAll('.dog3 button').forEach(q => { q.onclick = () => { by = by === q.dataset.k ? null : q.dataset.k; b.querySelectorAll('.dog3 button').forEach(z => z.setAttribute('aria-pressed', z.dataset.k === by)); b.querySelector('.dlog').innerHTML = list(); }; });
+}
+function openDog() { if (world.s < world.max() - 3) world.goto(world.max(), .6); const D = world.day.dog; D.poke(); world.focusOn({ dog: true }); dogSheet(() => world.focus?.dog, () => { D.rest(); world.focusOn(null); }); }
+$('#date').onclick = () => { if (S.gym) return shut(); if (S.mode === 'month') return closeMonth(); if (S.car) return; if (S.home) return closeHome(); openHome(); };
+
+// ── 家 ──
+let home = null, homeH = null; const fade = async f => { gl.style.opacity = 0; await new Promise(r => setTimeout(r, 170)); try { await f(); } finally { requestAnimationFrame(() => { gl.style.opacity = 1; }); } };
+const homeHooks = { dog: dogSheet, arts, page(p, o) { openPage(p, o).then(() => { S.deck = true; }).catch(e => { console.error(e); toast('打不開，再按一次'); }); }, shift(n) { const d = store.near(S.date, n); if (d) homeDay(d); }, near: n => store.near(S.date, n),
+  car() { S.from = 'home'; fade(() => { closeHome(false); stage.show(world); openCar(); }); }, gym() { S.from = 'home'; openGym(); },
+  tone(n, bg) { const d = n > .45; app.style.setProperty('--fg', d ? '#f7f2e8' : '#1a1a1a'); app.style.setProperty('--fg2', d ? 'rgba(247,242,232,.7)' : 'rgba(26,26,26,.6)'); app.style.setProperty('--sky', bg); hud.x = null; lastFg = null; } };
+async function openHome(quick_, tap) {
+  if (S.home || S.homeBusy || S.mode === 'month') return; S.homeBusy = true; closeSheet(); if (!quick_) { world.goto(world.max(), .7); world.focusOn({ home: true }); }
+  try { const [m] = await Promise.all([home || import('./home.js'), new Promise(r => setTimeout(r, quick_ ? 0 : 620))]); home = m; if (S.page !== 'today' || S.car || S.gym) return; await fade(async () => { await home.open($('#home'), homeHooks, S.date, quick_); S.home = true; homeH = home.hand(); chrome('home'); head(); }); track('world_home'); if (tap) home.tap(tap); } catch (e) { console.error(e); $('#home').hidden = true; world.focusOn(null); toast('家打不開，再按一次'); } finally { S.homeBusy = false; }
+}
+function closeHome(show = true) { if (!S.home) return; S.home = false; homeH = null; closeSheet(); home.leave(); chrome(true); hud.x = null; lastFg = null; if (show) fade(() => { stage.show(world); if (S.stale) go(S.date); else world.focusOn(null); S.stale = false; }); head(); }
+async function homeDay(d) { if (d === S.date) return; closeSheet(); S.date = d; S.events = store.day(d); S.stale = true; head(); await home.show(d); }
+
+// ── 刺青部位 ──
+let gym = null, gymH = null;
+export async function openGym() {
+  if (S.gym || S.gymBusy) return; S.gymBusy = true; const tm = setTimeout(() => toast('身體載入中', 6000), 500);
+  try { if (S.page !== 'today') { const f = S.from; await openPage('today'); S.from = f; } gym ||= await import('./spots.js'); closeSheet(); await gym.open($('#gym')); } catch (e) { console.error(e); toast('身體打不開，再按一次'); return; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); S.gymBusy = false; }
+  if (S.home) closeHome(false); S.gym = true; gymH = gym.hand(); chrome(false); app.style.setProperty('--fg', '#1a1a1a'); app.style.setProperty('--fg2', 'rgba(26,26,26,.6)'); app.style.setProperty('--sky', '#e4ddd0'); hud.x = null; lastFg = null; $('#date').innerHTML = '<b class="zt">刺青部位</b>'; track('world_spots');
+}
+const dateBack = () => { $('#date').innerHTML = '<b id="d-num"></b><span id="d-txt"></span>'; head(); };
+function closeGym(show = true) { if (!S.gym) return; S.gym = false; gymH = null; closeSheet(); gym.leave(); chrome(true); if (show) stage.show(world); dateBack(); }
+function chrome(k) { const on = k === true; $('#scrub').style.opacity = on ? 1 : 0; $('#scrub').style.pointerEvents = on ? '' : 'none'; $('#b-month').hidden = !on; $('#b-share').hidden = !k; $('#b-close').hidden = on; $('#cap').hidden = !on; app.classList.toggle('bodyon', !on && S.gym); }
+$('#b-close').onclick = shut;
+function shut() { const f = S.from; S.from = null; if (S.home) return closeHome(); S.gym ? closeGym() : closeCar(); if (f === 'home') openHome(true); }
+
+// ── 查理 ──
+let car = null; J('data/charlie.json').then(c => { car = c; }).catch(() => { });
+function openCar() {
+  S.car = true; closeSheet(false); world.sheet = innerWidth < 900 ? 40 : 0; world.focusOn({ car: true, xray: false }); $('#odo').hidden = false; $('#xray').hidden = false; setX(0); chrome(false); track('world_charlie');
+  const km = String(car?.odo || 0).padStart(6, '0'); $('#odo').innerHTML = [...km].map(() => `<span><i>${Array.from({ length: 10 }, (_, i) => i).join('<br>')}</i></span>`).join('') + '<em>km</em>'; requestAnimationFrame(() => requestAnimationFrame(() => [...km].forEach((d, i) => { $('#odo').children[i].firstChild.style.transform = `translateY(-${d * 10}%)`; })));
+  $('#date').innerHTML = '<b class="zt">查理</b>';
+}
+function closeCar() { if (!S.car) return; S.car = false; closeSheet(false); world.car.highlight(null); world.focusOn(null); $('#odo').hidden = $('#xray').hidden = $('#dots').hidden = true; chrome(true); dateBack(); }
+function setX(x) { document.querySelectorAll('#xray button').forEach(b => b.setAttribute('aria-pressed', b.dataset.x === String(x))); if (world.focus) world.focus.xray = !!x; $('#dots').hidden = false; $('#dots').innerHTML = (x ? XRAY : ['headlight', 'taillight', 'windshield', 'tire', 'body']).map(k => `<button data-p="${k}" aria-label="${PARTS[k][0]}" aria-pressed="false"></button>`).join(''); $('#dots').querySelectorAll('button').forEach(b => { b.onclick = () => openPart(b.dataset.p); }); closeSheet(); world.car.highlight(null); stage.draw(); }
+document.querySelectorAll('#xray button').forEach(b => { b.onclick = () => setX(+b.dataset.x); });
+const OUT = { headlight: [.45, .5, 1.5], taillight: [-.42, .6, -1.55], windshield: [0, .88, .6], tire: [.62, .24, 1.02], body: [0, .69, 1.05] }, v3 = new T.Vector3(), box = new T.Box3();
+function placeDots() {
+  const c = world.car, L = []; $('#dots').querySelectorAll('button').forEach(b => {
+    const k = b.dataset.p; if (OUT[k]) v3.set(...OUT[k]); else { box.setFromObject(c.partMeshes[k]); box.getCenter(v3); c.group.worldToLocal(v3); if (k === 'brake') v3.set(.52, .24, 1.05); if (k === 'shock') v3.set(-.43, .55, 1.02); if (k === 'exhaust') v3.set(-.36, .22, -1.28); if (k === 'axle') v3.set(-.3, .24, 1.02); if (k === 'seat') v3.set(.27, .65, -.1); }
+    c.group.localToWorld(v3); const d = v3.distanceTo(world.camera.position); v3.project(world.camera); const q = { b, x: (v3.x + 1) / 2 * stage.w, y: (1 - v3.y) / 2 * stage.h }; const vis = OUT[k] ? facing(k) : true; b.style.opacity = vis ? 1 : 0; b.style.pointerEvents = vis ? '' : 'none'; b.style.zIndex = Math.round(1000 - d * 10); if (vis) L.push(q);
+  });
+  for (let n = 0; n < 14; n++) for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; let dx = b.x - a.x, dy = b.y - a.y, r = Math.hypot(dx, dy); if (r >= 31) continue; if (r < .5) { dx = 1; dy = i - j; r = Math.hypot(dx, dy); } const m = (31 - r) / 2 / r * .8; a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m; } // 太擠就互相讓開
+  L.forEach(q => { q.b.style.left = q.x + 'px'; q.b.style.top = q.y + 'px'; });
+}
+const N3 = { headlight: [.3, .2, 1], taillight: [-.3, .2, -1], windshield: [0, .8, .6], tire: [1, 0, .2], body: [0, 1, .2] }, n3 = new T.Vector3();
+function facing(k) { n3.set(...N3[k]).applyQuaternion(world.car.group.quaternion); return n3.dot(V4.copy(world.camera.position).sub(world.car.group.position).normalize()) > .02; }
+const V4 = new T.Vector3();
+function openPart(k) {
+  if (!PARTS[k]) return; world.car.highlight(k); $('#dots').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k)); const st = car?.parts?.[k], P = k === 'body' ? car?.pics || [] : [];
+  openSheet(`<h2>${PARTS[k][0]}</h2>${st ? `<div class="fold">${esc(st)}</div>` : ''}<p>${PARTS[k][1]}</p>${album(P)}`, () => { world.car.highlight(null); $('#dots').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false)); world.sheet = 40; stage.draw(); }); fill(sbody, P);
+}
+
+// ── 整個月 ──
+async function openMonth(m = S.date.slice(0, 7)) { closeCar(); closeSheet(); S.mode = 'month'; const L = store.last(); S.date = m === S.date.slice(0, 7) ? S.date : store.dates.find(d => d.startsWith(m)) || m + '-01'; stage.show(month); month.set(m, store.month(m), L); $('#mlabels').hidden = false; $('#scrub').hidden = true; $('#cap').hidden = true; app.style.setProperty('--fg', '#1a1a1a'); app.style.setProperty('--sky', '#dfe7e6'); hud.x = null; lastFg = null; $('#b-month').setAttribute('aria-pressed', 'true'); head(); }
+function closeMonth(date) { if (S.mode !== 'month') return; S.mode = 'road'; $('#mlabels').hidden = true; $('#scrub').hidden = false; $('#cap').hidden = false; stage.show(world); $('#b-month').setAttribute('aria-pressed', 'false'); go(date || S.date); }
+function shiftMonth(n) { const [y, m] = S.date.split('-').map(Number), d = new Date(y, m - 1 + n, 1), k = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; if (!store.dates.some(q => q.startsWith(k))) return; openMonth(k); }
+function labels(L) { const el = $('#mlabels'); if (el.children.length !== L.length) el.innerHTML = L.map(q => `<span class="${q.now ? 'now' : ''}">${q.d}</span>`).join(''); L.forEach((q, i) => { const s = el.children[i]; s.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) translateX(-50%)`; s.className = q.now ? 'now' : ''; }); }
+$('#b-month').onclick = () => S.mode === 'month' ? closeMonth() : openMonth();
+
+// ── 分享、加到主畫面、網站 ──
+let ask = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+const NAMES = { tattoo: '試貼', sound: '聲音台', tarot: '塔羅桌', stars: '星盤', books: '文字作品', art: '畫作', ink: '刺青作品' };
+export const here = () => LIVE + 'world/' + (S.page !== 'today' ? '#' + S.page : S.gym ? '#spots' : S.home ? '#home' : '');
+$('#b-share').onclick = () => {
+  const L = [['index.html', '侯百千', '首頁'], ['works.html', '作品集', '畫作、刺青'], ['news/', '百千報', '每天一期'], ['writing.html', '文字', '散文、小說、詩、報導'], ['sound.html', '聲音', '混音、活動'], ['tarot.html', '塔羅與占星', '占卜、課程、星盤']], app_ = matchMedia('(display-mode:standalone)').matches || navigator.standalone, b = openSheet(`<h2>百千世界</h2><div class="lib-top" style="margin-top:12px;padding:0"><button class="pill dark" data-s>分享</button>${app_ ? '' : '<button class="pill" data-i>加到主畫面</button>'}</div><p class="how" hidden></p><div class="p-list">${L.map(([u, t, d]) => `<a href="${BASE + u}" target="_blank" rel="noopener"><span>${d}</span>${t}</a>`).join('')}</div><div class="cta"><button class="pill dark" data-book="tattoo">約刺青</button><button class="pill dark" data-book="tarot">約塔羅、占星</button></div><p class="note">你在這裡輸入的生日、上傳的圖和聲音，只留在你自己的手機。</p>`);
+  b.querySelector('[data-s]').onclick = () => share('百千世界', here()); const i = b.querySelector('[data-i]'); if (i) i.onclick = async () => { if (ask) { ask.prompt(); ask = null; return; } const h = b.querySelector('.how'); h.hidden = false; h.textContent = /iphone|ipad|macintosh/i.test(navigator.userAgent) ? '按瀏覽器的分享鍵，選「加入主畫面」。' : '按瀏覽器右上角的選單，選「加到主畫面」。'; };
+};
+
+// ── 手指 ──
+const gl = $('#gl'), P = new Map(); let g0 = null;
+export const handlers = {}; // 試貼、塔羅、星盤接手畫布手勢
+gl.addEventListener('pointerdown', e => { try { gl.setPointerCapture(e.pointerId); } catch { } P.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (S.gym) return gymH.down(e, P); if (S.home) return homeH?.down(e, P); if (S.page !== 'today') return handlers[S.page]?.down?.(e, P); const v = S.mode === 'month' ? month : world; v.held = true; v.v = 0; if (P.size === 1) g0 = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), axis: null, vy: 0, vx: 0 }; if (P.size === 2) { const [a, b] = [...P.values()]; g0 = { pinch: Math.hypot(a.x - b.x, a.y - b.y) }; } });
+gl.addEventListener('pointermove', e => {
+  if (!P.has(e.pointerId)) return; P.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (S.gym) return gymH.move(e, P); if (S.home) return homeH?.move(e, P); if (S.page !== 'today') return handlers[S.page]?.move?.(e, P); if (!g0) return;
+  if (P.size === 2 && g0.pinch) { const [a, b] = [...P.values()], r = Math.hypot(a.x - b.x, a.y - b.y) / g0.pinch; if (r < .72 && S.mode === 'road' && !S.car) { g0 = null; openMonth(); } else if (r > 1.35 && S.mode === 'month') { g0 = null; const h = month.pick((a.x + b.x) / 2, (a.y + b.y) / 2); closeMonth(store.by[h?.date] ? h.date : undefined); } return; }
+  if (g0.pinch) return; const dx = e.clientX - g0.lx, dy = e.clientY - g0.ly, X = e.clientX - g0.x, Y = e.clientY - g0.y; if (!g0.axis && Math.hypot(X, Y) > 7) g0.axis = Math.abs(X) > Math.abs(Y) * 1.15 ? 'x' : 'y'; const dt = Math.max(1, performance.now() - (g0.pt || g0.t)); g0.vy = .7 * g0.vy + .3 * (dy / dt * 1000); g0.vx = .7 * g0.vx + .3 * (dx / dt * 1000); g0.pt = performance.now(); g0.lx = e.clientX; g0.ly = e.clientY;
+  if (S.car) { if (g0.axis) world.turn(dx, dy); } else if (g0.axis === 'y') { if (S.mode === 'month') month.drag(-dy); else { if (sheet.classList.contains('on')) closeSheet(); if (S.passing) return; reach(); world.drag(-dy); } }
+});
+const up = e => {
+  if (!P.has(e.pointerId)) return; P.delete(e.pointerId); if (S.gym) return gymH.up(e, P); if (S.home) return homeH?.up(e, P); if (S.page !== 'today') return handlers[S.page]?.up?.(e, P); const v = S.mode === 'month' ? month : world; if (!P.size) v.held = false; if (!g0 || g0.pinch) { if (!P.size) g0 = null; return; } const g = g0; g0 = null; const X = e.clientX - g.x;
+  if (!g.axis) { if (performance.now() - g.t < 500) tap(e.clientX, e.clientY); return; }
+  if (S.car) return; const old = performance.now() - (g.pt || 0) > 90;
+  if (g.axis === 'x') { if (Math.abs(X) > 56 || Math.abs(g.vx) > 420) S.mode === 'month' ? shiftMonth(X < 0 ? 1 : -1) : shift(X < 0 ? 1 : -1); } else if (S.mode !== 'month' && world.past()) pass(world.past()); else if (!old) S.mode === 'month' ? month.fling(-g.vy) : world.fling(-g.vy);
+};
+gl.addEventListener('pointerup', up); gl.addEventListener('pointercancel', e => { P.delete(e.pointerId); if (!P.size) { world.held = month.held = false; g0 = null; handlers[S.page]?.up?.(e, P); } });
+gl.addEventListener('wheel', e => { e.preventDefault(); if (S.gym) return gymH.wheel(e); if (S.home) return homeH?.wheel(e); if (S.page !== 'today') return handlers[S.page]?.wheel?.(e); if (S.car) return; if (S.mode === 'month') month.drag(e.deltaY); else if (!S.passing) { closeSheet(); reach(); world.drag(e.deltaY * .9); world.v = 0; const p = world.past(); if (p) pass(p); } }, { passive: false });
+function tap(x, y) {
+  if (S.mode === 'month') { const h = month.pick(x, y); if (h && store.by[h.date]) closeMonth(h.date); return; }
+  const h = world.pick(x, y); if (S.car) { if (h?.part) openPart(h.part); else if (sheet.classList.contains('on')) closeSheet(); else closeCar(); return; }
+  if (!h) { if (world.auto) world.goto(world.auto.to, .4); return closeSheet(); } if (h.car) return openCar(); if (h.dog) return openDog(); if (h.gym) return openGym(); if (h.home) return openHome(); openSpot(h.spot);
+}
+const sc = $('#scrub'); const scr = e => { const r = sc.getBoundingClientRect(); world.auto = null; world.s = clamp((e.clientY - r.top) / r.height, 0, 1) * world.max(); world.v = 0; closeSheet(); stage.draw(); }; sc.addEventListener('pointerdown', e => { sc.setPointerCapture(e.pointerId); scr(e); }); sc.addEventListener('pointermove', e => { if (e.buttons) scr(e); });
+addEventListener('keydown', e => { if (reading() || S.page !== 'today' || e.target.matches?.('input,textarea')) return; const k = e.key; if (S.home) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : closeHome(); if (k === 'ArrowLeft') homeHooks.shift(-1); if (k === 'ArrowRight') homeHooks.shift(1); return; } if (S.gym) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : shut(); return; } if (k === 'Escape') { S.car ? closeCar() : S.mode === 'month' ? closeMonth() : closeSheet(); } else if (S.mode === 'month') { if (k === 'ArrowLeft') shiftMonth(-1); if (k === 'ArrowRight') shiftMonth(1); } else if (!S.car) { if (k === 'ArrowLeft') shift(-1); if (k === 'ArrowRight') shift(1); if (k === 'ArrowDown') world.fling(700); if (k === 'ArrowUp') world.fling(-700); } });
+
+// ── 換頁 ──
+const mods = {};
+export async function openPage(p, opt) {
+  if (p === 'today' && S.deck) { S.deck = false; await openPage('today'); return openHome(true); } S.deck = false; // 從家裡進去的，離開就回家裡
+  if (p === 'today') { if (S.page === 'today') { S.from = null; if (S.home) closeHome(); else if (S.gym) closeGym(); else if (S.car) closeCar(); else if (S.mode === 'month') closeMonth(store.last()); else if (S.date !== store.last()) go(store.last(), 1); else world.goto(4.3); closeSheet(); return; } }
+  else if (!mods[p]) { const tm = setTimeout(() => toast('載入中', 8000), 500); try { const m = p === 'art' || p === 'ink' ? (await import('./gallery.js')).page(p === 'art' ? 'p' : 't') : await import({ tattoo: './tattoo.js', sound: './sound.js', tarot: './tarot.js', stars: './stars.js', books: './books.js' }[p]); await m.init?.($('#p-' + p)); mods[p] = m; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); } }
+  S.from = null; if (S.home) { const st = S.stale; closeHome(false); if (st) { S.stale = false; S.late = true; } else world.focusOn(null); } closeGym(false); closeCar(); closeSheet(); if (S.page !== p) { mods[S.page]?.leave?.(); track('world_page', { page: p }); } S.page = p; document.querySelectorAll('.page').forEach(q => { q.hidden = q.dataset.page !== p; }); document.querySelectorAll('#nav button').forEach(b => b.dataset.go === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (p === 'today') { stage.show(S.mode === 'month' ? month : world); if (S.late) { S.late = false; go(S.date); } } else mods[p].enter?.(opt);
+}
+document.querySelectorAll('#nav button').forEach(b => { b.onclick = () => openPage(b.dataset.go).catch(e => { console.error(e); toast('這一頁打不開，再按一次'); }); });
+
+// ── 開場 ──
+const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () => openHome(true, 'door'), charlie: () => openCar(), mix: () => openHome(true, 'speaker') };
+store.on(async w => {
+  if (w === 'ready') {
+    await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
+    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4})-([a-z0-9]+)$/); S.date = a ? `${a[1].slice(0, 4)}-${a[1].slice(4, 6)}-${a[1].slice(6, 8)}` : store.last(); if (!store.by[S.date]) S.date = store.last(); $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); stage.show(world); await go(S.date); world.s = -5; world.goto(4.3, 2);
+    if (a) openArt(h); else if (HASH[h]) HASH[h](); else if (NAMES[h]) openPage(h).catch(() => { }); else if (!mem.get('hi')) { $('#hint').hidden = false; const off = () => { document.removeEventListener('pointerdown', off, true); $('#hint').hidden = true; mem.set('hi', '1');  }; document.addEventListener('pointerdown', off, true); }
+  }
+  if (w === 'day' && !S.home && S.mode === 'road' && !S.car && !S.gym && S.page === 'today' && !reading() && store.issues.length !== S.n) { const L = store.last(); if (L > S.date && world.s < 4) go(L); }
+});
+S.date = today(); world.setDay(S.date, [], {}); stage.show(world); store.init();
+window.__bw = { openHome, closeHome, openDog, homeView: () => home?.view?.(), openGym, closeGym, world, month, S, store, go, openCar, openMonth, openPage, setX, openPart, openArt, shutReader, openSpot, gym: () => gym };

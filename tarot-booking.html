@@ -175,12 +175,12 @@ footer a{color:var(--mute);text-decoration:none;}
     <div class="field cond" data-when="服務=現代占星星盤解析" data-label="出生日期">
       <label class="label" for="f-bdate">出生日期<span class="req">選填</span></label>
       <span class="label-en">Date of birth</span>
-      <input type="text" id="f-bdate" name="出生日期" placeholder="例如：1990 年 3 月 3 日" data-ph-en="e.g. 3 March 1990">
+      <input type="text" id="f-bdate" name="出生日期" placeholder="例如：1990 年 6 月 12 日" data-ph-en="e.g. 12 June 1990">
     </div>
     <div class="field cond" data-when="服務=現代占星星盤解析" data-label="出生時間">
       <label class="label" for="f-btime">出生時間<span class="req">選填</span></label>
       <span class="label-en">Time of birth</span>
-      <input type="text" id="f-btime" name="出生時間" placeholder="例如：15:47。不確定可以寫「大約下午」或「不知道」" data-ph-en="e.g. 15:47. If unsure, write “around the afternoon” or “not sure”">
+      <input type="text" id="f-btime" name="出生時間" placeholder="例如：14:30。不確定可以寫「大約下午」或「不知道」" data-ph-en="e.g. 14:30. If unsure, write “around the afternoon” or “not sure”">
       <p class="hint"><span data-l="zh">時間越準，星盤越準。不確定也可以先送出，之後再補。</span><br data-l="zh"><span data-l="en">The more exact the time, the better. Not sure? Send it anyway and add it later.</span></p>
     </div>
     <div class="field cond" data-when="服務=現代占星星盤解析" data-label="出生地點">
@@ -242,6 +242,10 @@ footer a{color:var(--mute);text-decoration:none;}
       Array.prototype.forEach.call(d.querySelectorAll('input,textarea'), function(e){ e.disabled = !on; });
     });
   }
+  // 從百千世界過來：帶入服務、日期、抽到的牌、出生資料（只存在訪客自己的瀏覽器，用一次就刪）
+  (function(){ try { var b = JSON.parse(localStorage.getItem('hundred-book') || 'null'); if (!b) return; localStorage.removeItem('hundred-book'); if (!/^(tarot|astro)$/.test(b.kind) || Date.now() - b.t > 6e5) return;
+    var v = b.kind === 'astro' ? '現代占星星盤解析' : b.q ? '塔羅占卜' : '', c = v && f.querySelector('input[name="服務"][value="' + v + '"]'); if (c) c.checked = true;
+    [['f-time', b.time], ['f-q', b.q], ['f-bdate', b.bdate], ['f-btime', b.btime], ['f-bplace', b.bplace]].forEach(function(p){ var e = document.getElementById(p[0]); if (e && p[1] && !e.value) e.value = p[1]; }); } catch(e){} })();
   f.addEventListener('change', sync); sync();
   function missing(){
     var miss = [];

@@ -973,6 +973,8 @@ def main():
     urls += [f"{SITE}writing/{p.name}" for p in sorted((ROOT / "writing").glob("*.html"))]
     # 聲音單頁 sound/*.html（2026-12-16 補進 sitemap）
     urls += [f"{SITE}sound/{p.name}" for p in sorted((ROOT / "sound").glob("*.html"))]
+    # 百千世界公開版 world/（2026-12-23）
+    urls += [SITE + "world/"]
     sm ='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, "utf-8")
