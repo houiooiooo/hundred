@@ -54,8 +54,13 @@ const quick = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const arts = () => S.events.filter(e => e.art).map(e => ({ ...e.art, t: e.n, z: e.id }));
 const back = a => { const q = world.day?.spots.find(s => s.e.id === a?.z); world.focusOn(null); if (q && !S.home) world.goto(q.z, .5); };
 export function openArt(id) { const L = arts(), i = L.findIndex(a => a.z === id); if (i >= 0) read(L, i, back); }
-export const pressHtml = q => `<h2>百千報　${esc(label(q))}</h2>${q.o ? `<p>${esc(q.o)}</p>` : ''}<div class="p-list">${q.it.map(([k, s, t]) => `<a href="${SITE}a/${q.id}-${k}.html" data-a="${q.id}-${k}"><span>${esc(s)}</span>${esc(t)}</a>`).join('')}<a class="all" href="${SITE}p/${q.id}.html" target="_blank" rel="noopener">在網站上看整期</a></div>`;
-export const bindPress = b => b.querySelectorAll('[data-a]').forEach(a => { a.onclick = e => { e.preventDefault(); openArt(a.dataset.a); }; });
+export const pressHtml = q => `<h2>百千報　${esc(label(q))}</h2>${q.o ? `<p>${esc(q.o)}</p>` : ''}<div class="p-list">${q.it.map(([k, s, t]) => `<a href="${SITE}a/${q.id}-${k}.html" data-a="${q.id}-${k}"><span>${esc(s)}</span>${esc(t)}</a>`).join('')}${q.it.length > 1 ? `<a class="all" href="${SITE}p/${q.id}.html" data-all="${q.id}">整期一起讀</a>` : ''}</div>`;
+export const bindPress = b => (b.querySelectorAll('[data-a]').forEach(a => { a.onclick = e => { e.preventDefault(); openArt(a.dataset.a); }; }), b.querySelectorAll('[data-all]').forEach(a => { a.onclick = e => { e.preventDefault(); openIssue(a.dataset.all); }; }));
+export const issues = () => store.issues.map(p => ({ p, all: 1, t: p.ed === 'sp' ? p.t : `${label(p)}　${p.it[0][2]}` })); // 所有期數，舊的在前
+export function openIssue(id) { // 整期：翻到別期再收起來，就停在那一天
+  const L = issues(), i = L.findIndex(a => a.p.id === id); if (i < 0) return; read(L, i, a => { const d = dayOf(a.p.id); if (d === S.date) return; if (S.home) homeDay(d); else { closeSheet(); go(d); } });
+}
+const dayOf = id => `${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)}`;
 function openSpot(p) {
   const e = p.e; closeSheet(false); world.focusOn({ spot: p }); const off = () => world.focusOn(null);
   if (e.art) return void setTimeout(() => openArt(e.id), quick() ? 0 : 420);
@@ -191,11 +196,13 @@ const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () 
 store.on(async w => {
   if (w === 'ready') {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
-    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4})-([a-z0-9]+)$/); S.date = a ? `${a[1].slice(0, 4)}-${a[1].slice(4, 6)}-${a[1].slice(6, 8)}` : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
+    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
     const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/draw/、/stars/），或網址指定某一頁、某一張圖
     if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
     boot(); stage.show(world); await go(S.date); world.s = -5; world.goto(4.3, 2);
-    if (a) openArt(h); else if (HASH[h]) HASH[h](); else if (!mem.get('hi')) { $('#hint').hidden = false; const off = () => { document.removeEventListener('pointerdown', off, true); $('#hint').hidden = true; mem.set('hi', '1');  }; document.addEventListener('pointerdown', off, true); }
+    if (a?.[2]) openArt(h); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
+      const q = world.day.spots.find(s => s.e.id === 'press-' + a[1]); if (q) { world.s = q.z - 7; world.goto(q.z, 1.5); setTimeout(() => { if (S.page === 'today' && !S.home && !S.car && S.date === dayOf(a[1]) && !sheet.classList.contains('on')) openSpot(q); }, quick() ? 0 : 1500); }
+    } else if (HASH[h]) HASH[h](); else if (!mem.get('hi')) { $('#hint').hidden = false; const off = () => { document.removeEventListener('pointerdown', off, true); $('#hint').hidden = true; mem.set('hi', '1');  }; document.addEventListener('pointerdown', off, true); }
   }
   if (w === 'day' && !S.home && S.mode === 'road' && !S.car && !S.gym && S.page === 'today' && !reading() && store.issues.length !== S.n) { const L = store.last(); if (L > S.date && world.s < 4) go(L); }
 });

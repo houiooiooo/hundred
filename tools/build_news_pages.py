@@ -392,6 +392,7 @@ main{max-width:640px;margin:0 auto;padding:40px 22px 80px}a{color:var(--ink2)}
 h1{font-family:"Noto Serif TC",serif;font-weight:600;font-size:26px;line-height:1.6;margin:0 0 10px}
 .open{font-family:"Noto Serif TC",serif;font-size:19px;color:var(--ink2);margin:0 0 10px}
 .swipe{font-size:14px;margin-bottom:24px}
+.wl{display:inline-flex;align-items:center;gap:7px;padding:9px 0;margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--seal);text-decoration:none}.wl svg{width:18px;height:18px;margin-left:-4px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.swipe+.wl{margin:-18px 0 0}
 section{border-top:1px solid var(--line);padding-top:24px;margin-top:28px}
 .tag{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}.tag b{font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;color:var(--seal);letter-spacing:.18em}.tag span{font-size:12px;color:var(--ink3)}
 h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:22px;line-height:1.5;margin:0 0 12px}
@@ -526,6 +527,12 @@ def ld_tag(ld):
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
 
+def world_link(anchor, text):
+    """到百千世界裡的同一期、同一篇（2026-12-23 主編：百千報各頁都要能連過去）；滑卡那份在 news/index.html 的 worldHtml()"""
+    return (f'<a class="wl" href="../../world/#{esc(anchor)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21c0-5 8-5 8-10S9 7 9 3"/>'
+            f'<path d="M14 21c1-4 6-5 6-10S15 7 15 3"/></svg>{text}</a>')
+
+
 def page(title, desc, canonical, body, og=None, ld=None, tags_btn=False):
     if og:
         img = (f'<meta property="og:image" content="{esc(og["url"])}">\n'
@@ -558,7 +565,7 @@ def page(title, desc, canonical, body, og=None, ld=None, tags_btn=False):
 </head>
 <body>{MODE_HTML_TAGS if tags_btn else MODE_HTML}<main>
 {body}
-<footer><a href="../../">侯百千</a>主編、發行。・<a href="{SITE}news/about.html">關於本報</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a></footer>
+<footer><a href="../../">侯百千</a>主編、發行。・<a href="{SITE}news/about.html">關於本報</a>・<a href="../../world/">百千世界</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a></footer>
 </main></body>
 </html>
 """
@@ -735,7 +742,7 @@ def build_articles(arts):
                 f'<div class="crumb"><a href="../p/{esc(a["iid"])}.html">{esc(a["L"])}</a>　{esc(a["when"])}</div>'
                 f'<div class="tag"><b>{esc(a["label"])}</b><span>{esc(a["sub"])}</span></div>'
                 f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story)}{alt}{inner(o)}{svc(o, a["key"])}<div class="meta">{chips}</div>'
-                f'{share_btn(o["title"], url, end=True, story=story)}{SHARE_JS}'
+                f'{share_btn(o["title"], url, end=True, story=story)}{"" if EN else world_link(a["slug"], "在百千世界裡讀這篇")}{SHARE_JS}'
                 f'{nav}{form}{FORM_JS}')
         title = (f'{o["title"]}｜百千報 The Hundred {a["L"]}' if not EN else f'{o["title"]} | The Hundred (百千報)')
         desc = first_para(o.get("body"))
@@ -923,7 +930,7 @@ def main():
                 f'<div class="date">{esc(L)}　{esc(when(x))}{"　夜刊" if x.get("edition") == "night" else ""}</div>'
                 f"<h1>{esc(headline)}</h1>"
                 f'<p class="open">{esc(x.get("opening"))}</p>'
-                f'{alt_link}<div class="swipe"><a href="../#{esc(iid)}">用滑卡讀這一期，也可以寫信給侯百千 →</a></div>'
+                f'{alt_link}<div class="swipe"><a href="../#{esc(iid)}">用滑卡讀這一期，也可以寫信給侯百千 →</a></div>{world_link(iid, "在百千世界裡讀這一期")}'
                 f"{sections(x)}"
                 f'<section class="intro">{INTRO}</section>'
                 f"{letter_form(L, iid)}{pn}{FORM_JS}")
