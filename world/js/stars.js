@@ -1,7 +1,7 @@
 // 星盤：抬頭是出生那一刻的真實星空，再攤成一張星盤。
 import * as T from '../vendor/three.js';
 import { stage, damp, clamp, lerp } from './stage.js';
-import { handlers, openSheet, closeSheet, toast, esc } from './app.js';
+import { handlers, openSheet, closeSheet, toast, esc, tell, UP } from './app.js';
 import { store, today, taipei, pad } from './store.js';
 import { cast, SG, diff, dms } from './chart.js';
 import { CITY, city } from './cities.js';
@@ -67,9 +67,9 @@ export function wheel(g, C, S, { p = 1, sel = null } = {}) {
 let root, W, C = null, cur = null, list = [], mode = 'sky', sel = null, on = false, anim = 0, raf = 0, hit = null, L_ = null; const $ = s => root.querySelector(s);
 const NOW = () => { const n = taipei(); return { id: 'now', name: '現在的天空', date: `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`, time: `${pad(n.getHours())}:${pad(n.getMinutes())}`, city: '台北' }; };
 export async function init(el) {
-  root = el; el.innerHTML = `<div class="z-v"></div><div class="z-l"></div><div class="z-c" hidden><canvas></canvas><div class="z-t"></div></div><header class="top t-top z-top"><button class="pill z-n"><span></span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><div class="z-m"><button data-m="sky">星空</button><button data-m="map">星盤</button></div><button class="ic" data-sv aria-label="存成圖片"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M4.500 19.500h15"/></svg></button></header><button class="pill dark z-go"></button>`;
+  root = el; el.innerHTML = `<div class="z-v"></div><div class="z-l"></div><div class="z-c" hidden><canvas></canvas><div class="z-t"></div></div><header class="top t-top z-top"><button class="pill z-n"><span></span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><div class="z-m"><button data-m="sky">星空</button><button data-m="map">星盤</button></div><div class="tools"><button class="ic" data-tell aria-label="分享星盤">${UP}</button><button class="ic" data-sv aria-label="存成圖片"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M4.500 19.500h15"/></svg></button></div></header><button class="pill dark z-go"></button>`;
   W = new Sky(); await W.load(); L_ = $('.z-l'); handlers.stars = { down, move, up, wheel: e => { W.fovW = clamp(W.fovW * Math.exp(e.deltaY * .0012), 9, 78); stage.draw(); } }; list = (await store.list('charts')).sort((a, b) => (a.t || 0) - (b.t || 0));
-  $('.z-n').onclick = picker; $('[data-sv]').onclick = poster; root.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => setMode(b.dataset.m); }); $('.z-c canvas').onclick = tapWheel; show(NOW(), false);
+  $('.z-n').onclick = picker; $('[data-sv]').onclick = poster; $('[data-tell]').onclick = () => tell('stars'); root.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => setMode(b.dataset.m); }); $('.z-c canvas').onclick = tapWheel; show(NOW(), false);
 }
 export function enter() { on = true; document.querySelector('#app').classList.add('dark-top'); stage.show(W); if (cur?.id === 'now') show(NOW(), false); setMode(mode); const v = $('.z-v'); v.classList.remove('open'); void v.offsetWidth; v.classList.add('open'); }
 export function leave() { on = false; document.querySelector('#app').classList.remove('dark-top'); cancelAnimationFrame(raf); }

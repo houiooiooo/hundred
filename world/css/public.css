@@ -42,3 +42,7 @@
 /* iPhone Safari 上下都有工具列，畫面只剩六百多高：波形和面板矮一點，轉盤留大 */
 @media(max-height:700px) and (max-width:600px){.up .wi{flex-basis:9.4em;height:9.4em}.up .pn{flex-basis:12.4em;height:12.4em;min-height:0}.up .pn[data-p=eq],.up .pn[data-p=tp]{grid-template-rows:minmax(0,1fr)}.up .pn .st,.up .pn .tf,.up .pn .rg4{min-height:0;height:auto}.up .sk{flex-basis:3.6em}.up .dk{gap:.4em}}
 @media(max-width:899px){.z-c{padding-bottom:72px}}
+/* 四個工具的分享 */
+.sh-r{margin-top:12px;padding:0}.tell{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding-right:30px}.tell img{display:block;width:96px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#e7dfd1}.tell h2{margin:0}.tell p{font-size:13px;line-height:1.5;color:var(--grey);margin:2px 0 0}.tell .lib-top{flex-wrap:wrap}.tell .how{color:var(--ink);font-size:14px;line-height:1.6;margin-top:12px}
+.tb{grid-template-columns:5em minmax(0,1fr) 5em 8em 8em}.ez .scr{grid-template-columns:4.4em 14em minmax(0,1fr) 14em 4.4em 4.8em 4.8em}.tl-s svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:1.9em;height:1.9em}.exs{display:grid;grid-template-rows:1fr 1fr;gap:.5em}.exs button{background:#2a2623;border-radius:.6em;display:grid;place-items:center}
+.z-top .tools{gap:0}@media(max-width:420px){.z-top{padding-left:12px;padding-right:6px;gap:6px}.z-m button{padding:0 11px}.z-top .tools .ic{width:40px}.z-n{flex:0 1 auto;min-width:0}}

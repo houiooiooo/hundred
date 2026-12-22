@@ -3,7 +3,7 @@ import * as T from '../vendor/three.js';
 import { stage, damp, clamp, lerp } from './stage.js';
 import { Body } from './body.js';
 import { cv, load, fromWork, fromFile, gaps, worksIndex } from './design.js';
-import { handlers, openSheet, closeSheet, toast, esc, share } from './app.js';
+import { handlers, openSheet, closeSheet, toast, esc, share, tell, UP } from './app.js';
 import { store, today, hash, LIVE } from './store.js';
 import { save as saveTo, fileUrl } from './save.js';
 import { book } from './book.js';
@@ -68,12 +68,12 @@ const B2 = (i, t) => i === 0 ? (1 - t) ** 2 : i === 1 ? 2 * t * (1 - t) : t * t;
 let bodyV, photoV;
 
 // ── 介面 ──
-const IC = { lib: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M16.500 13.500v6M13.500 16.500h6"/>', flip: '<path d="M12 3v18M9 7 4 17h5zM15 7l5 10h-5z"/>', gap: '<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 0 0 17z" fill="currentColor"/>', body: '<circle cx="12" cy="5" r="2.500"/><path d="M12 9c-4 0-5 1.500-6 6M12 9c4 0 5 1.500 6 6M9.500 10v11M14.500 10v11"/>', out: '<path d="M12 15V4M8 7.500 12 4l4 3.500M5 13v6h14v-6"/>', save: '<path d="M6 4h12v16l-6-4.500L6 20z"/>' };
+const IC = { lib: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M16.500 13.500v6M13.500 16.500h6"/>', flip: '<path d="M12 3v18M9 7 4 17h5zM15 7l5 10h-5z"/>', gap: '<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 0 0 17z" fill="currentColor"/>', body: '<circle cx="12" cy="5" r="2.500"/><path d="M12 9c-4 0-5 1.500-6 6M12 9c4 0 5 1.500 6 6M9.500 10v11M14.500 10v11"/>', out: '<path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M4.500 19.500h15"/>', save: '<path d="M6 4h12v16l-6-4.500L6 20z"/>' };
 const btn = (k, t) => `<button data-a="${k}"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${t}</span></button>`;
 export async function init(el) {
-  root = el; el.innerHTML = `<div class="top"><div class="dim"><b id="t-w"></b><em>×</em><b id="t-h"></b><span>公分</span></div><div class="tools"><button class="ic" data-a="save" aria-label="存起來"><svg viewBox="0 0 24 24">${IC.save}</svg></button></div></div><div id="t-knobs" hidden></div>
+  root = el; el.innerHTML = `<div class="top"><div class="dim"><b id="t-w"></b><em>×</em><b id="t-h"></b><span>公分</span></div><div class="tools"><button class="ic" data-tell aria-label="分享試貼">${UP}</button><button class="ic" data-a="save" aria-label="存起來"><svg viewBox="0 0 24 24">${IC.save}</svg></button></div></div><div id="t-knobs" hidden></div>
   <div class="t-panel"><button class="pill t-own" data-own>＋ 自己的圖</button><input type="file" accept="image/*" hidden data-ownf><div class="t-modes" role="tablist"></div><div class="ruler" role="slider" tabindex="0"><canvas></canvas><i></i><output></output></div><div class="t-bar">${btn('lib', '圖')}${btn('flip', '翻面')}${btn('gap', '留白')}${btn('body', '身體')}${btn('out', '存圖・預約')}</div></div>`;
-  el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); }); ruler(); { const f = el.querySelector('[data-ownf]'); el.querySelector('[data-own]').onclick = () => f.click(); f.onchange = async () => { await upload(f.files[0]); f.value = ''; }; }
+  el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); }); el.querySelector('[data-tell]').onclick = () => tell('tattoo'); ruler(); { const f = el.querySelector('[data-ownf]'); el.querySelector('[data-own]').onclick = () => f.click(); f.onchange = async () => { await upload(f.files[0]); f.value = ''; }; }
   bodyV = new BodyView(); photoV = new PhotoView(); V = bodyV; handlers.tattoo = gest;
   const [w] = await Promise.all([worksIndex(), bodyV.ready()]); works = w; A.design = await fromWork(works[Math.floor(hash(today() + 'w') * works.length)]?.[0] || 'P060').catch(() => fromWork('P060')); bodyV.tex(); modes();
   // 開場：貼在左前臂

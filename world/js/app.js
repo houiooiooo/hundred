@@ -143,15 +143,25 @@ $('#b-month').onclick = () => S.mode === 'month' ? closeMonth() : openMonth();
 let ask = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
 const NAMES = { tattoo: '試貼', sound: '聲音台', tarot: '塔羅桌', stars: '星盤', books: '文字作品', art: '畫作', ink: '刺青作品' };
 export const here = () => LIVE + 'world/' + (S.page !== 'today' ? '#' + S.page : S.gym ? '#spots' : S.home ? '#home' : '');
-let stp = null; const storyImg = () => stp ||= fetch('story.jpg').then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => (stp.b = b)).catch(() => { stp = null; }); // 先載好，按下去才能馬上叫出分享面板
-async function story(how) { // IG 限動：一張直式的圖，網址另外複製好，在 IG 用「連結」貼紙貼上
-  const say = t => { how.hidden = false; how.textContent = t; }, u = LIVE + 'world/', b = stp?.b; track('world_story'); navigator.clipboard?.writeText(u).catch(() => { }); if (!b) { say('圖片準備中，請再按一次。'); return void storyImg(); }
-  const f = new File([b], 'hundred-world.jpg', { type: 'image/jpeg' }); if (navigator.canShare?.({ files: [f] })) { say('網址複製好了。選 Instagram 的限時動態，再加「連結」貼紙貼上。'); try { await navigator.share({ files: [f] }); } catch (e) { if (e?.name !== 'AbortError') say('沒有分享出去，再按一次。'); } }
-  else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'hundred-world.jpg'; document.body.append(a); a.click(); a.remove(); say('限動圖下載好了，網址也複製好了。'); }
+const pics = {}, pic = src => pics[src] ||= fetch(BASE + src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => (pics[src].b = b)).catch(() => { delete pics[src]; }); // 限動圖先載好，按下去才能馬上叫出分享面板
+async function story(how, src, u, file) { // IG 限動：一張直式的圖，網址另外複製好，在 IG 用「連結」貼紙貼上
+  const say = t => { how.hidden = false; how.textContent = t; }, b = pics[src]?.b; track('world_story', { url: u }); navigator.clipboard?.writeText(u).catch(() => { }); if (!b) { say('圖片準備中，請再按一次。'); return void pic(src); }
+  const f = new File([b], file, { type: 'image/jpeg' }); if (navigator.canShare?.({ files: [f] })) { say('網址複製好了。選 Instagram 的限時動態，再加「連結」貼紙貼上。'); try { await navigator.share({ files: [f] }); } catch (e) { if (e?.name !== 'AbortError') say('沒有分享出去，再按一次。'); } }
+  else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file; document.body.append(a); a.click(); a.remove(); say('限動圖下載好了，網址也複製好了。'); }
 }
+const inApp = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone;
+const shareRow = add => `<div class="lib-top sh-r"><button class="pill dark" data-s>分享</button><button class="pill" data-st>分享到限動</button>${add && !inApp() ? '<button class="pill" data-i>加到主畫面</button>' : ''}</div><p class="how" hidden></p>`;
+function bindShare(b, name, u, src, file) {
+  pic(src); const how = b.querySelector('.how'); b.querySelector('[data-s]').onclick = () => share(name, u); b.querySelector('[data-st]').onclick = () => story(how, src, u.split('#')[0], file);
+  const i = b.querySelector('[data-i]'); if (i) i.onclick = async () => { if (ask) { ask.prompt(); ask = null; return; } how.hidden = false; how.textContent = /iphone|ipad|macintosh/i.test(navigator.userAgent) ? '按瀏覽器的分享鍵，選「加入主畫面」。' : '按瀏覽器右上角的選單，選「加到主畫面」。'; };
+}
+// 試貼、DJ 台、抽塔羅、星盤各自的分享：網址是單獨那一頁，限動圖也是那一頁的
+const TOOL = { tattoo: ['刺青試貼', 'try'], sound: ['DJ 台', 'dj'], tarot: ['抽塔羅', 'draw'], stars: ['星盤', 'stars'] };
+export const UP = '<svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 4l4 3.500M5 13v6h14v-6"/></svg>';
+export function tell(k) { const [name, d] = TOOL[k], u = `${LIVE}${d}/`; bindShare(openSheet(`<div class="tell"><img alt="${name}的限動圖" src="${BASE}${d}/story.jpg"><div><h2>${name}</h2><p>${u.slice(8, -1).replace('/', '/<wbr>')}</p>${shareRow(self.START === k && !document.documentElement.classList.contains('emb'))}</div></div>`), name, u, `${d}/story.jpg`, `hundred-${d}.jpg`); }
 $('#b-share').onclick = () => {
-  const L = [['index.html', '侯百千', '首頁'], ['works.html', '作品集', '畫作、刺青'], ['news/', '百千報', '每天一期'], ['writing.html', '文字', '散文、小說、詩、報導'], ['sound.html', '聲音', '混音、活動'], ['tarot.html', '塔羅與占星', '占卜、課程、星盤']], app_ = matchMedia('(display-mode:standalone)').matches || navigator.standalone, b = openSheet(`<h2>百千世界</h2><div class="lib-top" style="margin-top:12px;padding:0"><button class="pill dark" data-s>分享</button><button class="pill" data-st>分享到限動</button>${app_ ? '' : '<button class="pill" data-i>加到主畫面</button>'}</div><p class="how" hidden></p><div class="p-list">${L.map(([u, t, d]) => `<a href="${BASE + u}" target="_blank" rel="noopener"><span>${d}</span>${t}</a>`).join('')}</div><div class="cta"><button class="pill dark" data-book="tattoo">約刺青</button><button class="pill dark" data-book="tarot">約塔羅、占星</button></div><p class="note">你在這裡輸入的生日、上傳的圖和聲音，只留在你自己的手機。</p>`);
-  b.querySelector('[data-s]').onclick = () => share('百千世界', here()); storyImg(); b.querySelector('[data-st]').onclick = () => story(b.querySelector('.how')); const i = b.querySelector('[data-i]'); if (i) i.onclick = async () => { if (ask) { ask.prompt(); ask = null; return; } const h = b.querySelector('.how'); h.hidden = false; h.textContent = /iphone|ipad|macintosh/i.test(navigator.userAgent) ? '按瀏覽器的分享鍵，選「加入主畫面」。' : '按瀏覽器右上角的選單，選「加到主畫面」。'; };
+  const L = [['index.html', '侯百千', '首頁'], ['works.html', '作品集', '畫作、刺青'], ['news/', '百千報', '每天一期'], ['writing.html', '文字', '散文、小說、詩、報導'], ['sound.html', '聲音', '混音、活動'], ['tarot.html', '塔羅與占星', '占卜、課程、星盤']], b = openSheet(`<h2>百千世界</h2>${shareRow(true)}<div class="p-list">${L.map(([u, t, d]) => `<a href="${BASE + u}" target="_blank" rel="noopener"><span>${d}</span>${t}</a>`).join('')}</div><div class="cta"><button class="pill dark" data-book="tattoo">約刺青</button><button class="pill dark" data-book="tarot">約塔羅、占星</button></div><p class="note">你在這裡輸入的生日、上傳的圖和聲音，只留在你自己的手機。</p>`);
+  bindShare(b, '百千世界', here(), 'world/story.jpg', 'hundred-world.jpg');
 };
 
 // ── 手指 ──
