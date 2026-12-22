@@ -8,8 +8,10 @@ export function book(kind, o = {}) { // kind：tattoo、tarot、astro
   const d = { ...o }; if (day && !d.time) d.time = long(day); try { localStorage.setItem('hundred-book', JSON.stringify({ t: Date.now(), kind, ...d })); } catch { } track('world_book', { kind });
   const u = BASE + (kind === 'tattoo' ? 'tattoo-booking.html' + (o.ref ? '?ref=' + o.ref : '') : 'tarot-booking.html'); const w = window.open(u, '_blank', 'noopener'); return w;
 }
-let F = null; export const free = () => F ||= J('data/free.json').then(async c => { // 有空的日子：只有日期。有接上行事曆就用新的
-  if (c.live) try { const n = await Promise.race([J(c.live), new Promise((_, no) => setTimeout(no, 5000))]); if (n?.days) return { ...c, ...n }; } catch { } return c; }).then(c => ({ to: c.to, days: c.days.filter(d => d >= today()) })).catch(() => ({ to: null, days: [] }));
+// 有空的日子：只有日期。live 是主編 Google 帳號裡的小程式，照行事曆算；連不上就用檔案裡的
+const tidy = c => ({ to: c.to, days: c.days.filter(d => d >= today()) }), none = { to: null, days: [] }; let F = null, C0 = null; const file = () => C0 ||= J('data/free.json').catch(() => { C0 = null; return none; });
+export const free = () => F ||= file().then(async c => { if (c.live) try { const n = await Promise.race([J(c.live), new Promise((_, no) => setTimeout(no, 6000))]); if (n?.days) return { ...c, ...n }; } catch { } return c; }).then(tidy);
+export const soon = () => Promise.race([free(), new Promise(r => setTimeout(r, 600)).then(file).then(tidy)]); // 進門的時候不等太久
 const grid = (y, m, D, to) => { const n = new Date(y, m, 0).getDate(), f = new Date(y, m - 1, 1).getDay(), T = today(); return `<div class="cal"><h3>${m} 月</h3><div class="cal-g">${[...WK].map(w => `<i>${w}</i>`).join('')}${'<s></s>'.repeat(f)}${Array.from({ length: n }, (_, i) => { const d = `${y}-${pad(m)}-${pad(i + 1)}`, on = D.has(d); return on ? `<button data-d="${d}" aria-pressed="${d === day}" aria-label="${long(d)} 有空">${i + 1}</button>` : `<span${d < T || d > to ? ' class="p"' : ''}>${i + 1}</span>`; }).join('')}</div></div>`; };
 export async function calendar(close) { // 哪幾天有空
   const c = await free(), D = new Set(c.days), T = today(), ms = []; for (let d = T.slice(0, 7); d <= (c.to || T).slice(0, 7);) { ms.push(d); const [y, m] = d.split('-').map(Number); d = m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`; }

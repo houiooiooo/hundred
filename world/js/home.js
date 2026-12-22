@@ -8,7 +8,7 @@ import { parts } from './things.js';
 import { front, label } from './press.js';
 import { openSheet, closeSheet, esc, openArt, pressHtml, bindPress } from './app.js';
 import { store, taipei, hash, J, BASE } from './store.js';
-import { book as reserve, calendar, free, md } from './book.js';
+import { book as reserve, calendar, free as days, soon, md } from './book.js';
 
 const book = () => { const k = new Kit(); k.box(.25, .035, .34, '#7a2a22', { y: .02, r: .012 }).box(.235, .026, .325, '#f4ead8', { x: .008, y: .02, r: .004 }).box(.03, .04, .342, '#5c1d17', { x: -.115, y: .02, r: .01 }).box(.016, .004, .38, '#e8b04a', { x: .05, y: .039, z: .02, r: .002 }).box(.11, .003, .05, '#e8c58a', { x: .015, y: .039, z: -.07, r: .002 }).cyl(.008, .008, .26, '#23314f', { x: .17, y: .012, z: .02, rx: 1.45 }); return meshOf(k.build()); };
 const TOP = 78, EL = 1.09, still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -48,7 +48,8 @@ export class HomeView {
 
 // ── 牌子 ──
 let V, el, hooks, D, on = false; const $ = s => el.querySelector(s);
-async function gather(date) { const pr = store.by[date] || [], F = await free(); return { date, press: pr.find(p => p.ed === 'day') || pr[0], L: hooks.arts(), next: F.days[0] }; }
+async function gather(date) { const pr = store.by[date] || [], F = await soon(); return { date, press: pr.find(p => p.ed === 'day') || pr[0], L: hooks.arts(), next: F.days[0] }; }
+const fresh = () => days().then(F => { if (on && D && F.days[0] !== D.next) { D.next = F.days[0]; chips(); size(); } }); // 行事曆比較慢回來的話，門口的牌子再換
 function chips() { // 牌子放在屋外，拉一條線到那件家具；上排、下排
   const L = [], add = (k, side, b, s = '') => { if (V.H.at[k]) L.push({ k, side, b: String(b), s }); };
   add('art', 't', '畫作'); add('ink', 't', '刺青'); if (D.next) add('door', 't', md(D.next), '有空'); add('tarot', 't', '塔羅'); add('scope', 't', '星盤');
@@ -68,7 +69,7 @@ function panel() {
   el.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => hooks.shift(+b.dataset.go); }); el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => openArt(b.dataset.a); }); el.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => b.dataset.k === 'cal' ? tap('door') : reserve(b.dataset.k); });
 }
 export const view = () => V;
-export async function show(date) { D = await gather(date); const n = V.light(); hooks.tone(n, '#' + V.scene.background.getHexString()); chips(); panel(); V.day(D); size(); }
+export async function show(date) { D = await gather(date); const n = V.light(); hooks.tone(n, '#' + V.scene.background.getHexString()); chips(); panel(); V.day(D); size(); fresh(); }
 function size() { // 房子要看得清楚，剩下的高度才給清單
   const p = $('.h-panel'), wide = innerWidth > 900, H = document.querySelector('#app').clientHeight, h = wide ? 0 : clamp(H - 64 - TOP - 88 - innerWidth * .69, 168, H * .46); p.style.setProperty('--h', h.toFixed(0) + 'px'); p.style.setProperty('--t', (H - 64 - 92).toFixed(0) + 'px'); V.panel = h; V.fit(); D.chips?.forEach(q => { q.w = 0; }); stage.draw(); }
 const tall = on => { const p = $('.h-panel'); p.classList.toggle('tall', on); const L = $('.h-list'); if (!on && L) L.scrollTop = 0; };

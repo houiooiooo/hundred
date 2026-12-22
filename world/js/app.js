@@ -7,7 +7,7 @@ import { PARTS, XRAY } from './parts-info.js';
 import { SITE, label } from './press.js';
 import { album, fill, view } from './photos.js';
 import { read, isOpen as reading, close as shutReader } from './reader.js';
-import { book, calendar, track, md } from './book.js';
+import { book, calendar, free, track, md } from './book.js';
 
 const $ = s => document.querySelector(s), app = $('#app');
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -209,7 +209,7 @@ store.on(async w => {
     const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
     const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/draw/、/stars/），或網址指定某一頁、某一張圖
     if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
-    boot(); stage.show(world); await go(S.date); world.s = -5; world.goto(4.3, 2);
+    boot(); free(); stage.show(world); await go(S.date); world.s = -5; world.goto(4.3, 2);
     if (a?.[2]) openArt(h); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
       const q = world.day.spots.find(s => s.e.id === 'press-' + a[1]); if (q) { world.s = q.z - 7; world.goto(q.z, 1.5); setTimeout(() => { if (S.page === 'today' && !S.home && !S.car && S.date === dayOf(a[1]) && !sheet.classList.contains('on')) openSpot(q); }, quick() ? 0 : 1500); }
     } else if (HASH[h]) HASH[h](); else if (!mem.get('hi')) { $('#hint').hidden = false; const off = () => { document.removeEventListener('pointerdown', off, true); $('#hint').hidden = true; mem.set('hi', '1');  }; document.addEventListener('pointerdown', off, true); }
