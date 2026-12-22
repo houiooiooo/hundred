@@ -24,6 +24,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 
 .section{margin-top:5rem;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s;}
 .section.visible{opacity:1;transform:translateY(0);}
+.hw-alone a{color:#e8e4df;font-size:.95rem;letter-spacing:.08em;text-underline-offset:.3em}
 .section-label{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:#5a5650;margin-bottom:1rem;display:block;}
 .section-title{font-size:1.3rem;font-weight:300;letter-spacing:.15em;color:#e8e4df;padding-bottom:1rem;border-bottom:1px solid #2a2a2a;margin-bottom:2rem;}
 
@@ -84,6 +85,19 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
       <p data-l="zh">我用塔羅作為工具，不給答案，給觀點。每個人都是自己生命的主人——我在解牌過程中扮演另一個意識，讓你看見自己意識不到的角度。意識在意識裡，是意識不到自己原先意識不到的角度的，需要另一個意識給與意見。這個過程對我來說也是共同的學習成長。</p>
       <p class="en" data-l="en">Tarot as a tool — not for answers, but for perspective. Each person is the author of their own life. In a reading, I become another consciousness alongside yours — offering the angle you cannot see from inside yourself. This is a mutual learning, for both of us.</p>
     </div>
+  </section>
+
+  <section class="section">
+    <span class="section-label">Draw</span>
+    <h2 class="section-title">自己抽牌</h2>
+    <div class="philosophy">
+      <p data-l="zh">一張桌子，78 張偉特牌。從下面的牌裡滑一張出來，點一下翻開，再點一下放大。牌旁邊的圓圈裡，有這張牌的星、能量、正逆位和畫面的隱喻。</p>
+      <p class="en" data-l="en">A table and the 78 Rider–Waite cards. Slide one out of the fan, tap to turn it, tap again to look closely. The small circle beside each card opens its star, its energy, its upright and reversed meanings, and the metaphor in the picture.</p>
+      <p data-l="zh">抽完想聽我怎麼讀，按「約塔羅」，抽到的牌會一起寫進預約表單。</p>
+      <p class="en" data-l="en">If you'd like to hear how I read them, press 約塔羅 and the cards you drew go into the booking form.</p>
+    </div>
+    <div class="hw-embed" data-src="draw/" data-t="抽塔羅" data-go="開始抽牌" data-en="Draw cards"></div>
+    <p class="hw-alone"><a href="draw/">單獨打開 Open →</a></p>
   </section>
 
   <section class="section">
@@ -157,7 +171,11 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
       <p class="en" data-l="en">I read planets, signs and houses as symbols, set beside the images of the cards. Fate is not already decided. The possibilities ahead are endless, and each person is the author of their own fate.</p>
       <p data-l="zh">牌、星盤、原型，連同看著它們的人，都在意識之中。用象徵看見自己，是意識看見意識。一切都是意識。</p>
       <p class="en" data-l="en">Cards, charts, archetypes, and the one looking at them, all sit within consciousness. To see yourself through symbols is consciousness seeing itself. All is consciousness.</p>
+      <p data-l="zh">下面是現在的天空。輸入出生日期、時間和地點，就是你的星盤；點一顆星，看它在哪個星座、哪一宮。生日只留在你的裝置上。</p>
+      <p class="en" data-l="en">Below is the sky right now. Enter your date, time and place of birth and it becomes your chart; tap a planet to see its sign and house. Your birth details stay on your device.</p>
     </div>
+    <div class="hw-embed" data-src="stars/" data-t="星盤" data-go="看你的星盤" data-en="See your chart"></div>
+    <p class="hw-alone"><a href="stars/">單獨打開 Open →</a></p>
   </section>
   <section class="section">
     <span class="section-label">Background</span>
@@ -177,5 +195,6 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.05 });
 sections.forEach(s => observer.observe(s));
 </script>
+<script src="embed.js"></script>
 </body>
 </html>

@@ -33,3 +33,7 @@
 #p-stars:has([data-m=map][aria-pressed=true]) .z-go{left:auto;right:12px;bottom:calc(var(--nav) + 6px);transform:none}
 .t-l{display:flex;gap:8px}
 .boot p{font-size:16px;line-height:1.7;color:var(--grey);padding:0 32px;text-align:center}.boot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:6px 24px}.boot nav a{height:44px;padding:0 18px;border-radius:22px;display:flex;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;box-shadow:0 1px 6px rgba(30,20,10,.12)}
+.t-own{position:absolute;left:14px;bottom:calc(100% + 12px)}
+/* 嵌在網站其他頁裡的時候：不放下面那排；離開鍵會關掉嵌入的框 */
+.emb #app{--nav:0px}.emb #nav{display:none!important}
+@media(min-width:900px) and (max-width:1300px){.z-c{padding:64px 24px 16px;gap:32px}}

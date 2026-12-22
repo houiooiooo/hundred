@@ -45,7 +45,24 @@ nav a:hover{opacity:.5}
 }
 .hero-line{width:1px;height:0;background:var(--grey);margin-top:3rem;animation:lineGrow 2s ease forwards 1.5s}
 
+.hero-world{display:inline-flex;align-items:center;gap:.9rem;margin-top:2.2rem;padding:.55rem 1.5rem .55rem .6rem;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:1rem;letter-spacing:.18em;position:relative;z-index:1;background:var(--paper);opacity:0;animation:fadeIn 1.4s ease forwards 1.2s;transition:background .4s,color .4s}
+.hero-world img{width:46px;height:46px;display:block}
+.hero-world:hover{background:var(--ink);color:var(--paper)}
+
 section{padding:8rem 3rem;max-width:1200px;margin:0 auto}
+.world-band{max-width:none;padding:0;background:#28324a;color:#f7f0e2;display:grid;grid-template-columns:1fr 1fr}
+.world-film{display:block;height:min(88vh,780px);min-height:460px;overflow:hidden}
+.world-film video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.world-text{align-self:center;max-width:600px;margin-left:auto;padding:4rem 4rem 4rem 3rem}
+.world-name{font-size:clamp(2.7rem,6vw,5rem);font-weight:500;letter-spacing:.14em;line-height:1.3;color:#f7f0e2}
+.world-name-en{font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.25em;text-transform:uppercase;color:#b9c0d3;margin-bottom:2rem}
+.world-desc{font-size:1.02rem;line-height:2.1;color:#e9e4d8;margin-bottom:.6rem;text-wrap:pretty}
+.world-desc-en{font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.95rem;line-height:1.8;color:#b9c0d3}
+.world-go{display:inline-block;margin-top:2rem;padding:1rem 2.4rem;background:#f7f0e2;color:#1a1a1a;text-decoration:none;font-size:1.02rem;font-weight:500;letter-spacing:.14em;border:1px solid #f7f0e2;transition:background .4s,color .4s}
+.world-go:hover{background:transparent;color:#f7f0e2}
+.world-tools{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.6rem}
+.world-tools a{color:#f7f0e2;text-decoration:none;border-bottom:1px solid rgba(247,240,226,.4);font-size:1rem;letter-spacing:.08em;padding:.35rem 0}
+.world-tools a:hover{border-color:#f7f0e2}
 .section-label{font-family:'Cormorant Garamond',serif;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin-bottom:1rem}
 .section-title-zh{font-size:clamp(2rem,4vw,3.5rem);font-weight:300;letter-spacing:.2em;color:var(--ink);margin-bottom:.5rem}
 .section-title-en{font-family:'Cormorant Garamond',serif;font-size:clamp(.85rem,1.2vw,1rem);letter-spacing:.25em;color:var(--grey);text-transform:uppercase;margin-bottom:3rem}
@@ -194,6 +211,10 @@ nav.menu-open .hamburger span{background:var(--ink)}
 .hamburger.active span:first-child{transform:rotate(45deg) translate(2px,3px)}
 .hamburger.active span:last-child{transform:rotate(-45deg) translate(2px,-3px)}
 section{padding:5rem 1.5rem}
+.world-band{padding:0;grid-template-columns:1fr}
+.world-film{order:-1;height:auto;min-height:0;aspect-ratio:780/860}
+.world-text{margin:0;max-width:none;padding:2.4rem 1.5rem 4.5rem}
+.world-go{display:block;text-align:center}
 .about-content{grid-template-columns:1fr;gap:2rem}
 .portrait-wrap{max-width:260px}
 .work-grid{grid-template-columns:repeat(2,1fr)}
@@ -217,7 +238,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
 <body>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
 <div class="lightbox" id="lightbox">
-  <div class="lb-inner"><img id="lightbox-img" src="" alt=""><a onclick="event.stopPropagation()" class="lb-ref" id="lb-ref" href="tattoo-booking.html">預約<span class="e">Book</span></a></div>
+  <div class="lb-inner"><img id="lightbox-img" src="" alt=""><a onclick="event.stopPropagation()" class="lb-ref" id="lb-ref" href="tattoo-booking.html">預約<span class="e">Book</span></a><a onclick="event.stopPropagation()" class="lb-ref" id="lb-try" href="try/">試貼<span class="e">Try on</span></a></div>
 </div>
 
 <div class="vertical-accent">HUNDRED — TAIPEI</div>
@@ -229,6 +250,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
     <span></span><span></span>
   </button>
   <div class="nav-links">
+    <a href="world/" onclick="closeMenu()">World</a>
     <a href="#about" onclick="closeMenu()">About</a>
     <a href="#work" onclick="closeMenu()">Work</a>
     <a href="#writing" onclick="closeMenu()">Writing</a>
@@ -243,11 +265,30 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
   <h1 class="hero-title">百</h1>
   <p class="hero-sub">侯百千 · 刺青 · 文字 · 聲音</p>
   <div class="hero-line"></div>
+  <a class="hero-world" href="world/"><img src="world/icon-192.png" alt="" width="46" height="46">百千世界</a>
 </section>
 
 <div class="full-image">
   <img src="img/shoulder-bird.jpeg" alt="刺青作品" loading="lazy">
 </div>
+
+<!-- 百千世界 -->
+<section class="world-band" id="world">
+  <div class="world-text">
+    <h2 class="world-name">百千世界</h2>
+    <p class="world-name-en">World</p>
+    <p class="world-desc" data-l="zh">一條從早開到晚的路，路邊是當天的《百千報》。開到底是丸之屋，裡面可以把圖試貼在身上、抽塔羅、看你的星盤、放歌、讀書。</p>
+    <p class="world-desc-en" data-l="en">A road that runs from morning to night, lined with the day's paper. At the end is a house where you can try a tattoo on, draw tarot cards, see your birth chart, play records and read.</p>
+    <a class="world-go" href="world/">進百千世界 Enter</a>
+    <p class="world-tools"><a href="try/" data-en="Try a tattoo on">刺青試貼</a><a href="dj/" data-en="DJ decks">DJ 台</a><a href="draw/" data-en="Draw tarot">抽塔羅</a><a href="stars/" data-en="Birth chart">星盤</a></p>
+  </div>
+  <a class="world-film" href="world/" aria-label="進百千世界"><video id="world-film" muted loop playsinline preload="none" poster="world/film/drive.webp" src="world/film/drive.mp4"></video></a>
+  <script>
+  // 看得到才放，離開就停；使用者關掉動態效果時只放靜止畫面
+  (function(){ var v = document.getElementById('world-film'); if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    new IntersectionObserver(function(e){ if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function(){}); } else v.pause(); }, {threshold:.15}).observe(v); })();
+  </script>
+</section>
 
 <!-- About -->
 <section id="about">
@@ -329,6 +370,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
   <div class="work-cta-block reveal">
     <div class="cta-buttons cta-main">
       <a href="tattoo-booking.html" class="cta-btn primary">預約刺青 Book</a>
+      <a href="try/" class="cta-btn">試貼刺青 Try on</a>
     </div>
     <div class="cta-buttons">
       <a href="https://instagram.com/houiooiooo" target="_blank" class="cta-btn">Instagram</a>
@@ -502,6 +544,7 @@ function openLightbox(src) {
   document.getElementById('lightbox-img').src = src;
   var rf = document.getElementById('lb-ref'), m = /paint-(\d+)\.jpg$/.exec(src);
   if (m) { rf.href = 'tattoo-booking.html?ref=P' + ('00' + m[1]).slice(-3); rf.classList.add('on'); } else rf.classList.remove('on');
+  var ty = document.getElementById('lb-try'); if (m) ty.href = 'try/#P' + ('00' + m[1]).slice(-3); ty.classList.toggle('on', !!m);
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
 }

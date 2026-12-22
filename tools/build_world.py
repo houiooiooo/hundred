@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """百千世界公開版的清單：world/data/press.json（每期的標題）、world/data/gallery.json（畫作與刺青照片的檔名與比例）。
+另外從 world/index.html 產生四個單獨的工具頁：try/ 試貼、dj/ DJ 台、draw/ 抽塔羅、stars/ 星盤（改這四頁就改這裡的 TOOLS，或改 world/index.html 再重跑）。
 新刊不重跑也會出現（頁面自己讀 news/issues/），重跑只是讓開頁比較快。作品集有增減時要重跑，並另外重做 world/art 的縮圖拼圖（tools 說明見 world/README.md）。"""
 import json, os, re
 from PIL import Image, ImageOps
@@ -23,3 +24,30 @@ for cat, pid, f in re.findall(r'data-cat="(paint|tattoo)" data-id="([PT]\d+)" hr
     w, h = ImageOps.exif_transpose(Image.open(f'{R}/img/gallery/{f}')).size; g['p' if cat == 'paint' else 't'].append([pid, f, round(w / h, 3)])
 json.dump(g, open(f'{W}/gallery.json', 'w'), separators=(',', ':'))
 print(len(out), '期', sum(len(o['it']) for o in out), '篇；畫', len(g['p']), '刺青', len(g['t']), os.path.getsize(f'{W}/press.json'))
+
+# 單獨的工具頁：同一個程式，打開直接是那個工具。網址後面加 ?embed 就是嵌在網站其他頁裡用的樣子
+SITE = 'https://houiooiooo.github.io/hundred/'
+TOOLS = {
+    'try': ('tattoo', '刺青試貼', '把圖貼在 3D 的身體上，看大小、角度和位置，存成圖片帶走。免費，不用註冊，圖只留在你的手機。刺青師也可以拿去跟客人討論。'),
+    'dj': ('sound', 'DJ 台', '在手機上放歌的 DJ 台：兩軌、EQ、LOOP、效果、錄音。可以放自己的歌、語音備忘錄和螢幕錄影的聲音。免費，不用註冊，聲音只留在你的手機。'),
+    'draw': ('tarot', '抽塔羅', '一張桌子、78 張偉特牌。洗牌、抽牌、翻牌，每一張都有星、能量和意思。免費，不用註冊。'),
+    'stars': ('stars', '星盤', '現在的天空，和你出生那一刻的天空。輸入生日就有完整的星盤，生日只留在你的手機。免費，不用註冊。'),
+}
+src = open(f'{R}/world/index.html').read()
+for d, (page_, name, desc) in TOOLS.items():
+    s = src
+    def sub(pat, to, n=1):
+        global s
+        s, k = re.subn(pat, lambda m: to, s, count=n, flags=re.S); assert k, (d, pat)
+    url, title = f'{SITE}{d}/', f'{name} — 百千世界'
+    sub(r'<title>.*?</title>', f'<title>{title}</title>\n<base href="../world/">\n<script>self.START="{page_}";if(/[?&]embed\\b/.test(location.search))document.documentElement.classList.add("emb")</script>')
+    sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">')
+    sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">')
+    sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{name}">'); sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">')
+    sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">'); sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{url}og.jpg">')
+    sub(r'<meta name="apple-mobile-web-app-title" content="[^"]*">', f'<meta name="apple-mobile-web-app-title" content="{name}">')
+    sub(r'href="manifest\.json"', f'href="../{d}/manifest.json"'); sub(r'href="icon-192\.png"', f'href="../{d}/icon-192.png"'); sub(r'href="icon-180\.png"', f'href="../{d}/icon-180.png"')
+    sub(r'(?<=class="boot"><b>)百千世界', name)
+    os.makedirs(f'{R}/{d}', exist_ok=True); open(f'{R}/{d}/index.html', 'w').write(s)
+    json.dump({'name': name, 'short_name': name, 'start_url': './', 'scope': '../', 'display': 'standalone', 'background_color': '#f5f2ed', 'theme_color': '#f5f2ed', 'lang': 'zh-Hant', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, open(f'{R}/{d}/manifest.json', 'w'), ensure_ascii=False)
+print('工具頁', ' '.join(TOOLS))

@@ -218,7 +218,7 @@ def piece_page(pid, cat, files):
     title = f"{pid} — 百 Hundred"
     alt = CAT_ALT.get(cat, "作品")
     # 畫作單頁的分享、限動旁邊多一顆「預約 Book」，點了進刺青預約頁並帶入編號；刺青不放（2026-12-17 他定）
-    book = f'<a class="sh bk" href="../tattoo-booking.html?ref={pid}">預約<span class="e">Book</span></a>' if cat == "paint" else ""
+    book = f'<a class="sh bk" href="../tattoo-booking.html?ref={pid}">預約<span class="e">Book</span></a><a class="sh bk" href="../try/#{pid}">試貼<span class="e">Try on</span></a>' if cat == "paint" else ""
     imgs = "".join(f'<img src="../img/gallery/{esc(f)}" alt="{alt}">' for f in files)
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">

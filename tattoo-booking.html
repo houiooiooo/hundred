@@ -35,6 +35,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .lead{font-size:1rem;line-height:2.2;color:var(--soft);max-width:620px;}
 .lead a{color:var(--soft);text-underline-offset:.2em;}
 .lead .en{display:block;font-family:'Source Serif 4','Noto Serif TC',serif;font-size:.92rem;color:var(--mute);font-style:italic;line-height:1.9;margin-top:.6rem;}
+.tryon{display:flex;gap:1.1rem;align-items:flex-start;margin-top:2.6rem;padding:1.1rem;border:1px solid var(--mute);color:var(--hi);text-decoration:none;transition:border-color .3s;}.tryon:hover{border-color:var(--hi);}.tryon img{width:64px;height:64px;flex:none;}.tryon b{display:block;font-weight:500;font-size:1.05rem;line-height:1.6;}.tryon small{display:block;font-size:.92rem;line-height:1.8;color:var(--soft);}.tryon em{display:block;font-style:normal;font-size:.95rem;margin-top:.4rem;color:var(--hi);}
 .divider{width:100%;height:1px;background:var(--line);margin-top:3rem;opacity:0;animation:fadeUp .8s ease forwards .4s;}
 
 form{margin-top:4rem;}
@@ -96,6 +97,8 @@ footer a{color:var(--mute);text-decoration:none;}
     <div class="share"><button type="button" class="sh" data-t="刺青預約 — 百 Hundred" data-u="https://houiooiooo.github.io/hundred/tattoo-booking.html" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="https://houiooiooo.github.io/hundred/tattoo-booking.html" data-img="img/story/tattoo-booking.jpg" data-name="hundred-tattoo-booking.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
   </header>
   <div class="divider"></div>
+
+  <a class="tryon" id="tryon" href="try/"><img src="try/icon-192.png" alt="" width="64" height="64"><span><b data-en="Not sure where, or how big?">不確定刺哪裡、多大？</b><small data-l="zh">先在 3D 的身體上試貼，可以放自己的圖。試好按「存圖・預約」，部位和尺寸會自動填進這張表。</small><small data-l="en">Try it on a 3D body first, with your own picture if you like. When you book from there, the placement and size fill in here.</small><em>試貼看看 Try it on →</em></span></a>
 
   <form id="booking" novalidate>
     <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
@@ -226,6 +229,7 @@ footer a{color:var(--mute);text-decoration:none;}
   (function(){ try { var b = JSON.parse(localStorage.getItem('hundred-book') || 'null'); if (!b) return; localStorage.removeItem('hundred-book'); if (b.kind !== 'tattoo' || Date.now() - b.t > 6e5) return;
     [['f-place', b.place], ['f-size', b.size], ['f-time', b.time], ['f-note', b.note]].forEach(function(p){ var e = document.getElementById(p[0]); if (e && p[1] && !e.value) e.value = p[1]; });
     if (b.own) { var r = f.querySelector('input[name="參考圖"][value="有，之後傳"]'); if (r) r.checked = true; } } catch(e){} })();
+  if (REF) document.getElementById('tryon').href = 'try/#' + REF;
   var st = document.getElementById('status');
   var btn = document.getElementById('send');
   var ORDER = [['稱呼','稱呼'],['聯絡方式','聯絡方式'],['email','Email'],['想刺的內容','想刺的內容'],['部位','部位'],['大概尺寸','尺寸（公分）'],['黑白或彩色','黑白或彩色'],['參考圖','參考圖'],['方便的時間','方便的時間'],['預算範圍','預算'],['其他備註','其他']];

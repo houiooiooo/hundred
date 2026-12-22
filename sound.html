@@ -45,6 +45,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .soundcloud-wrap{margin-top:2rem;}
 .soundcloud-wrap iframe{width:100%;border:none;}
 
+.how{display:grid;gap:.9rem;margin-top:1.6rem;font-size:1rem;line-height:1.8;color:#b0a99f}.how div{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem}.how dt{color:#e8e4df}.how dd{margin:0}
 .links-block{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
 .ext-link{display:inline-block;padding:.8rem 2rem;border:1px solid #5a5650;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#e8e4df;transition:all .4s;}
 .ext-link:hover{background:#e8e4df;color:var(--ink);}
@@ -77,6 +78,24 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
       <p data-l="zh">2023年開始放歌，與恩師 Wayland（已故）一起辦活動。曲風不特定，詳見<a href="news/" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">《百千報》</a>。</p>
       <p class="en" data-l="en">Playing since 2023. Began with the late DJ Wayland — teacher and collaborator. No fixed genre: see <a href="news/" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">The Hundred</a>.</p>
     </div>
+  </section>
+
+  <section class="section">
+    <span class="section-label">Play</span>
+    <h2 class="section-title">DJ 台</h2>
+    <div class="bio">
+      <p data-l="zh">手機、電腦都能玩的 DJ 台。左右兩軌，可以放自己的歌、語音備忘錄，或螢幕錄影裡的聲音。聲音只留在你的裝置上，不會傳出去。</p>
+      <p class="en" data-l="en">DJ decks for phone or computer. Two tracks: load your own music, voice memos, or the sound from a screen recording. Everything stays on your device.</p>
+    </div>
+    <div class="hw-embed" data-src="dj/" data-bare data-t="DJ 台" data-go="打開 DJ 台" data-en="Open the decks"></div>
+    <dl class="how">
+      <div><dt>轉盤</dt><dd data-l="zh">直接用手指轉，可以刮碟，也可以慢慢推到對拍。</dd><dd data-l="en">Turn it with a finger to scratch, or nudge a track into time.</dd></div>
+      <div><dt>LOOP</dt><dd data-l="zh">IN 按下起點，OUT 按下終點，EXIT 離開。</dd><dd data-l="en">IN sets the start, OUT the end, EXIT leaves the loop.</dd></div>
+      <div><dt>SYNC</dt><dd data-l="zh">讓兩軌的速度對上。</dd><dd data-l="en">Matches the tempo of the two tracks.</dd></div>
+      <div><dt>REC</dt><dd data-l="zh">把正在放的錄下來，存成檔案。</dd><dd data-l="en">Records what you play and saves it as a file.</dd></div>
+      <div><dt data-en="Switch">換盤</dt><dd data-l="zh">四張盤：直拿、單盤、橫拿、全部按鈕。</dd><dd data-l="en">Four layouts, from two simple platters to every button.</dd></div>
+    </dl>
+    <div class="links-block"><a href="dj/" class="ext-link">單獨打開 Open →</a></div>
   </section>
 
   <section class="section">
@@ -149,5 +168,6 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.05 });
 sections.forEach(s => observer.observe(s));
 </script>
+<script src="embed.js"></script>
 </body>
 </html>

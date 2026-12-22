@@ -185,8 +185,11 @@ const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () 
 store.on(async w => {
   if (w === 'ready') {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
-    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4})-([a-z0-9]+)$/); S.date = a ? `${a[1].slice(0, 4)}-${a[1].slice(4, 6)}-${a[1].slice(6, 8)}` : store.last(); if (!store.by[S.date]) S.date = store.last(); $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); stage.show(world); await go(S.date); world.s = -5; world.goto(4.3, 2);
-    if (a) openArt(h); else if (HASH[h]) HASH[h](); else if (NAMES[h]) openPage(h).catch(() => { }); else if (!mem.get('hi')) { $('#hint').hidden = false; const off = () => { document.removeEventListener('pointerdown', off, true); $('#hint').hidden = true; mem.set('hi', '1');  }; document.addEventListener('pointerdown', off, true); }
+    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4})-([a-z0-9]+)$/); S.date = a ? `${a[1].slice(0, 4)}-${a[1].slice(4, 6)}-${a[1].slice(6, 8)}` : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
+    const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/draw/、/stars/），或網址指定某一頁、某一張圖
+    if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
+    boot(); stage.show(world); await go(S.date); world.s = -5; world.goto(4.3, 2);
+    if (a) openArt(h); else if (HASH[h]) HASH[h](); else if (!mem.get('hi')) { $('#hint').hidden = false; const off = () => { document.removeEventListener('pointerdown', off, true); $('#hint').hidden = true; mem.set('hi', '1');  }; document.addEventListener('pointerdown', off, true); }
   }
   if (w === 'day' && !S.home && S.mode === 'road' && !S.car && !S.gym && S.page === 'today' && !reading() && store.issues.length !== S.n) { const L = store.last(); if (L > S.date && world.s < 4) go(L); }
 });

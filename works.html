@@ -36,6 +36,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
 .page-title{font-size:clamp(2rem,4vw,3.5rem);font-weight:300;letter-spacing:.2em;color:var(--ink);margin-bottom:.3rem;}
 .page-title-en{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;display:block;margin-bottom:2rem;}
 
+.tryon{margin:-1.4rem 0 2.6rem;opacity:0;animation:fadeUp .8s ease forwards .25s;}.tryon a{display:inline-flex;align-items:center;gap:1rem;max-width:100%;padding:.6rem 1.4rem .6rem .6rem;border:1px solid var(--ink);color:var(--ink);text-decoration:none;transition:background .3s,color .3s;}.tryon a:hover{background:var(--ink);color:var(--paper);}.tryon img{width:52px;height:52px;flex:none;}.tryon b{display:block;font-weight:500;font-size:1.02rem;line-height:1.5;}.tryon small{display:block;font-size:.86rem;line-height:1.6;opacity:.75;}
 .filter-bar{display:flex;gap:1rem;margin-bottom:3rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease forwards .3s;}
 .filter-btn{background:transparent;border:1px solid var(--light-grey);color:var(--grey);padding:.5rem 1.5rem;font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
 .filter-btn:hover{border-color:var(--ink);color:var(--ink);}
@@ -95,7 +96,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
     <img id="lightbox-img" src="" alt="">
     <div class="lb-bar" id="lb-bar">
       <a class="lb-no" id="lb-no" href="works.html"></a>
-      <div class="share"><button type="button" class="sh" id="lb-sh" data-t="" data-u="" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" id="lb-ig" data-u="" data-img="" data-name="" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><a class="sh lb-ref" id="lb-ref" href="tattoo-booking.html">預約<span class="e">Book</span></a><span class="shm"></span></div>
+      <div class="share"><button type="button" class="sh" id="lb-sh" data-t="" data-u="" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" id="lb-ig" data-u="" data-img="" data-name="" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><a class="sh lb-ref" id="lb-ref" href="tattoo-booking.html">預約<span class="e">Book</span></a><a class="sh lb-ref" id="lb-try" href="try/">試貼<span class="e">Try on</span></a><span class="shm"></span></div>
     </div>
   </div>
 </div>
@@ -110,6 +111,8 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-
     <div class="share"><button type="button" class="sh" data-t="作品 — 百 Hundred" data-u="https://houiooiooo.github.io/hundred/works.html" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="https://houiooiooo.github.io/hundred/works.html" data-img="w/s/works.jpg" data-name="hundred-works.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
   </header>
   <!-- 畫作分成幾組排列，組與組之間只留空白，不寫組名、不放圖說（主編 2026-12-13）。新增作品：把一行放進對的那一組，再在 repo 根目錄跑 python3 tools/build_works.py，產生 w/ 單獨頁、分享圖與限動圖 -->
+
+  <p class="tryon"><a href="try/"><img src="try/icon-192.png" alt="" width="52" height="52"><span><b>把畫貼到身上看看 Try on</b><small>點一張畫，按「試貼」。大小、角度、部位都可以調。</small></span></a></p>
 
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filter('all', this)">全部 All</button>
@@ -622,6 +625,7 @@ function openLightbox(a) {
   var ig = document.getElementById('lb-ig'); ig.dataset.u = url; ig.dataset.img = 'w/s/' + low + '.jpg'; ig.dataset.name = 'hundred-' + low + '.jpg';
   document.querySelector('#lb-bar .shm').textContent = '';
   var rf = document.getElementById('lb-ref'); if (a.dataset.cat === 'paint') { rf.href = 'tattoo-booking.html?ref=' + id; rf.classList.add('on'); } else rf.classList.remove('on');
+  var ty = document.getElementById('lb-try'); ty.href = 'try/#' + id; ty.classList.toggle('on', a.dataset.cat === 'paint');
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
   hundredStoryPreload(document.getElementById('lb-bar'));

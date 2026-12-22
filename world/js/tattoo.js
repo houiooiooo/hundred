@@ -3,8 +3,8 @@ import * as T from '../vendor/three.js';
 import { stage, damp, clamp, lerp } from './stage.js';
 import { Body } from './body.js';
 import { cv, load, fromWork, fromFile, gaps, worksIndex } from './design.js';
-import { handlers, openSheet, closeSheet, toast, esc } from './app.js';
-import { store, today, hash } from './store.js';
+import { handlers, openSheet, closeSheet, toast, esc, share } from './app.js';
+import { store, today, hash, LIVE } from './store.js';
 import { save as saveTo, fileUrl } from './save.js';
 import { book } from './book.js';
 import { placeName } from './place.js';
@@ -72,8 +72,8 @@ const IC = { lib: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y
 const btn = (k, t) => `<button data-a="${k}"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${t}</span></button>`;
 export async function init(el) {
   root = el; el.innerHTML = `<div class="top"><div class="dim"><b id="t-w"></b><em>×</em><b id="t-h"></b><span>公分</span></div><div class="tools"><button class="ic" data-a="save" aria-label="存起來"><svg viewBox="0 0 24 24">${IC.save}</svg></button></div></div><div id="t-knobs" hidden></div>
-  <div class="t-panel"><div class="t-modes" role="tablist"></div><div class="ruler" role="slider" tabindex="0"><canvas></canvas><i></i><output></output></div><div class="t-bar">${btn('lib', '圖')}${btn('flip', '翻面')}${btn('gap', '留白')}${btn('body', '身體')}${btn('out', '預約')}</div></div>`;
-  el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); }); ruler();
+  <div class="t-panel"><button class="pill t-own" data-own>＋ 自己的圖</button><input type="file" accept="image/*" hidden data-ownf><div class="t-modes" role="tablist"></div><div class="ruler" role="slider" tabindex="0"><canvas></canvas><i></i><output></output></div><div class="t-bar">${btn('lib', '圖')}${btn('flip', '翻面')}${btn('gap', '留白')}${btn('body', '身體')}${btn('out', '存圖・預約')}</div></div>`;
+  el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); }); ruler(); { const f = el.querySelector('[data-ownf]'); el.querySelector('[data-own]').onclick = () => f.click(); f.onchange = async () => { await upload(f.files[0]); f.value = ''; }; }
   bodyV = new BodyView(); photoV = new PhotoView(); V = bodyV; handlers.tattoo = gest;
   const [w] = await Promise.all([worksIndex(), bodyV.ready()]); works = w; A.design = await fromWork(works[Math.floor(hash(today() + 'w') * works.length)]?.[0] || 'P060').catch(() => fromWork('P060')); bodyV.tex(); modes();
   // 開場：貼在左前臂
@@ -138,9 +138,10 @@ function act(k) {
   if (k === 'lib') lib(); if (k === 'body') bodySheet(); if (k === 'out') exportSheet(); if (k === 'save') save();
 }
 async function use(d) { const area = A.w * A.w / A.design.ratio; A.design = d; if (d.cm) A.w = d.cm; else A.w = clamp(Math.sqrt(area * d.ratio), 1.5, 60); bodyV.tex(); if (photoV.iw) photoV.tex(); bodyV.redo(); show(); }
+async function upload(f) { if (!f) return; try { const d = await fromFile(f); await use(d); closeSheet(); keep(d); } catch { toast('這張圖讀不出來'); } }
 function lib() {
   const C = 20, T_ = 96, el = openSheet(`<div class="lib-top"><button class="pill dark" data-up>＋ 自己的圖</button><input type="file" accept="image/*" hidden></div><p class="note">上傳的圖只留在你的手機。</p>${trials.length ? `<div class="strip">${trials.map(t => `<button data-t="${esc(t.id)}" aria-label="存過的試貼">${t.thumb ? `<img alt="" src="${t.thumb}">` : ''}</button>`).join('')}</div>` : ''}<div class="lib">${mine.map(m => `<button data-mine="${esc(m.id)}" aria-label="自己的圖"><img alt="" src="${m.thumb}"></button>`).join('')}${works.map((w, i) => `<button data-w="${w[0]}" aria-label="${w[0]}"><i style="background-position:${i % C / (C - 1) * 100}% ${Math.floor(i / C) / (Math.ceil(works.length / C) - 1) * 100}%"></i></button>`).join('')}</div>`);
-  const inp = el.querySelector('input'); el.querySelector('[data-up]').onclick = () => inp.click(); inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const d = await fromFile(f); await use(d); closeSheet(); keep(d); } catch { toast('這張圖讀不出來'); } };
+  const inp = el.querySelector('input'); el.querySelector('[data-up]').onclick = () => inp.click(); inp.onchange = () => upload(inp.files[0]);
   el.querySelectorAll('[data-w]').forEach(b => { b.onclick = async () => { b.classList.add('on'); try { await use(await fromWork(b.dataset.w)); closeSheet(); } catch { toast('圖沒有載到，再按一次'); } }; });
   el.querySelectorAll('[data-mine]').forEach(b => { b.onclick = async () => { const m = mine.find(q => q.id === b.dataset.mine); try { await use(await openMine(m)); closeSheet(); } catch { toast('圖沒有載到'); } }; });
   el.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => openTrial(trials.find(t => t.id === b.dataset.t)); });
@@ -168,8 +169,8 @@ function compose() {
 }
 async function exportSheet() { // 存圖，或帶著部位、尺寸、作品編號去預約
   if (A.mode === 'body' && !A.anchor) return toast('先點身體，把圖放上去'); await document.fonts?.ready; const c = compose(), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)), url = URL.createObjectURL(blob), cm = A.mode === 'body' ? A.w : photoV.cm ? photoV.size() / photoV.cm : null, size = cm ? `${cm.toFixed(1)} × ${(cm / A.design.ratio).toFixed(1)}` : '', place = A.mode === 'body' ? placeName(bodyV.body, A.anchor) : '', mine_ = A.design.src !== 'work';
-  const el = openSheet(`<img class="big" alt="試貼示意圖" src="${url}"><div class="fold">${esc([place, size && size + ' 公分'].filter(Boolean).join('　'))}</div><div class="cta"><button class="pill dark" data-go>帶著這張去預約</button><button class="pill" data-dl>存成圖片</button></div><p class="note">預約表不能附圖。先把圖存下來，送出以後再用 LINE 傳。</p>`, () => URL.revokeObjectURL(url));
-  el.querySelector('[data-dl]').onclick = async () => { if (await saveTo({ filename: `試貼_${today()}.jpg`, data: blob })) toast('存好了'); }; el.querySelector('[data-go]').onclick = () => book('tattoo', { place, size, ...(mine_ ? { own: 1 } : { ref: A.design.id }) });
+  const el = openSheet(`<img class="big" alt="試貼示意圖" src="${url}"><div class="fold">${esc([place, size && size + ' 公分'].filter(Boolean).join('　'))}</div><div class="cta">${mine_ ? '<button class="pill dark" data-dl>存成圖片</button><button class="pill" data-go>找侯百千刺這張</button>' : '<button class="pill dark" data-go>帶著這張去預約</button><button class="pill" data-dl>存成圖片</button>'}<button class="pill" data-sh>分享試貼</button></div><p class="note">預約表不能附圖。先把圖存下來，送出以後再用 LINE 傳。</p>`, () => URL.revokeObjectURL(url));
+  el.querySelector('[data-dl]').onclick = async () => { if (await saveTo({ filename: `試貼_${today()}.jpg`, data: blob })) toast('存好了'); }; el.querySelector('[data-sh]').onclick = () => share('刺青試貼', LIVE + 'try/'); el.querySelector('[data-go]').onclick = () => book('tattoo', { place, size, ...(mine_ ? { own: 1 } : { ref: A.design.id }) });
 }
 async function save() {
   if (A.design.src === 'mine' && !mine.some(m => m.id === A.design.id)) await keep(A.design); const photo = A.mode === 'photo'; if (!photo && !A.anchor) return toast('先點身體，把圖放上去'); const g1 = A.gap; bodyV.gp.visible = photoV.gp.visible = false; const sc = photo ? snapPhoto() : snapBody(0, 480, 480); bodyV.gp.visible = photoV.gp.visible = g1; const id = 't' + Date.now(), r = { t: Date.now(), mode: A.mode, d: A.design.src === 'work' ? { w: A.design.id } : { m: A.design.id }, flip: A.flip, thumb: thumb(sc, 200, '#fff') };
