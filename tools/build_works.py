@@ -9,7 +9,7 @@
   python3 tools/build_works.py --force  # 分享圖全部重畫
 新增作品：在 works.html 的 gallery-grid 裡照舊加一行 <div class="gallery-item" data-cat="paint"><img src="img/gallery/paint-N.jpg" ...></div>，
 再跑這支程式：格子會改成連到單獨頁的格式，並產生 w/<編號>.html、分享縮圖 w/og/<編號>.jpg（1200×630）、
-IG 限動直式圖 w/s/<編號>.jpg（1080×1920），sitemap 一併更新。從 works.html 拿掉的作品，單獨頁與圖也會刪掉。
+IG 限動直式圖 w/s/<編號>.jpg（1080×1920），首頁作品輪播清單與 sitemap 一併更新。從 works.html 拿掉的作品，單獨頁與圖也會刪掉。
 新產生的圖都不帶任何中繼資料。需要中文字型 fonts-noto-cjk（Debian/Ubuntu 套件）。
 """
 import argparse, glob, html, re
@@ -307,6 +307,17 @@ def main():
         new = new.replace('<link rel="canonical"', WORKS_META + '\n<link rel="canonical"', 1)
     if new != src:
         WORKS.write_text(new, encoding="utf-8")
+
+    # 首頁作品輪播的清單跟著 works.html 走（2026-12-22：原本停在最早 18 張畫）
+    home = ROOT / "index.html"
+    hs = home.read_text(encoding="utf-8")
+    stems = {c: ",".join(f"'{Path(f).stem}'" for p in order if pieces[p][0] == c for f in pieces[p][1]) for c in ("paint", "tattoo")}
+    hn, n = re.subn(r"(/\* home-works：[^*]*\*/).*?(/\* /home-works \*/)",
+                    lambda m: f"{m.group(1)} var paints = [{stems['paint']}], tattoos = [{stems['tattoo']}]; {m.group(2)}", hs, flags=re.S)
+    if n != 1:
+        raise SystemExit("index.html 裡找不到首頁作品清單的標記 home-works")
+    if hn != hs:
+        home.write_text(hn, encoding="utf-8")
 
     # 單獨頁與圖
     OUT.mkdir(exist_ok=True)
