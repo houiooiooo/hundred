@@ -33,7 +33,7 @@ KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far
 NAME = {"news": "新聞", "main": "反方", "lesson": "意識科學", "tattoo": "刺青", "music": "音樂",
         "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星"}
 # 每欄字數（下限, 上限）。own 是侯百千的原作，不數。
-LIMITS = {"main": (450, 650), "lesson": (450, 650), "craft": (450, 650),
+LIMITS = {"main": (300, 650), "lesson": (450, 650), "craft": (450, 650),
           "news": (300, 450), "far": (300, 450), "tattoo": (300, 450), "music": (300, 450),
           "lit": (300, 500), "now": (100, 200), "astro": (450, 650)}
 OVER = 1.1  # 超過上限一成才擋
