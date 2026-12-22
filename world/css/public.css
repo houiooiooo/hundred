@@ -38,5 +38,5 @@
 .emb #app{--nav:0px}.emb #nav{display:none!important}
 @media(min-width:900px) and (max-width:1300px){.z-c{padding:64px 24px 16px;gap:32px}}
 /* iPhone Safari 上下都有工具列，畫面只剩六百多高：波形和面板矮一點，轉盤留大 */
-@media(max-height:700px) and (max-width:600px){.up .wi{flex-basis:9.4em;height:9.4em}.up .pn{flex-basis:12.4em;min-height:0}.up .pn .st{min-height:0}.up .sk{flex-basis:3.6em}.up .dk{gap:.4em}}
+@media(max-height:700px) and (max-width:600px){.up .wi{flex-basis:9.4em;height:9.4em}.up .pn{flex-basis:12.4em;height:12.4em;min-height:0}.up .pn[data-p=eq],.up .pn[data-p=tp]{grid-template-rows:minmax(0,1fr)}.up .pn .st,.up .pn .tf,.up .pn .rg4{min-height:0;height:auto}.up .sk{flex-basis:3.6em}.up .dk{gap:.4em}}
 @media(max-width:899px){.z-c{padding-bottom:72px}}
