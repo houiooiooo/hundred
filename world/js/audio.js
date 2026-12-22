@@ -46,7 +46,7 @@ class Deck {
   now() { return clamp(this.pos + this.rate * (this.c.currentTime - this.at) * this.c.sampleRate, 0, this.n || 0); }
   get over() { return this.n > 0 && !this.playing && this.now() >= this.n - this.sr * .03; } // 放到底了
   play(v) { if (v && this.over && !this.rev) this.seek(0); this.playing = v; this.send('play', v); } // 放到底再按 PLAY，從頭放
-  seek(p) { p = clamp(p, 0, this.n - 1); this.send('seek', p); this.pos = p; this.at = this.c.currentTime; }
+  seek(p) { p = clamp(p, 0, this.n - 1); this.send('seek', p); this.pos = p; if (!this.playing) this.rate = 0; this.at = this.c.currentTime; }
   setTempo(v) { this.tempo = v; this.send('tempo', v * (this.k0 || 1)); }
   bend(v) { this.send('bend', v); } grab() { this.held = true; this.send('grab'); } move(sec) { this.send('move', sec * this.sr); } drop() { this.held = false; this.send('drop'); }
   scratch(r) { this.send('scr', r == null ? null : r * (this.k0 || 1)); }

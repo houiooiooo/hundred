@@ -27,7 +27,7 @@ class Deck extends AudioWorkletProcessor {
     for (let i = 0; i < N; i++) {
       const hand = this.dg || this.scr != null, base = this.play ? this.tempo * (1 + this.bend) : 0, want = this.dg ? (this.tg - this.pos) / 420 : this.scr != null ? this.scr : this.rev ? -base : base, k = this.dg ? .016 : hand ? .004 : this.play ? .0025 : this.spin ? .00007 : .0009; this.rate += (want - this.rate) * k; if (Math.abs(this.rate) < 1e-4 && want === 0) { this.rate = 0; this.spin = false; }
       if (this.slip || this.sl) { if (hand || this.rev || this.loop || this.sh) { if (!this.dv) { this.dv = true; this.sp = this.pos; } this.sp += base; } else this.back(); } // 影子照原來的速度往前走，放手就回到影子
-      if (this.jump != null) { this.xf -= .01; if (this.xf <= 0) { this.pos = this.jump; this.jump = null; this.xf = 0; this.gs = false; } } else if (this.xf < 1) this.xf = Math.min(1, this.xf + .01);
+      if (this.jump != null) { this.xf -= .01; if (this.xf <= 0) { this.pos = this.jump; this.jump = null; this.xf = 0; this.gs = false; if (!this.play && !hand) this.rate = 0; } } else if (this.xf < 1) this.xf = Math.min(1, this.xf + .01);
       const v = Math.min(1, Math.abs(this.rate) * 6) * this.xf, key = this.mt && this.play && !hand && !this.rev && Math.abs(this.tempo / this.k0 - 1) > .0004 && this.rate > this.k0 * .25; this.mm = key ? Math.min(1, this.mm + .006) : Math.max(0, this.mm - .006); let l = 0, r = 0;
       if (v > 0) {
         if (this.mm < 1) { l = this.at(0, this.pos); r = st ? this.at(1, this.pos) : l; }
