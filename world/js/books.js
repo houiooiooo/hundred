@@ -16,7 +16,10 @@ const book = id => { if (!data.has(id)) { const p = Promise.all(HTM[id].l.map(as
 export async function init(el) {
   root = el; B = await shelf(); if (!B.length) throw 0; const last = mem.get('last'), mx = Math.max(...B.map(b => Math.sqrt(b.n)));
   el.innerHTML = `<div class="bk"><div class="bk-w">${B.map((b, i) => { const [c, t, h] = LOOK[b.id] || ['#8a5a3c', '#f7ead2', 90]; return `<button class="bk-s s${i % 4}" data-b="${b.id}" style="--c:${c};--t:${t};height:${h}%;flex-grow:${(.75 + Math.sqrt(b.n) / mx * .75).toFixed(2)}" aria-label="${esc(b.t)}"><b${b.t.length > 8 ? ' class="l"' : ''}>${esc(b.t).replace(/(\d+)/, '<u>$1</u>')}</b>${last?.b === b.id ? '<i></i>' : ''}</button>`; }).join('').replace(/((?:<button.*?<\/button>){6})/g, '<div class="bk-r">$1</div>')}</div></div><button class="ic bk-x" aria-label="回到家裡">${X}</button><div class="bk-p" hidden></div>`; pg = el.querySelector('.bk-p');
-  el.querySelector('.bk-x').onclick = () => import('./app.js').then(m => m.openPage('today')); el.querySelectorAll('[data-b]').forEach(b => { b.onclick = () => open(b.dataset.b, b); });
+  el.querySelector('.bk-x').onclick = () => import('./app.js').then(m => m.openPage('today')); el.querySelectorAll('[data-b]').forEach(b => { b.onclick = () => open(b.dataset.b, b); }); new ResizeObserver(spines).observe(el.querySelector('.bk-w'));
+}
+function spines() { // 書名照書的高度縮小：Safari 上下都有工具列的時候，書櫃很矮
+  root.querySelectorAll('.bk-s').forEach(s => { const b = s.querySelector('b'), H = s.clientHeight; b.style.fontSize = ''; if (!H) return; const h = b.offsetHeight, room = H - 26 - (s.classList.contains('s2') ? 40 : 33); if (h > room) b.style.fontSize = Math.max(9, parseFloat(getComputedStyle(b).fontSize) * room / h).toFixed(1) + 'px'; });
 }
 export function enter() { stage.show(null); } export function leave() { keep(); }
 const show = (h, from) => { pg.innerHTML = h; pg.hidden = false; pg.scrollTop = 0; if (from && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const r = from.getBoundingClientRect(); pg.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`; pg.animate([{ transform: `scale(${r.width / innerWidth},${r.height / innerHeight})`, opacity: .2 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); } };
