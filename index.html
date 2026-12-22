@@ -33,6 +33,7 @@ nav a:hover{opacity:.5}
 .nav-links{display:flex;gap:2rem}
 .hamburger{display:none;background:none;border:none;cursor:pointer;padding:.5rem;z-index:101}
 .nav-search{margin-left:auto;margin-right:2rem;display:inline-flex;align-items:center}.nav-search svg{width:18px;height:18px;fill:none;stroke:var(--white);stroke-width:1.6;stroke-linecap:round}
+.nav-search,.hamburger{position:relative}.nav-search::after{content:'';position:absolute;inset:-13px -12px}.hamburger::after{content:'';position:absolute;inset:-9px -6px}
 .hamburger span{display:block;width:20px;height:1px;background:var(--white);margin:5px 0;transition:all .3s}
 
 .hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
@@ -182,10 +183,13 @@ footer{padding:4rem 3rem;display:flex;justify-content:space-between;align-items:
 
 @media(max-width:768px){
 nav{padding:1rem 1.5rem}
-.nav-search{margin-right:.75rem}
+.nav-search{margin-right:1.6rem}
 .hamburger{display:block}
-.nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,10,.95);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;z-index:100}
+.nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--paper);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;z-index:100}
 .nav-links.open{display:flex}
+nav.menu-open{mix-blend-mode:normal}
+nav.menu-open .nav-links a,nav.menu-open .lang-btn{color:var(--ink)}
+nav.menu-open .hamburger span{background:var(--ink)}
 .nav-links a{font-size:1rem;letter-spacing:.25em}
 .hamburger.active span:first-child{transform:rotate(45deg) translate(2px,3px)}
 .hamburger.active span:last-child{transform:rotate(-45deg) translate(2px,-3px)}
@@ -198,6 +202,7 @@ section{padding:5rem 1.5rem}
 .booking-section{padding:6rem 1.5rem}
 .studio-banner{height:35vh}
 footer{flex-direction:column;gap:1.5rem;align-items:center}
+.footer-right{flex-wrap:wrap;justify-content:center;gap:1rem 1.75rem}
 .vertical-accent{display:none}
 .sound-section{padding:4rem 1.5rem}
 .booking-buttons{flex-direction:column;align-items:center}
@@ -206,7 +211,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
 .cta-buttons{flex-direction:column;align-items:center}
 }
 #lang-slot{display:inline-flex;align-items:center;margin-left:1.4rem;color:var(--white)}
-@media(max-width:768px){#lang-slot{order:1;margin-left:0;margin-right:.75rem}.hamburger{order:2}}
+@media(max-width:768px){#lang-slot{order:1;margin-left:0;margin-right:.4rem}.hamburger{order:2}}
 </style>
 </head>
 <body>
@@ -404,7 +409,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
       <p class="en">His prose documents the texture of being alive — childhood, solitude, desire, and the weight of things that have already passed.</p>
     </div>
     <div class="writing-controls reveal">
-      <a href="writing.html" class="btn-outline">Read More</a>
+      <a href="archive-2025.html" class="btn-outline">Read More</a>
       <button class="shuffle-btn" onclick="shuffleQuote()">換一句 ↺</button>
     </div>
   </div>
@@ -563,10 +568,12 @@ reveals.forEach(el=>observer.observe(el));
 function toggleMenu(){
   document.querySelector('.nav-links').classList.toggle('open');
   document.querySelector('.hamburger').classList.toggle('active');
+  document.querySelector('nav').classList.toggle('menu-open');
 }
 function closeMenu(){
   document.querySelector('.nav-links').classList.remove('open');
   document.querySelector('.hamburger').classList.remove('active');
+  document.querySelector('nav').classList.remove('menu-open');
 }
 </script>
 </body>
