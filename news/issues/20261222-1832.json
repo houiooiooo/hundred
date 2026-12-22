@@ -1,0 +1,247 @@
+{
+ "published": "2026-12-22T18:32:00+08:00",
+ "date": "2026-12-22",
+ "weekday": "星期二",
+ "edition": "morning",
+ "issue_no": 52,
+ "art": 2,
+ "opening": "兩對燕子花屏風，都有金色的底、藍色的花。差別在金箔墊在花底下，還是貼在花的周圍。",
+ "order": [
+  "craft",
+  "music",
+  "now",
+  "tattoo",
+  "news",
+  "astro",
+  "own"
+ ],
+ "craft": {
+  "domain": "畫",
+  "question": "",
+  "title": "墊在花瓣底下的金",
+  "source": {
+   "title": "The Met：Irises at Yatsuhashi (Eight Bridges)",
+   "url": "https://www.metmuseum.org/art/collection/search/39664"
+  },
+  "tags": [
+   "日本",
+   "繪畫",
+   "工藝",
+   "藝術史"
+  ],
+  "body": "尾形光琳畫過兩對燕子花屏風，都有一整片金色的底，上面一叢一叢藍紫色的花和綠色的長葉。一對在東京的根津美術館，一對在紐約的大都會藝術博物館 [1][2]。\n\n尾形光琳（1658–1716）是日本江戶時代的畫家 [2]。兩對都是「六曲一雙」，也就是兩架、各六扇、可以折起來的屏風。根津那對紙本金地設色，每一架寬 358.8 公分 [1]；大都會那對館方標「1709 年以後」，每架畫面高 163.7 公分 [2]。兩館量尺寸的方式不同，不能直接拿來比大小。\n\n差別在金箔和顏料誰先誰後。大都會的研究者近看《八橋圖屏風》的一片花瓣，看到的順序是：最底下是金箔，金箔上有一道細細的墨線輪廓，接著一層白色的底，最上面才是厚厚的藍 [3]。那層白，他們認為很可能是胡粉，一種用貝殼做成的白色顏料 [3]。也就是說，這一對的金先鋪好，花是畫在金上面的。\n\n同一份圖錄講到根津那對，寫法不一樣：金箔是小心地貼在花的周圍 [3]。金沒有墊到花底下，花的位置留給顏料。根津館方說，那些藍和綠用的是石青和石綠，都是礦物磨成的顏料 [4]。\n\n站在屏風前，兩種做法看起來都只是一片金和一叢花。要分出來，得靠得很近，或去讀館方的調查紀錄。\n\n兩對畫的是同一個故事。《伊勢物語》第九段，一個離開京都的男人走到八橋，那裡的河水分成八道，每道各有一座橋。他看見河邊的燕子花，作了一首和歌，每一句的第一個音連起來，正好是「かきつばた」，燕子花 [5]。兩對屏風都沒有畫那個男人。根津那對只有花；大都會那對多了一道斜斜跨過兩架屏風的木橋 [2]。",
+  "notes": [
+   "根津美術館藏品 10301《燕子花圖屏風》，尾形光琳，江戶時代 18 世紀，紙本金地著色，六曲一雙，「w: 358.8cm each」。https://www.nezu-muse.or.jp/en/collection/detail.php?id=10301",
+   "The Metropolitan Museum of Art，Ogata Kōrin〈Irises at Yatsuhashi (Eight Bridges)〉，after 1709，「ink and color on gold leaf on paper」，畫面每架 163.7 × 352.4 公分、整件 179.1 × 371.5 公分，53.7.1, .2，Purchase, Louisa Eldridge McBurney Gift, 1953；館頁標 Public Domain：https://collectionapi.metmuseum.org/api/collection/v1/iiif/39664/148435/main-image 。館頁：https://www.metmuseum.org/art/collection/search/39664",
+   "大都會圖錄《Designing Nature: The Rinpa Aesthetic in Japanese Art》頁 25–26：根津那對「the gold leaf was carefully applied around the irises」；大都會那對的花瓣，金箔上先有細墨輪廓，再有白底（「most likely gofun」），上面才是厚的石青。https://resources.metmuseum.org/resources/metpublications/pdf/Designing_Nature_The_Rinpa_Aesthetic_in_Japanese_Art.pdf#page=26",
+   "根津美術館展覽說明：「azurite blue and malachite green」。https://www.nezu-muse.or.jp/en/exhibitions/view-111.html",
+   "《伊勢物語》第九段八橋：根津美術館展覽說明 https://www.nezu-muse.or.jp/en/exhibitions/view-49.html ；大都會館頁說和歌「The first syllable of each line」拼成 kakitsubata。"
+  ],
+  "pre": "兩對燕子花屏風都有金色的底，光琳卻用了兩種做法。一對先鋪金箔，一對在花的周圍貼金。",
+  "figure": [
+   {
+    "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/39664/148435/main-image",
+    "href": "https://www.metmuseum.org/art/collection/search/39664",
+    "alt": "兩架六扇金地屏風並排，藍紫色燕子花與綠葉成叢分布，一道木橋斜斜跨過兩架屏風。",
+    "caption": "尾形光琳《八橋圖屏風》，1709 年以後，大都會藝術博物館 53.7.1, .2，公有領域。可見橫跨兩架的木橋。"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/KORIN-Irises-L.jpg/1280px-KORIN-Irises-L.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:KORIN-Irises-L.jpg",
+    "alt": "六扇金地屏風，藍紫色燕子花與綠葉成叢排列，沒有橋。",
+    "caption": "尾形光琳《燕子花圖屏風》左屏，根津美術館藏 10301，忠實重製版本，公有領域。畫面沒有橋。"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/KORIN-Irises-R.jpg/1280px-KORIN-Irises-R.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:KORIN-Irises-R.jpg",
+    "alt": "六扇金地屏風的另一架，燕子花一叢一叢從右往左延伸。",
+    "caption": "同一對的右屏，忠實重製版本，公有領域。圖顯示構圖，金箔工序依館方圖錄。"
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "topic": "製作",
+  "title": "〈riot in Lagos〉錄好一段，再寫下一段",
+  "source": {
+   "title": "Spotify：坂本龍一〈riot in Lagos〉",
+   "url": "https://open.spotify.com/track/3fHV0eorhtyS21MNeVhEWw"
+  },
+  "tags": [
+   "日本",
+   "混音",
+   "器材"
+  ],
+  "body": "1980 年，坂本龍一在倫敦南岸 Southwark 一間還沒蓋好的錄音室，錄他的個人專輯《B-2 Unit》[1][2]。錄音室的主人 Dennis Bovell 是以 dub 混音出名的製作人，他後來說，坂本是第一個用他私人錄音室的藝人 [2]。\n\nBovell 記得的做法是這樣：先錄鼓，大鼓先、小鼓後 [2]。坂本說「right, play that back」，Bovell 放回來給他聽，他一邊聽一邊在五線譜上寫，寫好了喊一聲「Roll」，再錄下一段 [1]。Bovell 把剛錄好的聲音切開來做 dub 混音，聲音一層層疊上去，混音也跟著進行 [1][2]。坂本聽了說，這就是他要的 [1]。最常用的合成器是一台全新的 Prophet-10，錄在 24 軌的類比盤帶上 [2]。照這個說法，作曲和混音是在同一張譜紙旁邊同時發生的。\n\n但 2019 年 Sony 再版時，編者在訪談頁加了一段註：照唱片內頁的記載，包括〈riot in Lagos〉在內的大部分曲子，多數音軌是先在日本錄好的，倫敦做的是追加錄音和混音 [2]。Bovell 說這首在他的錄音室從零開始；內頁說主要音軌來自日本。兩種說法放在同一個頁面上，編者沒有判定哪個對 [2]。\n\n這首歌在黑膠是 B 面第二首；Spotify 上 2019 年的再版版本長 5 分 40 秒 [3]。",
+  "notes": [
+   "Test Pressing，Apiento〈Dennis Bovell On Recording Ryuichi Sakamoto's Riot In Lagos At His Studio〉（2019-02-25）：「He said ‘right, play that back’」「As I played back something he’d be jotting on his manuscript paper」「he’d say ‘Roll’」「Then I proceeded to cut it up and dub it and he was like ‘Yeah thats what I want’」。Bovell 也說坂本的器材從德國一間錄音室寄來，他記得是 Kraftwerk 的；這是他個人回憶。https://www.testpressing.org/magazine/dennis-bovell-on-recording-ryuichi-sakamotos-riot-in-lagos-at-his-studio",
+   "Sony Music〈B-2 UNIT〉Dennis Bovell 訪談（吉村栄一訪問，2019-08-05）：坂本是第一位用他私人錄音室的藝人、當時還沒完工；先錄 kick 再錄 snare、Prophet-10、24 軌類比錄音機；他沒在 Air Studios 作業。編註：「ほとんどの曲の大部分は日本で」先錄，Studio 80 與 Air Studios 追加錄音與混音。https://www.110107.com/s/oto/page/B-2UNIT_interview?ima=0410",
+   "播放：Spotify〈riot in Lagos〉https://open.spotify.com/track/3fHV0eorhtyS21MNeVhEWw ；《B-2 Unit》2019 再版專輯第 6 首 https://open.spotify.com/album/4YR25C97afN2M0zeHVbelI ；Sony 官方 YouTube（2019 重製）https://www.youtube.com/watch?v=GPuBOYsl--M"
+  ],
+  "pre": "坂本龍一一邊聽剛錄下的鼓，一邊在五線譜上寫下一段。這是 Dennis Bovell 後來回憶〈riot in Lagos〉的錄音方式。",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/3fHV0eorhtyS21MNeVhEWw",
+    "title": "坂本龍一〈riot in Lagos〉",
+    "caption": "坂本龍一〈riot in Lagos〉2019 再版（Spotify）"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/GPuBOYsl--M",
+   "href": "https://www.youtube.com/watch?v=GPuBOYsl--M",
+   "title": "Sony 官方：riot in Lagos (2019 Remastering)",
+   "caption": "影片｜Sony 官方〈riot in Lagos (2019 Remastering)〉。"
+  }
+ },
+ "now": {
+  "question": "",
+  "title": "蘭嶼往澎湖靠近的那幾公分",
+  "source": {
+   "title": "Yu, Chen & Kuo 1997, Tectonophysics 274",
+   "url": "https://basin.earth.ncu.edu.tw/Course/SeminarII/abstract2015_1/2015.12.03/Chen-Tung%20Chung/Velocity-field-of-GPS-stations-in-the-Taiwan-area-1997-Yu.pdf"
+  },
+  "tags": [
+   "台灣",
+   "科學",
+   "土地"
+  ],
+  "body": "台灣東邊的島，此刻正一點一點往西北移。1990 到 1995 年，研究者在台灣一百四十個測站反覆做 GPS 測量，把澎湖白沙的測站當成不動的參考點 [1]。結果，蘭嶼、綠島和海岸山脈的測站都朝西北移動，一年 5.6 到 8.2 公分 [1]。在那段觀測期間，白沙到蘭嶼這條約 269 公里的線，每年平均縮短 8.25 公分 [1]。花東縱谷兩側的測站，移動速度一年差了約 3 公分 [1]。後來 2007 至 2013 年的 GPS 研究仍觀測到台灣一帶每年約 8 公分的板塊聚合 [2]。",
+  "notes": [
+   "Yu, Chen & Kuo（1997），〈Velocity field of GPS stations in the Taiwan area〉，Tectonophysics 274: 41–59：131 個移動站與 9 個連續站，1990 年 3 月至 1995 年 11 月；相對澎湖白沙（S01R）；「the velocity vectors of stations in Lanhsu, Lutao, and the Coastal Range trend in the directions of 306–322° with rates of 56–82 mm/yr」；白沙—蘭嶼基線縮短 82.5 ± 0.3 mm/yr；「A discontinuity of about 30 mm/yr in the rates ... across the Longitudinal Valley」。https://basin.earth.ncu.edu.tw/Course/SeminarII/abstract2015_1/2015.12.03/Chen-Tung%20Chung/Velocity-field-of-GPS-stations-in-the-Taiwan-area-1997-Yu.pdf",
+   "Velocity Field Derived from Taiwan Continuous GPS Array (2007–2013)，TAO（2015）：約 80 mm/yr 板塊聚合。https://tao.cgu.org.tw/index.php/articles/archive/geophysics/item/1365-2015052101t"
+  ],
+  "pre": "澎湖白沙到蘭嶼相距約269公里。1990年代的GPS觀測發現，這條線每年平均縮短約8公分。",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261222-1832-now.webp",
+    "href": "https://basin.earth.ncu.edu.tw/Course/SeminarII/abstract2015_1/2015.12.03/Chen-Tung%20Chung/Velocity-field-of-GPS-stations-in-the-Taiwan-area-1997-Yu.pdf",
+    "alt": "台灣與澎湖、綠島、蘭嶼的簡圖。澎湖白沙標為參考點，一條線連到蘭嶼，標約 269 公里；蘭嶼、綠島與海岸山脈各有一支紅色箭頭指向西北，花東縱谷畫成一條線。",
+    "caption": "本報製圖，示意，非實測。依 Yu、Chen、Kuo（1997）1990–1995 年 GPS 觀測：相對澎湖白沙，蘭嶼、綠島與海岸山脈往西北移動，每年 5.6–8.2 公分。海岸線與箭頭長度不按比例。"
+   }
+  ],
+  "ednote": "圖｜2008–2023 年東台灣 GNSS 水平速度場，箭頭以澎湖白沙站為參考，許雅儒等（2024），氣象署《113年度地震資料之分析應用》圖1，印刷第42頁：https://scweb.cwa.gov.tw/Uploads/Reports/MOTC-CWA-113-E-02.pdf#page=42 ｜1997 年 Yu 等的圖4：1991–1995 年三條測站基線長度變化，最上方白沙至蘭嶼基線：https://basin.earth.ncu.edu.tw/Course/SeminarII/abstract2015_1/2015.12.03/Chen-Tung%20Chung/Velocity-field-of-GPS-stations-in-the-Taiwan-area-1997-Yu.pdf#page=8 ｜互動｜中研院地球所 TGM 地殼變動監測平台：https://tgm.earth.sinica.edu.tw/"
+ },
+ "tattoo": {
+  "question": "",
+  "topic": "工具",
+  "title": "食指壓下去，電才接通",
+  "source": {
+   "title": "US Patent 1,724,812（原件 PDF）",
+   "url": "https://patentimages.storage.googleapis.com/05/26/db/d331c81fe3ea79/US1724812.pdf"
+  },
+  "tags": [
+   "器材",
+   "刺青史"
+  ],
+  "body": "1929 年 1 月 30 日，底特律的 Percy Waters 申請了一項「電動刺青裝置」專利，8 月 13 日核發，美國專利第 1,724,812 號 [1]。專利附了八張圖，第 3 張不只畫機器，還畫了一隻握著它的手，說明寫著：這張圖顯示「手指開關」怎麼操作 [1]。\n\n開關做在針管上：一段橡膠套筒，裡面埋著一根金屬接觸條，稍微凸出來，電線的一端接在上面 [1]。用食指壓住接觸條，電路就接通，兩個電磁鐵帶動一組通斷機構，讓銜鐵來回擺動，連在銜鐵上的針桿也跟著來回 [1]。針桿頂端有個小環，套在銜鐵的凸柱上，再用一條橡皮筋拉住 [1]。所以食指管的是有沒有電，針怎麼跳由機構決定，不是手指一下一下去點。電可以來自乾電池，也可以接家用電的變壓器 [1]。\n\n第 6 張圖畫三種可以換上去的針頭。A 是勾輪廓用的一束針，C 是打陰影或填色用的一束細針 [1]。B 不一樣，是一根工具鋼磨成的尖頭，專利說是用來雕刻或蝕刻的 [1]。第 7、8 張圖畫一片金屬遮片，擋在接點前面，專利叫它防火花罩 [1]。墨水則倒進針管下端那個漸細的小槽 [1]。\n\n說明書最後一段寫，這支儀器可以拿來替毛皮動物的耳朵做記號或刺青，也可以做電刻，以及這類儀器一般的其他用途 [1]。",
+  "notes": [
+   "美國專利 1,724,812，Percy Waters（Detroit），〈Electric Tattooing Device〉，1929-01-30 申請、1929-08-13 核發。圖 3「showing the manner of operating the finger switch」；「Pressure applied on the contact bar 27 by means of the fore finger ... closes the circuit thereby causing the electro-magnets to actuate the make and break mechanism」；針桿以「a rubber band 32」固定；圖 6：A「to be used in outlining」、B「a point of tool steel so shaped as to be adapted for engraving or etching」、C「fine needles adapted for shading or filling in colors」；圖 7–8 spark shield；電源「a dry-cell battery or from a transformer connected to a house circuit」；用途「marking or tattooing of the ear of a fur animal as well as for an electro engraving purpose」。原圖 1929 年美國專利局刊布，公有領域。https://patentimages.storage.googleapis.com/05/26/db/d331c81fe3ea79/US1724812.pdf"
+  ],
+  "pre": "1929年，Percy Waters 的刺青機專利畫了一隻握著機器的手。食指壓下接觸條，針才開始跳動。",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261222-1832-tattoo.webp",
+    "href": "https://patentimages.storage.googleapis.com/05/26/db/d331c81fe3ea79/US1724812.pdf",
+    "alt": "專利線圖：一隻手握著細長的刺青機針管，食指壓在針管前段的接觸條上，左上寫著 Fig. 3。",
+    "caption": "Percy Waters，1929 美國專利 1,724,812，圖3，手指壓住針管上的接觸條。裁切自原專利圖第1頁，公有領域。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261222-1832-tattoo-2.webp",
+    "href": "https://patentimages.storage.googleapis.com/05/26/db/d331c81fe3ea79/US1724812.pdf",
+    "alt": "專利線圖：三根長針並排，左側標 A、B、C 與 Fig. 6；A 與 C 末端是一束針，B 是一根削尖的鋼尖。",
+    "caption": "同一專利圖6，A 勾輪廓，B 雕刻或蝕刻鋼尖，C 陰影或填色細針。裁切保留原圖號，公有領域。"
+   }
+  ]
+ },
+ "news": {
+  "question": "",
+  "title": "挖低六百四十公尺的新城山，第一次環評",
+  "source": {
+   "title": "中央社：亞泥新城山採礦50餘年 首辦環評須補復育計畫再審",
+   "url": "https://www.cna.com.tw/news/afe/202612220136.aspx"
+  },
+  "tags": [
+   "原住民",
+   "土地",
+   "台灣"
+  ],
+  "body": "12 月 22 日上午，環境部的環評專案小組第一次審查亞洲水泥在花蓮的新城山礦場。這座礦場 1974 年開採，到今年才第一次做環境影響評估；專案小組建議補充修正後再審，這不是最終審查結論 [1]。\n\n採了五十多年才環評，是因為 2023 年修正的《礦業法》要求早年核定、沒做過環評的大礦場在三年內補辦；亞泥表示，新城山是修法後首個補辦環評的大型礦場 [3]。\n\n礦場的山原本海拔 776 公尺，現在約 135 公尺 [1][2]。地球公民基金會依剩餘礦量與近年產量估算，大約十年內採完 [2]。礦區在秀林鄉的秀林村和富世村，富世村第十鄰居民擔心上方邊坡崩塌危及居住安全 [4]。\n\n委員要亞泥補的，多半是採完以後的事：爆破離部落愈來愈近，要有對策，也要評估居民的心理壓力；採完後邊坡長期穩不穩、水土保持和監測怎麼做、做到哪一年；主管機關和亞泥各管什麼、誰來監督 [1]。\n\n會前，地主鄭文泉拿出一塊石頭，他說去年 6 月亞泥爆破時有飛石砸到他家屋頂 [1][2]。反亞泥還我土地自救會的洛金・尤道說，公司閉礦後可以離開，居民得長期面對風險 [3]。地球公民基金會副執行長黃靖庭要求，把責任歸屬和長期的邊坡監測寫進環評承諾 [2]；居民也要求把三方會談談過的歸還土地列入管制事項 [3]。\n\n環境部說，審查結束後會把紀錄正式函送經濟部，由經濟部依法作成行政處分 [1]。《礦業法》第七十六條也規定，礦業權者須依環評書件及審查結論辦理 [5]。",
+  "notes": [
+   "中央社張雄風〈亞泥新城山採礦50餘年 首辦環評須補復育計畫再審〉（2026-12-22）：「本案補充修正再審」；委員要求爆破距離部落更近的因應與心理壓力評估、減產延長開採年限的情境、開採結束後邊坡長期穩定、水土保持、環境監測與期程、主管機關與開發單位權責與監督；補辦範圍約 185.7 公頃、現況開採約 35.2 公頃；環境部說主管機關是經濟部，由經濟部決定是否繼續開發或廢止礦業用地。https://www.cna.com.tw/news/afe/202612220136.aspx",
+   "中央廣播電台劉品希〈亞泥採礦53年今首次環評 環團與族人籲納長期監測與土地返還〉（Yahoo 轉載）：1974 年起、776 公尺採到 135 公尺、可採約 2,000 萬公噸、以近年平均產量 10 年內採完；鄭文泉出示去年 6 月爆破飛入家中的落石；地球公民基金會黃靖庭：「責任歸屬跟未來長期邊坡的監測都可以放進環評的承諾裡面」；2018 年起政府、部落、亞泥三方會談。https://tw.news.yahoo.com/%E4%BA%9E%E6%B3%A5%E6%8E%A1%E7%A4%A653%E5%B9%B4%E4%BB%8A%E9%A6%96%E6%AC%A1%E7%92%B0%E8%A9%95-%E7%92%B0%E5%9C%98%E8%88%87%E6%97%8F%E4%BA%BA%E7%B1%B2%E7%B4%8D%E9%95%B7%E6%9C%9F%E7%9B%A3%E6%B8%AC%E8%88%87%E5%9C%9F%E5%9C%B0%E8%BF%94%E9%82%84-030248162.html",
+   "聯合報〈新城山礦場補辦環評初審 礦下部落陳情：水土保持需有人負責〉（2026-12-22）：2023 年修正《礦業法》規定 1995 年 10 月 20 日以前核定、未做環評、面積逾 2 公頃、近五年平均年產量逾 5 萬公噸的礦場，須在修法生效後三年內補辦環評；亞泥稱花蓮廠是修法後首個補辦的大型礦場；洛金・尤道說礦場上方仍有大規模崩塌風險，公司閉礦後可離開、居民要長期面對風險；居民要求把三方會談的邊坡監測、土地返還列入環評管制事項。https://udn.com/news/story/7266/9955168",
+   "中央社〈亞泥花蓮礦區補辦環評 居民聚焦居住安全及生態復育〉（2026-02-03）：礦區位於秀林鄉秀林村及富世村，富世村 10 鄰位於礦區上方邊坡下方，居民為太魯閣族。https://www.cna.com.tw/news/aloc/202602030324.aspx",
+   "《礦業法》第 76 條：https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0020001 （法定停採與廢止條件、依審查結論辦理）。補充會後採訪：https://udn.com/news/story/7266/9955401"
+  ],
+  "pre": "新城山礦場採了五十多年，今天第一次環評初審。委員要求亞泥說明，開採結束後，山坡如何維持安全。",
+  "figure": [
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Asia_Cement_Mt._Xincheng_Quarry.jpg/1280px-Asia_Cement_Mt._Xincheng_Quarry.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:Asia_Cement_Mt._Xincheng_Quarry.jpg",
+    "alt": "山坡被開挖成一層一層的階梯狀礦場，露出灰白色的岩面。",
+    "caption": "2016 年 11 月 19 日太魯閣水泥礦場實景，並非今日環評現場。Simballin／Wikimedia Commons，CC BY-SA 4.0。"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/HEC0oRpcL9I",
+   "href": "https://ourisland.pts.org.tw/content/2649",
+   "title": "公視《我們的島》〈採山〉",
+   "caption": "影片｜公視《我們的島》〈採山〉2017 年 6 月 26 日，歷史報導，非今日現場。"
+  }
+ },
+ "astro": {
+  "domain": "占星",
+  "question": "",
+  "title": "印在人頭頂上的 ☿",
+  "source": {
+   "title": "National Gallery of Art：Abraham de Bruyn, Mercury, 1569",
+   "url": "https://www.nga.gov/artworks/11859-mercury"
+  },
+  "tags": [
+   "占星",
+   "符號",
+   "藝術史"
+  ],
+  "body": "水星是離太陽最近、也最小的行星，88 天繞太陽一圈，比任何行星都快；它的名字取自古羅馬神話裡最快的神 [1]。\n\n在現代占星裡，水星代表一個人怎麼處理訊息：怎麼感知、推理、分類，決定怎麼理解一件事 [2]。它講的是思考的方式，不是聰不聰明。它也代表學習 [2]，以及溝通；溝通不只是說話，也包括寫字 [3]。占星家 Dana Gerhardt 從「命名」講水星：替一團經驗找到一個說得清楚的詞，和把消息傳給別人，是同一種象徵的兩端 [3]。\n\n讀本命盤時，Gerhardt 給的入門讀法是：水星落在哪個星座，描述這個人怎麼想、怎麼表達；落在哪一宮，說他常把這種想法用在哪一塊生活上 [4]。水星守護雙子座和處女座 [2]。同一顆水星，在雙子可以是提問、換角度，在處女可以是分辨細節、整理差異；這是 Gerhardt 舉的例子，不是拿來替人貼標籤的 [4]。\n\n占星常說的「水星逆行」，在天文上是視運動：從地球看出去，水星有一段時間像是對著背景星空往回走，水星本身並沒有掉頭繞太陽 [5]。\n\n水星的符號 ☿，上面一道弧，中間一個圓，下面一個十字 [6]。\n\n這個符號被刻進畫裡過。華盛頓國家藝廊收藏一張 1569 年的小版畫，荷蘭的 Abraham de Bruyn 刻的，整張紙只有 4.2 × 3.2 公分 [7]。畫裡是一個人，頭頂上方刻著 MERCVRIVS，接著就是這個占星符號；它屬於一套《七行星》[7]。\n\n再早一百年，十五世紀義大利有一套被稱為「E 系列塔羅奇」的雕版畫，A 組叫「宇宙的天穹」，畫古典天文裡的七個行星，和把它們與至高者隔開的三層天球 [8]。第 42 張是水星，畫成一個吹著笛子的人，右手舉起一根傳令杖，杖頂纏著兩條帶翅膀的蛇；腳邊有一隻公雞，館方說那是他的聖獸，旁邊還有一顆被砍下、眼睛睜著的頭 [8]。",
+  "notes": [
+   "NASA〈Mercury: Facts〉：「Mercury is the smallest planet in our solar system and nearest to the Sun」；「speeds around the Sun every 88 days」；「appropriately named for the swiftest of the ancient Roman gods」。https://science.nasa.gov/mercury/facts/",
+   "Astrology.com〈Mercury〉：「logic and reasoning」「and learning」；「It rules both Gemini and Virgo」。https://www.astrology.com/planets/mercury",
+   "Dana Gerhardt，Astrodienst 行星解說：溝通包括寫字等非口語；「the power of naming」。https://www.astro.com/astrology/in_dgplanets_e.htm",
+   "Dana Gerhardt〈Mercury〉：「how one thinks and its house what one thinks about」；雙子、處女的示例。https://www.astro.com/astrology/in_dg_mercury_e.htm",
+   "NASA 名詞表 retrograde：「actual or apparent motion」；水星實際公轉方向不變。https://science.nasa.gov/universe/glossary/",
+   "Unicode 名稱表：「263F ☿ MERCURY」。https://unicode.org/Public/18.0.0/charts/nameslist/2600/",
+   "National Gallery of Art，Abraham de Bruyn〈Mercury〉，1569，etching and engraving on laid paper，4.2 × 3.2 公分，Rosenwald Collection 1943.3.9344；版上「MERCVRIVS / [astrological sign]」；系列《The Seven Planets》；館方標公有領域，可下載：https://api.nga.gov/iiif/9217e293-8b92-439f-a4cc-3d8fc09e9054/full/full/0/default.jpg?attachment_filename=mercury_1943.3.9344.jpg 。作品頁：https://www.nga.gov/artworks/11859-mercury",
+   "Cleveland Museum of Art，Master of the E-Series Tarocchi〈Mercury (from the Tarocchi, series A: Firmaments of the Universe, #42)〉，before 1467，engraving，Dudley P. Allen Fund 1924.432.42：「while blowing a flute」；右手舉 caduceus；「At his feet is a cock—animal sacred to him」，另有「the decapitated full-eyed head of Argo」。館方標 Public Domain，可複製、修改、散布。https://www.clevelandart.org/art/1924.432.42"
+  ],
+  "pre": "水星的符號 ☿ 曾出現在一張只有幾公分高的版畫裡。畫上的人頭頂刻著這個符號。",
+  "figure": [
+   {
+    "src": "https://api.nga.gov/iiif/9217e293-8b92-439f-a4cc-3d8fc09e9054/full/!1200,1200/0/default.jpg",
+    "href": "https://www.nga.gov/artworks/11859-mercury",
+    "alt": "小幅銅版畫：一個人物立在畫面中，頭頂上方刻著 MERCVRIVS 和水星符號 ☿。",
+    "caption": "Abraham de Bruyn《Mercury》，1569，美國國家藝廊 Rosenwald Collection 1943.3.9344，公有領域。版上刻有 MERCVRIVS 與 ☿。"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Master_of_the_E-Series_Tarocchi_-_Mercury_%28from_the_Tarocchi%2C_series_A-_Firmaments_of_the_Universe%2C_42%29_-_1924.432.42_-_Cleveland_Museum_of_Art.tif/lossy-page1-960px-Master_of_the_E-Series_Tarocchi_-_Mercury_%28from_the_Tarocchi%2C_series_A-_Firmaments_of_the_Universe%2C_42%29_-_1924.432.42_-_Cleveland_Museum_of_Art.tif.jpg",
+    "href": "https://www.clevelandart.org/art/1924.432.42",
+    "alt": "十五世紀雕版畫：一個人吹著笛子，右手舉起纏著兩條帶翅膀的蛇的傳令杖，腳邊有一隻公雞和一顆被砍下的頭。",
+    "caption": "Master of the E-Series Tarocchi《Mercury》，1467 年前，克里夫蘭美術館 1924.432.42，Dudley P. Allen Fund，CC0。笛、傳令杖、公雞和阿耳戈斯首級。"
+   }
+  ]
+ },
+ "own": {
+  "kind": "散文",
+  "public": true,
+  "title": "百的某日・鞦韆",
+  "source": {
+   "title": "侯百千・百的某日",
+   "url": "https://houiooiooo.github.io/hundred/archive-bairi.html"
+  },
+  "tags": [
+   "散文",
+   "百的某日"
+  ],
+  "body": "昨天想起她時，是關於鞦韆的事。晚上我們去公園散步。那時已接近午夜，白天下過雨，公園的空氣冷冷的。\n\n平常一樣的公園，有涼亭。七彩鳥頭造型的遊樂場。還有鞦韆。是一個極簡風格，剛建好不久的鞦韆，兩根大鐵管打入地面，鐵鍊連結著木板。深夜的公園空蕩蕩的。但我們不是很在意，好幾個夜晚我們都在晚上散步，聊學校家人還有一些她的心情諸如此類的事情，大部分忘記了。只記得她鞦韆玩得很認真，不說話。擺盪的角度接近九十度，就好像要飛起來一樣。\n\n小學時清晨還沒有開始上課的操場，提早到的小朋友都會在那邊玩鞦韆。我雖然也是會比較提早到的一群，但從來沒有加入過他們。有天幾個人玩得太厲害飛出去受傷。學校在上面貼了黃布條上面寫著故障，雖然鞦韆其實沒有壞。\n\n我坐在旁邊的鞦韆看她玩，只是隨便晃晃，直到她盡興之後我們才離開。繼續聊那些不太重要的事。有天晚上我們發現鞦韆附近有本筆記，撿起來翻，裡面寫著蛋糕的食譜，有一些關於烤箱的溫度和麵粉種類的重點整理。我好像說了哪天一起做菜之類的。後來沒成。\n\n小時候我總是在課本上畫畫，不記筆記，我想那只是轉化感覺的一種方式，我的字不像其他人一樣工整漂亮，速度也跟不上。我直到很後來才發現自己不需要跟任何人比較，也不用在乎誰的評價。\n\n後來也都沒有關係了。因為大部分都忘記了。只記得她鞦韆玩得很認真，不說話。擺盪的角度接近九十度，就好像要飛起來一樣。",
+  "notes": []
+ }
+}
