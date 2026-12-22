@@ -44,7 +44,8 @@ class Deck {
   load(it) { this.it = it; const a = Math.round(it.a * it.sr), b = Math.round(it.b * it.sr), ch = it.ch.map(x => a === 0 && b >= x.length ? x : x.slice(a, b)); this.sr = it.sr; this.k0 = it.sr / this.c.sampleRate; this.n = ch[0].length; this.node.port.postMessage({ t: 'load', ch, pos: 0, k0: this.k0 }); this.playing = false; this.loop = this.last = this.inP = null; this.rev = false; this.pos = 0; this.rate = 0; this.setTempo(1); this.cues = it.cues ||= []; const bt = this.beat(); this.first = bt ? ((it.off - it.a) % bt + bt) % bt : 0; this.cue = this.first * this.sr; this.seek(this.cue); let pk = 0; for (let i = 0; i < ch[0].length; i += 40) pk = Math.max(pk, Math.abs(ch[0][i])); this.base = Math.min(2.5, .82 / Math.max(.12, pk / 32768)); this.knob('tr', this.k.tr); this.dur = this.n / this.sr; }
   beat() { return this.it?.bpm ? 60 / this.it.bpm : 0; }
   now() { return clamp(this.pos + this.rate * (this.c.currentTime - this.at) * this.c.sampleRate, 0, this.n || 0); }
-  play(v) { this.playing = v; this.send('play', v); }
+  get over() { return this.n > 0 && !this.playing && this.now() >= this.n - this.sr * .03; } // 放到底了
+  play(v) { if (v && this.over && !this.rev) this.seek(0); this.playing = v; this.send('play', v); } // 放到底再按 PLAY，從頭放
   seek(p) { p = clamp(p, 0, this.n - 1); this.send('seek', p); this.pos = p; this.at = this.c.currentTime; }
   setTempo(v) { this.tempo = v; this.send('tempo', v * (this.k0 || 1)); }
   bend(v) { this.send('bend', v); } grab() { this.held = true; this.send('grab'); } move(sec) { this.send('move', sec * this.sr); } drop() { this.held = false; this.send('drop'); }

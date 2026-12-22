@@ -39,7 +39,7 @@ class Deck extends AudioWorkletProcessor {
       }
       L[i] = l * v; R[i] = r * v; const p0 = this.pos; this.pos += this.rate;
       if (this.loop && !hand) { const [a, b] = this.loop; if (this.rate > 0 && this.pos >= b && p0 < b + this.rate * 2 + 1) this.pos -= b - a; else if (this.rate < 0 && this.pos < a && p0 >= a) this.pos += b - a; }
-      if (this.pos < 0) this.pos = 0; if (this.pos >= this.n) { this.pos = this.n - 1; if (this.play) { this.play = false; this.port.postMessage({ t: 'end' }); } }
+      if (this.pos < 0) this.pos = 0; if (this.pos >= this.n) { this.pos = this.n - 1; if (this.play && this.jump == null) { this.play = false; this.port.postMessage({ t: 'end' }); } }
     }
     this.tell(); return true;
   }
