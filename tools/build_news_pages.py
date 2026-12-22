@@ -962,7 +962,7 @@ def main():
                  + FORM_JS + SHARE_JS)
     (NEWS / "about.html").write_text(about.replace('href="../../', 'href="../'), "utf-8")
 
-    urls = [SITE] + [SITE + p.name for p in sorted(ROOT.glob("*.html")) if p.name != "index.html" and not p.name.startswith("google")]
+    urls = [SITE] + [SITE + p.name for p in sorted(ROOT.glob("*.html")) if p.name not in ("index.html", "writing.html") and not p.name.startswith("google")]
     urls += [SITE + "news/", SITE + "news/archive.html", SITE + "news/about.html"]
     urls += [f"{SITE}news/p/{i['id']}.html" for i in issues]
     urls += build_articles(arts)
