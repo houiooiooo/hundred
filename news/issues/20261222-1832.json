@@ -42,8 +42,8 @@
    {
     "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/39664/148435/main-image",
     "href": "https://www.metmuseum.org/art/collection/search/39664",
-    "alt": "兩架六扇金地屏風並排，藍紫色燕子花與綠葉成叢分布，一道木橋斜斜跨過兩架屏風。",
-    "caption": "尾形光琳《八橋圖屏風》，1709 年以後，大都會藝術博物館 53.7.1, .2，公有領域。可見橫跨兩架的木橋。"
+    "alt": "六扇金地屏風，藍紫色燕子花與綠葉成叢，一道木橋斜斜穿過畫面。",
+    "caption": "尾形光琳《八橋圖屏風》其中一架，1709 年以後，大都會藝術博物館 53.7.1, .2，公有領域。可見斜斜跨過畫面的木橋。"
    },
    {
     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/KORIN-Irises-L.jpg/1280px-KORIN-Irises-L.jpg",
@@ -85,13 +85,7 @@
     "title": "坂本龍一〈riot in Lagos〉",
     "caption": "坂本龍一〈riot in Lagos〉2019 再版（Spotify）"
    }
-  ],
-  "video": {
-   "embed": "https://www.youtube-nocookie.com/embed/GPuBOYsl--M",
-   "href": "https://www.youtube.com/watch?v=GPuBOYsl--M",
-   "title": "Sony 官方：riot in Lagos (2019 Remastering)",
-   "caption": "影片｜Sony 官方〈riot in Lagos (2019 Remastering)〉。"
-  }
+  ]
  },
  "now": {
   "question": "",
@@ -218,7 +212,7 @@
    {
     "src": "https://api.nga.gov/iiif/9217e293-8b92-439f-a4cc-3d8fc09e9054/full/!1200,1200/0/default.jpg",
     "href": "https://www.nga.gov/artworks/11859-mercury",
-    "alt": "小幅銅版畫：一個人物立在畫面中，頭頂上方刻著 MERCVRIVS 和水星符號 ☿。",
+    "alt": "小幅銅版畫：戴翼盔的人物一手舉著纏蛇的杖，畫面上方刻著 MERCVRIVS 和水星符號 ☿。",
     "caption": "Abraham de Bruyn《Mercury》，1569，美國國家藝廊 Rosenwald Collection 1943.3.9344，公有領域。版上刻有 MERCVRIVS 與 ☿。"
    },
    {
