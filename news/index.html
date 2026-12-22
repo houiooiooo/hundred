@@ -396,6 +396,7 @@
   function mark(i){ bars.querySelectorAll('i').forEach((b,k)=>{ b.className = k<i?'done':(k===i?'on':''); }); const c = deck.children[i]; if(c && window.hundredStoryPreload) window.hundredStoryPreload(c); } // 翻到哪張就預載那張的限動圖
   const idx = () => Math.round(deck.scrollLeft / deck.clientWidth);
   deck.addEventListener('scroll', () => mark(idx()), {passive:true});
+  deck.addEventListener('keydown', e => { if(e.target.closest('input,textarea,audio,video')) e.stopPropagation(); }); // 寫信、聽音檔時按左右鍵不翻頁
   const go = d => deck.scrollTo({left:(idx()+d)*deck.clientWidth, behavior:'smooth'});
   document.getElementById('prev').onclick = () => go(-1);
   document.getElementById('next').onclick = () => go(1);

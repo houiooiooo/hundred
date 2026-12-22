@@ -65,6 +65,7 @@ def news():
         body = m.split('<div class="body">', 1)[-1] if '<div class="body">' in m else m
         body = re.sub(r'<p class="svc">.*?</p>', "", body)  # 服務小連結不進搜尋內文（2026-12-16）
         body = re.sub(r'<a class="wl".*?</a>|・<a href="[./]*world/">百千世界</a>', "", body, flags=re.S)  # 到百千世界的連結也不進（2026-12-23），不然搜「百千世界」每篇都中
+        body = re.sub(r'<details class="toc">.*?</details>', "", body, flags=re.S)  # 當期目錄也不進，不然搜一篇會連同期的都中
         out.append({"k": "news", "t": title, "s": tag, "d": crumb, "u": f"news/a/{p.name}", "x": text(body)})
     return out
 

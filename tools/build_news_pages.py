@@ -416,6 +416,7 @@ ul.list li .tg{font-size:12px;color:var(--ink3)}
 button.sh{font:inherit;font-size:14px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
 button.sh{display:inline-flex;align-items:center;gap:4px;height:36px;line-height:1}button.sh{padding:0 12px;color:var(--seal)}.shm{font-size:13px;color:var(--ink3)}
 nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:14px}
+.toc{margin:8px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.toc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 14px;cursor:pointer;list-style:none;color:var(--ink)}.toc summary::-webkit-details-marker{display:none}.toc summary i{flex:none;font-style:normal;color:var(--seal)}.toc summary i::after{content:"展開目錄"}.toc[open] summary i::after{content:"收起"}.toc ol{list-style:none;margin:0;padding:0 14px 6px}.toc li{border-top:1px solid var(--line)}.toc li>*{display:block;padding:9px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.55}.toc small{display:block;font-size:12px;color:var(--ink3)}.toc li>span{color:var(--ink3)}.toc em{font-style:normal;font-size:12px;color:var(--seal);margin-left:8px;white-space:nowrap}
 footer{margin-top:30px;font-size:13px;color:var(--ink3)}
 .intro .body ul{padding-left:20px;margin:0 0 14px}.intro .body li{margin-bottom:6px}
 .letter h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;margin:0 0 12px}
@@ -619,6 +620,17 @@ def collect(x, meta, headline, L, og):
     return out
 
 
+def toc(a, arts):
+    """單篇文末的當期目錄：原生 details，照那一期刊出的順序，本文只標位置（2026-12-23 主編交給 ChatGPT 與 Claude 定）。只有一篇的期不放。"""
+    L = [b for b in arts if b["iid"] == a["iid"] and b["en"] == a["en"]]
+    if len(L) < 2:
+        return ""
+    row = lambda b: (f'<span aria-current="page"><small>{esc(b["label"])}</small>{esc(b["o"]["title"])}<em>這篇</em></span>' if b is a else
+                     f'<a href="{esc(b["slug"])}.html"><small>{esc(b["label"])}</small>{esc(b["o"]["title"])}</a>')
+    return (f'<details class="toc"><summary>{esc(a["L"])}共 {len(L)} 篇，這是第 {L.index(a) + 1} 篇<i></i></summary>'
+            f'<ol>{"".join(f"<li>{row(b)}</li>" for b in L)}</ol></details>')
+
+
 def first_para(s, n=110):
     p = next((q.strip() for q in re.split(r"\n\s*\n", str(s or "")) if q.strip()), "")
     p = re.sub(r"\s*\[\d{1,2}\]", "", p)
@@ -736,7 +748,7 @@ def build_articles(arts):
             nav = (f'<nav class="pn" style="flex-direction:column;gap:8px">'
                    f'<div class="tg" style="color:var(--ink3);font-size:13px">同一欄的{"上一篇、下一篇" if prev_ or next_ else "文章"}（{esc(a["col"])}）</div>'
                    f'<div>{pn(prev_, "← ")}</div><div>{pn(next_, "→ ")}</div>'
-                   f'<div style="margin-top:6px"><a href="../p/{esc(a["iid"])}.html">讀整期（{esc(a["L"])}）</a>・<a href="../tags.html">標籤索引</a>・<a href="../archive.html">所有期數</a></div></nav>')
+                   f'{toc(a, zh)}<div style="margin-top:6px"><a href="../p/{esc(a["iid"])}.html">讀整期（{esc(a["L"])}）</a>・<a href="../tags.html">標籤索引</a>・<a href="../archive.html">所有期數</a></div></nav>')
             form = letter_form(f'{a["L"]}・{o["title"]}', a["slug"])
         body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>'
                 f'<div class="crumb"><a href="../p/{esc(a["iid"])}.html">{esc(a["L"])}</a>　{esc(a["when"])}</div>'
