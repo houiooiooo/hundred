@@ -122,7 +122,7 @@ export function pup(Kit, mats) {
     for (let i = 0; i < n; i++) { v.fromBufferAttribute(q, i); const t = w.copy(v).sub(a).dot(d) / L; rig[i * 2] = sm(.05, .95, t); let best = 9, along = 0, sum = 0; for (const [p0, p1] of tl) { const l = p0.distanceTo(p1), u = cl(w.copy(v).sub(p0).dot(p1.clone().sub(p0)) / (l * l)), e = w.copy(p0).lerp(p1, u).distanceTo(v); if (e < best) { best = e; along = sum + l * u; } sum += l; } rig[i * 2 + 1] = best < .09 && t < .05 ? sm(.02, .16, along) : 0; }
     g.setAttribute('rig', new T.BufferAttribute(rig, 2)); return { g, neck: a.clone().lerp(b, .35), tail: t0 };
   };
-  const u = { nk: { value: new T.Vector3() }, tl: { value: new T.Vector3() }, hd: { value: new T.Vector3() }, tw: { value: 0 } }, m = mats.solid.clone();
+  const u = { nk: { value: new T.Vector3() }, tl: { value: new T.Vector3() }, hd: { value: new T.Vector3() }, tw: { value: 0 } }, m = mats.solid.clone(); m.userData.rig = () => u;
   m.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
 attribute vec2 rig;uniform vec3 nk,tl,hd;uniform float tw;
 mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}`).replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>

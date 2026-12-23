@@ -63,10 +63,9 @@
   </nav>
 </div>
 <script>
-// 開不了 3D、或程式沒載到：別讓人一直等，給他網站的連結
+// 程式沒載到：別讓人一直等，給他網站的連結。沒有 3D 加速的電腦照樣進得來（js/soft.js）
 (() => { const no = t => { const b = document.querySelector('.boot'); if (!b || b.classList.contains('off') || b.dataset.no) return; b.dataset.no = 1; b.innerHTML = `<b>百千世界</b><p>${t}</p><nav><a href="../">侯百千</a><a href="../news/">百千報</a><a href="../tattoo-booking.html">約刺青</a><a href="../tarot-booking.html">約塔羅、占星</a></nav>`; };
-  let ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch { }
-  if (!ok) no('這個瀏覽器開不了 3D，換 Safari 或 Chrome 打開看看。'); else addEventListener('error', e => { if (e.target?.src?.includes('/js/') || e instanceof ErrorEvent) no('沒有載完整，重新整理一次看看。'); }, true); })();
+  addEventListener('error', e => { if (e.target?.src?.includes('/js/') || e instanceof ErrorEvent) no('沒有載完整，重新整理一次看看。'); }, true); })();
 </script>
 <script type="module" src="js/app.js"></script>
 </body>

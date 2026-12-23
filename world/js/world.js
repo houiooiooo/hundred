@@ -142,7 +142,7 @@ export class WorldView {
     if (this.old) { this.slide = damp(this.slide, 0, 6.5, dt); D.root.position.x = this.slide * 26; this.old.root.position.x = (this.slide - Math.sign(this.slide || 1)) * 26; if (Math.abs(this.slide) < .004) { D.root.position.x = 0; this.old.dispose(); this.old = null; this.slide = 0; } more = true; }
     // 東西冒出來
     for (const p of D.spots) { if (!p.born && p.z < this.s + 9.2) p.born = true; if (p.born && p.pop < 1) { p.pop = Math.min(1, p.pop + dt * 2.1); p.g.scale.setScalar(Math.max(.0001, back(p.pop))); more = true; } else if (p.born && p.g.scale.x !== 1) p.g.scale.setScalar(1); }
-    if (D.dog && D.homeG.visible && this.s > this.max() - 16 && D.dog.tick(dt, this.t)) more = true;
+    if (D.dog && D.homeG.visible && this.s > this.max() - 16 && D.dog.tick(dt, this.t) && !(stage.soft && D.dog.t > 5)) more = true;
     // 天光
     const h = this.hour = D.hourAt(this.s), S = skyAt(h, this.sky); const night = S.lamp;
     this.scene.background.copy(S.bg); this.hemi.color.copy(S.up); this.hemi.groundColor.copy(S.down); this.hemi.intensity = S.hemi; this.sun.color.copy(S.sun); this.sun.intensity = S.sunI; const a = (clamp(h, 6, 18) - 12) / 6; const nx = night > .6 ? -.55 : a * 1.05; this.sun.position.set(c.position.x + nx * 16, 14 - Math.abs(night > .6 ? .2 : a) * 5.5, z + 9); this.sun.target.position.set(c.position.x, 0, z + 2); this.shadowM.opacity = lerp(.2, .34, night); this.shadowM.color.set(night > .5 ? '#060a16' : '#2a1c10');

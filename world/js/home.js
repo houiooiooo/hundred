@@ -41,7 +41,7 @@ export class HomeView {
   tick(dt) {
     if (!this.H) return false; this.t += dt; let more = false; const s = (o, k, w, r = 6) => { const v = damp(o[k], w, r, dt); if (Math.abs(v - w) > .001) more = true; o[k] = v; }; s(this, 'az', this.azW, this.spin ? 22 : 7); s(this, 'el', this.elW, 7); s(this, 'zoom', this.zoomW, 5); s(this.tg, 'x', this.tgW.x, 5); s(this.tg, 'y', this.tgW.y, 5); s(this.tg, 'z', this.tgW.z, 5);
     if (this.lid < 1) { this.lid = Math.min(1, this.lid + dt / 1.15); const e = this.lid < .5 ? 2 * this.lid ** 2 : 1 - (2 - 2 * this.lid) ** 2 / 2; this.roof.position.y = e * 5.2; this.roof.rotation.z = e * .16; this.roof.traverse(o => { if (o.isMesh) o.material.opacity = 1 - clamp((e - .3) / .6, 0, 1); }); this.roof.visible = this.lid < 1; more = true; this.cb.lid?.(this.lid); }
-    if (this.dog.tick(dt, this.t)) more = true; else if ((this.br = (this.br || 0) + dt) > .06) { this.br = 0; more = true; }
+    if (this.dog.tick(dt, this.t) && !(stage.soft && this.dog.t > 5)) more = true; else if (!stage.soft && (this.br = (this.br || 0) + dt) > .06) { this.br = 0; more = true; }
     const d = this.d0 / this.zoom * (1 + (1 - this.lid) * .12), c = this.camera; c.position.set(this.tg.x + Math.sin(this.az) * Math.cos(this.el) * d, this.tg.y + Math.sin(this.el) * d, this.tg.z + Math.cos(this.az) * Math.cos(this.el) * d); c.lookAt(this.tg); c.setViewOffset(stage.w, stage.h, this.offX || 0, this.off + (this.lift || 0), stage.w, stage.h); c.updateMatrixWorld(); if (more || stage.need) this.cb.frame?.(); return more;
   }
 }

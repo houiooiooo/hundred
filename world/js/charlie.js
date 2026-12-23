@@ -67,7 +67,7 @@ function screen(z0, y0, w0, z1, y1, w1, bow, front, off = .006) { // 前後擋�
 const SIL = '#a9b2bb', DK = '#2b2d30', TRIM = '#8f969b';
 
 export function makeEnv(renderer) { // 攝影棚的反光，讓銀漆看起來是漆
-  const s = new T.Scene(); s.background = new T.Color('#cfcac2');
+  if (renderer.soft) return null; const s = new T.Scene(); s.background = new T.Color('#cfcac2');
   const add = (w, h, x, y, z, c, i) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   add(14, 5, 0, 9, 2, '#ffffff', 5); add(4, 9, -9, 3, 3, '#fff3de', 3); add(4, 9, 9, 3, -2, '#dfe9f2', 2); add(30, 30, 0, -7, 0, '#8c857b', 1); add(10, 4, 0, 3, -9, '#ffffff', 2);
   const p = new T.PMREMGenerator(renderer), t = p.fromScene(s, .03).texture; p.dispose(); return t;

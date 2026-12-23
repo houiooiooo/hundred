@@ -1,20 +1,25 @@
 // 整個 App 共用一張畫布。每一頁是一個 view：{scene, camera, resize(w,h), tick(dt)→要不要繼續畫}
 import * as T from '../vendor/three.js';
+import { Soft } from './soft.js';
 
 export const stage = {
   init(canvas) {
     this.canvas = canvas;
-    this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+    let gl = false; try { gl = !/[?&]soft\b/.test(location.search) && !!document.createElement('canvas').getContext('webgl2'); } catch { }
+    if (gl) try { this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }); } catch (e) { console.warn(e); }
+    if (!this.r) { this.r = new Soft(canvas); this.soft = true; } // 電腦沒開 3D 加速：自己算畫面，不用顯示卡
     this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5));
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = T.PCFShadowMap;
     this.clock = performance.now(); this.need = true; this.view = null;
     new ResizeObserver(() => this.resize()).observe(canvas);
     const loop = now => {
       requestAnimationFrame(loop);
-      const dt = Math.min(.05, (now - this.clock) / 1000); this.clock = now;
+      const dt = Math.min(this.soft ? .12 : .05, (now - this.clock) / 1000); this.clock = now;
       if (!this.view || document.hidden) return;
       const more = this.view.tick(dt);
-      if (more || this.need) { this.need = !!more; if (this.view.paint) this.view.paint(this.r); else this.r.render(this.view.scene, this.view.camera); }
+      const draw = () => { if (this.view.paint) this.view.paint(this.r); else this.r.render(this.view.scene, this.view.camera); };
+      if (this.soft) { if (more || this.need) { this.need = !!more; this.rough = now; this.r.begin(); draw(); this.r.end(); } else if (this.rough && now - this.rough > 160) { this.rough = 0; this.r.begin(this.r.fine()); draw(); this.r.end(false); } return; } // 停下來就重畫一次細的
+      if (more || this.need) { this.need = !!more; draw(); }
     };
     requestAnimationFrame(loop);
   },
