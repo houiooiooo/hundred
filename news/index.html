@@ -74,7 +74,8 @@
   .meta{align-items:center} button.sh{font:inherit;font-size:12px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);cursor:pointer} button.sh{display:inline-flex;align-items:center;gap:3px;height:26px;line-height:1} button.sh{padding:0 10px;color:var(--seal)} button.sh svg{width:14px;height:14px} .shm{color:var(--ink3)}
   .cover{display:flex;flex-direction:column;justify-content:center;min-height:calc(100% - 40px)}
   .cover .art{width:100%;height:42vh;max-height:420px;margin:0 auto 26px;background:var(--ink);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
-  .cover .art ~ .line{font-size:21px;line-height:1.7}
+  .cover .artp{display:block;height:42vh;max-height:420px;width:auto;max-width:100%;object-fit:cover;border-radius:10px;margin:0 auto 26px}
+  .cover .art ~ .line,.cover .artp ~ .line{font-size:21px;line-height:1.7}
   .cover .ed{font-family:"Noto Serif TC",serif;font-size:14px;color:var(--seal);letter-spacing:.3em}
   .cover .ed .en{display:block;margin-top:4px;font-size:12px;letter-spacing:.12em;opacity:.85}
   .cover .date{font-family:"Noto Serif TC",serif;font-size:15px;color:var(--ink2);margin:6px 0 26px}
@@ -85,7 +86,7 @@
   .cover .isu{margin-top:22px} .cover .hint{margin-top:30px;font-size:12px;color:var(--ink3);letter-spacing:.15em}
   .wl{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:9px 0;font-size:14px;line-height:1.4;color:var(--seal);text-decoration:none} .wl svg{width:18px;height:18px;margin-left:-4px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
   .cover .wl{align-self:flex-start;height:44px;margin-top:20px;padding:0 20px 0 16px;border:1px solid var(--seal);border-radius:999px;font-size:15px;letter-spacing:.06em}
-  @media(max-height:700px){.cover .art{height:34vh;margin-bottom:18px}.cover .date{margin-bottom:16px}.cover .toc{margin-top:26px}}
+  @media(max-height:700px){.cover .art,.cover .artp{height:34vh;margin-bottom:18px}.cover .date{margin-bottom:16px}.cover .toc{margin-top:26px}}
   .wc{display:block;margin:0 0 34px;border-radius:12px;overflow:hidden;background:#232941;color:#f7f0e2;text-decoration:none;text-align:left} .wc img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover} .wc span{display:block;padding:14px 18px 16px;font-size:14px;line-height:1.7;color:#c9c6cf} .wc b{display:block;font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;letter-spacing:.06em;color:#f7f0e2}
   .carry{text-align:center;font-family:"Noto Serif TC",serif;font-size:21px;line-height:1.75;padding:30px 0}
   .end{text-align:center}
@@ -365,7 +366,7 @@
     }
     const artN = night ? (Number.isInteger(Number(x.art)) && Number(x.art) >= 1 ? Number(x.art) : 0) : (Number.isInteger(Number(x.art)) && Number(x.art) >= 1 ? Number(x.art) : (Number(x.issue_no) > 0 ? ((Number(x.issue_no) - 1) % LEGACY_ROTATION) + 1 : 0)); // 每期 JSON 的 art 欄指定第幾張（寫稿時依 meta/editor.art_notes 挑最適合當期的、一輪不重複）；沒寫的舊期依期數輪
     const artSrc = artN ? 'art/'+String(artN).padStart(2,'0')+'.webp' : '';
-    const artHtml = artN ? '<div class="art" role="img" aria-label="侯百千的畫" style="-webkit-mask-image:url('+artSrc+');mask-image:url('+artSrc+')"></div>' : '';
+    const artHtml = x.cover ? '<img class="artp" src="'+esc(x.cover)+'" alt="'+esc(x.cover_alt||'')+'">' /* 這一期自己的封面圖（2026-12-23 特輯《百千世界如何玩？》用截圖）；沒寫 cover 的照舊用畫 */ : artN ? '<div class="art" role="img" aria-label="侯百千的畫" style="-webkit-mask-image:url('+artSrc+');mask-image:url('+artSrc+')"></div>' : '';
     cards.push('<div class="inner cover">'+artHtml+'<div class="ed">'+(night?'夜　刊':'百 千 報<span class="en">THE HUNDRED</span>')+'</div><div class="date">'+esc(lab(x))+'　'+esc(when(x))+'</div><div class="line">'+esc(x.opening||'')+'</div>'+worldHtml('', '在百千世界裡讀這一期')+'<div class="toc">'+esc(items.map(c=>c.label).join('・'))+'</div><div class="home"><a href="tags.html">依欄位找文章 →</a></div>'+(x.alt&&x.alt.id?'<div class="hint"><a href="p/'+esc(x.alt.id)+'.html">'+esc(x.alt.label||'English')+' →</a></div>':'')+(curId?'<div class="meta isu"><button type="button" class="sh" data-t="'+esc((x.special||('百千報 '+lab(x)))+'｜百千報')+'" data-u="'+esc(new URL('p/'+curId+'.html', location.href).href.split('#')[0])+'" aria-label="分享這一期" title="分享這一期"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="'+esc(new URL('p/'+curId+'.html', location.href).href.split('#')[0])+'" data-img="og/s/'+esc(curId)+'.jpg" data-name="'+esc(curId)+'.jpg" aria-label="這一期分享到 IG 限動" title="這一期分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>':'')+'<div class="hint">往左滑 →</div><div class="home"><a href="../">侯百千・刺青 文字 聲音 →</a></div></div>');
     items.forEach(c => cards.push('<div class="inner">'+c.html+'</div>'));
     if(night && x.sleep) cards.push('<div class="inner cover"><div class="tag"><b>帶進睡眠</b></div><div class="carry">'+esc(x.sleep)+'</div></div>');

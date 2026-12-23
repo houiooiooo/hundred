@@ -392,6 +392,7 @@ html.dark{--paper:#121110;--ink:#ebe6dc;--ink2:#b3ac9f;--ink3:#7a7469;--line:#2c
 html.dark .mode button{background:var(--ink);border-color:var(--ink)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:17px;line-height:1.85;overflow-wrap:anywhere}
 main{max-width:640px;margin:0 auto;padding:40px 22px 80px}a{color:var(--ink2)}
+.artp{display:block;height:42vh;max-height:420px;width:auto;max-width:100%;object-fit:cover;border-radius:10px;margin:22px auto 8px}
 .art{width:100%;height:38vh;max-height:360px;margin:22px auto 8px;background:var(--ink);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
 .brand{font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.3em;color:var(--seal);text-decoration:none}
 .brand .en{font-size:.62em;font-weight:400;letter-spacing:.1em;color:var(--ink3);margin-left:.5em}
@@ -937,6 +938,8 @@ def main():
         a = x.get("art")
         art_n = (int(a) if isinstance(a, int) and a >= 1 else 0) if x.get("edition") == "night" else (int(a) if isinstance(a, int) and a >= 1 else ((int(no) - 1) % LEGACY_ROTATION + 1 if isinstance(no, int) and no > 0 else 0))
         art = (f'<div class="art" role="img" aria-label="侯百千的畫" style="-webkit-mask-image:url(../art/{art_n:02d}.webp);mask-image:url(../art/{art_n:02d}.webp)"></div>' if art_n else "")
+        if x.get("cover"):  # 這一期自己的封面圖（與滑卡 news/index.html 一致）；沒寫 cover 的照舊用畫
+            art = f'<img class="artp" src="{esc(x["cover"])}" alt="{esc(x.get("cover_alt") or "")}">'
         if EN:
             body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>{art}'
                     f'<div class="date">{esc(meta.get("special") or "")}　{esc(en_when)}</div>'

@@ -93,8 +93,51 @@ def paste_art(img, Image, n, box):
     img.paste(color, (box[0] + (bw - art.width) // 2, box[1] + (bh - art.height) // 2), color)
 
 
+def cover_photo(x, Image):
+    """這一期自己的封面圖（JSON 的 cover，本站網址）；沒寫就回 None，照舊用畫。"""
+    c = x.get("cover")
+    p = ROOT / c.split("/hundred/", 1)[1] if c and "/hundred/" in c else None
+    return Image.open(p).convert("RGB") if p and p.exists() else None
+
+
+def render_cover(photo, title, x, fonts, ImageFont, Image, ImageDraw):
+    """有自己封面圖的期（2026-12-23 主編：使用說明用截圖當封面）：左邊滿版截圖，右邊報頭、篇名、開場。"""
+    img = Image.new("RGB", (W, H), DARK)
+    d = ImageDraw.Draw(img)
+    k = max(560 / photo.width, H / photo.height)
+    s = photo.resize((round(photo.width * k), round(photo.height * k)), Image.LANCZOS)
+    img.paste(s.crop(((s.width - 560) // 2, 0, (s.width - 560) // 2 + 560, H)), (0, 0))
+    L, R = 630, W - 70
+    brand = load(ImageFont, fonts["black"], 40)
+    d.text((L, 70), "百 千 報", font=brand, fill=SEAL_D)
+    d.text((L + d.textlength("百 千 報", font=brand) + 18, 86), "The Hundred", font=load(ImageFont, fonts["regular"], 22), fill=CREAM3)
+    small = load(ImageFont, fonts["regular"], 26)
+    d.text((L, 134), "特刊" if x.get("special") else when(x), font=small, fill=CREAM2)
+    for size in (56, 50, 44, 38):
+        f = load(ImageFont, fonts["semibold"], size)
+        lines = wrap(d, title, f, R - L)
+        if len(lines) <= 3:
+            break
+    y = 235
+    for ln in lines:
+        d.text((L, y), ln, font=f, fill=CREAM)
+        y += int(size * 1.45)
+    y += 38
+    sub = load(ImageFont, fonts["regular"], 28)
+    for part in [t for t in (x.get("opening") or "").split("。") if t]:
+        for ln in wrap(d, part, sub, R - L):
+            if y < 500:
+                d.text((L, y), ln, font=sub, fill=CREAM2)
+            y += 46
+    d.text((L, 540), "侯百千 主編", font=small, fill=CREAM3)
+    return img
+
+
 def render(meta, x, fonts, ImageFont, Image, ImageDraw):
     """2026-11-12 主編定：分享縮圖用侯百千的畫＋開場白，不放新聞標題。畫依期數輪流，與滑卡封面同一張。"""
+    photo = cover_photo(x, Image)
+    if photo:
+        return render_cover(photo, meta.get("title") or meta.get("special") or "", x, fonts, ImageFont, Image, ImageDraw)
     img = Image.new("RGB", (W, H), DARK)
     d = ImageDraw.Draw(img)
     no_i = int(x.get("issue_no") or meta.get("issue_no") or 0)
@@ -201,7 +244,7 @@ def wrap_words(draw, text, font, maxw):
             cur += t
         else:
             lines.append(cur.rstrip()); cur = t
-        while draw.textlength(cur, font=font) > maxw and len(cur) > 1:  # 單字比整行還長才拆
+        while draw.textlength(cur.rstrip("，。、：；！？」』）》〉…—,."), font=font) > maxw and len(cur) > 1:  # 行尾標點可以超出一點，不掉到下一行開頭；  # 單字比整行還長才拆
             k = len(cur)
             while k > 1 and draw.textlength(cur[:k], font=font) > maxw:
                 k -= 1
@@ -213,6 +256,9 @@ def wrap_words(draw, text, font, maxw):
 
 def render_article(meta, x, key, o, fonts, ImageFont, Image, ImageDraw):
     """單篇縮圖：當期的畫＋報頭＋期數・欄名＋這一篇的標題。"""
+    photo = cover_photo(x, Image)
+    if photo:
+        return render_cover(photo, o.get("title") or "", x, fonts, ImageFont, Image, ImageDraw)
     img = Image.new("RGB", (W, H), DARK)
     d = ImageDraw.Draw(img)
     art_n, no_i = art_of(meta, x)
@@ -252,7 +298,13 @@ def render_story(meta, x, key, o, fonts, ImageFont, Image, ImageDraw):
     img = Image.new("RGB", (SW, SH), DARK)
     d = ImageDraw.Draw(img)
     art_n, no_i = art_of(meta, x)
-    if art_n:
+    photo = cover_photo(x, Image)
+    if photo:
+        photo.thumbnail((SW - 280, 740), Image.LANCZOS) if photo.height > 740 else None
+        m = Image.new("L", (photo.width * 2, photo.height * 2), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, photo.width * 2 - 1, photo.height * 2 - 1), 48, fill=255)
+        img.paste(photo, ((SW - photo.width) // 2, 220), m.resize(photo.size, Image.LANCZOS))
+    elif art_n:
         paste_art(img, Image, art_n, (140, 230, SW - 140, 930))
     L, R = 110, SW - 110
     brand = load(ImageFont, fonts["black"], 60)
