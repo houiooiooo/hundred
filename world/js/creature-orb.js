@@ -1,0 +1,32 @@
+// 食材的光球：低音是紅的，越高越往紫走；聲音越單純顏色越濃，越雜越接近白光；大聲就亮、就脹起來，邊緣的波紋就是頻率：低音三四道大浪，高音幾十道細紋
+const N = 1024, ED = [40, 100, 220, 450, 900, 1800, 3600, 7200, 16000], C = [[1, .10, .05], [1, .30, .02], [1, .62, .03], [.62, .95, .10], [.05, .92, .48], [.02, .68, 1], [.16, .28, 1], [.66, .16, 1]], cl = (v, a, b) => Math.max(a, Math.min(b, v));
+const W = Float32Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N)), re = new Float32Array(N), im = new Float32Array(N), CS = Float32Array.from({ length: N / 2 }, (_, i) => Math.cos(2 * Math.PI * i / N)), SN = Float32Array.from({ length: N / 2 }, (_, i) => Math.sin(2 * Math.PI * i / N));
+function fft() { for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { const t = re[i]; re[i] = re[j]; re[j] = t; } } im.fill(0); for (let l = 2; l <= N; l <<= 1) { const h = l >> 1, s = N / l; for (let i = 0; i < N; i += l) for (let k = 0; k < h; k++) { const c = CS[k * s], d = -SN[k * s], q = i + k + h, x = re[q] * c - im[q] * d, y = re[q] * d + im[q] * c; re[q] = re[i + k] - x; im[q] = im[i + k] - y; re[i + k] += x; im[i + k] += y; } } }
+function db(it, t, o) { // 這一刻八個頻段各多大聲（分貝）；隔兩個取樣，低音才分得開
+  const c = it.ch[0], s = Math.round(t * it.sr) - N; for (let i = 0; i < N; i++) re[i] = ((c[s + 2 * i] || 0) + (c[s + 2 * i + 1] || 0)) / 65536 * W[i]; fft(); const f = it.sr / 2 / N; for (let b = 0; b < 8; b++) { let p = 1e-9; const z = Math.min(N / 2 - 1, Math.max(Math.ceil(ED[b] / f) + 1, Math.ceil(ED[b + 1] / f))); for (let k = Math.ceil(ED[b] / f); k < z; k++) p += re[k] * re[k] + im[k] * im[k]; o[b] = 10 * Math.log10(p) + b * 2.2; } return o;
+}
+const WV = [3, 4, 6, 9, 13, 18, 25, 34], AM = [.17, .13, .10, .08, .062, .05, .04, .032], SP = [1.6, 2, 2.6, 3.4, 4.4, 6, 8, 11]; // 幾道波、多高、轉多快
+const tmp = new Float32Array(8);
+export function bands(it, t, o) { // 0 到 1。還沒下載的用 index.json 裡先算好的 s（每秒 15 格）
+  if (it.ch) { if (it.top == null) { it.top = -99; for (let i = 0; i < 48; i++) for (const v of db(it, it.a + (it.b - it.a) * (i + .5) / 48, tmp)) if (v > it.top) it.top = v; } db(it, t, o); for (let b = 0; b < 8; b++) o[b] = cl((o[b] - it.top + 40) / 40, 0, 1); return o; }
+  const s = it.s, n = s.length >> 3, x = t * 15, i = Math.floor(x) % n, j = (i + 1) % n, f = x - Math.floor(x); for (let b = 0; b < 8; b++) o[b] = ((s.charCodeAt(i * 8 + b) - 48) * (1 - f) + (s.charCodeAt(j * 8 + b) - 48) * f) / 63; return o;
+}
+export function colour(B) { let r = 0, g = 0, b = 0, w = 1e-4; for (let i = 0; i < 8; i++) { const v = B[i] ** 3.6; r += C[i][0] * v; g += C[i][1] * v; b += C[i][2] * v; w += v; } r /= w; g /= w; b /= w; const n = Math.min(r, g, b) * .45; r -= n; g -= n; b -= n; const m = Math.max(r, g, b, .001); return [r / m, g / m, b / m]; }
+const css = (c, a, k = 0) => `rgba(${c.map(v => Math.round(255 * Math.min(1, v ** .6 * (1 - k) + k))).join()},${a})`;
+const PART = [0, 0, 1, 1, 1, 1, 2, 2]; // 八段各屬於低、中、高
+export const only = (B, bd) => { for (let b = 0; b < 8; b++) if (!(bd >> PART[b] & 1)) B[b] = 0; return B; };
+export class Glow { // 在肚子裡的那顆，畫在著色器裡，這裡只算它現在多亮、什麼顏色、幾道波
+  constructor() { this.B = new Float32Array(8); this.S = new Float32Array(8); this.c = null; this.e = 0; this.n = 5; this.p = 0; this.am = 0; this.x = this.y = 0; }
+  tick(it, t, bd, on, dt) { bands(it, t, this.B); only(this.B, bd); let e = 0, k = 0, w = 0; for (let b = 0; b < 8; b++) { const v = on ? this.B[b] : this.B[b] * .25; this.S[b] += (v - this.S[b]) * (v > this.S[b] ? .7 : .18); e = Math.max(e, this.S[b]); const q = this.S[b] ** 4; k += q * WV[b]; w += q; } this.e = e * e; const nc = colour(this.S); this.c ||= bd === 1 ? [...C[0]] : bd === 2 ? [...C[3]] : bd === 4 ? [...C[7]] : [...nc]; if (e > .02) for (let i = 0; i < 3; i++) this.c[i] += (nc[i] - this.c[i]) * .3 * Math.min(1, e * 3); if (w > 1e-5) this.n += (k / w - this.n) * .12; this.p += dt * (1 + this.n * .3); return this; }
+}
+export class Orb { // it 換了就重新開始；draw 每一格叫一次
+  constructor(cv) { this.cv = cv; this.B = new Float32Array(8); this.S = new Float32Array(8); this.e = 0; this.c = null; this.p = new Float32Array(8); this.lt = 0; }
+  draw(it, t, o = {}) {
+    const cv = this.cv, D = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth; if (!w) return; if (cv.width !== Math.round(w * D)) cv.width = cv.height = Math.round(w * D); const x = cv.getContext('2d'), S = this.S; bands(it, t, this.B); if (o.bd) only(this.B, o.bd); let e = 0; for (let b = 0; b < 8; b++) { const v = this.B[b]; S[b] += (v - S[b]) * (v > S[b] ? .75 : .2); e = Math.max(e, S[b]); } e = e * e; this.e = e; const nc = colour(S), k0 = this.c ? .3 * Math.min(1, e * 5) : 1; this.c ||= [...nc]; for (let i = 0; i < 3; i++) this.c[i] += (nc[i] - this.c[i]) * k0; const c = this.c; x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, w, w); x.translate(w / 2, w / 2); const R = w * (.205 + .10 * e);
+    let g = x.createRadialGradient(0, 0, R * .5, 0, 0, w * .5); g.addColorStop(0, css(c, .2 + .7 * e)); g.addColorStop(.45, css(c, .06 + .3 * e)); g.addColorStop(1, css(c, 0)); x.fillStyle = g; x.fillRect(-w / 2, -w / 2, w, w); // 光暈
+    const T = performance.now() / 1000, dt = Math.min(.1, T - this.lt); this.lt = T; for (let b = 0; b < 8; b++) this.p[b] += dt * SP[b] * (b & 1 ? -1 : 1); x.beginPath(); for (let i = 0; i <= 144; i++) { const a = i / 144 * Math.PI * 2; let r = 1; for (let b = 0; b < 8; b++) r += AM[b] * S[b] * S[b] * Math.cos(WV[b] * a + this.p[b]); r *= R; const X = Math.cos(a) * r, Y = Math.sin(a) * r; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.closePath();
+    g = x.createRadialGradient(-R * .12, -R * .16, 0, 0, 0, R * 1.22); g.addColorStop(0, css(c, 1, .3 + .68 * e)); g.addColorStop(.2 + .22 * e, css(c, 1, .04 + .3 * e)); g.addColorStop(.62, css(c.map(v => v * (.5 + .5 * e)), 1)); g.addColorStop(1, css(c.map(v => v * (.1 + .32 * e)), 1)); x.fillStyle = g; x.fill(); x.lineWidth = 1.2; x.strokeStyle = css(c, .3 + .6 * e, .1 + .35 * e); x.stroke();
+    if (o.n > 1) for (let i = 0; i < o.n; i++) { const s = Math.PI * 2 / o.n, a = -Math.PI / 2 + i * s, g = Math.min(.16, s * .2); x.lineWidth = i === o.k ? 2.6 : 1.2; x.lineCap = 'round'; x.strokeStyle = i === o.k ? css(c, 1, .45) : `rgba(255,253,248,${o.sel ? .5 : .22})`; x.beginPath(); x.arc(0, 0, w * .455, a + g, a + s - g); x.stroke(); } // 外圈：分成幾段，亮的是現在這段
+    if (o.gone) { x.fillStyle = 'rgba(255,253,248,.95)'; x.beginPath(); x.arc(w * .33, w * .33, w * .035, 0, 7); x.fill(); } // 牠肚子裡已經有的，右下角一個小白點
+  }
+}

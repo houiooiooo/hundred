@@ -141,7 +141,7 @@ $('#b-month').onclick = () => S.mode === 'month' ? closeMonth() : openMonth();
 
 // ── 分享、加到主畫面、網站 ──
 let ask = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
-const NAMES = { tattoo: '試貼', sound: '聲音台', tarot: '塔羅桌', stars: '星盤', books: '文字作品', art: '畫作', ink: '刺青作品' };
+const NAMES = { tattoo: '試貼', sound: '聲音台', creature: '合成獸', tarot: '塔羅桌', stars: '星盤', books: '文字作品', art: '畫作', ink: '刺青作品' };
 export const here = () => LIVE + 'world/' + (S.page !== 'today' ? '#' + S.page : S.gym ? '#spots' : S.home ? '#home' : '');
 const pics = {}, pic = src => pics[src] ||= fetch(BASE + src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => (pics[src].b = b)).catch(() => { delete pics[src]; }); // 限動圖先載好，按下去才能馬上叫出分享面板
 async function story(how, src, u, file) { // IG 限動：一張直式的圖，網址另外複製好，在 IG 用「連結」貼紙貼上
@@ -156,7 +156,7 @@ function bindShare(b, name, u, src, file) {
   const i = b.querySelector('[data-i]'); if (i) i.onclick = async () => { if (ask) { ask.prompt(); ask = null; return; } how.hidden = false; how.textContent = /iphone|ipad|macintosh/i.test(navigator.userAgent) ? '按瀏覽器的分享鍵，選「加入主畫面」。' : '按瀏覽器右上角的選單，選「加到主畫面」。'; };
 }
 // 試貼、DJ 台、抽塔羅、星盤各自的分享：網址是單獨那一頁，限動圖也是那一頁的
-const TOOL = { tattoo: ['刺青試貼', 'try'], sound: ['DJ 台', 'dj'], tarot: ['抽塔羅', 'draw'], stars: ['星盤', 'stars'] };
+const TOOL = { tattoo: ['刺青試貼', 'try'], sound: ['DJ 台', 'dj'], creature: ['合成獸', 'beast'], tarot: ['抽塔羅', 'draw'], stars: ['星盤', 'stars'] };
 export const UP = '<svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 4l4 3.500M5 13v6h14v-6"/></svg>';
 export function tell(k) { const [name, d] = TOOL[k], u = `${LIVE}${d}/`; bindShare(openSheet(`<div class="tell"><img alt="${name}的限動圖" src="${BASE}${d}/story.jpg"><div><h2>${name}</h2><p>${u.slice(8, -1).replace('/', '/<wbr>')}</p>${shareRow(self.START === k && !document.documentElement.classList.contains('emb'))}</div></div>`), name, u, `${d}/story.jpg`, `hundred-${d}.jpg`); }
 $('#b-share').onclick = () => {
@@ -195,7 +195,7 @@ const mods = {};
 export async function openPage(p, opt) {
   if (p === 'today' && S.deck) { S.deck = false; await openPage('today'); return openHome(true); } S.deck = false; // 從家裡進去的，離開就回家裡
   if (p === 'today') { if (S.page === 'today') { S.from = null; if (S.home) closeHome(); else if (S.gym) closeGym(); else if (S.car) closeCar(); else if (S.mode === 'month') closeMonth(store.last()); else if (S.date !== store.last()) go(store.last(), 1); else world.goto(4.3); closeSheet(); return; } }
-  else if (!mods[p]) { const tm = setTimeout(() => toast('載入中', 8000), 500); try { const m = p === 'art' || p === 'ink' ? (await import('./gallery.js')).page(p === 'art' ? 'p' : 't') : await import({ tattoo: './tattoo.js', sound: './sound.js', tarot: './tarot.js', stars: './stars.js', books: './books.js' }[p]); await m.init?.($('#p-' + p)); mods[p] = m; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); } }
+  else if (!mods[p]) { const tm = setTimeout(() => toast('載入中', 8000), 500); try { const m = p === 'art' || p === 'ink' ? (await import('./gallery.js')).page(p === 'art' ? 'p' : 't') : await import({ tattoo: './tattoo.js', sound: './sound.js', creature: './creature.js', tarot: './tarot.js', stars: './stars.js', books: './books.js' }[p]); await m.init?.($('#p-' + p)); mods[p] = m; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); } }
   S.from = null; if (S.home) { const st = S.stale; closeHome(false); if (st) { S.stale = false; S.late = true; } else world.focusOn(null); } closeGym(false); closeCar(); closeSheet(); if (S.page !== p) { mods[S.page]?.leave?.(); track('world_page', { page: p }); } S.page = p; document.querySelectorAll('.page').forEach(q => { q.hidden = q.dataset.page !== p; }); document.querySelectorAll('#nav button').forEach(b => b.dataset.go === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   if (p === 'today') { stage.show(S.mode === 'month' ? month : world); if (S.late) { S.late = false; go(S.date); } } else mods[p].enter?.(opt);
 }
@@ -207,7 +207,7 @@ store.on(async w => {
   if (w === 'ready') {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
     const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
-    const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/draw/、/stars/），或網址指定某一頁、某一張圖
+    const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/beast/、/draw/、/stars/），或網址指定某一頁、某一張圖
     if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
     boot(); free(); stage.show(world); await go(S.date); world.s = -5; world.goto(4.3, 2);
     if (a?.[2]) openArt(h); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
