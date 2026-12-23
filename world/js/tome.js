@@ -1,0 +1,48 @@
+// 百千的書：書櫃裡的一本，點進去是一個世界。沒有順序，愛去哪就去哪；去碰了什麼，才看得到那一句，想讀再點篇名。說明看 book/README.md
+import { stage } from './stage.js';
+import { tick, paper } from './feel.js';
+import { handlers, esc } from './app.js';
+
+const HOME = '<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg>', X = '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>', ALL = '<svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', NEAR = '<svg viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>', J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
+let el, card, rd, D, view, app, shutCb, shelf, over = null, goHome = null, now = null, hideT, slow = 0, last = 0, raf = 0;
+const css = new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/book.css'; l.onload = l.onerror = r; document.head.append(l); }), sharp = n => stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, n)); // 場景不用太細，省電；離開書就還原
+
+export async function open(root, from, onShut) {
+  shutCb = onShut; shelf = root; make(); el.className = 'bq'; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, bk = root.querySelector('.bk'), [d, m] = await Promise.all([D || J('books/book.json'), import('./land.js').then(async m => { await m.ready(); return m; }), css]); D = d; app.classList.add('walk'); el.hidden = false; el.classList.add('dark');
+  if (from && !calm) { const r = from.getBoundingClientRect(); bk.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`; bk.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(5)', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.5,0,.3,1)' }); await new Promise(r => setTimeout(r, 540)); } bk.style.visibility = 'hidden'; await document.fonts?.load('600 40px "Noto Serif TC"', '有間鎖店豆腐乳之戀故障便利商店').catch(() => { });
+  try { sharp(2); const md = m.mood(); dress(md); view = new m.Land({ word: say, near, ground: () => { },  drag: () => { }, wide }, { md }); } catch (e) { shut(); throw e; }
+  handlers.books = { down: (e, P) => view?.down(e, P), move: (e, P) => view?.move(e, P), up: (e, P) => view?.up_(e, P), wheel: e => view?.wheel(e) }; stage.show(view); slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('dark')));
+}
+function make() {
+  if (el) return; app = document.getElementById('app'); el = document.createElement('div'); el.className = 'bq'; el.hidden = true; el.innerHTML = `<button class="ic bq-x" aria-label="放回書櫃">${X}</button><button class="ic bq-m" aria-label="看整個世界">${ALL}</button><button class="ic bq-h1" aria-label="回家">${HOME}</button><button class="bq-n" hidden></button><div class="bq-r" tabindex="-1" hidden></div>`; app.append(el); card = el.querySelector('.bq-n'); rd = el.querySelector('.bq-r');
+  el.querySelector('.bq-x').onclick = shut; el.querySelector('.bq-m').onclick = () => { tick(); hush(); view?.overview(); }; el.querySelector('.bq-h1').onclick = () => { tick(); goHome?.(); }; card.onclick = () => read(now); stage.canvas.addEventListener('contextmenu', e => { if (!el.hidden) e.preventDefault(); });
+  addEventListener('keydown', e => { if (el.hidden || e.key !== 'Escape') return; if (!rd.hidden) unread(); else if (el.className === 'bq') shut(); });
+}
+function shut() { if (!el || el.hidden) return; unread(true); nearK = null; hush(); delete handlers.books; cancelAnimationFrame(raf); stage.show(null); view?.free(); view = null; sharp(2.5); el.hidden = true; if (onRoad) { el.className = 'bq road'; el.style.removeProperty('--sky'); } app.classList.remove('walk'); const bk = shelf.querySelector('.bk'); bk.style.visibility = ''; bk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); paper(.4, 1300, .1); shutCb?.(); }
+export const leave = shut;
+
+// ── 首頁道路：右下角的篇名，和過橋以後的島 ──
+const wide = w => { const b = el.querySelector('.bq-m'); b.innerHTML = w ? NEAR : ALL; b.setAttribute('aria-label', w ? '回到貓身邊' : '看整個世界'); };
+let full = null; export const source = f => { full = f; }; // 公開版：全文（連照片）直接讀網站上的
+let onRoad = false; export async function road() { make(); onRoad = true; D = D || await J('books/book.json'); await css; if (el.hidden) { el.className = 'bq road'; el.hidden = false; } return { near, say, hush, text: () => { const L = Object.values(D.w).flatMap(([id, t]) => t.filter(q => [...q].length < 31).map(t => ({ id, t }))), one = a => a[Math.floor(Math.random() * a.length)], a = one(L), rest = L.filter(q => q.t !== a.t), same = rest.filter(q => q.id === a.id); return [a.t, one(same.length ? same : rest).t]; } }; }
+export async function mood() { const m = await import('./land.js'); await m.ready(); return m.mood(); }
+export async function grow(away, md, breath) { const m = await import('./land.js'); return m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md, away }, breath); }
+export function isle(L, home) { nearK = null; hush(); view = L; goHome = home; dress(L.md); wide(false); el.className = `bq isle wait${!L.md.dark && L.md.k !== 'dusk' ? ' lt' : ''}`; slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); }
+export const landed = on => el.classList.toggle('wait', !on);
+export function back() { nearK = null; view = null; hush(); goHome = null; cancelAnimationFrame(raf); el.className = 'bq road'; el.style.removeProperty('--sky'); }
+export const hide = on => { if (!el || !/road|isle/.test(el.className)) return; if (on) { unread(true); nearK = null; hush(); } el.hidden = on; };
+function watch(t) { raf = requestAnimationFrame(watch); if (last && !document.hidden) { const d = t - last; if (d > 27 && d < 300) slow++; else if (slow > 0) slow -= .5; if (slow > 60) { slow = -300; const p = stage.r.getPixelRatio(); const w = view?.water; if (w && !w.lazy) w.lazy = true; else if (p > 1.5) { sharp(1.5); stage.resize(); } else if (w?.on) w.on = false; else if (p > 1) { sharp(1); stage.resize(); } } } last = t; } // 手機跟不上：倒影先畫慢一點，再把畫面調粗
+
+// 走近、或碰到了什麼，右下角亮出那篇的篇名；想讀再點
+const dress = m => { const q = v => { const c = [v.x, v.y, v.z].map(x => Math.round(255 * Math.min(1, x <= .0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - .055))); return `rgb(${c})`; }; el.style.setProperty('--sky', q(m.H)); el.classList.toggle('lt', !m.dark && m.k !== 'dusk'); }; // 字的顏色跟著天色
+function title(k, ms) { const w = D.w[k]; if (!w) return; const id = w[0]; clearTimeout(hideT); if (ms) hideT = setTimeout(hush, ms); if (now === id && !card.hidden) return; now = id; card.textContent = `〈${D.a[id].t}〉`; card.hidden = false; card.getAnimations?.().forEach(a => a.cancel()); card.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
+const gone = () => { now = null; if (card) card.hidden = true; }; let nearK = null, held = 0;
+function say(k) { if (!D.w[k]) return hush(); tick(); held = 1; title(k, 6500); } // 碰到的，停久一點
+function near(k) { nearK = k; if (held) return; k ? title(k) : gone(); }
+function hush() { clearTimeout(hideT); held = 0; view?.mute(); nearK ? title(nearK) : gone(); }
+async function read(id) {
+  const a = D.a[id]; if (!a) return; tick(); paper(.4, 2000, .12); hush(); const m = id.match(/^(reportage-2026)-0*(\d+)$/); let h = a.h, live = false, ex = null; if (full) { ex = await Promise.race([full(id).catch(() => null), new Promise(r => setTimeout(r, 2500))]); if (ex?.h) h = ex.h; } else if (m) try { h = (await J(`books/${m[1]}.json`)).p[m[2] - 1].h; live = true; } catch { } rd.innerHTML = `<div class="bq-h"><button class="ic" aria-label="回到世界">${X}</button></div><article><h1>${esc(a.t)}</h1>${a.d ? `<time>${esc(a.d)}</time>` : ''}${h}${ex?.u ? `<p class="bq-w"><a href="${ex.u}" target="_blank" rel="noopener">在網站上看</a></p>` : ''}</article>`; rd.hidden = false; rd.scrollTop = 0; rd.querySelector('button').onclick = () => unread(); rd.animate([{ transform: 'translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' }); rd.focus({ preventScroll: true }); el.classList.add('read'); over = stage.view; stage.show(null);
+  const I = live ? rd.querySelectorAll('img[data-i]') : []; if (I.length) { const o = await J(`books/${m[1]}-img.json`).catch(() => null); if (o) I.forEach(q => { if (o[q.dataset.i]) q.src = 'data:image/webp;base64,' + o[q.dataset.i]; }); }
+}
+function unread(quiet) { if (!rd || rd.hidden) return; rd.hidden = true; rd.innerHTML = ''; el.classList.remove('read'); if (!quiet) { paper(.3, 1300, .1); stage.show(over); } over = null; }
+if (location.search.includes('dev')) window.__bk = { get view() { return view; }, say, read };

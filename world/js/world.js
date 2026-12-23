@@ -1,4 +1,4 @@
-// 「今天」：從早到晚的一條路。往下捲，查理就往前開。
+// 「今天」：從早到晚的一條路，和路外面的地。按住地上，查理就往那邊開；開法在 drive.js，天色在 taipei.js，丸丸在 maru.js。
 import * as T from '../vendor/three.js';
 import { stage, damp, lerp, clamp, back } from './stage.js';
 import { Charlie } from './charlie.js';
@@ -6,8 +6,11 @@ import { parts } from './things.js';
 import { meshOf, Kit, mats } from './kit.js';
 import { paper } from './press.js';
 import { framed } from './photos.js';
-import { pup } from './marumaru.js';
-import { hourOf, hash } from './store.js';
+import { hourOf, today } from './store.js';
+import { Drive, plan, wrap, Path as Lane } from './drive.js';
+import { shade, nowHour } from './taipei.js';
+import { Maru, SEATS } from './maru.js';
+import { Trip, Book, veiled } from './bridge.js';
 
 const SKY = [ // 時刻、地面、陽光色、陽光強度、天光、地光、天光強度、路燈
   [0, '#1f2838', '#9db4e6', 1.15, '#7288b8', '#3a4154', 1.5, 1],
@@ -30,22 +33,29 @@ export function skyAt(h, out = {}) {
   out.up = (out.up || new T.Color()).copy(a[4]).lerp(b[4], t); out.down = (out.down || new T.Color()).copy(a[5]).lerp(b[5], t); out.hemi = lerp(a[6], b[6], t); out.lamp = lerp(a[7], b[7], t);
   return out;
 }
+const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 
 const radial = (() => { let t; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); t = new T.CanvasTexture(c); return t; }; })();
 const beam = (() => { let t; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'); for (let y = 0; y < 256; y++) { const f = y / 255, w = 14 + f * 50, a = (1 - f) ** 1.6 * .9 * Math.min(1, f * 12); const g = x.createLinearGradient(64 - w, 0, 64 + w, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(64 - w, y, w * 2, 1); } t = new T.CanvasTexture(c); t.flipY = false; return t; }; })();
 
 const numTex = new Map();
 function hourTexture(n) {
-  if (!numTex.has(n)) { const c = document.createElement('canvas'); c.width = 384; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.font = '600 78px "Noto Serif TC","Noto Serif CJK TC",serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; const q = Math.min(1, 370 / x.measureText(n).width); x.translate(192, 66); x.scale(q, 1); x.fillText(n, 0, 0); const t = new T.CanvasTexture(c); t.anisotropy = 4; numTex.set(n, t); }
+  if (!numTex.has(n)) { const c = document.createElement('canvas'); c.width = 192; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.font = '600 104px "Cormorant Garamond","Noto Serif TC",serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, 96, 70); const t = new T.CanvasTexture(c); t.anisotropy = 4; numTex.set(n, t); }
   return numTex.get(n);
 }
 
+// 地是一整圈：從右邊開出去就從左邊回來，從晚上那頭開過去就是早上。每樣東西都擺在離鏡頭最近的那一份，所以接縫看不到
+const PX = 42, LO = -25, AHEAD = 6.5, off1 = (x, c, P) => P * Math.round((c - x) / P), gap = (a, b, P) => { const d = a - b; return d - P * Math.round(d / P); };
+function wordTexture(n) {
+  if (!numTex.has(n)) { const c = document.createElement('canvas'); c.width = 384; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.font = '600 78px "Noto Serif TC","Noto Serif CJK TC",serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; const q = Math.min(1, 370 / x.measureText(n).width); x.translate(192, 66); x.scale(q, 1); x.fillText(n, 0, 0); const t = new T.CanvasTexture(c); t.anisotropy = 4; numTex.set(n, t); }
+  return numTex.get(n);
+}
 class DayRoad { // 一天的路
-  constructor(date, events, { ghosts = [], nowIndex = null } = {}) {
+  constructor(date, events, { ghosts = [], nowIndex = null, slots = null, look = {} } = {}) { this.look_ = look;
     this.date = date; this.root = new T.Group(); this.props = new T.Group(); this.root.add(this.props); this.spots = []; const seed = hash(date) * 20;
-    this.cx = z => .7 * Math.sin(z * .17 + seed) + .35 * Math.sin(z * .071 + seed * 2);
-    let z = 5.5, side = hash(date + 's') > .5 ? 1 : -1, h0 = null;
-    const all = [...events.map(e => ({ e })), ...ghosts.map(e => ({ e, ghost: true }))];
+    const all = [...events.map(e => ({ e })), ...ghosts.map(e => ({ e, ghost: true }))]; this.tiles = [];
+    { let z = 5.5; all.forEach(({ e }, i) => { z += i ? 3.05 + (e.kind.length > 1 ? .55 : 0) : 0; }); this.end = z + (all.length ? 7 : 6); const P = this.PZ = Math.ceil(Math.max(this.end + 39, 60) / 1.5) * 1.5, w = q => Math.max(1, Math.round(q * P / 6.28318)) * 6.283185307 / P, a = w(.17), b = w(.071); this.cx = z => .7 * Math.sin(z * a + seed) + .35 * Math.sin(z * b + seed * 2); } // 一圈多長；路的彎也要接得起來
+    let z = 5.5, side = hash(date + 's') > .5 ? 1 : -1, lastHour = null, h0 = null;
     this.hours = [[0, 6.6]];
     all.forEach(({ e, ghost }, i) => {
       const kinds = e.kind.slice(0, 4), big = kinds.length > 1 ? .5 : 0;
@@ -55,117 +65,230 @@ class DayRoad { // 一天的路
       const x = this.cx(z) + side * (2.62 + big * .3);
       spot.pos = new T.Vector3(x, 0, z); spot.g.position.copy(spot.pos); spot.g.scale.setScalar(.0001);
       this.dress(spot, kinds, ghost); this.props.add(spot.g); this.spots.push(spot); this.hours.push([z, hh]);
-      if (e.sec && e.art) { this.paintHour(e.sec, z - 1.35); (this.signs ??= []).push(z - 1.35); }
+      const H = Math.floor(hh); if (look.sign === 'sec') { if (e.sec && e.art) { this.paintHour(e.sec, z - 1.35, 1); (this.signs ??= []).push(z - 1.35); } } else if (e.at && H !== lastHour) { lastHour = H; this.paintHour(String(H).padStart(2, '0'), z - 1.3); }
       side = -side;
     });
-    this.end = z + (all.length ? 7 : 6); this.nowIndex = nowIndex;
+    this.nowIndex = nowIndex;
     this.nowZ = nowIndex != null && this.spots[nowIndex] ? this.spots[nowIndex].z + .6 : null;
     this.hours[0] = [0, Math.max(0, (this.hours[1]?.[1] ?? 9) - .6)];
-    this.hours.push([this.end, Math.max(h0 ?? 21, 21.5)]);
+    this.hours.push([this.end + 3, Math.max(h0 ?? 21, 21.5)]);
+    this.obs = []; this.spots.forEach(p => { if (p.coins) this.obs.push({ x: p.pos.x + p.coins.position.x, z: p.pos.z + p.coins.position.z, r: .3, m: p.coins, spot: p }); this.obs.push(p.ob = { x: p.pos.x, z: p.pos.z, r: p.r > 1.5 ? 1.2 : .72, m: p.holder, spot: p }); this.tile(p.g, this.obs.filter(o => o.spot === p), (a, b) => { p.pos.x += a; p.pos.z += b; }); }); this.lake = stage.soft ? { x: 1e9, hx: 0, z0: 1e9, z1: 1e9 } : { x: 12.8, hx: 5.4, z0: this.end - 22.4, z1: this.end + 3.2 }; if (stage.soft) this.pool = []; else { const K = this.lake; this.pool = []; for (let z = K.z0 + 2.4; z < K.z1 - .6; z += 2.6) for (const s of [-1, 1]) this.pool.push({ x: K.x + s * (K.hx - 2.7), z: Math.min(z, K.z1 - 2.9), r: 2.8 }); this.tiles.push({ x: K.x, z: (K.z0 + K.z1) / 2, f: (a, b) => { K.x += a; K.z0 += b; K.z1 += b; this.pool.forEach(o => { o.x += a; o.z += b; }); this.onLake?.(); } }); } { const z0 = this.nowZ ?? 1.2, H = t => hash(this.date + t), L = [[-9.8 - H('s1') * 1.2, z0 + H('s2') * 3 - 1], [-11 - H('s3') * 1.5, z0 - 15 - H('s4') * 4], [11.4 + H('s5') * 2, this.lake.z0 - 9 - H('s6') * 3], [-10.5 - H('s7') * 2, z0 - 31 - H('s8') * 4], [-11.5, this.end + 11.5], [4.5, this.end + 12.5]].filter((q, i, A) => q[1] > LO + 2 && q[1] < this.end + 13 && !(q[0] < 0 && Math.abs(q[1] - this.end - 3.9) < 6 && q[0] > -8) && !A.slice(0, i).some(p => Math.hypot(gap(p[0], q[0], PX), gap(p[1], q[1], this.PZ)) < 9)); this.slots = slots || L.slice(0, 4).map(([x, z]) => ({ x, z, r: 4.4 })); }
     this.home(); this.road(); this.scenery(seed);
   }
   dress(spot, kinds, ghost) {
     const n = kinds.length, P = n === 1 ? [[0, 0, 1.2]] : n === 2 ? [[-.62, -.22, 1.02], [.66, .34, 1.02]] : n === 3 ? [[-.72, -.36, .95], [.74, -.12, .95], [-.06, .78, .95]] : [[-.76, -.5, .9], [.72, -.42, .9], [-.62, .74, .9], [.74, .82, .9]];
     const holder = new T.Group(); spot.holder = holder; spot.g.add(holder);
-    kinds.forEach((k, i) => { const m = k === 'press' ? paper(spot.e.press) : k === 'frame' ? framed(spot.e.pic) : meshOf(parts(k), { ghost }); m.position.set(P[i][0], 0, P[i][1]); m.scale.setScalar(P[i][2]); m.rotation.y = -spot.side * .32 + (hash(spot.e.id + k) - .5) * .35; m.userData.k = k; holder.add(m); });
+    kinds.forEach((k, i) => { const m = k === 'press' ? paper(spot.e.press) : k === 'photo' ? framed(spot.e.photo) : k === 'frame' ? framed(spot.e.pic) : meshOf(parts(k), { ghost }); m.position.set(P[i][0], 0, P[i][1]); m.scale.setScalar(P[i][2]); m.rotation.y = -spot.side * .32 + (hash(spot.e.id + k) - .5) * .35; m.userData.k = k; holder.add(m); });
     const r = n > 1 ? 1.75 : 1.28, disc = new T.Mesh(new T.CircleGeometry(r, 48), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: ghost ? .28 : .3, depthWrite: false })); disc.rotation.x = -Math.PI / 2; disc.position.y = .008; spot.g.add(disc); spot.disc = disc;
     const hit = new T.Mesh(new T.CylinderGeometry(r, r, 2, 10), new T.MeshBasicMaterial({ visible: false })); hit.position.y = .8; hit.userData.spot = spot; spot.g.add(hit); spot.hit = hit; spot.r = r;
+    if (spot.e.in || spot.e.out) { const c = new T.Group(); c.userData.coins = true; [['coinIn', spot.e.in], ['coinOut', spot.e.out]].forEach(([k, v], j) => { if (v) this.coins(c, k, v, j); }); c.position.set(-spot.side * (r - .1), 0, r * .55); spot.g.add(c); spot.coins = c; }
   }
-  paintHour(txt, z) {
-    const m = new T.Mesh(new T.PlaneGeometry(1.95, .65), new T.MeshBasicMaterial({ map: hourTexture(txt), transparent: true, opacity: .85, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(this.cx(z), .022, z); m.renderOrder = 1; this.root.add(m); (this.paintM ??= []).push(m.material);
+  coins(g, kind, v, j) { // 體積跟金額成正比
+    const s = clamp(Math.cbrt(v) / 28, .1, 1.25), layers = Math.max(1, Math.round(s * 9)), R = .32 + s * .3;
+    for (let i = 0; i < layers; i++) { const m = meshOf(parts(kind)); m.scale.set(R * 1.5, 1.1, R * 1.5); m.position.set((hash(v + 'a' + i) - .5) * .15 + j * .8, i * .118, (hash(v + 'b' + i) - .5) * .15); g.add(m); }
   }
+  paintHour(txt, z, w) { // 路面上的字：時刻，或這一段是哪一欄
+    const m = new T.Mesh(w ? new T.PlaneGeometry(1.95, .65) : new T.PlaneGeometry(1.35, .9), new T.MeshBasicMaterial({ map: w ? wordTexture(txt) : hourTexture(txt), transparent: true, opacity: .85, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(this.cx(z), .022, z); m.renderOrder = 1; this.root.add(m); this.tile(m); (this.paintM ??= []).push(m.material);
+  }
+  tile(o, obs = [], f) { this.tiles.push({ x: o.position.x, z: o.position.z, o, f: (a, b) => { o.position.x += a; o.position.z += b; obs.forEach(q => { q.x += a; q.z += b; }); f?.(a, b); } }); }
+  place(cx, cz, wob) { // 每一格看一遍：離鏡頭超過半圈的，搬到另一邊
+    const P = this.PZ; cz -= AHEAD; for (const t of this.tiles) { const a = off1(t.x, cx, PX), b = off1(t.z, cz, P); if (!a && !b) continue; t.x += a; t.z += b; t.f(a, b); const w = t.o && wob?.get(t.o); if (w?.b) { w.b[0] += a; w.b[1] += b; } } this.rg.position.set(PX * Math.round(cx / PX), 0, P * Math.floor((cz + AHEAD - LO) / P));
+  }
+  canon(z) { return LO + ((z - LO) % this.PZ + this.PZ) % this.PZ; }
   road() {
-    const W = 1.08, N = Math.ceil((this.end + 74) / .5), pos = [], idx = [], dash = new T.InstancedMesh(new T.PlaneGeometry(.07, .62), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .75 }), Math.ceil(N / 3)), o = new T.Object3D(); let d = 0;
-    for (let i = 0; i <= N; i++) { const z = -28 + i * .5, x = this.cx(z); pos.push(x - W, .01, z, x + W, .01, z); if (i < N) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } if (i % 3 === 0 && d < dash.count && !this.signs?.some(q => Math.abs(q - z) < .62)) { o.position.set(x, .016, z); o.rotation.set(-Math.PI / 2, 0, Math.atan2(this.cx(z + .2) - this.cx(z - .2), .4)); o.updateMatrix(); dash.setMatrixAt(d++, o.matrix); } }
+    const W = 1.08, N = Math.ceil((this.PZ + 90) / .5), pos = [], idx = [], dash = new T.InstancedMesh(new T.PlaneGeometry(.07, .62), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .75 }), Math.ceil(N / 3)), o = new T.Object3D(); let d = 0;
+    for (let i = 0; i <= N; i++) { const z = LO - 45 + i * .5, x = this.cx(z); pos.push(x - W, .01, z, x + W, .01, z); if (i < N) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } if (i % 3 === 0 && d < dash.count && !this.signs?.some(q => Math.abs(gap(q, z, this.PZ)) < .62)) { o.position.set(x, .016, z); o.rotation.set(-Math.PI / 2, 0, Math.atan2(this.cx(z + .2) - this.cx(z - .2), .4)); o.updateMatrix(); dash.setMatrixAt(d++, o.matrix); } }
     dash.count = d; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-    this.roadM = new T.MeshStandardMaterial({ color: '#8f8b86', roughness: 1 }); const m = new T.Mesh(g, this.roadM); m.receiveShadow = true; this.root.add(m, dash); this.dashM = dash.material;
+    this.roadM = new T.MeshStandardMaterial({ color: '#8f8b86', roughness: 1 }); const m = new T.Mesh(g, this.roadM); m.receiveShadow = true; m.frustumCulled = dash.frustumCulled = false; this.rg = new T.Group(); this.rg.add(m, dash); this.root.add(this.rg); this.dashM = dash.material;
   }
-  home() { // 一天的盡頭：丸之屋，路從旁邊繼續往明天去，丸丸在門口
-    const g = new T.Group(), h = meshOf(parts('house')), dog = this.dog = pup(Kit, mats), d = dog.group, t = meshOf(parts('tree')); const w = meshOf(parts('torso')); w.position.set(-.62, 0, 1.95); w.scale.setScalar(.82); w.rotation.y = .25; g.add(w); h.scale.setScalar(1.75); d.position.set(.98, 0, 1.5); d.scale.setScalar(1.1); d.rotation.y = .5; t.position.set(-1.5, 0, -.9); t.scale.setScalar(1.25); g.add(h, d, t);
+  home() { // 一天的盡頭：丸之屋，查理的車位在旁邊
+    const g = new T.Group(), h = meshOf(parts('house')), t = meshOf(parts('tree')); const man = this.look_.gate === 'torso', w = meshOf(parts(man ? 'torso' : 'dumbbell')); w.position.set(man ? -.62 : -.5, 0, 1.95); w.scale.setScalar(man ? .82 : .8); w.rotation.y = man ? .25 : -.35; g.add(w); h.scale.setScalar(1.75); t.position.set(-1.5, 0, -.9); t.scale.setScalar(1.25); g.add(h, t);
     const z = this.end + 3.4; g.position.set(this.cx(this.end + 1.5) - 2.8, 0, z + .5); this.root.add(g); this.homeG = g;
-    const hit = new T.Mesh(new T.BoxGeometry(5, 3, 4), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 1.2; hit.userData.home = true; g.add(hit); this.homeHit = hit;
-    const gy = new T.Mesh(new T.BoxGeometry(1.1, 1.7, 1.1), new T.MeshBasicMaterial({ visible: false })); gy.position.set(-.62, .8, 1.95); gy.userData.gym = true; g.add(gy); this.gymHit = gy; // 門口的人台
-    const dh = new T.Mesh(new T.BoxGeometry(2, 1.6, 1.3), new T.MeshBasicMaterial({ visible: false })); dh.position.set(1.12, .7, 1.5); dh.userData.dog = true; g.add(dh); this.dogHit = dh; // 趴在門口的丸丸
+    const hit = new T.Mesh(new T.BoxGeometry(3, 2.3, 2.3), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 1.15; hit.userData.home = true; g.add(hit); this.homeHit = hit;
+    const gy = new T.Mesh(man ? new T.BoxGeometry(1.1, 1.7, 1.1) : new T.BoxGeometry(1.5, 1, 1.2), new T.MeshBasicMaterial({ visible: false })); gy.position.set(-.5, man ? .8 : .4, 1.95); gy.userData.gym = true; g.add(gy); this.gymHit = gy; // 門口那對啞鈴，公開版是人台
+    const [x, y] = [g.position.x, g.position.z], O = (a, b, r, o) => this.obs.push({ x: x + a, z: y + b, r, box: true, ...o }); O(-.62, .1, .82); O(.5, .1, .92); O(0, -.35, .9); O(-1.5, -.9, .3); this.obs.push({ x: x - .5, z: y + 1.95, r: .42, m: w, up: g }); this.park = [x + 2.42, y + .75, Math.atan2(this.cx(y + 1.6) - this.cx(y), 1.6)]; this.door = [x + .62, y + 1.7]; this.tile(g, this.obs.slice(-5), (a, b) => { this.park[0] += a; this.park[1] += b; this.door[0] += a; this.door[1] += b; }); // 查理停這裡，車上的從這裡跳下來
   }
   scenery(seed) {
-    this.lamps = []; this.pools = [];
-    for (let z = -12.4, i = 0; z < this.end + 30; z += 8.4, i++) {
-      const s = z > this.end - 2 && z < this.end + 9 ? 1 : i % 2 ? 1 : -1, x = this.cx(z) + s * 1.42, l = meshOf(parts('lamp')), b = meshOf(parts('bulb')); l.add(b); l.position.set(x, 0, z); l.rotation.y = s > 0 ? Math.PI : 0; this.props.add(l); this.lamps.push(b); (this.posts ??= []).push(l);
-      const p = new T.Mesh(new T.PlaneGeometry(5.2, 5.2), new T.MeshBasicMaterial({ map: radial(), color: '#ffcf87', transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); p.rotation.x = -Math.PI / 2; p.position.set(x - s * .56, .03, z); p.renderOrder = 1; this.root.add(p); this.pools.push(p.material);
+    this.lamps = []; this.pools = []; const nL = 2 * Math.round(this.PZ / 16.8);
+    for (let i = 0; i < nL; i++) {
+      const z = LO + 4.2 + i * this.PZ / nL, s = z > this.end - 2 && z < this.end + 9 ? 1 : i % 2 ? 1 : -1, x = this.cx(z) + s * 1.42, l = meshOf(parts('lamp')), b = meshOf(parts('bulb')); l.add(b); l.position.set(x, 0, z); l.rotation.y = s > 0 ? Math.PI : 0; this.props.add(l); this.lamps.push(b); (this.posts ??= []).push(l);
+      const ob = { x, z, r: .13, m: l }; this.obs.push(ob); this.tile(l, [ob]); const p = new T.Mesh(new T.PlaneGeometry(5.2, 5.2), new T.MeshBasicMaterial({ map: radial(), color: '#ffcf87', transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); p.rotation.x = -Math.PI / 2; p.position.set(x - s * .56, .03, z); p.renderOrder = 1; this.root.add(p); this.tile(p); this.pools.push(p.material);
     }
-    const K = ['tree', 'bush', 'grass', 'tree2', 'stone', 'grass', 'bush'];
-    for (let z = -18, i = 0; z < this.end + 34; z += 1.7, i++) { const a = hash(this.date + 't' + i), b = hash(this.date + 'u' + i); if (a < .3) continue; const s = b > .5 ? 1 : -1, k = K[Math.floor(hash(this.date + 'k' + i) * K.length)], x = this.cx(z) + s * (k.startsWith('tree') ? 5.6 + a : 4.7 + a * 1.4); if (this.spots.some(q => Math.hypot(q.pos.x - x, q.pos.z - z) < q.r + .6)) continue; const m = meshOf(parts(k)); m.position.set(x, 0, z); m.scale.setScalar(.8 + b * .5); m.rotation.y = a * 6; this.props.add(m); }
+    this.field();
   }
+  field() { // 路外面的地：樹、草、石頭。同一種一次畫完，碰到的那一棵才單獨晃
+    const K = ['tree', 'bush', 'grass', 'tree2', 'stone', 'grass', 'bush', 'grass'], L = {}, H = (t, i) => hash(this.date + t + i), P = this.PZ, far = (o, x, z) => Math.hypot(gap(o.x, x, PX), gap(o.z, z, P)), K0 = this.lake, put = (k, x, z, sc, ry) => { if (Math.abs(gap(x, K0.x, PX)) < K0.hx + 1.4 && z > K0.z0 - 1.5 && z < K0.z1 + 5 || this.slots.some(q => far(q, x, z) < q.r + .6)) return; if (this.obs.some(o => far(o, x, z) < o.r + (k.startsWith('tree') ? 1.5 : .9))) return; (L[k] ??= []).push({ k, x, z, sc, ry }); };
+    for (let z = LO, i = 0; z < LO + P - .8; z += 1.7, i++) { const a = H('t', i), b = H('u', i); if (a < .3) continue; const s = b > .5 ? 1 : -1, k = K[Math.floor(H('k', i) * 7)], x = this.cx(z) + s * (k.startsWith('tree') ? 5.6 + a : 4.7 + a * 1.4); if (this.spots.some(q => Math.hypot(q.pos.x - x, q.pos.z - z) < q.r + .6)) continue; put(k, x, z, .8 + b * .5, a * 6); }
+    for (let i = 0, n = Math.round(P * .95); i < n; i++) { const a = H('fa', i), b = H('fb', i), c = H('fc', i), x = (a > .5 ? 1 : -1) * (7 + b * 14), z = LO + c * P, k = K[Math.floor(H('fk', i) * 8)]; put(k, x + this.cx(z) * .5, z, .75 + H('fs', i) * .75, a * 40); }
+    const R = { tree: .34, tree2: .4, bush: .42, stone: .3, grass: .3 }, o = new T.Object3D(); for (const id in L) { const q = L[id], k = q[0].k, m = new T.InstancedMesh(parts(k).solid, mats.solid, q.length); m.castShadow = m.receiveShadow = true; q.forEach((e, i) => { o.position.set(e.x, 0, e.z); o.rotation.set(0, e.ry, 0); o.scale.setScalar(e.sc); o.updateMatrix(); m.setMatrixAt(i, o.matrix); const ob = { x: e.x, z: e.z, r: R[k] * e.sc, soft: k === 'grass', in: { m, i, e } }; this.obs.push(ob); this.tiles.push({ x: e.x, z: e.z, f: (a, b) => { e.x = ob.x += a; e.z = ob.z += b; m.instanceMatrix.array[i * 16 + 12] += a; m.instanceMatrix.array[i * 16 + 14] += b; m.instanceMatrix.needsUpdate = true; } }); }); m.frustumCulled = false; this.props.add(m); }
+    // 地上的小點，車子開過去才看得出來在動
+    const n = Math.round(PX * P * .13), d = new T.InstancedMesh(new T.CircleGeometry(1, 22).rotateX(-Math.PI / 2), this.dotM = new T.MeshBasicMaterial({ color: '#3a2a14', transparent: true, opacity: .06, depthWrite: false }), n); for (let i = 0; i < n; i++) { const a = H('da', i), b = H('db', i), c = H('dc', i), r = c > .93 ? .35 + a * .7 : .035 + c * .075; o.position.set((a - .5) * PX, .004 + (i % 7) * .0006, LO + b * P); const A = d.instanceMatrix.array, j = i * 16; this.tiles.push({ x: o.position.x, z: o.position.z, f: (a, b) => { A[j + 12] += a; A[j + 14] += b; d.instanceMatrix.needsUpdate = true; } }); o.rotation.set(0, a * 9, 0); o.scale.set(r, 1, r * (.55 + b * .4)); o.updateMatrix(); d.setMatrixAt(i, o.matrix); } d.frustumCulled = false; d.renderOrder = -1; this.root.add(d);
+  }
+  dir(z) { return Math.atan2(this.cx(z + .4) - this.cx(z - .4), .8); }
   hourAt(z) { const H = this.hours; if (z <= H[0][0]) return H[0][1]; for (let i = 1; i < H.length; i++) if (z <= H[i][0]) return lerp(H[i - 1][1], H[i][1], (z - H[i - 1][0]) / (H[i][0] - H[i - 1][0] || 1)); return H[H.length - 1][1]; }
   dispose() { this.root.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.material?.map && o.material.map !== radial()) { /* 共用材質不釋放 */ } }); this.root.removeFromParent(); }
 }
 
+
+const fwd = (y, q = 1) => [Math.sin(y) * q, Math.cos(y) * q];
 export class WorldView {
   constructor(renderer, cb) {
     this.cb = cb; this.scene = new T.Scene(); this.scene.background = new T.Color('#f5f2ed'); this.camera = new T.PerspectiveCamera(24, 1, 1, 200);
-    this.hemi = new T.HemisphereLight('#fff', '#ddd', 1.6); this.sun = new T.DirectionalLight('#fff', 2.5); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); Object.assign(this.sun.shadow.camera, { left: -11, right: 11, top: 14, bottom: -14, near: 1, far: 60 }); this.sun.shadow.radius = 5; this.sun.shadow.bias = -.0005; this.sun.shadow.normalBias = .03;
+    this.hemi = new T.HemisphereLight('#fff', '#ddd', 1.6); this.sun = new T.DirectionalLight('#fff', 2.5); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); Object.assign(this.sun.shadow.camera, { left: -13, right: 13, top: 16, bottom: -16, near: 1, far: 70 }); this.sun.shadow.radius = 5; this.sun.shadow.bias = -.0005; this.sun.shadow.normalBias = .03;
     this.warm = new T.PointLight('#ffc987', 0, 15, 1.1); this.scene.add(this.hemi, this.sun, this.sun.target, this.warm);
-    this.shadowM = new T.ShadowMaterial({ opacity: .2 }); this.ground = new T.Mesh(new T.PlaneGeometry(70, 90), this.shadowM); this.ground.rotation.x = -Math.PI / 2; this.ground.receiveShadow = true; this.scene.add(this.ground);
-    this.car = new Charlie(renderer); this.scene.add(this.car.group); this.carHit = new T.Mesh(new T.BoxGeometry(1.6, 1.4, 3.6), new T.MeshBasicMaterial({ visible: false })); this.carHit.position.y = .6; this.carHit.userData.car = true; this.car.group.add(this.carHit);
-    this.beams = [-1, 1].map(s => { const m = new T.Mesh(new T.PlaneGeometry(2.3, 5.4).translate(0, 0, 0), new T.MeshBasicMaterial({ map: beam(), color: '#ffe7b0', transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(s * .42, .035, 4.25); m.renderOrder = 1; this.car.group.add(m); return m; });
-    this.s = 0; this.v = 0; this.sky = {}; this.mode = 'road'; this.focus = null; this.f = 0; this.orbit = { a: 0, e: 0 }; this.orbitV = 0; this.slide = 0; this.look = new T.Vector3(); this.ray = new T.Raycaster(); this.xr = 0; this.auto = null; this.sheet = 0; this.t = 0;
+    this.shadowM = new T.ShadowMaterial({ opacity: .2 }); this.ground = new T.Mesh(new T.PlaneGeometry(80, 100), this.shadowM); this.ground.rotation.x = -Math.PI / 2; this.ground.receiveShadow = true; this.scene.add(this.ground);
+    this.car = new Charlie(renderer); this.scene.add(this.car.group); this.carHit = new T.Mesh(new T.BoxGeometry(1.6, 1.4, 3.6), new T.MeshBasicMaterial({ visible: false })); this.carHit.position.y = .6; this.carHit.userData.car = true; this.car.group.add(this.carHit); this.car.group.rotation.order = 'YXZ';
+    this.beams = [-1, 1].map(s => { const m = new T.Mesh(new T.PlaneGeometry(2.3, 5.4).translate(0, 0, 0), new T.MeshBasicMaterial({ map: beam(), color: '#ffe7b0', transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false })); m.rotation.set(-Math.PI / 2, 0, Math.PI); m.position.set(s * .42, .035, 4.2); m.renderOrder = 1; this.car.group.add(m); return m; });
+    this.head = new T.SpotLight('#ffe9bd', 0, 15, .5, .75, 1.1); this.head.position.set(0, .62, 1.5); this.head.target.position.set(0, .1, 7); this.car.group.add(this.head, this.head.target); // 大燈照得到路邊的東西
+    this.v = 0; this.sky = {}; this.mode = 'road'; this.focus = null; this.f = 0; this.orbit = { a: 0, e: 0 }; this.orbitV = 0; this.look = new T.Vector3(); this.ray = new T.Raycaster(); this.showMoney = true; this.xr = 0; this.sheet = 0; this.t = 0; this.sway = { p: 0, r: 0, y: 0, vp: 0, vr: 0, vy: 0 }; this.wob = new Map(); this.cam = { x: 0, z: 0, lx: 0, lz: 0, k: 1 }; this.still = 0; this.lit = new T.Vector3(.4, .8, .5);
+    const d = this.d = new Drive(); d.near = (x, z, r) => this.near(x, z, r); this.finger = null; this.tracks(); this.marks(); this.ghost(); this.pals = []; { const c = this.car; for (const m of [c.paint, c.glass, c.chrome, c.dark, c.tail, ...c.headlights.map(h => h.material), c.plateM]) veiled(m); } this.trip = new Trip(this, cb.trip || {}); if (stage.soft) this.trip.book.group.visible = this.trip.lake.group.visible = false;
   }
+  // ── 一天 ──
   setDay(date, events, opts = {}, dir = 0) {
-    const old = this.day; this.day = new DayRoad(date, events, opts); this.scene.add(this.day.root);
-    if (old) { if (dir) { this.old = old; this.slide = dir; this.day.root.position.x = dir * 26; } else old.dispose(); }
-    const start = this.day.nowZ ?? 0; this.v = 0; this.focus = null;
-    if (opts.keep) this.s = clamp(this.s, 0, this.max()); else if (opts.intro && this.day.nowZ) { this.s = Math.max(0, start - 46); this.auto = { from: this.s, to: start, t: 0, d: clamp(start / 16, 1.2, 3.2) }; } else this.s = opts.nowIndex != null ? start : 1.2;
-    this.day.spots.forEach(p => { if (opts.keep && p.z < this.s + 8) { p.pop = 1; p.born = true; } }); stage.draw();
+    if (this.day) this.fold(); const old = this.day, D = this.day = new DayRoad(date, events, { ...opts, look: this.cb.look, slots: opts.keep && old?.date === date ? old.slots : null }); this.scene.add(D.root); this.money(this.showMoney); this.wob.clear(); if (old) old.dispose(); this.trip.place(D.lake); D.onLake = () => this.trip.moved(); this.book?.settle(D, !!opts.keep); this.focus = null; this.finger = null; const d = this.d;
+    if (!opts.keep) { const z = D.nowZ ?? 1.2, a = opts.intro && D.nowZ ? Math.max(-9, z - 14) : opts.intro ? -7 : z; this.line = null; d.put(D.cx(a), a, D.dir(a)); this.snap(); this.trackCut(); if (a !== z) d.follow(this.lane(a, z), 1.6, () => { }); this.placeDog(z); this.hour = null; } else if (this.line != null) this.line = clamp(this.line, 0, this.max());
+    D.spots.forEach(p => { if (p.z < d.z + (opts.keep ? 11 : 7)) { p.pop = 1; p.born = true; } }); D.place(this.cam.x, this.cam.z, this.wob); stage.draw();
   }
-  max() { return this.day.end + 1.2; }
-  resize(w, h) { this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); const v = Math.tan(this.camera.fov * Math.PI / 360); this.dist = Math.max(10.2 / (2 * v * this.camera.aspect), 14.5 / (2 * v)); this.fitW = 2 * v * this.camera.aspect; this.fitH = 2 * v; }
-  drag(dy) { this.auto = null; const k = 1 / this.pxPerUnit(); const m = this.max(), R = this.reach || [.6, .6], o = this.s < 0 || this.s > m ? .5 : 1; this.s = clamp(this.s + dy * k * o, -R[0], m + R[1]); this.v = dy * k * 60; stage.draw(); }
-  fling(v) { this.v = clamp(v / this.pxPerUnit(), -60, 60); stage.draw(); }
-  pxPerUnit() { return stage.h / (this.fitH * this.dist) * .72; }
+  // ── 一整圈的地 ──
+  shift(a, b) { // 整個世界一起挪，看起來什麼都沒動
+    if (!a && !b) return; const d = this.d, C = this.cam, mv = p => { if (!p) return; if (Array.isArray(p)) { p[0] += a; p[1] += b; } else { p.x += a; p.z += b; } }; mv(d); mv(d.goal); d.rail?.path.P.forEach(mv); mv(C); mv(this.trL); mv(this.from); mv(this.ln); mv(this.ringM.position); for (let i = 0; i < this.trP.length; i += 3) { this.trP[i] += a; this.trP[i + 2] += b; } this.trG.attributes.position.needsUpdate = true; const m = this.maru; if (m && m.mode !== 'ride') { mv(m.p); mv(m.to); mv(m.hop?.a); mv(m.hop?.b); mv(m.goal); } this.book?.shift(a, b);
+  }
+  fold() { const D = this.day, d = this.d; if (this.holding || this.trip.busy) return; this.shift(-PX * Math.round(d.x / PX), D.canon(d.z) - d.z); D.place(this.cam.x, this.cam.z, this.wob); } // 開了好幾圈，數字收回來
+  img(x, z) { return [x + off1(x, this.d.x, PX), z + off1(z, this.d.z, this.day.PZ)]; }
+  wrap() { // 每一格：地上的東西、丸丸、場景都換到最近的那一份
+    const D = this.day, C = this.cam, d = this.d; if (Math.abs(d.x) + Math.abs(d.z) > 3000 && !this.finger) this.fold(); D.place(C.x, C.z, this.wob); const m = this.maru; if (m && !m.gone && !m.hop && (m.mode === 'roam' || m.mode === 'stay')) { const a = off1(m.p.x, C.x, PX), b = off1(m.p.z, C.z - AHEAD, D.PZ); if (a || b) { m.p.x += a; m.p.z += b; if (m.to) { m.to[0] += a; m.to[1] += b; } } } this.book?.place(C.x, C.z - AHEAD, PX, D.PZ);
+  }
+  box(a, b, m = 16) { return [Math.min(a[0], b[0]) - m, Math.max(a[0], b[0]) + m, Math.min(a[1], b[1]) - m, Math.max(a[1], b[1]) + m]; } // 找路只看這一塊
+  placeDog(z) { if (!this.maru) return; const D = this.day; if (this.maru.mode === 'ride') return; const x = D.cx(z), s = [[1.7, -.6], [-1.7, .4], [1.8, 1.6], [-1.8, -1.6]].find(([a, b]) => this.free(x + a, z + b, .45)) || [1.6, 0]; this.maru.put(x + s[0], z + s[1], .3); this.maru.wait = 2.5; this.maru.idle = 9; }
+  wake() { if (this.maru || !this.day) return; try { this.maru = new Maru({ scene: this.scene, car: this.car, drive: this.d, ...this.petWorld() }); this.placeDog(this.day.nowZ ?? 1.2); } catch (e) { console.error(e); } }
+  petWorld() { return { lazy: stage.soft, scene: this.scene, car: this.car, drive: this.d, near: (x, z, r) => this.near(x, z, r), free: (x, z, r, c) => this.free(x, z, r, c), seen: (x, z) => this.seen(x, z) }; }
+  get pets() { return this.maru ? [this.maru, ...this.pals] : this.pals; }
+  taken(k, me) { return this.pets.some(q => q !== me && q.mode === 'ride' && q.seat === k); }
+  max() { return this.day.end + 4.4; }
+  get s() { return this.d.z; }
+  money(on) { this.showMoney = on; this.day?.root.traverse(o => { if (o.userData.coins) o.visible = on; }); stage.draw(); }
+  resize(w, h) { this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); const v = Math.tan(this.camera.fov * Math.PI / 360); const a = w / h; this.dist = Math.max(11.6 / (2 * v * a), 14.5 / (2 * v) * Math.min(1, 1.6 / a)); this.halfW = clamp(10.6 * a + 1, 13, 21); this.fitW = 2 * v * this.camera.aspect; this.fitH = 2 * v; }
+  // ── 地上有什麼 ──
+  shore(x, z, L) { // 湖邊：車開不下去，貼著岸滑過去（橋口那一段是開的）
+    const K = this.day.lake, c = K.x; if (Math.abs(x - c) > K.hx + 4.5 || z < K.z0 - 4.5 || z > K.z1 + 4.5) return; for (const q of [0, -1.4, 1.4]) { const s = Math.sin(this.d.yaw) * q, k = Math.cos(this.d.yaw) * q, u = clamp(x + s, c - K.hx, c + K.hx), v = clamp(z + k, K.z0, K.z1); if (v > K.z1 - .4 && Math.abs(u - c) < 2.6 && Math.abs(x - c) < 2.8) continue; const a = clamp(u, c - K.hx + .8, c + K.hx - .8), b = clamp(v, K.z0 + .8, K.z1 - .8), l = Math.hypot(u - a, v - b) || .01; L.push({ x: u - (u - a) / l * .55, z: v - (v - b) / l * .55, r: .55, box: true }); }
+  }
+  detour(p) { const K = this.day.lake, on = p && Math.abs(p[0] - K.x) < 3.6 && p[1] > K.z0 - 2 && p[1] < K.z1 + .4; this.toBook = on; return on ? [K.x, K.z1 + 1.6] : p; } // 往書上按：先開到橋口
+  near(x, z, r) { if (this.isle) return []; const L = []; this.shore(x, z, L); for (const o of this.day.obs) { if (o.spot && !o.spot.born) continue; const a = o.x - x, b = o.z - z, k = r + o.r; if (a * a + b * b < k * k) L.push(o); } if (this.maru && (this.maru.mode === 'stay' || this.maru.chat) && this.maru.mode !== 'ride') { const p = this.maru.p; if (Math.hypot(p.x - x, p.z - z) < r + .4) L.push(this.dogOb ||= { x: 0, z: 0, r: .4, dog: true }), this.dogOb.x = p.x, this.dogOb.z = p.z; } return L; }
+  free(x, z, r, car) { { const K = this.day.lake; if (Math.abs(x - K.x) < K.hx + r && z > K.z0 - r && z < K.z1 + r) return false; } for (const o of this.day.obs) if (!o.soft && Math.hypot(o.x - x, o.z - z) < o.r + r) return false; const d = car || this.d, s = Math.sin(d.yaw), k = Math.cos(d.yaw), dx = x - d.x, dz = z - d.z; return !(Math.abs(dx * k - dz * s) < .95 + r * .3 && Math.abs(dx * s + dz * k) < 1.9 + r * .3); }
+  seen(x, z) { V1.set(x, .3, z).project(this.camera); return Math.abs(V1.x) < 1.14 && V1.y < 1.1 && V1.y > -1.12; }
+  nudge(dt) { // 車子要過去，路邊的東西自己往旁邊讓，晃一下，等車過了再站回來。所以不會被卡住
+    const d = this.d, S = Math.sin(d.yaw), C = Math.cos(d.yaw), sp = Math.abs(d.v); for (const w of this.wob.values()) w.on = 0;
+    for (const o of this.near(d.x, d.z, 3.6)) { const k = o.m || o.in; if (o.box || o.dog || !k) continue; const dx = o.x - d.x, dz = o.z - d.z, l = dx * C - dz * S, f = dx * S + dz * C, L = .68 + o.r, F = 1.66 + o.r, a = Math.abs(f); if (Math.abs(l) > L || a > F + .7) continue; let w = this.wob.get(k); if (!w) this.wob.set(k, w = { o, x: 0, z: 0, vx: 0, vz: 0, px: 0, pz: 0, qx: 0, qz: 0 }); w.side ||= l < 0 ? -1 : 1; const m = 1 - clamp((a - F) / .7, 0, 1), q = (L - l * w.side) * m * m * (3 - 2 * m); w.on = 1;
+      if (o.soft) { w.qx = w.qz = 0; if (Math.hypot(w.vx, w.vz) < 2.4) { w.vx += C * w.side * (2 + sp * .5) * dt * 14; w.vz += -S * w.side * (2 + sp * .5) * dt * 14; } } else { w.qx = C * w.side * q; w.qz = -S * w.side * q; }
+      if (!o.soft && !w.hit && m > .5) { w.hit = 1; if (sp > 2 && this.t - (this.lastHit || -9) > .6) { this.lastHit = this.t; this.sway.vr += w.side * .16; } } }
+  }
+  shake(dt) { let go = false; for (const [k, w] of this.wob) { if (!w.on) w.qx = w.qz = 0; const r = 1 - Math.exp(-(w.on ? 20 : 3.4) * dt), ax = (w.qx - w.px) * r, az = (w.qz - w.pz) * r; w.px += ax; w.pz += az; const g = w.o.r < .2 ? 1.1 : 2.6; w.vx -= ax * g; w.vz -= az * g; { const h = Math.min(dt, .035); w.vx += -w.x * 95 * h - w.vx * 6 * h; w.vz += -w.z * 95 * h - w.vz * 6 * h; w.x = clamp(w.x + w.vx * h, -.42, .42); w.z = clamp(w.z + w.vz * h, -.42, .42); } const end = !w.on && Math.abs(w.x) + Math.abs(w.z) < .002 && Math.abs(w.vx) + Math.abs(w.vz) < .02 && Math.abs(w.px) + Math.abs(w.pz) < .006; if (end) w.x = w.z = w.px = w.pz = 0; if (end || Math.abs(ax) + Math.abs(az) > .0004 || Math.abs(w.vx) + Math.abs(w.vz) > .01) go = true;
+    if (k.isObject3D) { w.b ||= [k.position.x, k.position.z]; k.position.x = w.b[0] + w.px; k.position.z = w.b[1] + w.pz; k.rotation.x = w.z; k.rotation.z = -w.x; } else { const { m, i, e } = k, o = O1; o.position.set(e.x + w.px, 0, e.z + w.pz); o.scale.setScalar(e.sc); Q1.setFromEuler(E1.set(w.z, 0, -w.x)); Q2.setFromEuler(E1.set(0, e.ry, 0)); o.quaternion.copy(Q1).multiply(Q2); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.instanceMatrix.needsUpdate = true; } if (end) this.wob.delete(k); } return go; } // 車停在旁邊、東西讓著不動的時候，不用一直畫
+  // ── 手指 ──
+  aim(px, py, h = 0) { const n = N2.set(px / stage.w * 2 - 1, -(py / stage.h) * 2 + 1); this.ray.setFromCamera(n, this.camera); const r = this.ray.ray, t = (h - r.origin.y) / r.direction.y; return t > 0 ? [r.origin.x + r.direction.x * t, r.origin.z + r.direction.z * t] : null; }
+  press(px, py) { if (this.trip.busy) return; if (!this.finger) { this.line = null; this.d.rail = null; this.home_ = null; this.d.v = clamp(this.d.v, -4, 13); this.ringM.userData.t = 9; } this.finger = [px, py]; stage.draw(); }
+  lift() { this.finger = null; if (this.d.goal?.hold) this.d.goal = null; stage.draw(); }
+  go(px, py) { if (this.trip.busy) return; this.lift(); const p = this.detour(this.aim(px, py)); if (!p) return; this.line = null; this.home_ = null; if (this.toBook) { this.toBook = false; const K = this.day.lake; this.route([K.x, K.z1 + 1.6, Math.PI], () => this.trip.start(this.trip.on.line())); return; } this.d.to(...p); const g = this.d.goal; this.ringM.position.set(g.x, .03, g.z); this.ringM.userData.t = 0; this.ringM.visible = true; stage.draw(); }
+  drag(dy) { this.scrub(clamp((this.line ?? this.day.canon(this.d.z)) + dy / (stage.h / (this.fitH * this.dist) * .72), 0, this.max())); }
+  scrub(z) { // 拉時間軸：回到路上，沿著路走；光跟著那個時刻
+    if (this.trip.busy) return;
+    this.finger = null; this.home_ = null; const d = this.d; if (this.line == null) { d.stop(); this.from = { x: d.x, z: d.z, yaw: d.yaw, k: 0 }; const z = this.day.canon(d.z); this.ln = [PX * Math.round(d.x / PX), d.z - z]; this.lineZ = clamp(z, 0, this.max()); } this.line = z; stage.draw();
+  }
+  lane(a, b) { const D = this.day, n = Math.max(2, Math.ceil(Math.abs(b - a) / .5)), P = Array.from({ length: n + 1 }, (_, i) => { const z = lerp(a, b, i / n); return [D.cx(z), z]; }); return new Lane([{ pts: P, dir: 1 }]); }
+  goto(z) { const D = this.day; this.route([...this.img(D.cx(z), z), D.dir(z)]); }
+  toNow() { const D = this.day, z = D.nowZ ?? 1.2; this.route([...this.img(D.cx(z), z), D.dir(z)]); }
+  goHome(done) { this.route(this.day.park, () => { this.home_ = 1; done?.(); }); }
+  route(to, done) { const d = this.d; if (this.trip.busy) return; this.finger = null; this.line = null; this.home_ = null; d.stop(); if (Math.hypot(to[0] - d.x, to[1] - d.z) < .5 && Math.abs(wrap(to[2] - d.yaw)) < .3) { done?.(); return; } const B = this.box([d.x, d.z], to), P = plan([d.x, d.z, d.yaw], to, [...this.day.obs, ...this.day.pool].filter(o => o.x > B[0] - 3 && o.x < B[1] + 3 && o.z > B[2] - 3 && o.z < B[3] + 3), B); d.follow(P, clamp(P.len / 11 + .9, 1.1, 3.9), done); stage.draw(); }
+  unload() { const L = this.pets.filter(q => q.mode === 'ride'), [x, z] = this.day.door; L.forEach((a, i) => a.down(x + i * .7, z + i * .2)); return L.length; }
+  // ── 拎起來 ──
+  petAt(px, py) { return this.pets.find(m => this.touches(m, px, py)); }
+  dogAt(px, py) { return this.maru ? this.touches(this.maru, px, py) : false; }
+  touches(m, px, py) { if (m.gone) return false; m.g.getWorldPosition(V1); V1.y += m.mode === 'ride' ? .32 : .34; V1.project(this.camera); const x = (V1.x + 1) / 2 * stage.w, y = (1 - V1.y) / 2 * stage.h; return Math.hypot(px - x, py - y) < Math.max(m.mode === 'ride' ? 28 : m === this.maru ? 38 : 32, .52 / (this.fitW * this.dist) * stage.w); }
+  grab(px, py, m = this.maru) { if (!m) return; this.d.stop(); this.finger = null; const was = m.mode; m.lift(); this.holding = { m, was }; this.carry(px, py); }
+  carry(px, py) { // 手指拎著，離地一點；靠近車的時候，會坐到的位子亮起來
+    const H = this.holding; if (!H) return; H.px = px; H.py = py; const p = this.aim(px, py, 0); if (!p) return; const d = this.d, s = Math.sin(d.yaw), c = Math.cos(d.yaw), u = Math.tan(43 * Math.PI / 180); let best = null, bd = 1.45; for (const k in SEATS) { if (this.taken(k, H.m)) continue; const q = GLOW[k], x = d.x + c * q[0] + s * q[2], z = d.z - s * q[0] + c * q[2]; V1.set(x, q[1] + .1, z).project(this.camera); const e = Math.hypot((V1.x + 1) / 2 * stage.w - px, (1 - V1.y) / 2 * stage.h - py) / stage.w * this.fitW * this.dist; if (e < bd) { bd = e; best = k; } } H.seat = best; const h = best ? GLOW[best][1] + .3 : .85, q = this.aim(px, py - 26, h); H.m.carry(q[0], h, q[1]); H.g = this.aim(px, py, 0); stage.draw();
+  }
+  hop() { // 按住放開、沒有拖：自己跳上車；本來就在車上的，跳下來
+    const H = this.holding; if (!H) return; this.holding = null; const m = H.m, d = this.d; const free = ['hatch', 'hood', 'roof'].find(k => !this.taken(k, m)); if (H.was !== 'ride' && free) m.sitOn(free, .62); else { const s = Math.sin(d.yaw), c = Math.cos(d.yaw); let b = null; for (const [l, f] of [[1.5, .2], [-1.5, .2], [1.5, -1], [-1.5, -1], [1.6, 1.4], [-1.6, 1.4]]) { const x = d.x + c * l + s * f, z = d.z - s * l + c * f; if (this.free(x, z, .3)) { b = [x, z]; break; } b ||= [x, z]; } m.goal.set(b[0], 0, b[1]); m.drop(null, .5); } stage.draw();
+  }
+  calm(m = this.maru) { if (m && m.mode === 'roam') { m.to = null; m.wait = Math.max(m.wait, 1.5); } } // 手指碰到他，他先停下來
+  drop(cancel) { const H = this.holding; if (!H) return; this.holding = null; if (H.g) H.m.goal.set(H.g[0], H.m.goal.y, H.g[1]); H.m.drop(cancel ? null : H.seat); stage.draw(); }
+  marks() { // 點過的地方、車上亮起來的位子
+    const m = (c, o) => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false }); this.ringM = new T.Mesh(new T.RingGeometry(.3, .37, 40).rotateX(-Math.PI / 2), m('#ffffff', 0)); this.ringM.visible = false; this.ringM.userData.t = 9; this.ringM.renderOrder = 2; this.scene.add(this.ringM);
+    this.seatM = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: radial(), color: '#ffe2a0', transparent: true, opacity: 0, depthWrite: false, depthTest: false })); this.seatM.renderOrder = 5; this.seatM.visible = false; this.car.body.add(this.seatM);
+  }
+  ghost() { // 有人坐天窗的時候，玻璃往後滑開，底下是黑的
+    const c = this.car, g = c.sunroof.geometry.clone(), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * .92, p.getY(i) - .012, (p.getZ(i) + .065) * .92 - .065); this.hole = new T.Mesh(g, new T.MeshBasicMaterial({ color: '#0b0c0d' })); this.hole.visible = false; c.body.add(this.hole);
+  }
+  tracks() { const n = this.trN = 150, g = this.trG = new T.BufferGeometry(); this.trP = new Float32Array(n * 12); this.trC = new Float32Array(n * 16); g.setAttribute('position', new T.BufferAttribute(this.trP, 3)); g.setAttribute('color', new T.BufferAttribute(this.trC, 4)); this.trA = new Float32Array(n); this.trI = 0; const ix = []; for (let i = 0; i < n; i++) for (const s of [0, 2]) { const a = i * 4 + s, b = (i + 1) % n * 4 + s; ix.push(a, b, a + 1, a + 1, b, b + 1); } g.setIndex(ix); const m = this.trM = new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide })); m.frustumCulled = false; m.renderOrder = 0; this.scene.add(m); }
+  trackCut() { this.trL = null; this.trA.fill(0); }
+  track(dt) { // 輪子壓過的痕跡，一下就淡掉
+    const d = this.d, n = this.trN, [s, c] = fwd(d.yaw), x = d.x - s * .98, z = d.z - c * .98; let on = false; if (!this.trL || Math.hypot(x - this.trL[0], z - this.trL[1]) > .2) { const j = this.trL && Math.hypot(x - this.trL[0], z - this.trL[1]) > 3; const i = this.trI = (this.trI + 1) % n; for (const [k, q] of [[0, .53], [1, .67], [2, -.67], [3, -.53]]) { this.trP[(i * 4 + k) * 3] = x + c * q; this.trP[(i * 4 + k) * 3 + 1] = .013; this.trP[(i * 4 + k) * 3 + 2] = z - s * q; } if (j) this.trA.fill(0); this.trA[i] = j ? 0 : 1; this.trL = [x, z]; this.trG.attributes.position.needsUpdate = true; }
+    for (let i = 0; i < n; i++) { const a = this.trA[i] = Math.max(0, this.trA[i] - dt / 3.4); if (a) on = true; const v = i === (this.trI + 1) % n ? 0 : a * a * this.trK; for (let k = 0; k < 4; k++) this.trC[(i * 4 + k) * 4 + 3] = v; } this.trG.attributes.color.needsUpdate = true; this.trM.visible = on && !stage.soft; return on;
+  }
   turn(dx, dy) { this.orbit.a += dx * .011; this.orbit.e = clamp(this.orbit.e + dy * .006, -.3, .75); this.orbitV = dx * .6; stage.draw(); }
   pick(px, py) {
-    const n = new T.Vector2(px / stage.w * 2 - 1, -(py / stage.h) * 2 + 1); this.ray.setFromCamera(n, this.camera);
+    const n = N2.set(px / stage.w * 2 - 1, -(py / stage.h) * 2 + 1); this.ray.setFromCamera(n, this.camera);
     if (this.focus?.car) { const L = []; this.car.group.traverse(o => { if (o.isMesh && o.userData.part) L.push(o); }); const H = this.ray.intersectObjects(L, false).filter(h => this.xr < .5 || !['body', 'windshield'].includes(h.object.userData.part)); return H.length ? { part: H[0].object.userData.part } : null; }
-    const L = [this.carHit, this.day.homeHit, this.day.gymHit, this.day.dogHit, ...this.day.spots.filter(p => p.born).map(p => p.hit)]; const H = this.ray.intersectObjects(L, false); if (!H.length) return null; const u = H[0].object.userData; return u.car ? { car: true } : u.dog || (u.home && H.some(h => h.object.userData.dog)) ? { dog: true } : u.gym || (u.home && H.some(h => h.object.userData.gym)) ? { gym: true } : u.home ? { home: true } : { spot: u.spot };
+    { const q = this.petAt(px, py); if (q) return q === this.maru ? { dog: true, pet: q } : { pet: q }; } { const b = this.book?.pick(px, py); if (b) return { being: b }; } const L = [this.carHit, this.day.homeHit, this.day.gymHit, ...this.day.spots.filter(p => p.born).map(p => p.hit)]; const H = this.ray.intersectObjects(L, false); if (!H.length) return null; const u = H[0].object.userData; return u.car ? { car: true } : u.gym || (u.home && H.some(h => h.object.userData.gym)) ? { gym: true } : u.home ? { home: true } : { spot: u.spot };
   }
-  focusOn(f) { this.auto = null; this.v = 0; this.focus = f; this.orbit.a = f?.car ? .55 : 0; this.orbit.e = f?.car ? -.12 : 0; this.orbitV = 0; if (f?.spot && Math.abs(f.spot.z - this.s) > 7) this.s = f.spot.z - 1; stage.draw(); }
-  past() { return this.s > this.max() + 2.1 ? 1 : this.s < -2.1 ? -1 : 0; } // 開過家門口，或倒車倒過早上
-  roll(a, b, d) { this.s = a; this.v = 0; this.auto = { from: a, to: b, t: 0, d }; stage.draw(); }
-  goto(z, d = .9) { this.auto = { from: this.s, to: clamp(z, 0, this.max()), t: 0, d }; stage.draw(); }
+  focusOn(f) { this.lift(); this.d.goal = null; if (this.focus?.dog && !f?.dog) this.maru?.talk(false); this.focus = f; if (f?.dog) this.maru?.talk(true); this.orbit.a = f?.car ? .55 : 0; this.orbit.e = f?.car ? -.12 : 0; this.orbitV = 0; stage.draw(); }
+  homeFar() { return Math.hypot(this.d.x - this.day.park[0], this.d.z - this.day.park[1]) > 9; }
+  snap() { const d = this.d; Object.assign(this.cam, { x: d.x, z: d.z, lx: 0, lz: 0, k: 1 }); }
+  enter() { this.still = 0; }
+
+  followCam(dt) { // 跟著車，車往哪開就多看那邊一點
+    const d = this.d, C = this.cam; const [s, k] = fwd(d.yaw), v = this.line != null ? clamp(d.v, -9, 9) : clamp(d.v, -14, 14), q = v * .2, lx = s * q * .8, lz = k * q; C.lx = damp(C.lx, lx, 2.6, dt); C.lz = damp(C.lz, lz, 2.6, dt); const fast = Math.abs(d.v) > 16 ? 14 : 7.5, tx = d.x + C.lx, tz = d.z + C.lz; C.x = damp(C.x, tx, fast, dt); C.z = damp(C.z, tz, fast, dt); const zoom = 1 + Math.min(1, Math.abs(d.v) / 13) * .13; C.k = damp(C.k, zoom, 1.7, dt); if (Math.hypot(C.x - tx, C.z - tz) > .004 || Math.abs(C.k - zoom) > .002 || Math.abs(C.lx - lx) + Math.abs(C.lz - lz) > .004) return true; return false;
+  }
+  carTick(dt) { // 車和車上的動物：路上、橋上、島上都用這個
+    let more = false; const D = this.day, d = this.d, c = this.car.group, S0 = this.sway;
+    if (this.line != null) { const z0 = this.lineZ, F = this.from; this.lineZ = damp(this.lineZ, this.line, 11, dt); if (Math.abs(this.lineZ - this.line) < .002) this.lineZ = this.line; F.k = Math.min(1, F.k + dt / .55); const e = F.k * F.k * (3 - 2 * F.k), z = this.lineZ, x = this.ln[0] + D.cx(z), y = D.dir(z), px = d.x, pz = d.z; d.x = lerp(F.x, x, e); d.z = lerp(F.z, this.ln[1] + z, e); d.yaw = wrap(F.yaw + wrap(y - F.yaw) * e); const v0 = d.v; d.v = clamp((e < 1 ? Math.hypot(d.x - px, d.z - pz) * Math.sign(z - z0 || 1) : z - z0) / dt, -60, 60); d.acc = clamp((d.v - v0) / dt, -30, 30); d.om = 0; d.st = clamp((D.dir(z + 1.2) - y) * 1.4, -.5, .5); if (z !== this.line || e < 1) more = true; }
+    else { const n = Math.max(1, Math.ceil(dt / .017)); for (let i = 0; i < n; i++) d.step(dt / n); if (d.busy) more = true; }
+    this.car.roll(d.v * dt); this.car.steer(d.st);
+    { const a = clamp(d.acc, -22, 22), tp = -a * .0042, tr = clamp(d.om * d.v * .0062, -.075, .075), n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; for (let i = 0; i < n; i++) { S0.vp += ((tp - S0.p) * 130 - S0.vp * 11) * h; S0.vr += ((tr - S0.r) * 105 - S0.vr * 9.5) * h; S0.p += S0.vp * h; S0.r += S0.vr * h; } if (Math.abs(S0.vp) + Math.abs(S0.vr) > .003 || Math.abs(S0.p) + Math.abs(S0.r) > .002) more = true; const hum = Math.min(1, Math.abs(d.v) / 5) * Math.sin(this.t * 41) * .005; for (const o of [this.car.body, this.car.guts]) { o.rotation.set(S0.p, 0, S0.r); o.position.y = hum - Math.abs(S0.p) * .1; } } // 懸吊：煞車點頭、過彎外傾
+    { const [ox, oz] = this.isle || [0, 0], [s, k] = fwd(d.yaw), T_ = this.trip, h1 = T_.y(d.x + s * 1.02, d.z + k * 1.02), h0 = T_.y(d.x - s * .98, d.z - k * .98); this.lift_ = (h0 + h1) / 2; c.position.set(d.x + ox, this.lift_, d.z + oz); c.rotation.set(-Math.atan2(h1 - h0, 2), d.yaw, 0); this.v = d.v; }
+    { const br = d.v > .3 && d.acc < -4 || d.v < -.1 ? 1 : 0; this.brk = damp(this.brk || 0, br, 16, dt); }
+    c.updateMatrixWorld(); let dog = 0; for (const m of this.pets) { if (m.gone) continue; if (this.isle && m.mode !== 'ride') continue; const q = m.step(dt); if (q === true) more = true; else dog ||= q; if (m.bump) { m.bump = 0; if (m.mode === 'ride') this.sway.vp += m.seat === 'hood' ? .5 : .15; } } { const h = this.taken('hatch') || this.holding?.seat === 'hatch' ? 1 : 0; this.hatch = damp(this.hatch || 0, h, 9, dt); this.car.sunroof.position.set(0, .02 * Math.min(1, this.hatch * 4), -.42 * this.hatch); this.hole.visible = this.hatch > .02; if (Math.abs(this.hatch - h) > .004) more = true; }
+    { const k = this.holding?.seat, m = this.seatM; if (k) { const q = SEATS[k].p; m.position.set(0, k === 'hood' ? .72 : 1.1, k === 'hood' ? 1.12 : k === 'hatch' ? .0 : -.32); m.scale.set(1.15, 1, 1.0); } m.material.opacity = damp(m.material.opacity, k ? .8 : 0, 12, dt); m.visible = m.material.opacity > .01; if (m.visible) more = true; }
+    return more ? true : dog;
+  }
   tick(dt) {
-    if (!this.day) return false; this.t += dt; let more = false; const D = this.day, s0 = this.s;
-    if (this.auto) { const a = this.auto; a.t += dt / a.d; const k = clamp(a.t, 0, 1), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; this.s = lerp(a.from, a.to, e); more = true; if (k >= 1) this.auto = null; }
-    else if (Math.abs(this.v) > .02 && !this.held) { this.s += this.v * dt; this.v *= Math.exp(-2.6 * dt); more = true; }
-    if (!this.held && !this.auto) { if (this.s < 0) { this.s = damp(this.s, 0, 9, dt); this.v = 0; more = true; } if (this.s > this.max()) { this.s = damp(this.s, this.max(), 9, dt); this.v = 0; more = true; } }
-    // 車
-    const ds = this.s - s0, c = this.car.group, z = this.s, x = D.cx(z), tan = Math.atan2(D.cx(z + .35) - D.cx(z - .35), .7); c.position.set(x + (this.old ? D.root.position.x : 0), Math.abs(ds) > .002 ? Math.sin(this.t * 38) * .006 : 0, z); c.rotation.y = tan; this.car.roll(ds); this.car.steer(clamp((Math.atan2(D.cx(z + 1.6) - D.cx(z + .9), .7) - tan) * 1.4, -.5, .5));
-    if (this.old) { this.slide = damp(this.slide, 0, 6.5, dt); D.root.position.x = this.slide * 26; this.old.root.position.x = (this.slide - Math.sign(this.slide || 1)) * 26; if (Math.abs(this.slide) < .004) { D.root.position.x = 0; this.old.dispose(); this.old = null; this.slide = 0; } more = true; }
+    if (!this.day) return false; if (this.slow === 2 && !this.finger && !this.holding) { this.half = (this.half || 0) + dt; if (this.half < .03) return false; dt = Math.min(.05, this.half); this.half = 0; } // 只剩丸丸在喘氣的時候，畫慢一點省電
+    this.t += dt; let more = false; const D = this.day, d = this.d, c = this.car.group, S0 = this.sway;
+    this.wrap();
+    // ── 車 ──
+    if (this.keys) { const [a, b] = this.keys; d.hold(d.x + a * 7, d.z + b * 7); this.line = null; } else if (this.finger && !this.trip.busy) { const p = this.detour(this.aim(...this.finger)); if (p) d.hold(...p); }
+    if (this.holding) this.carry(this.holding.px, this.holding.py); const cr = this.carTick(dt), dog = cr === true ? 0 : cr; if (cr === true) more = true; if (this.toBook && !this.trip.busy && d.goal && Math.hypot(d.x - D.lake.x, d.z - D.lake.z1 - 1.6) < 1.5) { this.toBook = false; this.finger = null; d.stop(); this.trip.start(this.trip.on.line()); } if (this.trip.road(dt)) more = true; if (this.trip.busy ? 0 : this.track(dt)) more = true; if (this.trip.busy) this.trackCut(), this.trM.visible = false; this.nudge(dt); if (this.shake(dt)) more = true; if (this.book?.tick(dt)) more = true;
+    { const r = this.ringM, t = r.userData.t += dt; if (r.visible) { r.scale.setScalar(1 + .25 * Math.exp(-t * 7)); r.material.opacity = Math.min(.8, t * 8) * (this.d.goal && !this.d.goal.hold ? 1 : Math.max(0, 1 - (r.userData.out = (r.userData.out || 0) + dt) * 4)); if (this.d.goal) r.userData.out = 0; if (r.material.opacity <= 0) { r.visible = false; r.userData.out = 0; } more = true; } }
     // 東西冒出來
-    for (const p of D.spots) { if (!p.born && p.z < this.s + 9.2) p.born = true; if (p.born && p.pop < 1) { p.pop = Math.min(1, p.pop + dt * 2.1); p.g.scale.setScalar(Math.max(.0001, back(p.pop))); more = true; } else if (p.born && p.g.scale.x !== 1) p.g.scale.setScalar(1); }
-    if (D.dog && D.homeG.visible && this.s > this.max() - 16 && D.dog.tick(dt, this.t) && !(stage.soft && D.dog.t > 5)) more = true;
-    // 天光
-    const h = this.hour = D.hourAt(this.s), S = skyAt(h, this.sky); const night = S.lamp;
-    this.scene.background.copy(S.bg); this.hemi.color.copy(S.up); this.hemi.groundColor.copy(S.down); this.hemi.intensity = S.hemi; this.sun.color.copy(S.sun); this.sun.intensity = S.sunI; const a = (clamp(h, 6, 18) - 12) / 6; const nx = night > .6 ? -.55 : a * 1.05; this.sun.position.set(c.position.x + nx * 16, 14 - Math.abs(night > .6 ? .2 : a) * 5.5, z + 9); this.sun.target.position.set(c.position.x, 0, z + 2); this.shadowM.opacity = lerp(.2, .34, night); this.shadowM.color.set(night > .5 ? '#060a16' : '#2a1c10');
-    this.warm.intensity = night * 26; this.warm.position.set(c.position.x, 4.2, z + 2.2);
-    D.roadM.color.copy(S.bg).multiplyScalar(night > .5 ? .62 : .74); D.dashM.opacity = lerp(.8, .5, night); D.paintM?.forEach(m => { m.opacity = lerp(.9, .6, night); }); D.pools.forEach(m => { m.opacity = night * .5; }); D.lamps.forEach(b => { b.visible = night > .15; }); this.beams.forEach(b => { b.material.opacity = night * .5; }); this.car.night(night); D.spots.forEach(p => { p.disc.material.opacity = (p.ghost ? .22 : .3) * lerp(1, .45, night); });
-    this.ground.position.set(0, 0, z);
-    D.posts?.forEach(l => { l.visible = !((this.focus?.spot || this.focus?.home || this.focus?.dog) && this.f > .3); }); if (D.homeG) D.homeG.visible = !(this.focus && !this.focus.home && !this.focus.dog && this.f > .25);
-    { const t = this.focus?.car || this.s < this.max() - .9 ? 1 : 0; this.antT = damp(this.antT ?? t, t, 2.4, dt); if (Math.abs(this.antT - t) > .004) more = true; else this.antT = t; this.car.antenna(this.antT); } // 開著天線升起來，到家熄火收回去
-    // 鏡頭
-    { const y = Math.max(.001, 1 - (this.focus?.car || this.sink > .01 ? this.sink = damp(this.sink || 0, this.focus?.car ? 1 : 0, 7, dt) : 0)); D.props.scale.y = y; D.props.visible = y > .02; if (y < .999 && y > .003) more = true; }
+    for (const p of D.spots) { if (!p.born && p.pos.z < d.z + 9.4 && p.pos.z > d.z - 16) p.born = true; if (p.born && p.pop < 1) { p.pop = Math.min(1, p.pop + dt * 2.1); p.g.scale.setScalar(Math.max(.0001, back(p.pop))); more = true; } else if (p.born && p.g.scale.x !== 1) p.g.scale.setScalar(1); }
+    // ── 天光：平常是台北現在；拉時間軸的時候是那個時刻 ──
+    { const own = this.line != null, want = own ? D.hourAt(this.lineZ) : nowHour(), date = own ? D.date : today(); if (this.hour == null) this.hour = want; const dh = want - this.hour; if (Math.abs(dh) > 12 && !own) this.hour = want; else if (Math.abs(dh) > .004) { this.hour = Math.abs(dh) < .02 ? want : damp(this.hour, want, own ? 9 : 2.4, dt); more = true; } this.skyDate = date; }
+    const h = this.hour, W = shade(this.skyDate, h), S = skyAt(W.q, this.sky), kv = this.trip.kv || 0; this.trip.tint(S, this); const night = S.lamp, z = d.z, C = this.cam, up = Math.max(.42, Math.sin(W.sun.alt * Math.PI / 180));
+    { const dark = clamp((night - .6) / .4, 0, 1), m = W.glow, A = night > .85 ? (m > .06 ? W.moon : null) : W.sun; if (dark) { const k = lerp(1, lerp(.74, 1.12, m), dark); S.bg.multiplyScalar(lerp(1, lerp(.84, 1.08, m), dark)); S.sunI *= k; S.hemi *= lerp(1, lerp(.86, 1.05, m), dark); } if (A) { const e = Math.max(night > .85 ? 38 : 25, A.alt) * Math.PI / 180; V3.set(Math.sin(A.az) * Math.cos(e), Math.sin(e), Math.max(-.12, -Math.cos(A.az) * Math.cos(e)) + .12).normalize(); } else V3.set(-.45, .75, .48).normalize(); if (kv < .3) this.lit.lerp(V3, this.litOn ? 1 - Math.exp(-3 * dt) : 1).normalize(); this.litOn = 1; } // 月亮圓又高的晚上亮一點
+    this.scene.background.copy(S.bg); this.hemi.color.copy(S.up); this.hemi.groundColor.copy(S.down); this.hemi.intensity = S.hemi; this.sun.color.copy(S.sun); this.sun.intensity = S.sunI; { const q = 26 / 2048, sx = Math.round(C.x / q) * q, sz = Math.round((C.z + 1) / q) * q; this.sun.target.position.set(sx, 0, sz); this.sun.position.copy(this.lit).multiplyScalar(30).add(this.sun.target.position); } this.shadowM.opacity = lerp(.2, .34, night) * lerp(.7, 1, clamp(up * 2, 0, 1)); this.shadowM.color.set(night > .5 ? '#060a16' : '#2a1c10');
+    this.warm.intensity = night * 20; this.warm.position.set(c.position.x, 4.2, z + 1.2); const dm = this.trip.dim, dk = this.trip.md?.dark ? .4 : 0; this.head.intensity = night * 46 * (1 - dm); this.trK = lerp(.13, .3, night);
+    D.roadM.color.copy(S.bg).multiplyScalar(lerp(night > .5 ? .62 : .74, 1, kv)); D.dashM.opacity = lerp(.8, .5, night) * (1 - kv); D.paintM?.forEach(m => { m.opacity = lerp(.9, .6, night) * (1 - kv); }); D.pools.forEach(m => { m.opacity = night * .5 * (1 - kv); }); this.trip.lake.tick(this.t, S.bg, S.up, night, kv); D.lamps.forEach(b => { b.visible = night > .15; }); this.beams.forEach(b => { b.material.opacity = lerp(night * .5, dk, dm); }); this.car.night(night); this.car.tail.emissiveIntensity = .06 + night * .9 + this.brk * 2.1; D.spots.forEach(p => { p.disc.material.opacity = (p.ghost ? .22 : .3) * lerp(1, .45, night) * (1 - kv); }); D.dotM.color.set(night > .5 ? '#c9d4ee' : '#3a2a14'); D.dotM.opacity = lerp(.075, .045, night) * (1 - kv); this.shadowM.opacity *= 1 - kv * .5; this.book?.light(night, S, kv);
+    this.ground.position.set(C.x, 0, C.z);
+    D.posts?.forEach(l => { l.visible = !((this.focus?.spot || this.focus?.home || this.focus?.dog) && this.f > .3); }); if (D.homeG) D.homeG.visible = kv < .98 && !(this.focus && !this.focus.home && !this.focus.dog && this.f > .25);
+    { const t = this.home_ && !this.focus?.car ? 0 : 1; this.antT = damp(this.antT ?? t, t, 2.4, dt); if (Math.abs(this.antT - t) > .004) more = true; else this.antT = t; this.car.antenna(this.antT); } // 開著天線升起來，到家熄火收回去
+    // ── 鏡頭 ──
+    { const y = Math.max(.001, 1 - (this.focus?.car || this.sink > .01 ? this.sink = damp(this.sink || 0, this.focus?.car ? 1 : 0, 7, dt) : 0)) * Math.max(.001, 1 - kv); D.props.scale.y = y; D.props.visible = y > .02; if (D.homeG) D.homeG.scale.y = Math.max(.001, 1 - kv); this.book?.sink(y); if (y < .999 && y > .003) more = true; }
     const want = this.focus ? 1 : 0; this.f = damp(this.f, want, 6, dt); if (Math.abs(this.f - want) > .002) more = true; else this.f = want;
     const xr = this.focus?.car && this.focus.xray ? 1 : 0; const px = this.xr; this.xr = damp(this.xr, xr, 7, dt); if (Math.abs(this.xr - xr) < .004) this.xr = xr; else more = true; if (this.xr !== px) this.car.setXray(this.xr);
     if (this.focus && Math.abs(this.orbitV) > .01) { this.orbit.a += this.orbitV * dt; this.orbitV *= Math.exp(-3 * dt); more = true; }
-    const el0 = 43 * Math.PI / 180, tgt = V1.set(D.cx(z + 2.4) * .8 + .12 + (this.old ? 0 : 0), 0, z + 2.5); let dist = this.dist, el = el0, az = -.1;
+    if (this.followCam(dt)) more = true;
+    const el0 = 43 * Math.PI / 180, tgt = V1.set(C.x, (this.lift_ || 0) * .6, C.z + .35); let dist = this.dist * C.k, el = el0, az = -.1;
     if (this.focus) {
-      const F = this.focus, p = F.car ? V2.copy(c.position).setY(.42) : F.dog ? D.dog.group.getWorldPosition(V2).setY(.55) : F.home ? V2.copy(D.homeG.position).setY(.9) : V2.copy(F.spot.pos).setY(F.spot.e.press || F.spot.e.pic ? 1.3 : .55); const size = F.car ? 3.9 : F.dog ? 2.9 : F.home ? 5.6 : F.spot.e.press || F.spot.e.pic ? 4.9 : F.spot.r * 2 + 1.0; const d2 = Math.max(size / this.fitW, size * .95 / this.fitH);
-      const e = this.f; tgt.lerp(p, e); dist = lerp(dist, d2, e); el = lerp(el0, clamp(.46 + this.orbit.e, .12, 1.25), e); az = lerp(az, (F.car ? 0 : -.1) + this.orbit.a, e);
-      if (!F.car && F.spot && !F.spot.e.press && !F.spot.e.pic) { F.spot.holder.rotation.y += dt * .35 * e; more = true; }
+      const F = this.focus, p = F.car ? V2.copy(c.position).setY(.42) : F.dog ? (this.maru?.g.getWorldPosition(V2), V2.setY(V2.y + .42)) : F.home ? V2.copy(D.homeG.position).setY(.9) : V2.copy(F.spot.pos).setY(F.spot.e.press || F.spot.e.photo || F.spot.e.pic ? 1.3 : .55); const size = F.car ? 3.9 : F.dog ? 2.6 : F.home ? 5.6 : F.spot.e.press || F.spot.e.photo || F.spot.e.pic ? 4.9 : F.spot.r * 2 + 1.0; const d2 = Math.max(size / this.fitW, size * .95 / this.fitH);
+      const e = this.f; tgt.lerp(p, e); dist = lerp(dist, d2, e); el = lerp(el0, clamp(.46 + this.orbit.e, .12, 1.25), e); az = az + wrap((F.car ? d.yaw : -.1) + this.orbit.a - az) * e;
+      if (!F.car && F.spot && !F.spot.e.press && !F.spot.e.photo && !F.spot.e.pic) { F.spot.holder.rotation.y += dt * .35 * e; more = true; }
     }
     if (this.lastF && this.lastF !== this.focus?.spot) this.lastF.holder.rotation.y = 0; this.lastF = this.focus?.spot || null;
-    this.camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * dist, tgt.y + Math.sin(el) * dist, tgt.z + Math.cos(az) * Math.cos(el) * dist); this.camera.lookAt(tgt);
+    this.camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * dist, tgt.y + Math.sin(el) * dist, tgt.z + Math.cos(az) * Math.cos(el) * dist); this.camera.lookAt(tgt); this.camera.updateMatrixWorld();
     const off = this.f * (this.sheet || 0); if (off > .5) this.camera.setViewOffset(stage.w, stage.h, 0, off, stage.w, stage.h); else this.camera.clearViewOffset();
-    this.cb.hud?.(h, this.s / this.max(), S); return more;
+    this.cb.hud?.(h, D.canon(d.z) / this.max(), S); this.slow = !more && dog === 2 ? 2 : 0; if (stage.soft && dog === 2) return more || !!this.finger || !!this.holding; return more || dog === 2 || !!this.finger || !!this.holding || !!this.trip.busy;
   }
 }
-const V1 = new T.Vector3(), V2 = new T.Vector3();
+const GLOW = { roof: [0, 1.06, -.42], hood: [0, .7, 1.12], hatch: [0, 1.06, .1] }; // 手指要碰到車上哪裡
+const V1 = new T.Vector3(), V2 = new T.Vector3(), V3 = new T.Vector3(), N2 = new T.Vector2(), O1 = new T.Object3D(), Q1 = new T.Quaternion(), Q2 = new T.Quaternion(), E1 = new T.Euler();

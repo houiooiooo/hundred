@@ -8,6 +8,8 @@ import { SITE, label } from './press.js';
 import { album, fill, view } from './photos.js';
 import { read, isOpen as reading, close as shutReader } from './reader.js';
 import { book, calendar, free, track, md } from './book.js';
+import { tick as buzz } from './feel.js';
+import { shade } from './taipei.js';
 
 const $ = s => document.querySelector(s), app = $('#app');
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,8 +19,18 @@ let toastT; export const toast = (m, ms = 2200) => { const t = $('#toast'); t.te
 export async function share(title, url) { track('world_share', { url }); if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e?.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(url); toast('連結複製好了'); } catch { prompt('複製這個連結', url); } }
 
 stage.init($('#gl'));
+if (!$('#b-home')) $('.tools').insertAdjacentHTML('beforeend', '<button id="b-home" class="ic" aria-label="回家"><svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg></button>'); // 瀏覽器還留著舊頁面的那幾分鐘
+// ── 書橋和路上的角色 ──
+let bk = null, bui = null, mistEl = null; const BOOK = { // 書橋問的事
+  line: () => bui?.text() || [], async mood() { if (!bui) { bk = await import('./tome.js'); bk.source((await import('./books.js')).piece); bui = await bk.road(); } return bk.mood(); }, land: (breath, md) => bk.grow(['maru', ...(world.book?.away || [])], md, breath),
+  start() { closeSheet(); bui?.hush(); app.classList.add('isle'); chrome(false); $('#b-close').hidden = true; }, mist(k, c) { mistEl ||= app.insertBefore(Object.assign(document.createElement('div'), { className: 'mist' }), $('#p-today')); mistEl.style.opacity = (k * .55).toFixed(3); if (c && k) mistEl.style.background = '#' + c.getHexString(); },
+  isle(L) { S.isle = L; stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); bk.hide(false); bk.isle(L, () => world.trip.leave(true)); }, arrived() { bk.landed(true); track('world_island'); }, leaving() { bk.landed(false); },
+  async out(L, [x, z]) { const { CAST } = await import('./land-cast.js'), land = (a, i) => { a.pop = 1; a.put?.(x - 1.5 - i * .5, z - .9 - i * .9); a.wait = 3; a.yaw = -2.6; a.pop = .6; }; let i = 0; for (const m of world.pets.filter(q => q.mode === 'ride')) { if (m === world.maru) { m.off(); m.gone = true; m.g.visible = false; L.scene.add(m.g); land(CAST.maru(L), i++); } else { const k = m.key, n = L.cast.length; world.book.take(m); m.mode = 'gone'; CAST[k](L, 1, m.white); L.cast.slice(n).forEach(a => land(a, i++)); } } },
+  aboard(L) { const m = world.maru, a = L?.P.maru; if (!m?.gone) return; m.gone = false; m.g.visible = true; if (a) { L.scene.add(m.g); m.g.position.copy(a.p); m.yaw = a.yaw; const c = world.car.group.position; if (Math.hypot(a.p.x - c.x, a.p.z - c.z) > 5) m.g.position.set(c.x - 2.6, 0, c.z - 1.6); a.g.removeFromParent(); L.cast.splice(L.cast.indexOf(a), 1); } m.sitOn('hatch', .6); },
+  road() { S.isle = null; stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); bk.back(); hud.x = null; lastFg = null; }, end(home) { app.classList.remove('isle'); if (S.page === 'today') chrome(true); if (home) goHome(); }, fail() { toast('島打不開，等一下再試'); },
+};
 const S = { page: 'today', date: today(), mode: 'road', events: [] };
-const world = new WorldView(stage.r, { hud: hud }), month = new MonthView({ labels });
+const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'torso', sign: 'sec' } }), month = new MonthView({ labels });
 
 // ── 底部面板 ──
 const sheet = $('#sheet'), sbody = sheet.querySelector('.body'); let onClose = null;
@@ -36,23 +48,18 @@ function hud(h, p, sky) {
   $('#scrub i').style.top = clamp(p, 0, 1) * 100 + '%'; if (S.car && world.f > .5) placeDots(); caption();
 }
 function caption() { // 開到哪裡，下面就寫那裡是什麼
-  const D = world.day; if (!D) return; let e = null, bd = 1.9; for (const q of D.spots) { const d = Math.abs(q.z - world.s - .4); if (d < bd) { bd = d; e = q; } } const end = world.s > world.max() - 1.6, k = end ? 'home' : e ? S.date + e.e.id : null; if (k === capAt) return; capAt = k; const c = $('#cap'); c.classList.toggle('on', !!k); if (!k) return;
+  const D = world.day, d = world.d; if (!D) return; let e = null, bd = 3.5; if (!S.isle && !world.trip.busy && !world.focus) for (const q of D.spots) { if (!q.born) continue; const r = Math.hypot(q.pos.x - d.x, q.pos.z - d.z); if (r < bd) { bd = r; e = q; } } const end = !world.trip.busy && !world.focus && Math.hypot(D.park[0] - d.x, D.park[1] - d.z) < 2.6, k = end ? 'home' : e ? S.date + e.e.id : null; if (k === capAt) return; capAt = k; const c = $('#cap'); c.classList.toggle('on', !!k); if (!k) return;
   c.innerHTML = end ? '<b>丸之屋</b><span>進來坐</span>' : `<b>${esc(e.e.press ? label(e.e.press) : e.e.sec || '')}</b><span>${esc(e.e.press ? e.e.press.o || e.e.n : e.e.n)}</span>`; c.onclick = () => end ? openHome() : openSpot(e);
 }
-function paintScrub() { const D = world.day, st = []; for (let i = 0; i <= 14; i++) { const z = world.max() * i / 14; st.push('#' + skyAt(D.hourAt(z)).bg.clone().lerp(new T.Color('#8a7a66'), .18).getHexString() + ' ' + (i / 14 * 100).toFixed(0) + '%'); } $('#scrub').style.setProperty('--g', `linear-gradient(${st})`); }
+function paintScrub() { const D = world.day, st = []; for (let i = 0; i <= 14; i++) { const z = world.max() * i / 14; st.push('#' + skyAt(shade(D.date, D.hourAt(z)).q).bg.clone().lerp(new T.Color('#8a7a66'), .18).getHexString() + ' ' + (i / 14 * 100).toFixed(0) + '%'); } $('#scrub').style.setProperty('--g', `linear-gradient(${st})`); }
 
-// ── 換日子：往前是隔天那一期，往回是舊的 ──
-async function go(date, dir = 0, opts = {}) { S.date = date; const ev = S.events = store.day(date); S.n = store.issues.length; capAt = null; world.setDay(date, ev, opts, dir); head(); paintScrub(); }
-const reach = () => { world.reach = [store.near(S.date, -1) ? 7 : .6, store.near(S.date, 1) ? 7 : .6]; };
-async function pass(n) { // 一路開：過了家就是隔天早上，往回就是前一天的家
-  const d = store.near(S.date, n); if (S.passing || !d) return; S.passing = true; closeSheet(); try { world.roll(world.s, n > 0 ? world.max() + 13 : -11, .42); gl.style.opacity = 0; await new Promise(r => setTimeout(r, 230)); await go(d, 0, {}); const m = world.max(); n > 0 ? world.roll(-9, 1.2, 1.25) : world.roll(m + 7, m, 1.1); } finally { requestAnimationFrame(() => { gl.style.opacity = 1; }); setTimeout(() => { S.passing = false; }, 260); }
-}
-function shift(n) { const d = store.near(S.date, n); if (!d) return; closeSheet(); go(d, n); }
+// ── 換日子 ──
+async function go(date, dir = 0, opts = {}) { S.date = date; const ev = S.events = store.day(date); S.n = store.issues.length; capAt = null; const put = () => { world.setDay(date, ev, opts); head(); paintScrub(); }; if (dir) await fade(put); else put(); }
 
 // ── 點到東西 ──
 const quick = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const arts = () => S.events.filter(e => e.art).map(e => ({ ...e.art, t: e.n, z: e.id }));
-const back = a => { const q = world.day?.spots.find(s => s.e.id === a?.z); world.focusOn(null); if (q && !S.home) world.goto(q.z, .5); };
+const back = a => { const q = world.day?.spots.find(s => s.e.id === a?.z); world.focusOn(null); if (q && !S.home && Math.hypot(q.pos.x - world.d.x, q.pos.z - world.d.z) > 5) world.goto(q.z); };
 export function openArt(id) { const L = arts(), i = L.findIndex(a => a.z === id); if (i >= 0) read(L, i, back); }
 export const pressHtml = q => `<h2>百千報　${esc(label(q))}</h2>${q.o ? `<p>${esc(q.o)}</p>` : ''}<div class="p-list">${q.it.map(([k, s, t]) => `<a href="${SITE}a/${q.id}-${k}.html" data-a="${q.id}-${k}"><span>${esc(s)}</span>${esc(t)}</a>`).join('')}${q.it.length > 1 ? `<a class="all" href="${SITE}p/${q.id}.html" data-all="${q.id}">整期一起讀</a>` : ''}</div>`;
 export const bindPress = b => (b.querySelectorAll('[data-a]').forEach(a => { a.onclick = e => { e.preventDefault(); openArt(a.dataset.a); }; }), b.querySelectorAll('[data-all]').forEach(a => { a.onclick = e => { e.preventDefault(); openIssue(a.dataset.all); }; }));
@@ -77,7 +84,7 @@ async function dogSheet(ok, close, day) { // 丸丸：照片，和跟他有關�
   const b = openSheet(`<h2>丸丸</h2><div class="nums pick dog3">${top}</div>${album(D.pics).replace('class="album"', 'class="album row"')}<div class="dlog">${list()}</div>`, close); fill(b, D.pics);
   b.querySelectorAll('.dog3 button').forEach(q => { q.onclick = () => { by = by === q.dataset.k ? null : q.dataset.k; b.querySelectorAll('.dog3 button').forEach(z => z.setAttribute('aria-pressed', z.dataset.k === by)); b.querySelector('.dlog').innerHTML = list(); }; });
 }
-function openDog() { if (world.s < world.max() - 3) world.goto(world.max(), .6); const D = world.day.dog; D.poke(); world.focusOn({ dog: true }); dogSheet(() => world.focus?.dog, () => { D.rest(); world.focusOn(null); }); }
+function openDog() { if (!world.maru) return; world.focusOn({ dog: true }); dogSheet(() => world.focus?.dog, () => world.focusOn(null)); }
 $('#date').onclick = () => { if (S.gym) return shut(); if (S.mode === 'month') return closeMonth(); if (S.car) return; if (S.home) return closeHome(); openHome(); };
 
 // ── 家 ──
@@ -86,11 +93,15 @@ const homeHooks = { dog: dogSheet, arts, page(p, o) { openPage(p, o).then(() => 
   car() { S.from = 'home'; fade(() => { closeHome(false); stage.show(world); openCar(); }); }, gym() { S.from = 'home'; openGym(); },
   tone(n, bg) { const d = n > .45; app.style.setProperty('--fg', d ? '#f7f2e8' : '#1a1a1a'); app.style.setProperty('--fg2', d ? 'rgba(247,242,232,.7)' : 'rgba(26,26,26,.6)'); app.style.setProperty('--sky', bg); hud.x = null; lastFg = null; } };
 async function openHome(quick_, tap) {
-  if (S.home || S.homeBusy || S.mode === 'month') return; S.homeBusy = true; closeSheet(); if (!quick_) { world.goto(world.max(), .7); world.focusOn({ home: true }); }
-  try { const [m] = await Promise.all([home || import('./home.js'), new Promise(r => setTimeout(r, quick_ ? 0 : 620))]); home = m; if (S.page !== 'today' || S.car || S.gym) return; await fade(async () => { await home.open($('#home'), homeHooks, S.date, quick_); S.home = true; homeH = home.hand(); chrome('home'); head(); }); track('world_home'); if (tap) home.tap(tap); } catch (e) { console.error(e); $('#home').hidden = true; world.focusOn(null); toast('家打不開，再按一次'); } finally { S.homeBusy = false; }
+  if (S.home || S.homeBusy || S.mode === 'month') return; S.homeBusy = true; closeSheet(); world.drop(true); const far = quick_ || world.homeFar(); if (!far) world.focusOn({ home: true });
+  try { const [m] = await Promise.all([home || import('./home.js'), new Promise(r => setTimeout(r, far ? 0 : 620))]); home = m; if (S.page !== 'today' || S.car || S.gym) return; await fade(async () => { await home.open($('#home'), homeHooks, S.date, quick_); S.home = true; homeH = home.hand(); chrome('home'); head(); }); track('world_home'); if (tap) home.tap(tap); } catch (e) { console.error(e); $('#home').hidden = true; world.focusOn(null); toast('家打不開，再按一次'); } finally { S.homeBusy = false; }
 }
 function closeHome(show = true) { if (!S.home) return; S.home = false; homeH = null; closeSheet(); home.leave(); chrome(true); hud.x = null; lastFg = null; if (show) fade(() => { stage.show(world); if (S.stale) go(S.date); else world.focusOn(null); S.stale = false; }); head(); }
 async function homeDay(d) { if (d === S.date) return; closeSheet(); S.date = d; S.events = store.day(d); S.stale = true; head(); await home.show(d); }
+
+// ── 回家鍵：查理自己開回去，熄火收天線，車上的跳下來，屋頂掀開 ──
+function goHome() { if (world.trip.busy) return world.trip.leave(true); if (S.home || S.homeBusy || S.car || S.gym || S.mode === 'month') return; buzz(); closeSheet(); world.drop(true); world.focusOn(null); const ok = () => world.home_ && S.page === 'today' && !S.car && !S.gym && !S.home && S.mode === 'road'; world.goHome(() => { const n = world.unload(); setTimeout(() => { if (ok()) openHome(); }, n ? 1050 : 480); }); }
+$('#b-home').onclick = goHome;
 
 // ── 刺青部位 ──
 let gym = null, gymH = null;
@@ -101,7 +112,7 @@ export async function openGym() {
 }
 const dateBack = () => { $('#date').innerHTML = '<b id="d-num"></b><span id="d-txt"></span>'; head(); };
 function closeGym(show = true) { if (!S.gym) return; S.gym = false; gymH = null; closeSheet(); gym.leave(); chrome(true); if (show) stage.show(world); dateBack(); }
-function chrome(k) { const on = k === true; $('#scrub').style.opacity = on ? 1 : 0; $('#scrub').style.pointerEvents = on ? '' : 'none'; $('#b-month').hidden = !on; $('#b-share').hidden = !k; $('#b-close').hidden = on; $('#cap').hidden = !on; app.classList.toggle('bodyon', !on && S.gym); }
+function chrome(k) { const on = k === true; if (!S.isle) bk?.hide(!on); $('#scrub').style.opacity = on ? 1 : 0; $('#scrub').style.pointerEvents = on ? '' : 'none'; $('#b-month').hidden = $('#b-home').hidden = !on; $('#b-share').hidden = !k; $('#b-close').hidden = on; $('#cap').hidden = !on; app.classList.toggle('bodyon', !on && S.gym); }
 $('#b-close').onclick = shut;
 function shut() { const f = S.from; S.from = null; if (S.home) return closeHome(); S.gym ? closeGym() : closeCar(); if (f === 'home') openHome(true); }
 
@@ -133,8 +144,8 @@ function openPart(k) {
 }
 
 // ── 整個月 ──
-async function openMonth(m = S.date.slice(0, 7)) { closeCar(); closeSheet(); S.mode = 'month'; const L = store.last(); S.date = m === S.date.slice(0, 7) ? S.date : store.dates.find(d => d.startsWith(m)) || m + '-01'; stage.show(month); month.set(m, store.month(m), L); $('#mlabels').hidden = false; $('#scrub').hidden = true; $('#cap').hidden = true; app.style.setProperty('--fg', '#1a1a1a'); app.style.setProperty('--sky', '#dfe7e6'); hud.x = null; lastFg = null; $('#b-month').setAttribute('aria-pressed', 'true'); head(); }
-function closeMonth(date) { if (S.mode !== 'month') return; S.mode = 'road'; $('#mlabels').hidden = true; $('#scrub').hidden = false; $('#cap').hidden = false; stage.show(world); $('#b-month').setAttribute('aria-pressed', 'false'); go(date || S.date); }
+async function openMonth(m = S.date.slice(0, 7)) { closeCar(); closeSheet(); S.mode = 'month'; const L = store.last(); $('#b-home').hidden = true; bk?.hide(true); world.lift(); S.date = m === S.date.slice(0, 7) ? S.date : store.dates.find(d => d.startsWith(m)) || m + '-01'; stage.show(month); month.set(m, store.month(m), L); $('#mlabels').hidden = false; $('#scrub').hidden = true; $('#cap').hidden = true; app.style.setProperty('--fg', '#1a1a1a'); app.style.setProperty('--sky', '#dfe7e6'); hud.x = null; lastFg = null; $('#b-month').setAttribute('aria-pressed', 'true'); head(); }
+function closeMonth(date) { if (S.mode !== 'month') return; S.mode = 'road'; $('#b-home').hidden = false; bk?.hide(false); $('#mlabels').hidden = true; $('#scrub').hidden = false; $('#cap').hidden = false; stage.show(world); $('#b-month').setAttribute('aria-pressed', 'false'); go(date || S.date); }
 function shiftMonth(n) { const [y, m] = S.date.split('-').map(Number), d = new Date(y, m - 1 + n, 1), k = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; if (!store.dates.some(q => q.startsWith(k))) return; openMonth(k); }
 function labels(L) { const el = $('#mlabels'); if (el.children.length !== L.length) el.innerHTML = L.map(q => `<span class="${q.now ? 'now' : ''}">${q.d}</span>`).join(''); L.forEach((q, i) => { const s = el.children[i]; s.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) translateX(-50%)`; s.className = q.now ? 'now' : ''; }); }
 $('#b-month').onclick = () => S.mode === 'month' ? closeMonth() : openMonth();
@@ -166,38 +177,50 @@ $('#b-share').onclick = () => {
 
 // ── 手指 ──
 const gl = $('#gl'), P = new Map(); let g0 = null;
-export const handlers = {}; // 試貼、塔羅、星盤接手畫布手勢
-gl.addEventListener('pointerdown', e => { try { gl.setPointerCapture(e.pointerId); } catch { } P.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (S.gym) return gymH.down(e, P); if (S.home) return homeH?.down(e, P); if (S.page !== 'today') return handlers[S.page]?.down?.(e, P); const v = S.mode === 'month' ? month : world; v.held = true; v.v = 0; if (P.size === 1) g0 = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), axis: null, vy: 0, vx: 0 }; if (P.size === 2) { const [a, b] = [...P.values()]; g0 = { pinch: Math.hypot(a.x - b.x, a.y - b.y) }; } });
+export const handlers = {}; // 試貼、塔羅、星盤、書裡的島接手畫布手勢
+const DOWN = { t: 0 }, xy = e => { const r = gl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function drive(x, y) { if (sheet.classList.contains('on')) closeSheet(); world.press(x, y); }
+function road(e, x, y) { if (world.trip.busy) return; // 路上：按住地上就開；按住丸丸三分之一秒拎起來；點到東西就打開
+  const open = sheet.classList.contains('on'), h = open ? { sheet: true } : world.pick(x, y); g0 = { x, y, t: e.timeStamp, h, m: 0 }; clearTimeout(DOWN.t); if (!h) { g0.on = 1; return drive(x, y); }
+  if (h.pet) world.calm(h.pet); const g = g0; DOWN.t = setTimeout(() => { if (g0 !== g || g.m > 9 || P.size !== 1) return; if (h.pet) { g.grab = 1; world.grab(g.cx ?? x, g.cy ?? y, h.pet); buzz(); } else if (!h.car) { g.on = 1; drive(g.cx ?? x, g.cy ?? y); } }, h.pet ? 330 : 280);
+}
+function roadMove(x, y) { const g = g0; g.cx = x; g.cy = y; g.m = Math.max(g.m, Math.hypot(x - g.x, y - g.y)); if (g.grab) return world.carry(x, y); if (!g.on && g.m > 9) { clearTimeout(DOWN.t); g.on = 1; } if (g.on) drive(x, y); }
+function roadUp(e, x, y) { const g = g0; clearTimeout(DOWN.t); if (g.grab) { buzz(); const H = world.holding; return g.m < 22 && !(H?.seat && H.was !== 'ride') ? world.hop() : world.drop(); } const T_ = e.timeStamp - g.t; if (g.on) return T_ < 260 && g.m <= 9 ? world.go(g.x, g.y) : world.lift(); if (T_ < 500) tap(x, y); }
+gl.addEventListener('pointerdown', e => { try { gl.setPointerCapture(e.pointerId); } catch { } P.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (S.gym) return gymH.down(e, P); if (S.home) return homeH?.down(e, P); if (S.page !== 'today') return handlers[S.page]?.down?.(e, P); if (S.isle) return world.trip.state === 'isle' ? S.isle.down(e, P) : 0; const v = S.mode === 'month' ? month : world; v.held = true; month.v = 0;
+  if (P.size === 2) { clearTimeout(DOWN.t); if (g0?.grab) return; world.lift(); const [a, b] = [...P.values()]; g0 = { pinch: Math.hypot(a.x - b.x, a.y - b.y) }; return; } if (P.size > 2) return;
+  if (S.mode === 'road' && !S.car) return road(e, ...xy(e)); g0 = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), axis: null, vy: 0, vx: 0 }; });
 gl.addEventListener('pointermove', e => {
-  if (!P.has(e.pointerId)) return; P.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (S.gym) return gymH.move(e, P); if (S.home) return homeH?.move(e, P); if (S.page !== 'today') return handlers[S.page]?.move?.(e, P); if (!g0) return;
+  if (!P.has(e.pointerId)) return; P.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (S.gym) return gymH.move(e, P); if (S.home) return homeH?.move(e, P); if (S.page !== 'today') return handlers[S.page]?.move?.(e, P); if (S.isle) return S.isle.move(e, P); if (!g0) return;
   if (P.size === 2 && g0.pinch) { const [a, b] = [...P.values()], r = Math.hypot(a.x - b.x, a.y - b.y) / g0.pinch; if (r < .72 && S.mode === 'road' && !S.car) { g0 = null; openMonth(); } else if (r > 1.35 && S.mode === 'month') { g0 = null; const h = month.pick((a.x + b.x) / 2, (a.y + b.y) / 2); closeMonth(store.by[h?.date] ? h.date : undefined); } return; }
-  if (g0.pinch) return; const dx = e.clientX - g0.lx, dy = e.clientY - g0.ly, X = e.clientX - g0.x, Y = e.clientY - g0.y; if (!g0.axis && Math.hypot(X, Y) > 7) g0.axis = Math.abs(X) > Math.abs(Y) * 1.15 ? 'x' : 'y'; const dt = Math.max(1, performance.now() - (g0.pt || g0.t)); g0.vy = .7 * g0.vy + .3 * (dy / dt * 1000); g0.vx = .7 * g0.vx + .3 * (dx / dt * 1000); g0.pt = performance.now(); g0.lx = e.clientX; g0.ly = e.clientY;
-  if (S.car) { if (g0.axis) world.turn(dx, dy); } else if (g0.axis === 'y') { if (S.mode === 'month') month.drag(-dy); else { if (sheet.classList.contains('on')) closeSheet(); if (S.passing) return; reach(); world.drag(-dy); } }
+  if (g0.pinch) return; if (g0.m != null) return roadMove(...xy(e)); const dx = e.clientX - g0.lx, dy = e.clientY - g0.ly, X = e.clientX - g0.x, Y = e.clientY - g0.y; if (!g0.axis && Math.hypot(X, Y) > 7) g0.axis = Math.abs(X) > Math.abs(Y) * 1.15 ? 'x' : 'y'; const dt = Math.max(1, performance.now() - (g0.pt || g0.t)); g0.vy = .7 * g0.vy + .3 * (dy / dt * 1000); g0.vx = .7 * g0.vx + .3 * (dx / dt * 1000); g0.pt = performance.now(); g0.lx = e.clientX; g0.ly = e.clientY;
+  if (S.car) { if (g0.axis) world.turn(dx, dy); } else if (g0.axis === 'y' && S.mode === 'month') month.drag(-dy);
 });
 const up = e => {
-  if (!P.has(e.pointerId)) return; P.delete(e.pointerId); if (S.gym) return gymH.up(e, P); if (S.home) return homeH?.up(e, P); if (S.page !== 'today') return handlers[S.page]?.up?.(e, P); const v = S.mode === 'month' ? month : world; if (!P.size) v.held = false; if (!g0 || g0.pinch) { if (!P.size) g0 = null; return; } const g = g0; g0 = null; const X = e.clientX - g.x;
-  if (!g.axis) { if (performance.now() - g.t < 500) tap(e.clientX, e.clientY); return; }
-  if (S.car) return; const old = performance.now() - (g.pt || 0) > 90;
-  if (g.axis === 'x') { if (Math.abs(X) > 56 || Math.abs(g.vx) > 420) S.mode === 'month' ? shiftMonth(X < 0 ? 1 : -1) : shift(X < 0 ? 1 : -1); } else if (S.mode !== 'month' && world.past()) pass(world.past()); else if (!old) S.mode === 'month' ? month.fling(-g.vy) : world.fling(-g.vy);
+  if (!P.has(e.pointerId)) return; P.delete(e.pointerId); if (S.gym) return gymH.up(e, P); if (S.home) return homeH?.up(e, P); if (S.page !== 'today') return handlers[S.page]?.up?.(e, P); if (S.isle) return world.trip.state === 'isle' ? S.isle.up_(e, P) : 0; const v = S.mode === 'month' ? month : world; if (!P.size) v.held = false; if (!g0 || g0.pinch) { if (!P.size) g0 = null; return; } const g = g0; if (g.m != null) { if (P.size) return; if (S.mode === 'road' && !S.car) roadUp(e, ...xy(e)); else world.lift(); g0 = null; return; } g0 = null; const X = e.clientX - g.x;
+  if (!g.axis) { if (performance.now() - g.t < 500) tap(...xy(e)); return; }
+  if (S.car || S.mode !== 'month') return; const old = performance.now() - (g.pt || 0) > 90;
+  if (g.axis === 'x') { if (Math.abs(X) > 56 || Math.abs(g.vx) > 420) shiftMonth(X < 0 ? 1 : -1); } else if (!old) month.fling(-g.vy);
 };
-gl.addEventListener('pointerup', up); gl.addEventListener('pointercancel', e => { P.delete(e.pointerId); if (!P.size) { world.held = month.held = false; g0 = null; handlers[S.page]?.up?.(e, P); } });
-gl.addEventListener('wheel', e => { e.preventDefault(); if (S.gym) return gymH.wheel(e); if (S.home) return homeH?.wheel(e); if (S.page !== 'today') return handlers[S.page]?.wheel?.(e); if (S.car) return; if (S.mode === 'month') month.drag(e.deltaY); else if (!S.passing) { closeSheet(); reach(); world.drag(e.deltaY * .9); world.v = 0; const p = world.past(); if (p) pass(p); } }, { passive: false });
+const gone = () => { clearTimeout(DOWN.t); if (g0?.grab) world.drop(true); else world.lift(); g0 = null; world.held = month.held = false; };
+gl.addEventListener('pointerup', up); gl.addEventListener('pointercancel', e => { P.delete(e.pointerId); if (!P.size) { gone(); handlers[S.page]?.up?.(e, P); } }); addEventListener('blur', () => { world.keys = null; }); addEventListener('visibilitychange', () => { if (document.hidden && S.page === 'today') { P.clear(); gone(); } });
+gl.addEventListener('wheel', e => { e.preventDefault(); if (S.gym) return gymH.wheel(e); if (S.home) return homeH?.wheel(e); if (S.page !== 'today') return handlers[S.page]?.wheel?.(e); if (S.isle) return S.isle.wheel(e); if (S.car || world.trip.busy) return; if (S.mode === 'month') month.drag(e.deltaY); else { closeSheet(); world.drag(e.deltaY * .9); } }, { passive: false });
 function tap(x, y) {
   if (S.mode === 'month') { const h = month.pick(x, y); if (h && store.by[h.date]) closeMonth(h.date); return; }
   const h = world.pick(x, y); if (S.car) { if (h?.part) openPart(h.part); else if (sheet.classList.contains('on')) closeSheet(); else closeCar(); return; }
-  if (!h) { if (world.auto) world.goto(world.auto.to, .4); return closeSheet(); } if (h.car) return openCar(); if (h.dog) return openDog(); if (h.gym) return openGym(); if (h.home) return openHome(); openSpot(h.spot);
+  if (!h || sheet.classList.contains('on')) return closeSheet(); if (h.car) return openCar(); if (h.dog) return openDog(); if (h.pet) { const q = world.book.W.hots.find(b => b.g === h.pet.g); return q && world.book.touch(q); } if (h.being) return world.book.touch(h.being); if (h.gym) return openGym(); if (h.home) return openHome(); openSpot(h.spot);
 }
-const sc = $('#scrub'); const scr = e => { const r = sc.getBoundingClientRect(); world.auto = null; world.s = clamp((e.clientY - r.top) / r.height, 0, 1) * world.max(); world.v = 0; closeSheet(); stage.draw(); }; sc.addEventListener('pointerdown', e => { sc.setPointerCapture(e.pointerId); scr(e); }); sc.addEventListener('pointermove', e => { if (e.buttons) scr(e); });
-addEventListener('keydown', e => { if (reading() || S.page !== 'today' || e.target.matches?.('input,textarea')) return; const k = e.key; if (S.home) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : closeHome(); if (k === 'ArrowLeft') homeHooks.shift(-1); if (k === 'ArrowRight') homeHooks.shift(1); return; } if (S.gym) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : shut(); return; } if (k === 'Escape') { S.car ? closeCar() : S.mode === 'month' ? closeMonth() : closeSheet(); } else if (S.mode === 'month') { if (k === 'ArrowLeft') shiftMonth(-1); if (k === 'ArrowRight') shiftMonth(1); } else if (!S.car) { if (k === 'ArrowLeft') shift(-1); if (k === 'ArrowRight') shift(1); if (k === 'ArrowDown') world.fling(700); if (k === 'ArrowUp') world.fling(-700); } });
+const sc = $('#scrub'); const scr = e => { const r = sc.getBoundingClientRect(); closeSheet(); world.scrub(clamp((e.clientY - r.top) / r.height, 0, 1) * world.max()); }; sc.addEventListener('pointerdown', e => { sc.setPointerCapture(e.pointerId); scr(e); }); sc.addEventListener('pointermove', e => { if (e.buttons) scr(e); });
+addEventListener('keydown', e => { if (reading() || S.page !== 'today' || e.target.matches?.('input,textarea')) return; const k = e.key; if (S.home) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : closeHome(); if (k === 'ArrowLeft') homeHooks.shift(-1); if (k === 'ArrowRight') homeHooks.shift(1); return; } if (S.gym) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : shut(); return; } if (k === 'Escape') { S.car ? closeCar() : S.mode === 'month' ? closeMonth() : closeSheet(); } else if (S.mode === 'month') { if (k === 'ArrowLeft') shiftMonth(-1); if (k === 'ArrowRight') shiftMonth(1); } else if (!S.car && KEY[k]) { e.preventDefault(); keys.add(k); steer(); } });
+const KEY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, keys = new Set(), steer = () => { let x = 0, z = 0; keys.forEach(k => { x += KEY[k][0]; z += KEY[k][1]; }); if (x || z) { closeSheet(); world.keys = [x, z]; stage.draw(); } else { world.keys = null; world.lift(); } }; addEventListener('keyup', e => { if (keys.delete(e.key)) steer(); });
 
 // ── 換頁 ──
 const mods = {};
 export async function openPage(p, opt) {
   if (p === 'today' && S.deck) { S.deck = false; await openPage('today'); return openHome(true); } S.deck = false; // 從家裡進去的，離開就回家裡
-  if (p === 'today') { if (S.page === 'today') { S.from = null; if (S.home) closeHome(); else if (S.gym) closeGym(); else if (S.car) closeCar(); else if (S.mode === 'month') closeMonth(store.last()); else if (S.date !== store.last()) go(store.last(), 1); else world.goto(4.3); closeSheet(); return; } }
+  if (p === 'today') { if (S.page === 'today') { S.from = null; if (S.home) closeHome(); else if (S.gym) closeGym(); else if (S.car) closeCar(); else if (S.mode === 'month') closeMonth(store.last()); else if (S.date !== store.last()) go(store.last(), 1); else if (world.trip.busy) world.trip.leave(false); else world.toNow(); closeSheet(); return; } }
   else if (!mods[p]) { const tm = setTimeout(() => toast('載入中', 8000), 500); try { const m = p === 'art' || p === 'ink' ? (await import('./gallery.js')).page(p === 'art' ? 'p' : 't') : await import({ tattoo: './tattoo.js', sound: './sound.js', creature: './creature.js', tarot: './tarot.js', stars: './stars.js', books: './books.js' }[p]); await m.init?.($('#p-' + p)); mods[p] = m; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); } }
-  S.from = null; if (S.home) { const st = S.stale; closeHome(false); if (st) { S.stale = false; S.late = true; } else world.focusOn(null); } closeGym(false); closeCar(); closeSheet(); if (S.page !== p) { mods[S.page]?.leave?.(); track('world_page', { page: p }); } S.page = p; document.querySelectorAll('.page').forEach(q => { q.hidden = q.dataset.page !== p; }); document.querySelectorAll('#nav button').forEach(b => b.dataset.go === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  if (p === 'today') { stage.show(S.mode === 'month' ? month : world); if (S.late) { S.late = false; go(S.date); } } else mods[p].enter?.(opt);
+  if (p !== 'today') { world.trip.quit(); bk?.hide(true); } S.from = null; if (S.home) { const st = S.stale; closeHome(false); if (st) { S.stale = false; S.late = true; } else world.focusOn(null); } closeGym(false); closeCar(); closeSheet(); if (S.page !== p) { mods[S.page]?.leave?.(); track('world_page', { page: p }); } S.page = p; document.querySelectorAll('.page').forEach(q => { q.hidden = q.dataset.page !== p; }); document.querySelectorAll('#nav button').forEach(b => b.dataset.go === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (p === 'today') { if (S.mode !== 'month') bk?.hide(false); stage.show(S.mode === 'month' ? month : world); if (S.late) { S.late = false; go(S.date, 0, { intro: true }); } world.wake(); people(); } else mods[p].enter?.(opt);
 }
 document.querySelectorAll('#nav button').forEach(b => { b.onclick = () => openPage(b.dataset.go).catch(e => { console.error(e); toast('這一頁打不開，再按一次'); }); });
 
@@ -209,12 +232,18 @@ store.on(async w => {
     const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
     const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/beast/、/draw/、/stars/），或網址指定某一頁、某一張圖
     if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
-    boot(); free(); stage.show(world); await go(S.date); world.s = -5; world.goto(4.3, 2);
+    boot(); free(); stage.show(world); const at = a ? store.day(S.date).findIndex(e => e.id === 'press-' + a[1]) : -1; await go(S.date, 0, { intro: true, nowIndex: at >= 0 ? at : null }); world.wake(); setTimeout(people, 1500);
     if (a?.[2]) openArt(h); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
-      const q = world.day.spots.find(s => s.e.id === 'press-' + a[1]); if (q) { world.s = q.z - 7; world.goto(q.z, 1.5); setTimeout(() => { if (S.page === 'today' && !S.home && !S.car && S.date === dayOf(a[1]) && !sheet.classList.contains('on')) openSpot(q); }, quick() ? 0 : 1500); }
-    } else if (HASH[h]) HASH[h](); else if (!mem.get('hi')) { $('#hint').hidden = false; const off = () => { document.removeEventListener('pointerdown', off, true); $('#hint').hidden = true; mem.set('hi', '1');  }; document.addEventListener('pointerdown', off, true); }
+      const q = world.day.spots.find(s => s.e.id === 'press-' + a[1]); if (q) { setTimeout(() => { if (S.page === 'today' && !S.home && !S.car && S.date === dayOf(a[1]) && !sheet.classList.contains('on')) openSpot(q); }, quick() ? 0 : 1500); }
+    } else if (HASH[h]) HASH[h](); else if (!mem.get('drive')) hint();
   }
-  if (w === 'day' && !S.home && S.mode === 'road' && !S.car && !S.gym && S.page === 'today' && !reading() && store.issues.length !== S.n) { const L = store.last(); if (L > S.date && world.s < 4) go(L); }
+  if (w === 'day' && !S.home && !world.trip.busy && S.mode === 'road' && !S.car && !S.gym && S.page === 'today' && !reading() && store.issues.length !== S.n) { const L = store.last(); if (L > S.date && world.day.canon(world.d.z) < 4) go(L); }
 });
 S.date = today(); world.setDay(S.date, [], {}); stage.show(world); store.init();
+function hint() { // 第一次來：一行字，車子開動就收起來
+  const el = $('#hint'); el.hidden = false; const t = setInterval(() => { if (S.page !== 'today' || S.home || S.mode !== 'road' || Math.abs(world.d.v) < .6 || world.d.rail) return; clearInterval(t); el.classList.add('off'); setTimeout(() => { el.hidden = true; }, 400); mem.set('drive', '1'); }, 120);
+}
+// 路先出來，角色和場景在背後慢慢放上去。單獨的工具頁沒走到路上就不載；沒有 3D 加速、開了省流量的也不載
+const idle = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 24))); let came = 0;
+async function people() { if (came || stage.soft || navigator.connection?.saveData) return; came = 1; try { const [m, b, k] = await Promise.all([import('./road-book.js'), import('./tome.js'), import('./books.js')]); bk = b; b.source(k.piece); bui = await b.road(); if (S.page !== 'today' || S.home || S.gym || S.car || S.mode !== 'road') b.hide(true); const rb = new m.RoadBook(world, { near: q => bui.near(q), say: q => bui.say(q) }); world.book = rb; await rb.fill(idle); await idle(); import('./land.js').then(m => m.ready()).catch(() => { }); } catch (e) { came = 0; console.error(e); } }
 window.__bw = { openHome, closeHome, openDog, homeView: () => home?.view?.(), openGym, closeGym, world, month, S, store, go, openCar, openMonth, openPage, setX, openPart, openArt, shutReader, openSpot, gym: () => gym };

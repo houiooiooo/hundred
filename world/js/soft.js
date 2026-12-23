@@ -45,7 +45,7 @@ export class Soft {
   clearDepth() { this.t.z.fill(2); }
 
   render(scene, cam) {
-    const t = this.t; if (!t.c) return; scene.updateMatrixWorld(); if (!cam.parent) cam.updateMatrixWorld(); PV.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); FR.setFromProjectionMatrix(PV);
+    const t = this.t; if (!t.c) return; this.fr = (this.fr || 0) + 1; scene.updateMatrixWorld(); if (!cam.parent) cam.updateMatrixWorld(); PV.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); FR.setFromProjectionMatrix(PV);
     const bg = scene.background; if (bg?.isColor || this.autoClear) { t.c.fill(bg?.isColor ? 0xff000000 | enc(bg.b) << 16 | enc(bg.g) << 8 | enc(bg.r) : 0xff000000); t.z.fill(2); }
     const A = [], B = [], L = this.L = { h: [], d: [], p: [] }, cast = []; let sun = null;
     scene.traverseVisible(o => {
@@ -59,11 +59,17 @@ export class Soft {
 
   item({ o, m, g }) {
     const k = o.userData.soft; if (k === 'dome' || k === 'milky') return this.sky(o, m, k); if (k === 'dim') return this.dim(m); if (o.isPoints) return this.stars(o, m); if (o.isLine) return this.lines(o, m); if (m.opacity <= .003) return;
-    if (o.isSprite) return this.sprite(o, m); if (!o.isInstancedMesh) return this.mesh(o, m, g, o.matrixWorld); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, IM); this.mesh(o, m, g, WM.multiplyMatrices(o.matrixWorld, IM)); }
+    if (o.isSprite) return this.sprite(o, m); if (!o.isInstancedMesh) return this.mesh(o, m, g, o.matrixWorld); if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, IM); WM.multiplyMatrices(o.matrixWorld, IM); if (FR.intersectsSphere(SP.copy(o.geometry.boundingSphere).applyMatrix4(WM))) this.mesh(o, m, g, WM); }
   }
 
   // 會彎的牌、會動的丸丸：原本在顯示卡裡動的，在這裡動
+  skin(o, geo) { // 裝了骨頭的（會走的丸丸）
+    const h = (this.sk ||= new Map()).get(o); if (h?.f === this.fr) return h.out; const A = geo.attributes, p = A.position.array, n = A.normal.array, I = A.skinIndex.array, G = A.skinWeight.array, c = A.position.count, S = o.skeleton; S.update(); const nb = S.bones.length, E = h?.E || new Float64Array(nb * 16), [P, N] = h?.out || [new Float32Array(c * 3), new Float32Array(c * 3)]; for (let b = 0; b < nb; b++) IM.fromArray(S.boneMatrices, b * 16).multiply(o.bindMatrix).premultiply(o.bindMatrixInverse).toArray(E, b * 16);
+    for (let i = 0; i < c; i++) { const a = i * 3, x = p[a], y = p[a + 1], z = p[a + 2], u = n[a], v = n[a + 1], w = n[a + 2]; let X_ = 0, Y_ = 0, Z_ = 0, U = 0, V_ = 0, W_ = 0; for (let k = 0; k < 4; k++) { const g = G[i * 4 + k]; if (!g) continue; const b = I[i * 4 + k] * 16; X_ += g * (E[b] * x + E[b + 4] * y + E[b + 8] * z + E[b + 12]); Y_ += g * (E[b + 1] * x + E[b + 5] * y + E[b + 9] * z + E[b + 13]); Z_ += g * (E[b + 2] * x + E[b + 6] * y + E[b + 10] * z + E[b + 14]); U += g * (E[b] * u + E[b + 4] * v + E[b + 8] * w); V_ += g * (E[b + 1] * u + E[b + 5] * v + E[b + 9] * w); W_ += g * (E[b + 2] * u + E[b + 6] * v + E[b + 10] * w); } P[a] = X_; P[a + 1] = Y_; P[a + 2] = Z_; N[a] = U; N[a + 1] = V_; N[a + 2] = W_; }
+    const out = [P, N]; this.sk.set(o, { f: this.fr, E, out }); return out;
+  }
   shape(o, m, geo) {
+    if (o.isSkinnedMesh) return this.skin(o, geo);
     const p = geo.attributes.position.array, n = geo.attributes.normal?.array, c = geo.attributes.position.count, bend = m.userData.bend?.(), rig = m.userData.rig && geo.attributes.rig?.array; if (!bend && !rig) return [p, n]; room(c); let key = bend; if (rig) { const u = m.userData.rig(); key = [...u.hd.value, u.tw.value].map(v => v.toFixed(3)).join(); const h = this.rig; if (h && h.key === key && h.p === p) return h.out; } // 沒動就用上次的
     if (rig) { P2 = new Float32Array(c * 3); Q2 = new Float32Array(c * 3); }
     if (bend) { for (let i = 0; i < c; i++) { const a = i * 3, x = p[a], q = n[a] - 2 * bend * x * n[a + 1], l = 1 / Math.hypot(q, n[a + 1], n[a + 2]); P2[a] = x; P2[a + 1] = p[a + 1] + bend * (x * x - .08); P2[a + 2] = p[a + 2]; Q2[a] = q * l; Q2[a + 1] = n[a + 1] * l; Q2[a + 2] = n[a + 2] * l; } return [P2, Q2]; }
@@ -76,7 +82,7 @@ export class Soft {
     const n = 1024, S = this.S, s = sun.shadow; if (S.n !== n) { S.n = n; S.z = new Float32Array(n * n); } S.z.fill(9); s.camera.updateProjectionMatrix(); s.updateMatrices(sun); const c = s.camera, B = M.clone().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse), F = new T.Frustum().setFromProjectionMatrix(B), E = B.elements; this.sun = sun; S.m = E; S.bias = .012 / (c.far - c.near) * 2; S.nb = s.normalBias || .02;
     for (const o of cast) {
       const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m.visible || m.alphaTest > 0) continue; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (!o.isInstancedMesh && !F.intersectsSphere(SP.copy(g.boundingSphere).applyMatrix4(o.matrixWorld))) continue; const [p] = this.shape(o, m, g), k = o.isInstancedMesh ? o.count : 1, I = g.index?.array, N = Math.min(I ? I.length : g.attributes.position.count, g.drawRange.count), cnt = g.attributes.position.count; room(cnt);
-      for (let q = 0; q < k; q++) { let w = o.matrixWorld; if (o.isInstancedMesh) { o.getMatrixAt(q, IM); w = WM.multiplyMatrices(o.matrixWorld, IM); } const e = M.multiplyMatrices(B, w).elements, h = n / 2, flip = w.determinant() < 0 ? -1 : 1, both = m.side === T.DoubleSide; for (let i = 0; i < cnt; i++) { const a = i * 3, x = p[a], y = p[a + 1], z = p[a + 2]; X[i] = (e[0] * x + e[4] * y + e[8] * z + e[12] + 1) * h; Y[i] = (1 - (e[1] * x + e[5] * y + e[9] * z + e[13])) * h; Z[i] = e[2] * x + e[6] * y + e[10] * z + e[14]; }
+      for (let q = 0; q < k; q++) { let w = o.matrixWorld; if (o.isInstancedMesh) { o.getMatrixAt(q, IM); w = WM.multiplyMatrices(o.matrixWorld, IM); if (!F.intersectsSphere(SP.copy(g.boundingSphere).applyMatrix4(w))) continue; } const e = M.multiplyMatrices(B, w).elements, h = n / 2, flip = w.determinant() < 0 ? -1 : 1, both = m.side === T.DoubleSide; for (let i = 0; i < cnt; i++) { const a = i * 3, x = p[a], y = p[a + 1], z = p[a + 2]; X[i] = (e[0] * x + e[4] * y + e[8] * z + e[12] + 1) * h; Y[i] = (1 - (e[1] * x + e[5] * y + e[9] * z + e[13])) * h; Z[i] = e[2] * x + e[6] * y + e[10] * z + e[14]; }
         for (let i = 0; i < N; i += 3) { const a = I ? I[i] : i, b = I ? I[i + 1] : i + 1, d = I ? I[i + 2] : i + 2, ar = ((X[b] - X[a]) * (Y[d] - Y[a]) - (X[d] - X[a]) * (Y[b] - Y[a])) * flip; if (ar === 0 || !both && ar < 0) continue; deep(S.z, n, X[a], Y[a], Z[a], X[b], Y[b], Z[b], X[d], Y[d], Z[d]); } }
     }
   }
