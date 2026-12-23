@@ -217,4 +217,4 @@ async function rec() {
   await ready(); const b = $('[data-rec]'); if (!eng.recording) { eng.recStart(); b.classList.add('on'); return; } b.classList.remove('on'); b.querySelector('span').textContent = 'REC'; const r = await eng.recStop(); if (r.ch[0].length < r.sr * .7) return void toast('太短了，沒有存'); const n = new Date(), nm = `混音 ${n.getMonth() + 1}-${n.getDate()} ${pad(n.getHours())}${pad(n.getMinutes())}`, it = await eng.item({ name: nm, from: 'mix', ch: r.ch, sr: r.sr }); items.unshift(it); await shelf.put(it);
   const el = openSheet(`<h2>${esc(nm)}</h2>${mini(it).replace('mw', 'mw big')}<div class="fold">${tm(it.len)}</div><div class="lib-top" style="margin-top:14px">${outs(it)}</div>`); wireOut(el, it);
 }
-export const __s = { build, swap, pack, bring, get lay() { return lay; }, set(m) { mode = m; fit(); }, eng, ui, crate, edit, put, rec, mini, outs, wireOut, tm, get items() { return items; } };
+export const __s = { build, swap, pack, bring, get lay() { return lay; }, set(m) { mode = m; fit(); }, eng, ui, crate, edit, put, rec, mini, outs, wireOut, saveFile, tm, get items() { return items; } };
