@@ -54,7 +54,7 @@
 .lt-f{display:grid;gap:10px;margin-top:14px}
 .lt-env{position:relative;border-radius:6px;background:#f6efe0;box-shadow:inset 0 0 0 1px #e3d6bc,0 3px 14px rgba(60,35,15,.12);padding:22px 16px 34px;overflow:hidden}
 .lt-env::before{content:'';position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(to bottom right,transparent 49.4%,#e6d8bb 50%,transparent 51%) left/50.2% 100% no-repeat,linear-gradient(to bottom left,transparent 49.4%,#e6d8bb 50%,transparent 51%) right/50.2% 100% no-repeat;pointer-events:none}
-.lt-env textarea{display:block;position:relative;width:100%;min-height:168px;border:0;outline:0;resize:vertical;background:repeating-linear-gradient(to bottom,transparent 0 31px,#e0d2b6 31px 32px);background-attachment:local;font:17px/32px var(--zh);color:var(--ink);padding:0;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.lt-env textarea{display:block;position:relative;width:100%;min-height:168px;border:0;outline:0;resize:none;background:repeating-linear-gradient(to bottom,transparent 0 31px,#e0d2b6 31px 32px);background-attachment:local;font:17px/32px var(--zh);color:var(--ink);padding:0;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 .lt-env textarea::placeholder{color:#a69c8d}
 .lt-seal{position:absolute;right:12px;bottom:8px;width:30px;height:30px}.lt-seal circle{fill:#a8322a}.lt-seal path{stroke:#f3d9c4;stroke-width:2;fill:none;stroke-linecap:round}
 .lt-f input{font:15px/1.4 var(--zh);color:var(--ink);height:44px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:0 2px;width:100%;min-width:0;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
