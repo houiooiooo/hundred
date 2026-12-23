@@ -157,5 +157,9 @@
   "lesson",
   "lit"
  ],
- "art": 12
+ "art": 12,
+ "alt": {
+  "id": "20261112-0348-en",
+  "label": "English"
+ }
 }

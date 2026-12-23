@@ -1,0 +1,184 @@
+{
+ "published": "2026-12-04T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 34,
+ "art": 75,
+ "order": [
+  "craft",
+  "now",
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "own"
+ ],
+ "id": "20261204-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261204-0333",
+  "label": "中文版"
+ },
+ "opening": "In the eighteenth century someone painted more than a hundred and ten thousand small squares on a pair of folding screens. Step back, and a white elephant walks out of the grid.",
+ "craft": {
+  "title": "Forty-three thousand squares",
+  "body": "Seen up close, the folds in the white elephant's skin are all squares. Itō Jakuchū, a painter in eighteenth-century Kyoto, is known for this way of painting. Birds and Animals in the Flower Garden, formerly in the collection of the American Joe Price, is a pair of six-panel screens, with about 43,000 squares on each. Price had an explanation of his own: the painter wanted to paint animals that don't exist in the world, and so he invented a way of painting for them too. [1]\n\nThe Shizuoka Prefectural Museum of Art has another pair, Birds, Animals and Flowering Plants, with more than 116,000 squares on the two screens together. Each square is about a centimetre across. A pale colour was laid down first, and then a darker colour and shading were added inside the square. On the right, the white elephant stands among 23 kinds of animal; on the left, there are 35 kinds of bird around the phoenix. The museum bought the right and left screens in two different years. The clues for putting them back together included a composition that joins up across the two, and the way the colours are used. [2]\n\nWhy paint in squares? In 1999 Miho Izumi put forward a conjecture. The weavers of Nishijin in Kyoto used a kind of working drawing called a shō-e, with the pattern drawn at full size on squared paper. Could the painter have borrowed the weavers' method? In a study published in 2023, Risako Ota compared the two kinds of grid. She found that the lines were drawn in different ways, and that the Nishijin drawings used for the comparison can hardly be shown to go back as far as Jakuchū's lifetime. [3]\n\nArt historians don't even agree on which pair is by Jakuchū's own hand. The pair that Price used to own is now in the Idemitsu Museum of Arts in Tokyo. Natsumi Fujii and Yasuhiro Satō have questioned its authorship, and Nobuo Tsuji sees it differently. Ota compared the patterns of the Shizuoka and the Price screens place by place, and holds that the latter show signs of shapes going astray in the copying. In her judgement, they are by someone else, imitating Jakuchū. The attribution is still disputed. [3]",
+  "question": "",
+  "pre": "Enlarge the picture, and the skin of the white elephant is square after square of lighter and darker colour. The Shizuoka Prefectural Museum of Art bought the two screens in two different years, and only later put the elephant and the phoenix back together.",
+  "source": {
+   "title": "Risako Ota, \"A Reconsideration of Itō Jakuchū's 'Masume-ga' Works\" (in Japanese)",
+   "url": "https://www.arc.ritsumei.ac.jp/download/ar/ar24-1/02/ar24-1-02ro.pdf"
+  },
+  "notes": [
+   "Bowers Museum: the screens formerly owned by Price, and the collector's interpretation. https://bowers.org/collections-blog/ito-jakuchu-s-masterpiece-birds-animals-and-flowering-plants-in-imaginary-scene",
+   "Shizuoka Prefectural Museum of Art, on the purchases in different years and the composition (in Japanese) https://jmapps.ne.jp/spmoa/det.html?data_id=1778 ; Canon's Tsuzuri Project, on the colouring inside the squares https://global.canon/ja/tsuzuri/works/jukachojuzu/ ; Serai, interview with the curator Mitsuyo Ishigami, on the number of squares and the kinds of animals and birds (in Japanese) https://serai.jp/news/1064058",
+   "Risako Ota, \"A Reconsideration of Itō Jakuchū's 'Masume-ga' Works\" (online version, 2023, in Japanese), on the Nishijin theory and the dispute over authorship https://www.arc.ritsumei.ac.jp/download/ar/ar24-1/02/ar24-1-02ro.pdf ; Bijutsu Techo, on the purchase by the Idemitsu Museum (in Japanese) https://bijutsutecho.com/magazine/news/headline/20062"
+  ],
+  "tags": [
+   "Japan",
+   "Painting",
+   "Art history",
+   "Women"
+  ],
+  "domain": "Painting",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261204-0333-craft.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Ito-Jakuchu-Juka-choujuzu-byoubu%EF%BD%B0Zu.jpg",
+   "alt": "The right screen of Itō Jakuchū's Birds, Animals and Flowering Plants: a white elephant stands among animals and flowering trees, in a picture made up of tiny squares",
+   "caption": "Birds, Animals and Flowering Plants, right screen, Shizuoka Prefectural Museum of Art. The white elephant is painted in square after square of lighter and darker colour. Public domain."
+  }
+ },
+ "now": {
+  "title": "The Moon has moved off a little further",
+  "body": "In 1969 the astronauts of Apollo 11 left a set of reflectors on the surface of the Moon. A telescope on the ground sends a beam of laser light toward it, and from the time the light takes to go there and back, the distance from the Earth to the Moon can be calculated. According to an account by the Jet Propulsion Laboratory in 1999, even when conditions are good, it takes a few seconds to receive a single returning photon. [1]\n\nPut together, the measurements of several decades show the Moon moving away from the Earth by about 3.8 centimetres a year on average. The Moon's gravity pulls on the tides of the Earth's oceans, and the tides in turn affect the Moon's orbit. [1]",
+  "question": "",
+  "pre": "The Moon is sometimes near and sometimes far. To measure a change over decades within that monthly rise and fall, astronomers have used a set of reflectors that astronauts left on the Moon.",
+  "source": {
+   "title": "NASA Jet Propulsion Laboratory",
+   "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/"
+  },
+  "notes": [
+   "NASA Jet Propulsion Laboratory, a 1999 review of lunar laser ranging. https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/"
+  ],
+  "tags": [
+   "Physics",
+   "Time",
+   "The sea"
+  ]
+ },
+ "music": {
+  "title": "\"Au Clair de la Lune\" on sooted paper",
+  "body": "Paris, 9 April 1860. Someone is singing the French folk song \"Au Clair de la Lune\" into the mouth of a horn. The membrane at the end of the horn vibrates with the voice and moves a fine stylus, which scratches a wavy line on blackened paper. Scott, the inventor of the machine, wanted to keep sound in a form that the eye could see. He had no design for turning the line back into song. [1]\n\nWhile the sound was being recorded, the machine had to be cranked by hand. When the hand went faster or slower, the same note would come out longer or shorter on the paper. Scott had a tuning fork vibrate at the same time and draw another line beside the song. If you know how many times a second the fork vibrates, you can work out how long this short stretch of singing lasted. [2]\n\nIn 2008 the First Sounds team turned the scanned line into sound. They took the tuning fork to be vibrating five hundred times a second, and the voice that came out was very high, like a woman's or a girl's. The next year they compared it with another recording, very probably of Scott himself speaking, and found that the fork was in fact vibrating two hundred and fifty times a second. At half the speed, the pitch of the song dropped by an octave, and the singer sounded like Scott too. [2]\n\nThe researcher Patrick Feaster later mentioned that some Parisians recognised the slow tune as soon as they heard it: where they come from, that is how the song is sung to put children to sleep. [3]",
+  "question": "",
+  "pre": "It is the same sheet of sooted paper. The first time it was played to people, it sounded like a girl singing; when it was played again a year later, the voice was a whole octave lower. To explain the difference between the two, we have to start from another wavy line beside the song.",
+  "source": {
+   "title": "First Sounds, the versions played over the years",
+   "url": "https://www.firstsounds.org/sounds/earlier-playback.php"
+  },
+  "notes": [
+   "US National Park Service, on the inventor Édouard-Léon Scott de Martinville and the phonautograph. https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-edouard-leon-scott-de-martinville.htm",
+   "First Sounds, on the two speeds and the identification of the singer. https://firstsounds.org/sounds/earlier-playback.php",
+   "Physics Today, reporting NPR's interview with Feaster. https://physicstoday.aip.org/news/sounds-from-the-past-reconsidered",
+   "Listen: https://www.firstsounds.org/sounds/scott.php ; choose \"Au Clair de la Lune\" of 9 April 1860. The faster version of 2008 is on the page given in note [2]."
+  ],
+  "tags": [
+   "Europe",
+   "Technology",
+   "Equipment"
+  ],
+  "topic": "History / recording",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/1JxQInChFQdffVD1p5uicm",
+    "title": "The recovered recording of Scott's \"Au Clair de la Lune\" of 9 April 1860, included in Dust-to-Digital's Pictures of Sound; two more recordings from 1860 follow on the same track (Spotify)",
+    "caption": "The recovered recording of Scott's \"Au Clair de la Lune\" of 9 April 1860, included in Dust-to-Digital's Pictures of Sound; two more recordings from 1860 follow on the same track (Spotify)"
+   }
+  ]
+ },
+ "tattoo": {
+  "title": "A film of silicone",
+  "body": "Tattooists used to buy loose needles by the thousand. They sorted through them, lined up the points to the width and shape they wanted, and soldered them into a group. When a master taught an apprentice how to align them, it was all done by eye. Later came jigs that held the needles in place, and electric soldering irons, and some lamented that the craft was about to be lost. [1]\n\nThe tattooist Randy Engelhard remembers that, so as to be able to change line widths or shading needles at any moment, he would first set out eight to ten machines, each fitted with one needle grouping. With cartridges, the grip can stay in the hand, and all he has to do is pull out the whole group and put in another. [2]\n\nAn early design can be seen in a patent from a German maker of medical products. The grip is used again, and the needles, the tip and the ink reservoir are thrown away together after use, with an elastic membrane between the reservoir and the grip. Later Cheyenne brought out needle cartridges with a silicone membrane, which separates off the side that touches ink and body fluids. [2][3]\n\nIn Toronto today, needle cartridges attached to a machine must have a protective membrane, and tattoo shops must keep proof of it from the manufacturer. As for how far the membranes of different brands hold liquid back in actual use, Public Health Ontario could still find very little published test data when it reviewed the evidence in 2024. [4]",
+  "question": "",
+  "pre": "When Randy Engelhard started work in the old days, there would be eight to ten machines on his table, each with its own needle grouping. Later, changing needles only meant swapping a cartridge, and there was now a thin film between needle and grip.",
+  "source": {
+   "title": "Public Health Ontario, on the risks of reprocessing cartridge grips",
+   "url": "https://www.publichealthontario.ca/-/media/Documents/T/24/tattoo-cartridge-grips-reprocessing-risks.pdf"
+  },
+  "notes": [
+   "C. W. Eldridge, Tattoo Archive, \"Tattoo Needles.\" https://www.tattooarchive.com/history/tattoo_needles.php",
+   "A sponsored article by Cheyenne in Tattoo Life, with Engelhard's recollections and the company's account of its product. https://www.tattoolife.com/tattoo-needle-cartridges-an-invention-by-cheyenne/",
+   "US6345553, with a German priority date of 22 October 1999. The patent describes an earlier design. https://patents.google.com/patent/US6345553",
+   "Toronto Public Health, current guidance on tattooing https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/bodysafe/about-bodysafe/tattooing-infection-prevention-and-control/ ; Public Health Ontario, evidence brief, 2024 https://www.publichealthontario.ca/-/media/Documents/T/24/tattoo-cartridge-grips-reprocessing-risks.pdf"
+  ],
+  "tags": [
+   "Craft",
+   "Equipment",
+   "Europe"
+  ],
+  "topic": "Tools / technique"
+ },
+ "news": {
+  "title": "The boat that put to sea from Bargny",
+  "body": "On 1 December an official in the town of Bargny in Senegal told Reuters that a boat which had left there for the Canary Islands in Spain had capsized near Nouadhibou, a port in Mauritania. The Mauritanian coastguard later gave a different account. It had gone out to rescue a boat with 177 people on board, and denied that any boat had sunk in the country's waters. [1][2]\n\nThe International Organization for Migration (IOM) said on 2 December that more than a hundred people were feared dead on this voyage, and that the numbers of dead and missing were still being verified. Survivors said that the food and water on the boat had run out. A two-year-old child was dead on arrival, and another passenger later died in hospital. [2]\n\nOn 3 December the French newspaper Le Monde quoted a spokesman for the Bargny town hall. They had seen a list drawn up by the passengers themselves: there were 395 people when the boat set out from Bargny, and it took on more along the way. The survivors known to the town hall numbered 171. The list at departure, the number on board at the rescue and the people who were later reached by telephone record different moments, and the exact number of casualties still has to be checked. [3]\n\nAn AFP reporter in Bargny met Thiané Wade, a 76-year-old welder. Neighbours were coming to the door one after another to offer condolences. He said he had lost seven relatives and friends this time, two of them his own children. People at the town hall are still putting together a list of the victims, and trying to reach those who have arrived in Mauritania. [2]",
+  "question": "",
+  "pre": "A fishing town in Senegal is tracing everyone who was on a migrant boat. A list left by the passengers, the people the coastguard saw during the rescue, and the telephone calls that families later received each fill in one part of the voyage.",
+  "source": {
+   "title": "AFP, 2 December 2026",
+   "url": "https://www.afp.com/en/more-100-feared-dead-migrant-boat-mauritania"
+  },
+  "notes": [
+   "Reuters, 1 December https://www.reuters.com/world/africa/over-100-dead-sinking-migrant-boat-off-mauritanias-coast-sources-say-2026-12-01/",
+   "AFP, 2 December, with the coastguard's statement, the IOM's account and interviews in Bargny https://www.afp.com/en/more-100-feared-dead-migrant-boat-mauritania",
+   "Le Monde, report from Bargny, 3 December (in French). https://www.lemonde.fr/afrique/article/2026/12/03/au-senegal-la-colere-apres-la-disparition-en-mer-de-nombreux-migrants-ils-sont-partis-a-395-il-y-a-171-rescapes_6817920_3212.html",
+   "Where Bargny is | Senegal is in West Africa, with the Atlantic to its west. Bargny lies along the coast from the capital, Dakar, and is still in the same capital region. Mauritania, where the boat ended up, is Senegal's neighbour to the north. Country profile from Taiwan's Ministry of Foreign Affairs (in Chinese) https://www.mofa.gov.tw/CountryInfo.aspx?CASN=2&n=163&s=147&sms=33 | Map of the Dakar coast (figure 1) https://doi.org/10.3390/coasts3010006",
+   "Life by the sea | The spokesman for the Bargny town hall said that many local families belong to the Lébou community, and that the fishermen are used to following the seasons to different fishing grounds (see note 3). Further north along the Senegalese coast, the fishing families of the island of Saint-Louis developed a dish of fish and rice, ceebu jën, in which fish, broken rice and seasonal vegetables are cooked into one meal. In 2021 this culinary art was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity. https://ich.unesco.org/en/RL/ceebu-jn-the-culinary-art-of-senegal-01748",
+   "Taiwan and Senegal | In 1996 the two countries resumed diplomatic relations and signed an agreement on medical cooperation the same day. Three years later, Taiwan's Overseas Fisheries Development Council also sent a group to Senegal to look into possible cooperation in fisheries. The relations lasted until October 2005. The yearbook of Taiwan's Ministry of Foreign Affairs records the fisheries visit https://multilingual.mofa.gov.tw/web/web_UTF-8/almanac/almanac2000/mofa_7.htm and the statement on the end of relations https://multilingual.mofa.gov.tw/web/web_UTF-8/almanac/almanac2005/WebPages/MICO/12/12_04.htm (both in Chinese)"
+  ],
+  "tags": [
+   "Migration",
+   "Africa",
+   "The sea"
+  ]
+ },
+ "main": {
+  "title": "The foot that bounced off the stone",
+  "target": "The position under challenge: everything is consciousness",
+  "body": "6 August 1763, the port of Harwich on the east coast of England. Boswell was to take a ship from here to Holland, and Johnson had come with him to see him off. The two talked about Bishop Berkeley's claim: apart from minds and what minds perceive, what reason is there to believe in a matter that exists by itself? Boswell said that although one is sure it isn't true, it can't be refuted. Johnson kicked hard against a large stone until his foot bounced off it, and said, \"I refute it thus.\" [1]\n\nBerkeley grants that the stone exists. By his account, the stone's colour, its hardness and the pain of kicking it are all things we can perceive. However much harder and more painful the kick, it still only says what one has felt. [2] More than two hundred years later the philosopher Olivier Massin reread the story, and noticed the moment when Johnson's foot was bounced back. [3]\n\nThe example Massin gives is of holding back a pram that is sliding down the stairs. As your hands exert force, you can also feel the pram dragging downward. He thinks there is something of this in Johnson's kick. The foot exerts a force, and the stone, too, seems to have a force that pushes the foot back. But in Berkeley's system only minds are active, and a stone shouldn't be able to exert anything. [3]\n\nBerkeley's answer is that when I open my eyes, what I will see isn't mine to choose. He puts these sensations down to another will, that is, God's. The fixed rules by which sensations appear are what he calls the laws of nature. [4] Bernardo Kastrup, an idealist of our own time, gives a more everyday example. Dreams and emotions take place in the mind, and yet we can hardly tell them to come and go as we like. [5]\n\nMassin separates two ways of not obeying. One is being out of reach of the will: pain, for example, is something you can't exert a force on. The other resists: a stone, for example, pushes back when you push it. [3] Which kind of disobedience is that of dreams and emotions?\n\nThe philosopher David Chalmers has pointed out that in some versions of idealism, the physical world really is out there, independent of our observing it; it is only that its nature is a surprise. [6]",
+  "question": "If the world pushes back hard, what more do we say by calling it consciousness?",
+  "pre": "You are walking down a flight of stairs, and suddenly your hands have to hold back a pram that is sliding down. The philosopher Massin uses this moment to explain that feeling pain in your hand and feeling that something is contending with you are two different experiences.",
+  "source": {
+   "title": "Olivier Massin, \"Realism's Kick\"",
+   "url": "https://philarchive.org/archive/OLIRK"
+  },
+  "notes": [
+   "Boswell, The Life of Samuel Johnson, the farewell at Harwich. https://jacklynch.net/Texts/BLJ/b295.html",
+   "Berkeley, A Treatise Concerning the Principles of Human Knowledge, §90. https://core.ecu.edu/yalcinu/Berkeley.html",
+   "Olivier Massin, \"Realism's Kick\" (2019), on the difference between resistance and pain. https://philarchive.org/archive/OLIRK",
+   "Berkeley, A Treatise Concerning the Principles of Human Knowledge, §29–30. https://celt.ucc.ie/published/E710001-001/text007.html",
+   "Bernardo Kastrup, \"On the Plausibility of Idealism,\" section 5. https://philarchive.org/archive/KASOTP-3",
+   "David Chalmers, \"Idealism and the Mind-Body Problem,\" which discusses versions of idealism that accept a world independent of any one person's observation. https://philarchive.org/archive/CHAIAT-11v2"
+  ],
+  "tags": [
+   "Consciousness",
+   "Idealism",
+   "Thought experiments"
+  ]
+ },
+ "own": {
+  "title": "材料・十二月六日的前後",
+  "body": "整理一些書，聯絡搬家公司，騎車吹三個小時的風，路過孤單的7-11，導航指向的山路，背景是嶄新的公墓。感冒，整理雜物，看醫生，拿抗過敏藥，在新的公園散步。搭火車過去，搭高鐵回來。\n\n在和平路233號的六樓，從陽台往下看。做回收的阿伯阿嬸正在拆解我搬下去的沙發與健身椅，是非洲草原上被分食的大象身體。\n\n沒有意識到自己多麼富有的我，可以曾經擁有著那麼多，又不得不丟棄在歇業金紙店的轉角。在電影街前面迷失方向的我，擁有著美好的，破舊的房間，被風包覆著，那些在同時想念著我的，那些我。\n\n但我一直都是我。想念的我也是我。我一直是我。\n\n家具記憶中的顏色，是模糊與斷斷續續，是颱風天即將到來的黃色，是雲和天空之間的紫色，是紅色的鴿舍，也是在路燈故障，暗暗的街道上，便利商店的光，映照著的臉。\n\n他也說著，隨時都可以捨棄，也隨時都可以回來，沒關係啊。因為你還是你，你還是你啊。\n\n阿伯撿到了五十元，開心地大喊一聲「偶雜！」打斷我飄盪的幻想，他將零錢收到左邊的屁股袋，旁邊的阿嬸專心的翻找著垃圾袋裡，有價值的事物。清潔隊阿姨打電話給我，說他們下午兩點會來收床底架，房東將電費扣掉後還了押金，我離開了散步過約兩千三百次上下的公園，沒說再見。",
+  "question": "",
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-25.html"
+  },
+  "notes": [],
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "kind": "Prose",
+  "public": true,
+  "untranslated": true
+ },
+ "title": "Forty-three thousand squares"
+}

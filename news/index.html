@@ -23,8 +23,11 @@
   .mode{display:flex;align-items:center;gap:0;font-size:11px;color:var(--ink3);letter-spacing:.06em}
   .mode button{font:inherit;font-family:"Noto Serif TC",serif;font-size:11px;line-height:1;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink3);cursor:pointer}
   .mode button{width:16px;height:16px;padding:0;border:1.5px solid var(--ink2);border-radius:50%;color:transparent;font-size:0;background:transparent}.mode button{position:relative;margin:0 2px 0 12px}.mode button::after{content:"";position:absolute;inset:-14px -13px}@media(max-width:360px){.mode a.ic{width:32px}.mode button{margin-left:8px}.mode button::after{inset:-14px -8px}}
+  .mode a.lg{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:44px;margin:-13px 0;color:var(--ink2);text-decoration:none;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:14px;letter-spacing:.12em}.mode a.lg[hidden]{display:none}
+  html[data-lang=en] .mode a.zh{display:none}
   html.dark .mode button{background:var(--ink);border-color:var(--ink)}
   .mode a.ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;margin:-13px 0;color:var(--ink2)} .mode a.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:430px){.mode a.ic{width:35px}.mode a.lg{min-width:32px}} @media(max-width:380px){html:not([data-lang=en]) .head .brand .en{display:none}} /* 多了 EN 與百千世界，窄手機才不會蓋到刊名 */
   body.night{ --paper:#0e0e10; --ink:#e4e0d6; --ink2:#a9a397; --ink3:#6e6a62; --line:#25242a; --seal:#c9a35a; --card:#17171b; }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
@@ -114,6 +117,7 @@
   .btn{font:inherit;font-size:14px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;padding:6px 18px;cursor:pointer}
   .credit{margin-top:28px;font-size:12px;color:var(--ink3);line-height:1.8;text-align:center}
   .credit a{color:var(--ink2)}
+  .cpzh{font:inherit;font-size:14px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--seal);cursor:pointer}
   .state{display:grid;place-items:center;height:100%;color:var(--ink3)}
   .intro ul{margin:0 0 14px;padding-left:20px}
   .intro li{margin-bottom:8px}
@@ -155,6 +159,15 @@
 })();
 </script>
 
+<script>
+/* 沒按過 EN／中的人：瀏覽器語言有中文就先放中文，否則放英文；搜尋引擎一律中文。規則同 ../lang.js */
+window.hundredLangGuess = function(){
+  var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  if (/bot|crawl|spider|slurp|google|bing|baidu|yandex|duckduck|facebookexternalhit|line\//i.test(navigator.userAgent || '')) return 'zh';
+  for (var i = 0; i < ls.length; i++) if (/^zh/i.test(ls[i] || '')) return 'zh';
+  return 'en';
+};
+</script>
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="百千報 The Hundred" href="feed.xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
@@ -162,7 +175,7 @@
 <body>
 <div class="top">
   <div class="bars" id="bars"></div>
-  <div class="head"><a class="brand" href="../" style="color:inherit;text-decoration:none">百千報<span class="en">The Hundred</span></a><div class="hr"><div class="issue" id="issue"></div><div class="mode"><a class="ic" id="world" href="../world/" title="百千世界" aria-label="到百千世界"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:21px;height:21px;stroke-width:1.8"><path d="M8 21c0-5 8-5 8-10S9 7 9 3"/><path d="M14 21c1-4 6-5 6-10S15 7 15 3"/></svg></a><a class="ic" href="../search.html" title="搜尋" aria-label="搜尋"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></a><a class="ic" href="tags.html" title="欄位與標籤" aria-label="欄位與標籤"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 4.8 13.5M11.2 2.5 10 13.5M2.5 5.8h11M2 10.2h11"/></svg></a><a class="ic" href="archive.html" title="往期" aria-label="往期"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg></a><button type="button" id="modebtn" onclick="hundredMode('toggle')" aria-label="切換日夜">日</button></div></div></div>
+  <div class="head"><a class="brand" href="../" style="color:inherit;text-decoration:none">百千報<span class="en">The Hundred</span></a><div class="hr"><div class="issue" id="issue"></div><div class="mode"><a class="ic" id="world" href="../world/" title="百千世界" aria-label="到百千世界"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:21px;height:21px;stroke-width:1.8"><path d="M8 21c0-5 8-5 8-10S9 7 9 3"/><path d="M14 21c1-4 6-5 6-10S15 7 15 3"/></svg></a><a class="ic" href="../search.html" title="搜尋" aria-label="搜尋"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></a><a class="ic zh" href="tags.html" title="欄位與標籤" aria-label="欄位與標籤"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 4.8 13.5M11.2 2.5 10 13.5M2.5 5.8h11M2 10.2h11"/></svg></a><a class="ic zh" href="archive.html" title="往期" aria-label="往期"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg></a><a class="lg" id="lg" href="en/index.html" hidden>EN</a><button type="button" id="modebtn" onclick="hundredMode('toggle')" aria-label="切換日夜">日</button></div></div></div>
 </div>
 <div class="deck" id="deck"><section class="card"><div class="inner intro"><div class="tag"><b>楔子</b><span>關於百千報</span></div><div class="body intro"><p>百千報是一個小小的嘗試：用一份報紙，換掉醒來和睡前滑手機的那段時間。</p><p>社群媒體很懂我們喜歡什麼，一滑就停不下來，看到的多半是本來就同意的東西。我們也一樣。</p><p>所以百千報挑一些你可能沒聽過、不一定同意，或從沒想過的東西，放在一起讀。它可能挑錯，也可能寫錯，歡迎寫信來指正。</p><p>每期有哪些欄目，寫在<a href="https://houiooiooo.github.io/hundred/news/about.html">關於本報</a>。</p></div></div></section></div>
 <button class="nav l" id="prev" aria-label="上一張"></button>
@@ -188,12 +201,12 @@
   };
   const GO_RE = /^([^\n｜]{1,20})｜(https:\/\/houiooiooo\.github\.io\/hundred\/[\w\/#.?=&-]*)$/; // 正文單獨一段「文字｜本站網址」＝一顆按鈕（2026-12-23《百千世界如何玩？》起，與 tools/build_news_pages.py 一致）
   const paras = s => String(s ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean)
-    .map(p=>/^### /.test(p) ? '<h4 class="chap sec" style="font-size:1.1em;font-weight:500;line-height:1.5;margin:28px 0 12px;letter-spacing:.02em">'+esc(p.slice(4).trim())+'</h4>' : /^## /.test(p) ? '<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">'+esc(p.slice(3).trim())+'</h3>'  : GO_RE.test(p) ? p.replace(GO_RE, (_, t, u) => '<p class="go"><a class="bkb" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' →</a></p>'): '<p>'+esc(p).replace(/\n/g,'<br>').replace(/\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>')+'</p>').join(''); // 「## 」章名（2026-12-08 起）
+    .map(p=>/^### /.test(p) ? '<h4 class="chap sec" style="font-size:1.1em;font-weight:500;line-height:1.5;margin:28px 0 12px;letter-spacing:.02em">'+esc(p.slice(4).trim())+'</h4>' : /^## /.test(p) ? '<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">'+esc(p.slice(3).trim())+'</h3>'  : GO_RE.test(p) ? p.replace(GO_RE, (_, t, u) => '<p class="go"><a class="bkb" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' →</a></p>'): '<p>'+esc(p).replace(/\n/g,'<br>').replace(curX.lang === 'en' ? / ?\[(\d{1,2})\]/g : /\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>')+'</p>').join(''); // 「## 」章名（2026-12-08 起）
   const bodyHtml = s => {
     const ps = String(s ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
-    const i = ps.findIndex(p => /^(背景|小筆記|一眼看懂)｜/.test(p)); // 「小筆記｜」「一眼看懂｜」方框（2026-12-13 第 43 期起）
+    const i = ps.findIndex(p => /^(背景|小筆記|一眼看懂)｜|^(Background|Note|At a glance) \| /.test(p)); // 「小筆記｜」「一眼看懂｜」方框（2026-12-13 第 43 期起）
     if(i < 0) return '<div class="body">'+paras(s)+'</div>';
-    const head = esc(ps[i]).replace(/\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>');
+    const head = esc(ps[i]).replace(curX.lang === 'en' ? / ?\[(\d{1,2})\]/g : /\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>');
     return '<div class="body">'+paras(ps.slice(0,i).join('\n\n'))+'</div><aside class="bg"><div class="bgt">'+head+'</div><div class="body">'+paras(ps.slice(i+1).join('\n\n'))+'</div></aside>';
   };
   const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : null;
@@ -201,9 +214,17 @@
     const p = x.published ? new Date(x.published) : null;
     if(!p || isNaN(p)) return x.date || '';
     const t = new Date(p.getTime() + (8*60 + p.getTimezoneOffset())*60000); // 台北時間
+    if(x.lang === 'en') return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][t.getDay()]+' '+t.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][t.getMonth()]+', '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
     return (t.getMonth()+1)+'月'+t.getDate()+'日 '+WD[t.getDay()]+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
   }
   let curId = '', curX = {};
+  // 中英切換（2026-12-23 主編要跟首頁同一顆）：規則與 localStorage「hundred-lang」照 ../lang.js；英文版讀 issues/<期>-en.json，還沒有英文的期照放中文
+  const LK = 'hundred-lang', en = {}; // en：中文期 id → 英文版在 index.json 的那筆
+  let LG = null; try{ LG = localStorage.getItem(LK); }catch(e){}
+  if(LG !== 'zh' && LG !== 'en') LG = window.hundredLangGuess();
+  const T = (z, e) => curX.lang === 'en' ? e : z;
+  // 欄名英譯照 tools/build_news_pages.py 的 COL_EN，改一邊要改另一邊
+  const COL_EN = {'新聞':'News','反方':'Counterpoint','入門':'Primer','意識科學':'Science of consciousness','刺青':'Tattoo','音樂':'Music','此刻':'Now','塔羅與占星':'Tarot & Astrology','百千':'Hundred','文學':'Literature','興趣的藝術':'Arts','遠方':'Far away','夜刊':'Night edition'};
   // 欄位標籤（2026-12-16 主編：每篇第一個標籤是它所在的欄，點了看同一欄全部）。規則照 tools/build_news_pages.py 的 column()／article_tags()，改一邊要改另一邊
   const COLUMNS = ['新聞','反方','入門','意識科學','刺青','音樂','此刻','塔羅與占星','百千','文學','興趣的藝術','遠方','夜刊'];
   const COLKEY = {news:'新聞',tattoo:'刺青',music:'音樂',own:'百千',craft:'興趣的藝術',lit:'文學',far:'遠方',now:'此刻',astro:'塔羅與占星'};
@@ -218,7 +239,7 @@
     else if(key === 'lesson') c = o.series || '意識科學';
     else c = COLKEY[key] || key;
     const sp = curX.lang !== 'en' && curX.special;
-    return (sp && !COLUMNS.includes(c)) ? seriesOf(sp) : c;
+    return (sp && !COLUMNS.includes(c)) ? seriesOf(sp) : T(c, COL_EN[c] || c);
   }
   function tagsOf(key, o){
     const ts = [colOf(key, o)], sp = curX.lang !== 'en' && curX.special;
@@ -227,13 +248,18 @@
     return ts;
   }
   // 單篇網址與標籤（每篇都有自己的頁面 a/<期>-<欄>.html；欄位標籤在前、主題標籤在後）
-  const metaHtml = (o, key) => (curId && key && o.title) ? '<div class="meta"><button type="button" class="sh" data-t="'+esc(o.title+'｜百千報')+'" data-u="'+esc(new URL('a/'+curId+'-'+key+'.html', location.href).href.split('#')[0])+'" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="'+esc(new URL('a/'+curId+'-'+key+'.html', location.href).href.split('#')[0])+'" data-img="og/s/'+esc(curId)+'-'+esc(key)+'.jpg" data-name="'+esc(curId)+'-'+esc(key)+'.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><a href="a/'+esc(curId)+'-'+esc(key)+'.html">單篇網址</a>'+tagsOf(key,o).map(t=>'<a href="t/'+encodeURIComponent(t)+'.html">#'+esc(t)+'</a>').join('')+'<span class="shm"></span></div>' : '';
+  const metaHtml = (o, key) => (curId && key && o.title) ? '<div class="meta"><button type="button" class="sh" data-t="'+esc(o.title+'｜百千報')+'" data-u="'+esc(new URL('a/'+curId+'-'+key+'.html', location.href).href.split('#')[0])+'" aria-label="'+T('分享','Share')+'" title="'+T('分享','Share')+'"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button>'+(curX.lang === 'en' ? '' : '<button type="button" class="sh ig" data-u="'+esc(new URL('a/'+curId+'-'+key+'.html', location.href).href.split('#')[0])+'" data-img="og/s/'+esc(curId)+'-'+esc(key)+'.jpg" data-name="'+esc(curId)+'-'+esc(key)+'.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button>')+'<a href="a/'+esc(curId)+'-'+esc(key)+'.html">'+T('單篇網址','Page for this piece')+'</a>'+tagsOf(key,o).map(t=>'<a href="'+T('t/'+encodeURIComponent(t)+'.html','en/index.html#'+encodeURIComponent(t))+'">#'+esc(t)+'</a>').join('')+'<span class="shm"></span></div>' : '';
   // 分享：手機叫出系統分享選單（Threads、IG、LINE…）；不支援時複製連結
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button.cpzh'); if(!b) return;
+    const c = b.closest('.inner'), t = [c.querySelector('h2').innerText].concat([...c.querySelectorAll('.body')].map(d => d.innerText)).join('\n\n');
+    navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Select the text below to copy it'; });
+  });
   document.addEventListener('click', async e => {
     const b = e.target.closest && e.target.closest('button.sh:not(.ig)'); if(!b) return;
     const t = b.dataset.t, u = b.dataset.u, m = b.parentNode.querySelector('.shm');
     if(navigator.share){ try{ await navigator.share({title:t, text:t, url:u}); return; }catch(err){ if(err && err.name === 'AbortError') return; } }
-    try{ await navigator.clipboard.writeText(t+' '+u); if(m) m.textContent = '已複製連結'; }catch(err){ window.prompt('複製這個連結', u); }
+    try{ await navigator.clipboard.writeText(t+' '+u); if(m) m.textContent = T('已複製連結','Link copied'); }catch(err){ window.prompt(T('複製這個連結','Copy this link'), u); }
     setTimeout(() => { if(m) m.textContent = ''; }, 2500);
   });
   // 文末預約卡（2026-12-19 主編定）：規則照 tools/build_news_pages.py 的 svc_kind()／svc()，改一邊要改另一邊
@@ -247,12 +273,13 @@
   }
   // 百千世界：封面到那一期的路邊、每一篇到百千世界裡的同一篇（2026-12-23 主編：首頁、滑卡、最下端都要能連過去）
   const ROAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21c0-5 8-5 8-10S9 7 9 3"/><path d="M14 21c1-4 6-5 6-10S15 7 15 3"/></svg>';
-  const worldHtml = (key, text) => curId ? '<a class="wl" href="../world/#'+esc(curId)+(key?'-'+esc(key):'')+'">'+ROAD+text+'</a>' : '';
+  const worldHtml = (key, text) => curId && curX.lang !== 'en' ? '<a class="wl" href="../world/#'+esc(curId)+(key?'-'+esc(key):'')+'">'+ROAD+text+'</a>' : '';
   function card(label, sub, o, key){
     if(!o) return null;
     if(o.tag) label = o.tag; if(o.sub != null) sub = o.sub; // 特輯可在欄位裡改卡片標籤
     let h = '<div class="tag"><b>'+esc(label)+'</b><span>'+esc(sub||'')+'</span></div>';
     if(o.title) h += '<h2>'+esc(o.title)+'</h2>';
+    if(curX.lang === 'en' && o.untranslated) h += '<aside class="pre"><p>Hou Bai-Cian\'s own work is not translated. Please copy the Chinese and come to your own understanding of it.</p><p><button type="button" class="cpzh">Copy the Chinese text</button></p></aside>';
     if(o.target) h += '<div class="target">'+esc(o.target)+'</div>';
     const figs = [].concat(o.figure||[]);
     const figHtml = fg => { if(!fg || !/^https:\/\//.test(fg.src||'')) return ''; // 作品圖（2026-11-20 夜刊起；2026-11-27 起可放多張：figure 可為陣列）
@@ -268,7 +295,7 @@
     const hasMark = inl.size || bps.includes('【播放器】') || bps.some(p => /^【音\d{1,2}】$/.test(p));
     figs.forEach((fg, i) => { if(!inl.has(i+1)) h += figHtml(fg); });
     if(o.video && /^https:\/\/(www\.nfb\.ca|www\.youtube-nocookie\.com|player\.vimeo\.com)\//.test(o.video.embed||'')){ // 影片作品（2026-11-26 夜刊起：只嵌官方播放器）
-      let cap = esc(o.video.caption||''); const vu = safeUrl(o.video.href); if(vu) cap += '　<a href="'+esc(vu)+'" target="_blank" rel="noopener">官方頁面</a>';
+      let cap = esc(o.video.caption||''); const vu = safeUrl(o.video.href); if(vu) cap += '　<a href="'+esc(vu)+'" target="_blank" rel="noopener">'+T('官方頁面','Official page')+'</a>';
       h += '<figure class="work vid"><div class="vf"><iframe src="'+esc(o.video.embed)+'" title="'+esc(o.video.title||'影片')+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>'+cap+'</figcaption></figure>';
     }
     [].concat(o.spotify||[]).forEach(sp => { // Spotify 官方播放器（2026-12-19 起，與 tools/build_news_pages.py 一致）
@@ -277,7 +304,7 @@
       if(!m) return;
       h += '<figure class="work snd"><iframe src="https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'" title="'+esc(sp.title||'Spotify')+'" width="100%" height="'+(m[1]==='track'?152:352)+'" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;display:block;border-radius:12px"></iframe>'+(sp.caption?'<figcaption>'+esc(sp.caption)+'</figcaption>':'')+'</figure>';
     });
-    const lf = (src, title, hgt, cap, href) => '<figure class="work snd"><iframe src="'+esc(src)+'" title="'+esc(title)+'" width="100%" height="'+hgt+'" loading="lazy" allow="autoplay; encrypted-media" style="border:0;display:block;border-radius:6px"></iframe>'+((cap||href)?'<figcaption>'+esc(cap||'')+(href?'　<a href="'+esc(href)+'" target="_blank" rel="noopener">官方頁面</a>':'')+'</figcaption>':'')+'</figure>';
+    const lf = (src, title, hgt, cap, href) => '<figure class="work snd"><iframe src="'+esc(src)+'" title="'+esc(title)+'" width="100%" height="'+hgt+'" loading="lazy" allow="autoplay; encrypted-media" style="border:0;display:block;border-radius:6px"></iframe>'+((cap||href)?'<figcaption>'+esc(cap||'')+(href?'　<a href="'+esc(href)+'" target="_blank" rel="noopener">'+T('官方頁面','Official page')+'</a>':'')+'</figcaption>':'')+'</figure>';
     [].concat(o.bandcamp||[]).forEach(it => { // Bandcamp 官方播放器（2026-12-19 起，與 tools/build_news_pages.py 一致）
       if(typeof it === 'string') it = {embed: it};
       const e = String((it||{}).embed||'');
@@ -288,7 +315,7 @@
       const u = String((it||{}).url||'').split('?')[0];
       if(/^https:\/\/soundcloud\.com\/[\w-]+\/[\w-]+(?:\/s-[\w]+)?\/?$/.test(u)) h += lf('https://w.soundcloud.com/player/?url='+encodeURIComponent(u)+'&color=%23b0342a&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&visual=false', it.title||'SoundCloud', 166, it.caption, u);
     });
-    if(o.pre) h += '<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>'+paras(o.pre)+'</aside>'; // 讀前小卡（2026-11-18 試行）
+    if(o.pre) h += '<aside class="pre"><div class="pret">'+T('讀前｜這篇在說什麼','Before you read')+'</div>'+paras(o.pre)+'</aside>'; // 讀前小卡（2026-11-18 試行）
     if(hasMark){
       let chunk = [];
       const flush = () => { if(chunk.length){ h += bodyHtml(chunk.join('\n\n')); chunk = []; } };
@@ -309,9 +336,10 @@
     if(o.question) h += '<div class="q">'+esc(o.question)+'</div>';
     const nn = Array.isArray(o.notes) ? o.notes : []; // 編按 ednote 放在附註區、不進正文（2026-11-27 主編定）
     if(nn.length || o.ednote)
-      h += '<details class="notes"><summary>附註'+(nn.length?'（'+nn.length+'）':'')+'</summary>'+(o.ednote?'<p class="ednote">'+linkify(o.ednote)+'</p>':'')+(nn.length?'<ol>'+nn.map(t=>'<li>'+linkify(t)+'</li>').join('')+'</ol>':'')+'</details>';
+      h += '<details class="notes"><summary>'+T('附註','Notes')+(nn.length?T('（'+nn.length+'）',' ('+nn.length+')'):'')+'</summary>'+(o.ednote?'<p class="ednote">'+linkify(o.ednote)+'</p>':'')+(nn.length?'<ol>'+nn.map(t=>'<li>'+linkify(t)+'</li>').join('')+'</ol>':'')+'</details>';
     const u = o.source && safeUrl(o.source.url);
-    if(u) h += '<div class="src">來源：<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(o.source.title||u)+'</a></div>';
+    if(u) h += '<div class="src">'+T('來源：','Source: ')+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(o.source.title||u)+'</a></div>';
+    if(curX.lang === 'en' && o.untranslated) h = '<div lang="zh-Hant">'+h+'</div>';
     h += svcHtml(o, key);
     h += metaHtml(o, key);
     if(o.title) h += worldHtml(key, '在百千世界裡讀這篇');
@@ -355,10 +383,10 @@
     if(night){ (x.items||[]).forEach((it,i) => { const c = card(it.tag, it.sub, it, 'n'+(i+1)); if(c) items.push(c); }); }
     else {
       const ks = ['news','main','lesson','tattoo','music','own','craft','lit','far','now','astro'];
-      const cs = [card('新聞','值得知道',x.news,'news'), card('主食',x.main&&x.main.label||'反方',x.main,'main'),
-       card('主線',x.lesson?(x.lesson.series||'')+(x.lesson.no?'・第 '+x.lesson.no+' 課':''):'',x.lesson,'lesson'),
-       card('刺青',x.tattoo&&x.tattoo.topic||'',x.tattoo,'tattoo'), card('音樂',x.music&&x.music.topic||'',x.music,'music'),
-       card('百千',x.own&&x.own.kind||'自己寫的',x.own,'own'), card('興趣的藝術',x.craft&&x.craft.domain||'',x.craft,'craft'), card('文學',x.lit&&x.lit.kind||'讀',x.lit,'lit'), card('調味','遠方',x.far,'far'), card('此刻','',x.now,'now'), card('塔羅與占星',x.astro&&x.astro.domain||'',x.astro,'astro')];
+      const cs = [card(T('新聞','News'),T('值得知道','Worth knowing'),x.news,'news'), card(T('主食','Main'),x.main&&x.main.label||T('反方','Counterpoint'),x.main,'main'),
+       card(T('主線','Thread'),x.lesson?(x.lesson.series||'')+(x.lesson.no?T('・第 '+x.lesson.no+' 課',', lesson '+x.lesson.no):''):'',x.lesson,'lesson'),
+       card(T('刺青','Tattoo'),x.tattoo&&x.tattoo.topic||'',x.tattoo,'tattoo'), card(T('音樂','Music'),x.music&&x.music.topic||'',x.music,'music'),
+       card(T('百千','Hundred'),x.own&&x.own.kind||T('自己寫的',''),x.own,'own'), card(T('興趣的藝術','Arts'),x.craft&&x.craft.domain||'',x.craft,'craft'), card(T('文學','Literature'),x.lit&&x.lit.kind||T('讀',''),x.lit,'lit'), card(T('調味','Far away'),T('遠方',''),x.far,'far'), card(T('此刻','Now'),'',x.now,'now'), card(T('塔羅與占星','Tarot & Astrology'),x.astro&&x.astro.domain||'',x.astro,'astro')];
       // 期數 JSON 有 order（欄位名陣列）時照它排，沒寫的欄位接在後面；沒有 order 的舊期維持原順序
       const idx = ks.map((k,i)=>i);
       if(Array.isArray(x.order)) idx.sort((i,j)=>{const a=x.order.indexOf(ks[i]),b=x.order.indexOf(ks[j]);return (a<0?99+i:a)-(b<0?99+j:b);});
@@ -367,20 +395,20 @@
     const artN = night ? (Number.isInteger(Number(x.art)) && Number(x.art) >= 1 ? Number(x.art) : 0) : (Number.isInteger(Number(x.art)) && Number(x.art) >= 1 ? Number(x.art) : (Number(x.issue_no) > 0 ? ((Number(x.issue_no) - 1) % LEGACY_ROTATION) + 1 : 0)); // 每期 JSON 的 art 欄指定第幾張（寫稿時依 meta/editor.art_notes 挑最適合當期的、一輪不重複）；沒寫的舊期依期數輪
     const artSrc = artN ? 'art/'+String(artN).padStart(2,'0')+'.webp' : '';
     const artHtml = x.cover ? '<img class="artp" src="'+esc(x.cover)+'" alt="'+esc(x.cover_alt||'')+'">' /* 這一期自己的封面圖（2026-12-23 特輯《百千世界如何玩？》用截圖）；沒寫 cover 的照舊用畫 */ : artN ? '<div class="art" role="img" aria-label="侯百千的畫" style="-webkit-mask-image:url('+artSrc+');mask-image:url('+artSrc+')"></div>' : '';
-    cards.push('<div class="inner cover">'+artHtml+'<div class="ed">'+(night?'夜　刊':'百 千 報<span class="en">THE HUNDRED</span>')+'</div><div class="date">'+esc(lab(x))+'　'+esc(when(x))+'</div><div class="line">'+esc(x.opening||'')+'</div>'+worldHtml('', '在百千世界裡讀這一期')+'<div class="toc">'+esc(items.map(c=>c.label).join('・'))+'</div><div class="home"><a href="tags.html">依欄位找文章 →</a></div>'+(x.alt&&x.alt.id?'<div class="hint"><a href="p/'+esc(x.alt.id)+'.html">'+esc(x.alt.label||'English')+' →</a></div>':'')+(curId?'<div class="meta isu"><button type="button" class="sh" data-t="'+esc((x.special||('百千報 '+lab(x)))+'｜百千報')+'" data-u="'+esc(new URL('p/'+curId+'.html', location.href).href.split('#')[0])+'" aria-label="分享這一期" title="分享這一期"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="'+esc(new URL('p/'+curId+'.html', location.href).href.split('#')[0])+'" data-img="og/s/'+esc(curId)+'.jpg" data-name="'+esc(curId)+'.jpg" aria-label="這一期分享到 IG 限動" title="這一期分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>':'')+'<div class="hint">往左滑 →</div><div class="home"><a href="../">侯百千・刺青 文字 聲音 →</a></div></div>');
+    cards.push('<div class="inner cover">'+artHtml+'<div class="ed">'+(night?T('夜　刊','Night edition'):'百 千 報<span class="en">THE HUNDRED</span>')+'</div><div class="date">'+esc(lab(x))+'　'+esc(when(x))+'</div><div class="line">'+esc(x.opening||'')+'</div>'+worldHtml('', '在百千世界裡讀這一期')+'<div class="toc">'+esc(items.map(c=>c.label).join(T('・',' · ')))+'</div><div class="home">'+T('<a href="tags.html">依欄位找文章 →</a>','<a href="en/index.html">All issues and columns →</a>')+'</div>'+(curId?'<div class="meta isu"><button type="button" class="sh" data-t="'+esc(T((x.special||('百千報 '+lab(x)))+'｜百千報','The Hundred (百千報), '+lab(x)))+'" data-u="'+esc(new URL('p/'+curId+'.html', location.href).href.split('#')[0])+'" aria-label="'+T('分享這一期','Share this issue')+'" title="'+T('分享這一期','Share this issue')+'"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button>'+(x.lang === 'en' ? '' : '<button type="button" class="sh ig" data-u="'+esc(new URL('p/'+curId+'.html', location.href).href.split('#')[0])+'" data-img="og/s/'+esc(curId)+'.jpg" data-name="'+esc(curId)+'.jpg" aria-label="這一期分享到 IG 限動" title="這一期分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button>')+'<span class="shm"></span></div>':'')+'<div class="hint">'+T('往左滑 →','Swipe left →')+'</div><div class="home"><a href="../">'+T('侯百千・刺青 文字 聲音 →','Hou Bai-Cian: tattoo, writing, sound →')+'</a></div></div>');
     items.forEach(c => cards.push('<div class="inner">'+c.html+'</div>'));
-    if(night && x.sleep) cards.push('<div class="inner cover"><div class="tag"><b>帶進睡眠</b></div><div class="carry">'+esc(x.sleep)+'</div></div>');
-    cards.push('<div class="inner end"><div class="big">'+(night?'晚安':'讀完了')+'</div>'+(night?'':'<div class="sub">這一期到這裡。</div>')+
-      '<a class="wc" href="../world/"><img src="../world/og.jpg" alt="" loading="lazy" decoding="async"><span><b>到百千世界 →</b>一條從早到晚的路，路邊是每一天的百千報。</span></a>'+
-      '<form class="msg" id="msg"><h3>寫信給侯百千</h3>'+'<input type="text" name="name" placeholder="你的名字" required>'+'<input type="email" name="email" placeholder="Email（他會回信到這裡）" required>'+'<textarea name="message" rows="4" placeholder="讀完想說的話、反駁、題目建議都可以" required></textarea>'+'<div class="row"><span class="hintx" id="msghint"></span><button class="btn" type="submit">送出</button></div></form>'+'<div class="past"><h3>往期</h3>'+list.map(y=>'<button data-id="'+esc(y.id)+'" class="'+(y.id===x.id?'on':'')+'">'+esc(lab(y))+(y.special&&y.title===y.special?'':'　'+esc((y.edition==='night'?'夜刊・':'')+(y.title||'')))+'<span>'+esc(when(y))+'</span></button>').join('')+'</div>'+
-      '<div class="credit"><a href="../">侯百千</a>主編、發行。・<a href="about.html">關於本報</a><br>一期一期出，讀完會結束。<br><a href="archive.html">所有期數（文字版）</a>・<a href="tags.html">標籤索引</a>・<a href="feed.xml">RSS 訂閱</a>・<a href="../world/">百千世界</a>・<a href="../">到侯百千的主頁 →</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。</div></div>');
-    cards.push('<div class="inner intro">'+INTRO+'</div>');
+    if(night && x.sleep) cards.push('<div class="inner cover"><div class="tag"><b>'+T('帶進睡眠','To take into sleep')+'</b></div><div class="carry">'+esc(x.sleep)+'</div></div>');
+    cards.push('<div class="inner end"><div class="big">'+(night?T('晚安','Good night'):T('讀完了','You have read it all'))+'</div>'+(night?'':'<div class="sub">'+T('這一期到這裡。','This issue ends here.')+'</div>')+
+      '<a class="wc" href="../world/"><img src="../world/og.jpg" alt="" loading="lazy" decoding="async"><span><b>'+T('到百千世界 →','百千世界 →')+'</b>'+T('一條從早到晚的路，路邊是每一天的百千報。','A road that runs from morning to night, with each day\'s paper beside it (in Chinese).')+'</span></a>'+
+      '<form class="msg" id="msg"><h3>'+T('寫信給侯百千','Write to Hou Bai-Cian')+'</h3>'+'<input type="text" name="name" placeholder="'+T('你的名字','Your name')+'" required>'+'<input type="email" name="email" placeholder="'+T('Email（他會回信到這裡）','Email (he will reply here)')+'" required>'+'<textarea name="message" rows="4" placeholder="'+T('讀完想說的話、反駁、題目建議都可以','Thoughts, disagreements, ideas')+'" required></textarea>'+'<div class="row"><span class="hintx" id="msghint"></span><button class="btn" type="submit">'+T('送出','Send')+'</button></div></form>'+'<div class="past"><h3>'+T('往期','Past issues')+'</h3>'+list.map(z=>[z, curX.lang==='en' && en[z.id] || z]).map(([z,y])=>'<button data-id="'+esc(z.id)+'" class="'+(z.id===cur?'on':'')+'">'+esc(lab(y))+(y.special&&y.title===y.special?'':'　'+esc((y.edition==='night'?(y.lang==='en'?'Night edition: ':'夜刊・'):'')+(y.title||'')))+'<span>'+esc(when(y))+'</span></button>').join('')+'</div>'+
+      T('<div class="credit"><a href="../">侯百千</a>主編、發行。・<a href="about.html">關於本報</a><br>一期一期出，讀完會結束。<br><a href="archive.html">所有期數（文字版）</a>・<a href="tags.html">標籤索引</a>・<a href="feed.xml">RSS 訂閱</a>・<a href="../world/">百千世界</a>・<a href="../">到侯百千的主頁 →</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。</div>','<div class="credit">Edited and published by <a href="../">Hou Bai-Cian</a>.<br>One issue at a time, and each one comes to an end.<br><a href="en/index.html">All English issues</a> · <a href="../">Hou Bai-Cian\'s home page →</a><br>© Hou Bai-Cian. You are welcome to share and quote with a link to the original; please write first before reprinting in full or using commercially.</div>')+'</div>');
+    if(x.lang !== 'en') cards.push('<div class="inner intro">'+INTRO+'</div>');
     deck.innerHTML = cards.map(h => '<section class="card">'+h+'</section>').join('');
     bars.innerHTML = cards.map(()=>'<i></i>').join('');
     deck.scrollLeft = 0; mark(0);
     document.body.classList.toggle('night', night);
     issueEl.textContent = lab(x);
-    document.getElementById('world').href = '../world/#'+encodeURIComponent(curId);
+    document.getElementById('world').href = '../world/#'+encodeURIComponent(cur);
     deck.querySelectorAll('.past button').forEach(b => b.onclick = () => open(b.dataset.id, true));
     const f = document.getElementById('msg'), hint = document.getElementById('msghint');
     if(f) f.onsubmit = async e => {
@@ -388,11 +416,11 @@
       const fd = new FormData(f);
       fd.append('_subject', '百千報讀者來信（'+lab(x)+'）');
       fd.append('issue', lab(x)+' '+(x.id||''));
-      hint.textContent = '送出中⋯';
+      hint.textContent = T('送出中⋯','Sending…');
       try{
         const r = await fetch('https://formspree.io/f/mreyadad', {method:'POST', body:fd, headers:{'Accept':'application/json'}});
-        if(r.ok){ f.reset(); hint.textContent = '收到了，謝謝你。'; } else hint.textContent = '沒送出，稍後再試，或寄信到 monbaician@gmail.com';
-      }catch(err){ hint.textContent = '沒送出，稍後再試，或寄信到 monbaician@gmail.com'; }
+        if(r.ok){ f.reset(); hint.textContent = T('收到了，謝謝你。','Received. Thank you.'); } else hint.textContent = T('沒送出，稍後再試，或寄信到 ','Not sent. Try again later, or write to ')+'monbaician@gmail.com';
+      }catch(err){ hint.textContent = T('沒送出，稍後再試，或寄信到 ','Not sent. Try again later, or write to ')+'monbaician@gmail.com'; }
     };
   }
   function mark(i){ bars.querySelectorAll('i').forEach((b,k)=>{ b.className = k<i?'done':(k===i?'on':''); }); const c = deck.children[i]; if(c && window.hundredStoryPreload) window.hundredStoryPreload(c); } // 翻到哪張就預載那張的限動圖
@@ -403,22 +431,35 @@
   document.getElementById('prev').onclick = () => go(-1);
   document.getElementById('next').onclick = () => go(1);
   document.addEventListener('keydown', e => { if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
-  const lab = y => y.special ? '特輯・'+y.special : '第 '+y.issue_no+' 期'; // 特輯不佔期數
+  const lab = y => y.lang === 'en' ? (y.special ? (/special/i.test(y.special) ? y.special : 'Special: '+y.special) : 'Issue '+y.issue_no) : y.special ? '特輯・'+y.special : '第 '+y.issue_no+' 期'; // 特輯不佔期數
   const fail = m => { deck.innerHTML = '<section class="card"><div class="state">'+m+'</div></section>'; };
-  async function open(id, push){
+  const lgBtn = document.getElementById('lg');
+  async function open(id, push, keep){
     try{
-      const x = cache[id] || (cache[id] = await (await fetch('issues/'+encodeURIComponent(id)+'.json', {cache:'no-cache'})).json());
-      x.id = id; cur = id; build(x);
+      const src = LG === 'en' && en[id] ? en[id].id : id;
+      const x = cache[src] || (cache[src] = await (await fetch('issues/'+encodeURIComponent(src)+'.json', {cache:'no-cache'})).json());
+      x.id = src; cur = id; build(x);
+      document.documentElement.lang = x.lang === 'en' ? 'en' : 'zh-Hant'; document.documentElement.dataset.lang = x.lang === 'en' ? 'en' : 'zh';
+      lgBtn.hidden = !en[id]; lgBtn.textContent = LG === 'en' ? '中' : 'EN'; lgBtn.title = LG === 'en' ? '切換成中文' : 'Switch to English'; lgBtn.setAttribute('aria-label', lgBtn.title);
+      if(keep){ const c = deck.children[Math.min(keep.i, deck.children.length - 1)]; deck.scrollLeft = keep.i*deck.clientWidth; c.scrollTop = keep.r*(c.scrollHeight - c.clientHeight); mark(idx()); }
       if(push) history.replaceState(null,'','#'+id);
     }catch(e){ fail('這一期讀不到，稍後再試。'); }
   }
+  lgBtn.onclick = e => { // 換語言：停在同一張卡、差不多的位置
+    e.preventDefault();
+    const i = idx(), c = deck.children[i];
+    LG = LG === 'en' ? 'zh' : 'en'; try{ localStorage.setItem(LK, LG); }catch(err){}
+    open(cur, false, {i, r: c ? c.scrollTop/Math.max(1, c.scrollHeight - c.clientHeight) : 0});
+  };
   (async () => {
     try{
       list = (await (await fetch('issues/index.json', {cache:'no-cache'})).json()).issues || [];
-      list = list.filter(y=>y.lang!=='en'); // 英文版只有文字頁，不進滑卡
+      list.forEach(y => { if(y.lang === 'en') en[y.id.replace(/-en$/, '')] = y; });
+      list = list.filter(y=>y.lang!=='en'); // 英文版不另列，跟中文同一期，由右上角切換
       list.sort((a,b) => String(b.published).localeCompare(String(a.published)));
       if(!list.length) return fail('第一期還在準備。');
-      const want = location.hash.slice(1);
+      let want = location.hash.slice(1); // #en＝英文版最新一期，#<期>-en＝那一期的英文版
+      if(/(^|-)en$/.test(want)){ LG = 'en'; want = want.replace(/-?en$/, ''); }
       const reg = list.filter(y=>!y.special); // 特輯（special）不當首頁，只能從網址或往期進入
       open(list.some(y=>y.id===want) ? want : (reg[0]||list[0]).id, false);
     }catch(e){ fail('現在讀不到內容，稍後再打開一次。'); }

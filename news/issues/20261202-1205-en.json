@@ -1,0 +1,116 @@
+{
+ "published": "2026-12-02T12:05:00+08:00",
+ "edition": "morning",
+ "art": 14,
+ "order": [
+  "lesson",
+  "news",
+  "main",
+  "craft",
+  "lit"
+ ],
+ "id": "20261202-1205-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261202-1205",
+  "label": "中文版"
+ },
+ "opening": "Take the same ten thousand dollars, and spend what it earns or keep it. After thirty years the difference is more than eighteen thousand.",
+ "special": "The compound interest of time",
+ "title": "The compound interest of time",
+ "lesson": {
+  "tag": "Main",
+  "sub": "Compound interest",
+  "title": "A ten-cent dividend",
+  "body": "On 3 January 1967 Berkshire Hathaway paid its shareholders a dividend of ten US cents a share. From then until 2024 the company never paid a cash dividend again. At 94 Buffett was still joking in his letter to shareholders that he could no longer remember how he had come to make that decision [1].\n\nImagine the breakfast shop at the end of your lane. When the lady who runs it makes money, she can take it home and spend it. She can also buy equipment, add seats, or even open another shop, and she'll greet you more warmly too when she calls you \"handsome.\" Grandpa Buffett chose to leave the money in the company, on the condition that the company could put it to better use.\n\nSuppose you have NT$10,000 and it earns a fixed 5% a year. In the first year it earns 500. If you spend the 500, in the second year it earns 500 again. If you keep it, in the second year it earns 525.\n\nThat's a difference of only 25 dollars, perhaps not even enough for a cup of bubble tea. But after thirty years, the person who spent 500 every year has spent 15,000 in all and still has the original 10,000. The person who kept everything it earned has more than 43,000. Even if we count the money that the first has already spent, the two are more than 18,000 apart. Of course, this leaves out the value of having spent the money earlier [2].\n\nThe case of Berkshire is more striking. From 1965 to 2024 its share price grew at a compound rate of 19.9% a year, while the S&P 500 in the United States, dividends included, grew at 10.4%. If we compare only the returns, and leave out exchange rates and other factors, the same sum of money left for sixty years would end up in Berkshire at about 140 times what it would be in the S&P 500 [1].\n\nThis doesn't mean that Berkshire made money every year. Buffett has said that in these sixty years the share price fell by about half three times [3]. When ten thousand falls to five thousand, it has to double to get back to ten thousand.\n\nCompound interest is also often used to describe reading or learning a skill. Once you have read one book, it is easier to understand something related the next time you read it. But people forget, and knowledge goes out of date. It isn't like a problem in arithmetic, where one percentage tells you what things will look like in thirty years.",
+  "notes": [
+   "Berkshire's 2024 shareholder letter (published February 2025): from 1965 to 2024, compound annual growth of 19.9% in the market value per share and 10.4% for the S&P 500 with dividends included; overall gains from 1964 to 2024 of 5,502,284% and 39,054%. The only cash dividend was on 3 January 1967, 10 cents a share. Converted from the overall gains, the final values are about 55,023.84 times and 391.54 times the principal; one divided by the other is about 140.53. https://www.berkshirehathaway.com/letters/2024ltr.pdf",
+   "An illustration by this paper: NT$10,000 × (1.05)^n; for n = 10, 20 and 30 the final values are 16,288.95, 26,532.98 and 43,219.42. Assuming a fixed annual rate of 5%, thirty years with everything reinvested comes to 43,219.42. The person who takes out 500 a year takes out 15,000 in all and has a principal of 10,000 at the end, a nominal total of 25,000, for a difference of 18,219.42. The value of spending earlier, investing the money taken out, taxes, fees and inflation are not included. This is not a promise of returns.",
+   "Buffett's Thanksgiving letter, 10 November 2025: \"falling 50% or so as has happened three times in 60 years.\" https://www.berkshirehathaway.com/news/nov1025.pdf"
+  ],
+  "tags": [
+   "Economy",
+   "Time"
+  ],
+  "question": "",
+  "pre": "Two people each have NT$10,000. One spends the NT$500 it earns every year, and the other keeps the money. After thirty years, how far apart will they be?",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/data/20261202-1205/compound.svg",
+   "href": "https://houiooiooo.github.io/hundred/news/data/20261202-1205/compound.svg",
+   "alt": "The growth curve of NT$10,000 at 5% compound interest over thirty years, beside the flat line of a principal that stays at 10,000 because the 500 it earns each year is spent.",
+   "caption": "Drawn by this paper (labels in Chinese). Assumes a fixed annual rate of 5% with everything reinvested; taxes, fees and inflation are not included."
+  }
+ },
+ "news": {
+  "tag": "News",
+  "sub": "Omaha",
+  "title": "The old man of Omaha is gone",
+  "body": "On Tuesday 1 December 2026, US time, which was 2 December in Taipei, Berkshire Hathaway announced that its chairman emeritus, Warren Buffett, had died at the age of 96. The company said that he had passed away peacefully, and gave no cause or place of death [1].\n\nBuffett was born in Omaha, in the United States, in 1930. In 1965 he took over a textile company that was in trouble. Today's Berkshire has long since ceased to be that mill. It has insurance companies, a railway, energy, manufacturing and retail businesses, and it also holds shares in other companies [1][2].\n\nOn the day Grandpa Buffett died, Berkshire no longer needed to look for a chairman or a chief executive. He had given up the two positions one after the other while he was still alive.\n\nIn January this year Greg Abel took over as chief executive. On 18 September the board elected Buffett's eldest son, Howard, as chairman; Buffett himself became chairman emeritus, and was still a director [2].\n\nIn his letter at the time he divided the two men's work very clearly: Abel would run the company, and Howard would look after its existing culture and values. Imagine it as a family factory in Taiwan. When the owner retires, he doesn't have to make his child the general manager. He can also find someone who knows the factory to take over, and leave other responsibilities to the family. Berkshire's arrangement, too, separates running the company from looking after its culture. The person who runs it doesn't have to be called Buffett [2].\n\nAs for the shares he held himself, he said in his letter of 16 November that he would give all of them to four family foundations [3].\n\nBesides announcing his death, the statement of 1 December spoke again of his trust in the team that succeeded him. The company expects to commemorate him at its next shareholders' meeting [1].",
+  "notes": [
+   "Berkshire's announcement of 1 December 2026: the chairman emeritus, Buffett, died that day at the age of 96; no cause or place of death was given. Howard passed on what his father had said on stepping down; the family and the company will commemorate him at the next shareholders' meeting. https://www.berkshirehathaway.com/news/dec0126.pdf#page=1 ; independent reports: CNN https://krdo.com/money/cnn-business-consumer/2026/12/01/warren-buffett-legendary-investor-dies-at-96/ ; Reuters https://www.reuters.com/legal/transactional/warren-buffett-investing-titan-who-appealed-masses-dies-96-2026-12-01/",
+   "Berkshire's announcement of 18 September 2026 and the letter from Buffett attached to it: https://www.berkshirehathaway.com/news/sep1826.pdf#page=1 ; Reuters report: https://www.investing.com/news/stock-market-news/berkshire-hathaway-names-warren-buffett-as-chairman-emeritus-4906996",
+   "Berkshire's Thanksgiving letter of 16 November 2026: https://www.berkshirehathaway.com/news/nov1626.pdf#page=1 ; AP https://apnews.com/article/87fdbf321cffc98ecb9b1f7242ba2437"
+  ],
+  "tags": [
+   "Economy",
+   "People"
+  ],
+  "question": "",
+  "pre": "When Buffett died, the company already had a new chief executive and a new chairman. He had given the work of running the company and the work of looking after its culture to different people.",
+  "figure": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg?width=1200",
+   "href": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg",
+   "alt": "Buffett at the SelectUSA Investment Summit in 2015.",
+   "caption": "Buffett at the SelectUSA Investment Summit, 2015. Photograph by the US International Trade Administration, public domain; Wikimedia Commons."
+  }
+ },
+ "main": {
+  "sub": "Patience",
+  "title": "Four hundred US dollars",
+  "body": "Suppose two people have each saved NT$30,000 and mean to invest it for the long term. A few days later, the scooters they both ride to work break down, and each repair costs NT$12,000. One of them has other savings. The other has no choice but to sell shares, and of the original 30,000 only 18,000 is left. The two are equally patient, but the principal they can leave untouched isn't the same.\n\nThe Federal Reserve in the United States has actually asked a question like this. If you suddenly had to pay 400 US dollars (about NT$13,000), how would you pay? In the survey of October 2025, 63% of adults said they would use cash, savings or a credit card paid off in full at the next statement. Another 12% said they couldn't pay by any means [1].\n\nThe survey also asked whether people could get through three months if they lost their main income. 55% had saved enough to live on for three months. Another 15% would have to borrow, sell something or draw on other savings. The remaining 30% couldn't manage even in these ways [1].\n\nAmong adults with a family income of under US$25,000 a year (about NT$800,000), only 21% had saved three months' expenses. Among those with a family income of US$100,000 or more (about NT$3.2 million), the figure was 75% [1]. This only converts the amounts; the cost of living in the United States is not the same as in Taiwan.\n\nSeen from this angle, the cash you have can buy things, and it can also buy time to wait. Of people who bought the same shares, one can wait for them to recover, while another has to pay rent, water and electricity at the end of the month, and keep money for the next meal.\n\nThis doesn't mean that people with lower incomes can't build up savings over the long term. In the same survey, among adults who hadn't yet retired and whose family income was between about NT$800,000 and just under NT$1.6 million (US$25,000 to just under 50,000), 38% had a tax-advantaged retirement account [1]. Having an account isn't the same as having money to put into it every year, but it does show that a lower income doesn't necessarily rule out saving for the long term.\n\nWhen the stories of successful people are reported, it is easy for us to see how long they waited. We don't necessarily know how much money they could leave untouched in the years when they were waiting. In his later years Buffett, too, put part of his own success down to good luck at birth [2].",
+  "notes": [
+   "Federal Reserve, Economic Well-Being of U.S. Households in 2025 (published 13 May 2026; survey 17–28 October 2025, nearly 13,000 adults): 400 dollars, 63%; unable to pay by any means, 12%; three months' emergency savings, 55%; by other means, 15%; not by any means, 30%. Three months' emergency savings by family income: under $25,000, 21%; $100,000 or more, 75%. Of people not retired with a family income of $25,000 to just under $50,000, 38% have a tax-advantaged retirement account. https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm ; https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm . The unit is adults, not households; these are US statistics and can't be applied directly to Taiwan. The main text converts at an assumed rate of US$1 = NT$32 to give a round sense of scale (US$400 = NT$12,800); it isn't the current exchange rate or a comparison of purchasing power. The scooter repair is a hypothetical case, not a market price.",
+   "Thanksgiving letter, 10 November 2025: \"Through dumb luck, I drew a ridiculously long straw at birth.\" https://www.berkshirehathaway.com/news/nov1025.pdf"
+  ],
+  "tags": [
+   "Economy",
+   "Inequality"
+  ],
+  "question": "Is patience a personal choice, or do you need money before you can wait?",
+  "pre": "Two people may be equally patient, and yet only one of them has the money to go on waiting. Starting from a repair bill that suddenly has to be paid, we look at the conditions of life behind long-term investment.",
+  "target": "The position under challenge: a view of news and truth (the kind of reporting that explains successful people's wealth by their personal choices)"
+ },
+ "craft": {
+  "tag": "Experiment",
+  "sub": "2011 · Zurich",
+  "title": "Twelve people make guesses about Switzerland",
+  "body": "How long is the border between Switzerland and Italy? Researchers at ETH Zurich brought in 144 students to guess the answers to questions of this kind. There were twelve people in a session, and they guessed five times for each question. The more accurate the guess, the more prize money they got [1].\n\nEach session had six questions. For two of them, no one else's answers were given. For two, the average of everyone's answers in the previous round was announced. For the other two, participants could see what each person had answered before. The researchers gave the correct answers only when the last round was over [1].\n\nThe idea of the \"wisdom of crowds\" isn't hard to understand. Suppose a stall at the Tonghua night market sells seven hundred portions of sweet potato balls in one evening. One person guesses five hundred and another nine hundred. Both are wrong, but the average happens to be exactly seven hundred. Of course, an average won't be this lucky every time.\n\nThe researchers found that when participants saw other people's answers, their guesses came closer and closer together, but the answers as a whole didn't become clearly more accurate. The guesses, which had been spread out, shrank into a clump, and the correct answer was now nearer the edge of the clump. The participants also became more confident of their own answers [1].\n\nBuffett's teacher, Graham, once compared the stock market to a gentleman who comes to your door every day to quote a price. When he is in a good mood he calls out a high price, and when he is in a bad mood he calls out a low one. Buffett said in his 1987 letter to shareholders that this gentleman's job is to offer chances to trade, not to judge the value of a company for its shareholders [2].\n\nToday, if you want to find a beef noodle shop, before you have eaten there you have already seen on Google Maps how many stars it has and how many people recommend it. It is much the same with looking for songs or books. The students in the experiment had at least made one guess before they saw other people's answers. If a chart or a rating comes before our first contact with a work, we may not even have left behind a judgement of our own.\n\nThis study, however, tested questions about numbers that have a correct answer, not whether beef noodles taste good, and it didn't test recommendation algorithms. For questions without a correct answer, the outcome has to be studied separately [1].",
+  "notes": [
+   "Lorenz, Rauhut, Schweitzer and Helbing, \"How social influence can undermine the wisdom of crowd effect,\" PNAS 108(22): 9020–9025, 2011. doi:10.1073/pnas.1008636108 . Examples of the true values: the Swiss–Italian border, 734 kilometres; murders in Switzerland in 2006, 198. The prize money was 1.40, 0.70 or 0.35 Swiss francs for an error within 10%, 20% or 40%. The three effects are called the social influence effect, the range reduction effect and the confidence effect. In the first round of estimates, the arithmetic mean was closer to the true value than only 21.3% of the individual estimates; the geometric mean did better. https://doi.org/10.1073/pnas.1008636108 ; the paper https://www.suz.uzh.ch/dam/jcr%3Aaaead4d7-6b9c-4a93-8301-2cf37be6e2b8/LorenzRauhutEtAl2011_WisdomCrowds.pdf#page=2",
+   "1987 shareholder letter: \"Mr. Market is there to serve you, not to guide you.\" https://www.berkshirehathaway.com/letters/1987.html ; 1986 shareholder letter: \"we simply attempt to be fearful when others are greedy.\" https://www.berkshirehathaway.com/letters/1986.html"
+  ],
+  "tags": [
+   "Psychology",
+   "Groups"
+  ],
+  "question": "",
+  "pre": "Twelve people each had an answer of their own. Then their guesses came closer and closer together, and they grew more and more confident. But researchers in Switzerland found that this didn't necessarily make them guess any better."
+ },
+ "lit": {
+  "tag": "Letters",
+  "sub": "2025–2026",
+  "title": "The long straw",
+  "body": "In 1938 the eight-year-old Buffett had his appendix taken out at St Catherine's Hospital in Omaha. An aunt gave him a toy fingerprinting set, and in the ward he took the fingerprints of the nuns who were looking after him. Nearly ninety years later he still remembered it, and wrote it into his Thanksgiving letter of 2025 [1].\n\nHe was 95 that year. He said that he had been absurdly lucky at birth: he was born in the United States in 1930, healthy, rather intelligent, white and male. He also mentioned his sisters. They were just as intelligent, but the roads in life open to them were not the same [1].\n\nOne part of the letter is about money, but not about how to make it. His three children were by then 72, 70 and 67. Buffett hoped they would have enough time to give away with their own hands the wealth their father was leaving, and so he speeded up what he gave in his lifetime.\n\nImagine an elder who leaves a flat in Xinyi District, the most expensive part of Taipei, to the children, but lays down that it can never be sold or put to any other use. The children who get the flat don't necessarily get the freedom to deal with it. What Buffett is talking about is charitable giving, but he, too, hoped to hand his children the right to decide how to distribute the money, instead of still deciding for them after his death [1].\n\nOn 16 November 2026 Buffett, aged 96, wrote another Thanksgiving letter, a very short one. This time he gave 9,225,000 Berkshire B shares, divided among four foundations.\n\nIn the letter he speaks of kindness. He says that it, too, can accumulate, as an investment does, and that it pays back even better than anything he and Charlie Munger ever bought [2].\n\nFifteen days later he died [3].",
+  "notes": [
+   "Buffett's Thanksgiving letter of 10 November 2025, for example: \"Ruling from the grave does not have a great record.\" https://www.berkshirehathaway.com/news/nov1025.pdf",
+   "Buffett's Thanksgiving letter of 16 November 2026: 6,150 A shares converted into 9,225,000 B shares; 3,690,000 shares to the Susan Thompson Buffett Foundation, and 1,845,000 each to the Sherwood, Howard G. Buffett and NoVo foundations. \"compounds, and at a better rate than anything Charlie and I ever bought.\" https://www.berkshirehathaway.com/news/nov1626.pdf#page=1",
+   "Berkshire's announcement of 1 December 2026: https://www.berkshirehathaway.com/news/dec0126.pdf#page=1"
+  ],
+  "tags": [
+   "People",
+   "Time"
+  ],
+  "question": "",
+  "pre": "At 95 Buffett recalled being in hospital as a child, and he also began to speak of how to give his wealth away. What he handed to his children included the right to decide how the money would be used."
+ }
+}

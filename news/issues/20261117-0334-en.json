@@ -1,0 +1,167 @@
+{
+ "published": "2026-11-17T03:34:00+08:00",
+ "edition": "morning",
+ "issue_no": 17,
+ "art": 20,
+ "order": [
+  "tattoo",
+  "music",
+  "news",
+  "main",
+  "lesson",
+  "far",
+  "own"
+ ],
+ "id": "20261117-0334-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261117-0334",
+  "label": "中文版"
+ },
+ "opening": "The buzzing in a tattoo shop comes from the circuit of a doorbell.",
+ "tattoo": {
+  "title": "The sound of a doorbell",
+  "topic": "Tools and ink",
+  "body": "In 1876 Edison obtained a patent for an electric pen, number US 180,857. It was a small machine held in the hand, with a motor at the top that drove a needle quickly up and down. Paper that had been written on became a row of fine holes, and could be used for making a large number of copies. It was once sold on the market, but was later replaced by more convenient copying tools. [1]\n\nFifteen years later the New York tattooist Samuel O'Reilly turned it into a tattoo machine that could hold one to five needles. On 8 December 1891 he obtained the first patent for an electric tattoo machine. [2] A design covering the whole body, which took many days by hand, was shortened to a few hours. [3]\n\nWhat later became the mainstream, though, wasn't the motor but the electromagnetic coil, on the same principle as a doorbell. Current passes through the coil and pulls down a piece of iron. As soon as the iron moves the circuit is broken, the magnetism disappears, a spring sends it back, and the circuit is closed again. [4] With each pull and release the needle strikes. The buzzing in a tattoo shop is the sound of this circuit.\n\nEdison had applied for a patent on this design too, in 1877. In 1904 Charlie Wagner, who had taken over O'Reilly's shop, obtained a patent for a coil tattoo machine, and from the drawings it was Edison that he was referring to. [5]\n\nOne has to know how to tune a coil machine. The distance of the iron, the tightness of the spring and the position of the contact screw all change the force and rhythm with which the needle strikes. In 1978 Manfred Kohrs of Germany made a new rotary tattoo machine, and the motor was back again. [6]\n\nTo pick a machine today between coil and motor is to pick between two answers that already existed more than a hundred years ago.",
+  "notes": [
+   "Edison's patent of 1876 connected with the electric pen is US 180,857; US 196,747 is the patent for the electromagnetic improvement of 1877, and the two shouldn't be taken for one. https://electricpen.org/swagger-ui/Images/Images/Images/Images/patents.htm ; It was licensed to the A. B. Dick company of Chicago, which thought more of the stencil method of copying; the historian Jill Cooper points out that the electric pen was never a success as an office machine. https://www.inventionandtech.com/node/86289",
+   "The machine of O'Reilly (1854–1909) was powered by a battery, and the motor drove one needle or a row of up to five. Before the patent he used adapted dental pluggers to tattoo performers in dime museums. He had a dispute over patents with Elmer Getchell. This paper hasn't verified the number of the patent and doesn't give it. https://en.wikipedia.org/wiki/Samuel_O%27Reilly",
+   "Invention & Technology: the electric machine shortened a full-body tattoo from many days to several hours; an advertisement of the 1920s said that a rival's machine used \"door buzzers, radio parts.\" https://www.inventionandtech.com/node/86289",
+   "Thomas Riley, in Britain, once put modified doorbell parts into a brass box and made a tattoo machine. A common account says that he obtained a British patent in 1891, but historians of tattooing can find no record of it. The modern arrangement with two coils was patented by Alfred Charles South of London. https://en.wikipedia.org/wiki/Tattoo_machine",
+   "Tattoo Archive: Edison's other patent, of 1877, has two electromagnetic coils and a vibrating spring; Wagner's patent, number 768,413, is the first for a tattoo machine with the coils in line with the needle tube. https://tattooarchive.com/history/tattoo_machine.php ; https://tattooarchive.com/history/wagner_charlie.php",
+   "A rotary machine drives the needle with a motor and makes less noise. Tattoo Archive records that after the end of the 1920s there was no new tattoo machine patent for about fifty years, and that the next was by Carol Nightingale of Washington, D.C., in 1979. https://en.wikipedia.org/wiki/Tattoo_machine"
+  ],
+  "question": "",
+  "source": {
+   "title": "Invention & Technology: Edison's electric pen and the tattoo machine",
+   "url": "https://www.inventionandtech.com/node/86289"
+  },
+  "tags": [
+   "Equipment",
+   "Tattoo history"
+  ]
+ },
+ "music": {
+  "title": "The piano that the waves tuned, in \"ZURE\"",
+  "topic": "Records",
+  "body": "After the earthquake of 11 March 2011 Ryuichi Sakamoto went several times to the hardest-hit places of northeast Japan, to repair and replace, together with local schools, instruments that the tsunami had destroyed. In the gymnasium of a school in Miyagi Prefecture there was a grand piano that had been soaked in seawater. [1]\n\nIn the usual way of speaking, this piano was out of tune. Sakamoto saw it the other way round. He said that we think the tsunami had put it out of tune, when in fact the wave had freed it from the cast that people had put it in, and let it return to a natural state. He said that it now actually sounded rather pleasant. [2]\n\nSakamoto confirmed in an interview in 2017 that this piano, soaked by the tsunami, was used in \"ZURE,\" on async. [1] That was his first personal studio album in many years, and in between he had had throat cancer. He said that after falling ill he thought that this might be the last one, and so he had to do everything that he wanted to do. [3]\n\nasync means \"not synchronised.\" He said that at the beginning he only wanted this album to collect sounds that he himself wished to hear. He was happy when it rained, and recorded it every time; he used contact microphones to listen to the sounds of things themselves; he bought gongs and cymbals, and rubbed them. [4] There is also a piece on the album in which three percussionists each strike a triangle, recorded in one take with no edits. [3]\n\nWhen listening to \"ZURE,\" one can notice the piano notes whose pitch isn't accurate. Reports describe how Sakamoto deliberately kept the out-of-tune sound of this piano. Later, too, the piano was given only the least possible repair, and the tuning that the waves had given it was left. [1]",
+  "notes": [
+   "In an interview with OTOTOY in 2017 (in Japanese) Sakamoto confirmed directly that \"ZURE\" uses the tsunami-soaked piano of the agricultural high school at Yuriage, Miyagi Prefecture, which he went to play in January 2012: https://ototoy.jp/feature/20170417 . FACT, carrying The Vinyl Factory: the piano was found in the gymnasium of a school in Miyagi Prefecture and the recording went into \"ZURE\"; Sakamoto kept the piano, with repairs reduced to a minimum to preserve the natural tuning. Stephen Nomura Schible, director of the documentary Ryuichi Sakamoto: Coda, says that Sakamoto first saw this piano in January 2012, in Natori, Miyagi Prefecture. https://factmag.com/2018/03/28/watch-documentary-ryuichi-sakamoto-tsunami-damaged-piano ; https://mubi.com/en/notebook/posts/a-scene-at-the-checkpoint-remembering-ryuichi-sakamoto",
+   "In his words to Time Out Tokyo: \"the wave freed it from the cast we had put it in, letting it return to a natural state\"; \"It actually sounds curiously pleasant to me now.\" https://www.timeout.com/tokyo/music/interview-ryuichi-sakamoto",
+   "The FADER, 5 May 2017 (Ruth Saxelby). On \"tri\": \"Three triangles, three players, in one shot. No edit.\" Sakamoto was found to have oropharyngeal cancer in 2014, and async was released in April 2017. https://www.thefader.com/2017/05/05/ryuichi-sakamoto-async-interview ; https://www.timeout.jp/tokyo/ja/ryuichisakamoto",
+   "Bijutsu Techō, May 2017, interview by the poet Shigeru Matsui (in Japanese). Sakamoto says that this interest in \"things\" may come from the artist Lee Ufan and from \"Mono-ha.\" https://bijutsutecho.com/magazine/series/s67/26593"
+  ],
+  "question": "",
+  "source": {
+   "title": "Time Out Tokyo: Interview Ryuichi Sakamoto",
+   "url": "https://www.timeout.com/tokyo/music/interview-ryuichi-sakamoto"
+  },
+  "tags": [
+   "Japan",
+   "Experimental music",
+   "Ambient music"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/5ZJUC56dfmK9Ef76M7xk5K",
+    "title": "Ryuichi Sakamoto, \"ZURE,\" from the album async (Spotify)",
+    "caption": "Ryuichi Sakamoto, \"ZURE,\" from the album async (Spotify)"
+   }
+  ]
+ },
+ "news": {
+  "title": "Lisbon: a map marked \"It's Gone\"",
+  "body": "On Saturday 14 November tens of thousands of people went out into the streets in more than thirty towns and cities of Portugal to protest against house prices and rents. The Associated Press says that it was the largest so far in this wave of housing protests. [1] In the march in Lisbon someone held up a map of Portugal with a phrase on it that is common in estate agents' advertisements: \"It's Gone.\" [2]\n\nThe figures explain why. Eurostat announced last week that from 2015 to 2025 house prices in Portugal rose by about 61% relative to income, the most of any country in the European Union. [1] Ana Encarnação, 42, told a reporter that things had reached a point where they couldn't be borne. [1]\n\nThe government hasn't been without measures. It has lowered taxes on newly built homes, restricted short-term lets, and promised 145,000 new homes, but it also admits that the effect won't be seen at once. [1] What the protesters care about is another bill. On 30 September the Portuguese parliament gave initial approval to the government's reform of the rental law, which still has to be examined further and hasn't become law yet. The reform intends to speed up evictions, and the protesters worry that tenants will lose their homes more easily. [3] So the demands of the march were concrete: limit rent increases, strengthen the protection of tenants, and build more public housing. [3][4]\n\nThis wave of protest has already gone on for several weeks. People have put up tents in squares in Lisbon and Porto, and the police have cleared them with dogs, and been criticised for using too heavy a hand. The organisers say that they were inspired by last month's housing protests in neighbouring Spain. [1]\n\nThe new homes won't be built at once, but tenants are already worrying about the next time they have to move. The government's two sets of policies may collide in the same person.",
+  "notes": [
+   "Associated Press, Barry Hatton, 14 November 2026. Eurostat's original release of 9 November 2026: from 2015 to 2025 the house price-to-income ratio rose by 60.8% in Portugal and by 34.3% in the Netherlands. This indicator measures the change in house prices relative to the change in household income per person. It isn't how many years of salary it takes to buy a home, and it doesn't mean that house prices alone rose by 60.8%. https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261109-1 ; Another person interviewed, Pacheco, says that what she worries about most is that young people can't afford homes. https://www.wral.com/news/ap/9605c-tens-of-thousands-march-in-portuguese-cities-against-surging-home-prices/ ; https://www.washingtontimes.com/news/2026/nov/14/thousands-march-portuguese-cities-surging-home-prices/",
+   "Associated Press photo caption (photograph by Armando Franca): a protester holds a map of Portugal printed with the estate agents' slogan \"It's Gone.\" https://www.koin.com/news/international/ap-tens-of-thousands-march-in-portuguese-cities-against-surging-home-prices/",
+   "Al Jazeera, 14 November: the protests took place after parliament had approved the government's reform, which makes leases more flexible and speeds up evictions; the protesters demand limits on rent increases, stronger legal protection for tenants and more affordable housing. The official record of the Portuguese parliament: government bill 103/XVII/1 passed only the vote on general principles on 30 September 2026, has gone to committee for examination article by article, and hasn't become law. https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377135 ; https://www.aljazeera.com/news/2026/11/14/tens-of-thousands-march-in-latest-portugal-housing-protests",
+   "The Portugal News, 16 November: 32 towns and cities, organised by the housing movement Casa Para Viver, which asks the government to reconsider the changes to the rental law. Euronews reports the slogan that they won't steal our right to live here. https://www.theportugalnews.com/news/2026-11-16/thousands-protest-across-portugal-over-housing-crisis/1117143 ; https://www.euronews.com/2026/11/14/portugal-sees-fresh-protests-over-government-policies-seen-as-worsening-housing-crisis"
+  ],
+  "question": "",
+  "source": {
+   "title": "AP: Tens of thousands march in Portuguese cities against surging home prices",
+   "url": "https://www.wral.com/news/ap/9605c-tens-of-thousands-march-in-portuguese-cities-against-surging-home-prices/"
+  },
+  "tags": [
+   "Europe",
+   "Social movements",
+   "Economy"
+  ]
+ },
+ "main": {
+  "target": "The position under challenge: astrology",
+  "title": "The sun on the first of December",
+  "body": "If you were born on 1 December, the horoscope tables will say that you are a Sagittarius. The place of the sun in the sky on that day is in fact in Ophiuchus. It has just left Scorpius, and it is still more than half a month from Sagittarius. [1]\n\nThe reason is that the Earth is like a spinning top. The direction of its axis slowly draws a circle, one round in about twenty-six thousand years, and this is called precession. [2] More than two thousand years ago the twelve signs of astrology were closer to the constellations in the sky than they are today, and the spring equinox was near Aries. Since then they have parted by about one day every seventy years, and today the sun at the spring equinox is already in Pisces, close to Aquarius. [3] Added up, birthdays and constellations are now off by almost a whole place.\n\nAstronomers will add another sentence: there are in fact thirteen constellations on the ecliptic. By the boundaries drawn in the 1930s, the sun stays in Scorpius for only about a week, and in Ophiuchus for about eighteen days. The twelve signs are the ecliptic divided by people into twelve equal parts, while the areas of the astronomical constellations differ in size. [4]\n\nWestern astrologers who use the tropical zodiac will say that the twelve signs they use were never divided by today's constellation boundaries. When Ptolemy wrote the Tetrabiblos in the second century, he said that the starting points of the twelve signs were to be counted from the spring and autumn equinoxes and the summer and winter solstices. [5] The sign of Aries is \"the thirty degrees that begin with the spring equinox,\" not the group of stars in the sky called Aries. This is called the tropical zodiac, and it goes with the seasons. Indian astrology commonly uses the sidereal zodiac, which refers to the positions of the stars, but that isn't the same as dividing the signs by modern astronomical boundaries either. The astrologer Chris Brennan says that this was a deliberate choice from Ptolemy on. [6] The tropical zodiac isn't an explanation found only after being caught out. It is nearly two thousand years older than this dispute.\n\nBut this reply brings a new problem in exchange. If the sign of Aries speaks of the beginning of spring, it is speaking of a season and not of stars. Then what about the southern hemisphere? In Sydney it is September that is spring, and March is autumn. The sixteenth-century Italian scholar Cardano once swapped the rulers of the signs to suit the seasons of the southern hemisphere, but the traditional doctrine didn't change with him. [7]\n\nThe arithmetic is right on both sides. The point at issue is this: if the twelve signs of the tropical zodiac aren't astronomical constellations, and their seasonal meaning is different in the northern and southern hemispheres, what exactly do they correspond to?",
+  "notes": [
+   "By the constellation boundaries of the International Astronomical Union, from the 1930s, the sun entered Scorpius on 23 November 2021, Ophiuchus on 30 November and Sagittarius on 18 December (EarthSky, Bruce McClure, data from Guy Ottewell). The dates differ by about a day from year to year. https://earthsky.org/astronomy-essentials/sun-in-zodiac-constellations/",
+   "The cycle of precession is about 26,000 years (NASA Goddard); the planetarium of Western Washington University writes 25,765. Hipparchus discovered precession in about 130 BCE. https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm ; https://astro101.wwu.edu/a101_precession.html",
+   "The planetarium of Western Washington University: a difference of about 1 day in 71 years, and the spring equinox is at present in Pisces near the boundary with Aquarius; Macmillan's Universe writes that it will enter Aquarius in about the year 2600. From this the difference from Ptolemy to today can be worked out as about twenty-seven or twenty-eight days, and the main text writes \"almost a whole place.\" https://digfir-published.macmillanusa.com/universe10e/universe10e_ch2_7.html",
+   "The numbers of days are worked out from the dates in note 1; for Virgo it is about forty-five. NASA's explanation in 2016: \"We didn't change any zodiac signs, we just did the math.\" In September 2025 an interactive report in the New York Times brought the matter up again and started a round of discussion (see the account in FlowingData). https://nasa.tumblr.com/post/150688852794/zodiac-signs ; https://flowingdata.com/2025/09/08/out-of-date-zodiac-signs-visually-explained/",
+   "Ptolemy, Tetrabiblos, book II, chapter 10 (Loeb translation, 1940): as starting points he takes only \"the two equinoxes and the two solstices.\" https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/2C*.html",
+   "Chris Brennan, The Astrology Podcast, 29 October 2025: the tropical zodiac \"is aligned with the seasons, not the constellations.\" Katie Boyce-Jacino of the Adler Planetarium in Chicago told NBC Chicago that the tropical system counts from the spring equinox but doesn't reflect how the sun actually moves in the sky. https://theastrologypodcast.com/2025/10/29/no-your-zodiac-sign-hasnt-changed/ ; https://nbcchicago.com/news/local/did-your-zodiac-sign-actually-change-what-to-know-after-recent-reports/3837781",
+   "Supplementary material to \"Is astrology universal?\", a paper of 2025 in the British Journal for the History of Science (BJHS): if the signs were completely reversed in the southern hemisphere, it would damage the doctrine of the nature of each sign; Cardano once swapped the rulers of the signs to suit the seasons of the southern hemisphere, but the doctrine didn't change. https://www.cambridge.org/core/product/C57A2966D3F1EA8CF2E06DE48C82CA56"
+  ],
+  "question": "If the twelve signs go with the seasons and not with the constellations, how should their meaning be explained when the seasons of the northern and southern hemispheres are opposite?",
+  "tags": [
+   "Astrology",
+   "Scientific tests"
+  ]
+ },
+ "lesson": {
+  "series": "Science of consciousness",
+  "no": 16,
+  "title": "Squeeze my hand",
+  "body": "Under general anaesthesia doctors usually also give a muscle relaxant, and the patient can't move a single finger. So there is an old method. Before the relaxant is given, a tourniquet is tied around one of the patient's upper arms, so that the drug can't flow into that forearm. During the operation the doctor says to the patient: if you can hear me, squeeze my hand. [1]\n\nSome squeezed. In a study of 2017, done at six sites with 260 adults, 12 people responded after intubation, about one in twenty. Of these, 5 went on to show by squeezing that they were in pain. [2] Afterwards most of them didn't remember.\n\nThis number is easily read as \"some people are awake during operations.\" What it really says is that not responding and not being conscious are two different things. Researchers divide the possible states under anaesthesia into three: no consciousness at all; conscious but cut off from the outside, as in dreaming; and conscious and able to receive the outside, hearing the sounds of the operating theatre. [3] Anaesthetic care has to avoid not only patients' becoming aware of the operation, but also suffering. Whether there is a response and whether there is memory can't be treated as the same question.\n\nDreaming can help us to understand the second state. A sleeping person doesn't answer you, but there is a whole world in the dream. If there is a similar state under anaesthesia, it can't be seen at all from outside, and the indices of the depth of anaesthesia in common use now can't tell these three apart either. [4]\n\nThen what exactly do anaesthetics do to the brain? Take propofol, which is in common use. When consciousness is lost, a brain wave called alpha moves from the back of the brain to the front, grows stronger, and becomes more and more synchronised everywhere. The brain hasn't been switched off. It is only too orderly, like a city in which everyone shouts the same sentence at the same time: the sound is loud, but nobody is exchanging any messages. Laura Lewis and others recorded that at the moment when consciousness is lost, the networks in the brain rapidly break up into blocks that don't communicate with one another. [5]\n\nThat a patient didn't squeeze a hand doesn't necessarily mean that there was no experience at the time. That a patient doesn't remember on waking can't prove that nothing happened either. Anaesthesia makes concrete a question that is usually hard to take apart: how exactly do we know whether another person is conscious?",
+  "notes": [
+   "The isolated forearm technique: before the muscle relaxant a pneumatic tourniquet is tied on the upper arm, so that this forearm isn't paralysed and the doctor can ask aloud for a squeeze. Afterwards there is usually no explicit recall, though there may be implicit memory. See the review by Bonhomme and others, 2019 (the team of Olivia Gosseries and Steven Laureys), which also points out that general anaesthesia doesn't necessarily make consciousness disappear completely. https://www.frontiersin.org/articles/10.3389/fnsys.2019.00036/full",
+   "Sanders and others, 2017, Anesthesiology 126(2): 214–222. Of 260 people 12 (4.6%) responded after intubation, and 5 indicated pain; the authors call this a conservative estimate. The median in data from earlier reviews was 37%, but that is the figure after a painful stimulus, which is a different situation, and the two shouldn't be mixed. https://pubmed.ncbi.nlm.nih.gov/27984262/",
+   "Sanders, Tononi, Laureys and Sleigh, 2012, \"Unresponsiveness ≠ Unconsciousness,\" Anesthesiology 116(4): 946–959. https://pmc.ncbi.nlm.nih.gov/articles/PMC3311716",
+   "For example the bispectral index (BIS). https://pmc.ncbi.nlm.nih.gov/articles/PMC6703193",
+   "Purdon and others, 2013 (PNAS): on loss of consciousness the alpha rhythm moves to the front, grows stronger and is synchronised in space. The title of Lewis, Brown, Purdon and others, 2012 (PNAS 109(49)), says that neural networks fragment rapidly at the onset of unconsciousness caused by propofol. The mechanism is still disputed: some studies consider that the key is between the thalamus and the cortex, and others that it is between one part of the cortex and another. https://pmc.ncbi.nlm.nih.gov/articles/PMC4573341/figure/F7 ; https://libmast.utm.my/Record/mit-1721.1%2F77240/Details ; https://pmc.ncbi.nlm.nih.gov/articles/PMC6931391"
+  ],
+  "question": "",
+  "tags": [
+   "Theories of consciousness",
+   "The brain",
+   "Scientific tests"
+  ]
+ },
+ "far": {
+  "title": "The birds on the lake don't look any fewer",
+  "body": "The common loon is on Canada's one-dollar coin, and its long-drawn-out call is often heard over the lakes in summer. Seen from the shore, they seem always to have been there.\n\nOn 22 October researchers at the conservation organisation Birds Canada published an analysis of 3,421 lakes in northern North America, with 49 years of observations. They didn't count adult birds. What they counted was how many chicks each pair raised to six weeks old in a year. It turned out that the number was falling in 10 of 12 regions, by about forty per cent on average. [1]\n\nIf there are forty per cent fewer chicks, why don't the birds on the lake look any fewer? Loons can live for more than twenty years, and usually come back to the same lake every year. [2] Even if a pair hasn't raised a chick for several years, there are still two birds on the lake as before.\n\nA study in Wisconsin that followed them for 27 years saw the process in finer detail. Every good lake has its owners, and around it there is also a group of young loons that haven't bred yet, waiting for a vacancy. When an owner dies, they fill the place, and so there are always birds on the lake. The study estimated that between 2002–2004 and 2017–2019 this group in waiting shrank by 46%. The researchers write that those in waiting can hide a large fall in a population. [3]\n\nThe cause isn't known yet, and the researchers say clearly that they didn't test it this time. They suspect development, lead fishing tackle, acid rain, and heavy rain that makes the water cloudy. [4] That any of this could be seen depended on more than four thousand volunteers who for over forty years have come back to the lakes every year to count the chicks. [5]\n\nThat there are adult birds on a lake every year doesn't mean that there will be as many in the next generation. By the time the water is finally empty, the warning may have been going on for many years.",
+  "notes": [
+   "Published on 22 October 2026 in the journal FACETS (DOI 10.1139/facets-2025-0344); half the data came from the volunteers of the Canadian Lakes Loon Survey. The fall was 74% in the Atlantic provinces and 65% in the three Prairie provinces (1992–2023), while Quebec and Maine in the United States were roughly level. The researcher Matt Fuirst says that it falls by about 1.5% a year on average. This paper couldn't read the page of the original article; it uses the accounts in CTV and The Weather Network and hasn't checked the paper independently (the editor agreed to the use of second-hand accounts here). https://www.cp24.com/news/world/2026/11/05/this-iconic-canadian-bird-is-becoming-less-common-as-baby-numbers-decline/ ; https://www.theweathernetwork.com/ca/news/article/canadas-second-most-iconic-bird-is-in-danger-what-you-can-do-common-loon",
+   "Adults live for more than 20 years in the wild and usually return to the same breeding territory every year. Birds Canada estimates that each pair needs 0.48 six-week-old chicks a year for the population to hold. Canada has about 94% of the world's breeding population of common loons. https://www.birdscanada.org/wp-content/uploads/2021/08/CLLS-40-yr-report-FINAL-EN.pdf",
+   "Piper and others, 2020, The Condor 122(4), \"Plunging floater survival causes cryptic population decline in the Common Loon.\" In the same period adults fell by 22% and the weight of chicks by 11%, while the rate of territory occupation was unchanged. This is another study, not the one in FACETS. https://pmc.ncbi.nlm.nih.gov/articles/PMC11363150/",
+   "Fuirst: \"We didn't test what is causing these declines.\" He also says that on the whole loons are still doing well in Canada. Sally Stockwell of Maine Audubon says that limited monitoring in recent years shows that the number of chicks may not be enough to maintain the population in the long run. https://www.ctpublic.org/2026-11-03/loon-study-reveals-troubling-trends-but-maine-may-be-a-bright-spot",
+   "The Canadian Lakes Loon Survey began in 1981, with more than four thousand volunteers and about thirty-five thousand breeding records. https://www.birdscanada.org/?p=24255"
+  ],
+  "question": "",
+  "source": {
+   "title": "CP24/CTV: This iconic Canadian bird is becoming less common as baby numbers decline",
+   "url": "https://www.cp24.com/news/world/2026/11/05/this-iconic-canadian-bird-is-becoming-less-common-as-baby-numbers-decline/"
+  },
+  "tags": [
+   "Science",
+   "Conservation"
+  ]
+ },
+ "own": {
+  "kind": "Prose",
+  "title": "材料・花語",
+  "body": "世間的血與水相連在一起，所有事物以無限的角度，不斷循環著分離與融合。花的姿態是沉默的答案。翻開一本介紹花朵的書，上面寫著花語。\n\n三色堇是堅定的靈魂，鳳尾百合的是休息。貝母是謙虛的心，刻球花是小小的勇氣。麥是豐收，陽光百合則是溫暖的心。迷你鳳梨，你是完整的。澤蘭是想起那一天。\n\n刺芹是隱藏的愛。繡球花是冷酷。泡盛草是自由。孔雀柏是悲傷，紅果金絲桃則是悲傷不會持續下去。寒丁子是夢。香豌豆，記得我，細小的快樂。",
+  "notes": [],
+  "public": true,
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-12.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "untranslated": true
+ },
+ "title": "The sound of a doorbell"
+}

@@ -1,0 +1,217 @@
+{
+ "published": "2026-12-20T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 50,
+ "art": 27,
+ "order": [
+  "music",
+  "now",
+  "tattoo",
+  "news",
+  "main",
+  "astro",
+  "own"
+ ],
+ "id": "20261220-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261220-0333",
+  "label": "中文版"
+ },
+ "opening": "The tape keeps running. Which part stays, you only know after the recording is done.",
+ "music": {
+  "question": "",
+  "source": {
+   "title": "Spotify: Floating Points, \"Apoptose, Pt. 1\"",
+   "url": "https://open.spotify.com/track/1oNjTrKNySpxpAha9vHR2C"
+  },
+  "tags": [
+   "Equipment",
+   "DJ"
+  ],
+  "title": "\"Apoptose,\" from a recorder that never stops",
+  "body": "In 2017 the British producer Floating Points (his name is Sam Shepherd) was the opening act on a tour by the band The xx. He later told the music site The Quietus that the set was only 30 minutes long. He had meant to follow the direction of a recording by the German band Harmonia and lead the audience into the main show with something calmer. For the first ten minutes it was close enough. After that it went further and further out of control [1].\n\nThere wasn't much equipment on stage. He used two drum machines, and set up three delay pedals to make polyrhythms [1]. A delay holds a sound back and then lets it out again. Lay echoes with different gaps on top of one another, and you may hear several rhythms crossing.\n\nWhen the tour was over he moved the whole set-up back into the studio. There is a recorder in the studio which, he said, \"records everything all the time.\" It isn't a matter of writing something first and then pressing record. The thing runs the whole time, and he picks from the improvisation afterwards.\n\n\"Apoptose,\" at the end of the album, came about this way [1]. He first spent time trying out sounds in the studio, and later finished the album in about five concentrated weeks, wanting to catch the feeling of something made on the spot [1].\n\nThe album is called Crush. The British label Ninja Tune released it on 18 October 2019, with twelve tracks [2]. \"Apoptose\" is split over the last two, Pt. 1 and Pt. 2, each about two and a half minutes long [2][3]. Apoptose is the German and French spelling of a biological term, apoptosis: a cell ending itself by a programme built into it.\n\nOut of hours of tape, which parts were kept and which were cut, the interview doesn't say.",
+  "notes": [
+   "The Quietus, Christian Eede, \"Melodic Chaos: Floating Points Interviewed,\" 21 November 2019: \"the sets were only 30 minutes long\"; after about ten minutes it \"would just descend into madness\"; \"I was running them through two drum machines\"; \"had three delay pedals set up that would allow me to create these polyrhythms\"; the recorder \"records everything all the time\"; \"That's how 'Apoptose' from the album came about\"; \"I wanted to work a lot faster to capture a sense of immediacy on this album\"; \"this five-week period came about where I just banged it all out\". https://thequietus.com/interviews/floating-points-interview-crush-ninja-tune",
+   "Bandcamp page for Crush: Ninja Tune, released 18 October 2019, twelve tracks, the last two being \"Apoptose, Pt. 1\" and \"Pt. 2\". https://floatingpoints.bandcamp.com/album/crush",
+   "Spotify, single track (Pt. 1); for the length of both tracks see the official Bandcamp track list. https://open.spotify.com/track/1oNjTrKNySpxpAha9vHR2C"
+  ],
+  "topic": "Production",
+  "pre": "Because one tape recorder was never switched off, Floating Points could finish playing first and only then pick \"Apoptose\" out of the improvisation.",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/1oNjTrKNySpxpAha9vHR2C",
+    "title": "Floating Points, \"Apoptose, Pt. 1,\" from Crush (Spotify)",
+    "caption": "Floating Points, \"Apoptose, Pt. 1,\" from Crush (Spotify)"
+   }
+  ],
+  "bandcamp": [
+   {
+    "embed": "https://bandcamp.com/EmbeddedPlayer/track=213135800/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/",
+    "href": "https://floatingpoints.bandcamp.com/track/apoptose-pt-2",
+    "title": "Floating Points, \"Apoptose, Pt. 2,\" official Bandcamp",
+    "caption": "Floating Points, \"Apoptose, Pt. 2,\" official Bandcamp"
+   }
+  ],
+  "ednote": "Video | Ninja Tune, official, \"Apoptose, Pt. 2\": https://www.youtube.com/watch?v=vjWlmtRKzpw"
+ },
+ "now": {
+  "question": "",
+  "source": {
+   "title": "Kiwamu Nishida, \"Earth's Background Free Oscillations,\" Annual Review of Earth and Planetary Sciences (2013)",
+   "url": "https://data-ww3.ifremer.fr/BIB/Nishida_AREPS2013.pdf"
+  },
+  "tags": [
+   "Science",
+   "Physics",
+   "The sea"
+  ],
+  "title": "The Earth's hum",
+  "body": "At this moment the whole Earth is faintly vibrating, and it does so even when there is no earthquake. Seismologists call it the Earth's \"hum\": a set of vibrations at fixed frequencies, each taking from a little over two minutes to a little over eight to go back and forth once, day and night without a stop [1][3]. In 1998 a Japanese team analysed three years of data from a superconducting gravimeter at Syowa Station in Antarctica, and found that the vibrations were always there, even when there were no earthquakes [2]. They are extremely small, each frequency only about one two-trillionth of gravity [1]. The energy comes from the sea. Storms raise ocean waves with very long periods, the waves act on the shape of the sea floor, and that sets the Earth moving. In the northern winter it comes mainly from the North Pacific; in the southern winter, from the southern oceans [3].",
+  "notes": [
+   "Kiwamu Nishida (Earthquake Research Institute, University of Tokyo), \"Earth's Background Free Oscillations,\" Annual Review of Earth and Planetary Sciences 41, 2013, 719–740: \"Earth's background free oscillations, known as Earth's hum, were discovered in 1998\"; fixed modal peaks can be seen in stacked spectra from seismically quiet days; the root-mean-square amplitude of each mode is \"on the order of 0.5 nGal\"; the conclusion is that they are excited by \"ocean infragravity waves\". Conversion: 1 Gal is 1 centimetre per second squared, gravity at the surface is about 980 Gal, so 0.5 nGal is about one two-trillionth of gravity (our calculation). https://data-ww3.ifremer.fr/BIB/Nishida_AREPS2013.pdf",
+   "Nawa, Suda, Fukao and others, \"Incessant excitation of the Earth's free oscillations,\" Earth, Planets and Space 50, 1998, 3–8: using three years of superconducting gravimeter data from Syowa Station, Antarctica, they \"report the evidence of incessant excitation of the Earth's free oscillations\"; synthetic spectra of earthquakes could not reproduce the observed signal, judged \"not of earthquake origin\", and the source was then thought to be in the atmosphere or the ocean. https://link.springer.com/doi/10.1186/BF03352080",
+   "Junkee Rhie and Barbara Romanowicz, \"Excitation of Earth's continuous free oscillations by atmosphere-ocean-seafloor coupling,\" Nature 431, 2004, 552–556. The Berkeley Seismological Laboratory's explanation: the peaks are at 2–7 mHz and appear on \"days without significant earthquakes\"; the hum \"is generated by the interaction between atmosphere, ocean and sea floor\", with storm energy turned into long-period gravity waves in the ocean (infragravity waves) that act on the sea floor; mainly from the North Pacific in the northern winter and the southern oceans in the southern winter. 2–7 mHz converts to about 2.4 to 8.3 minutes per cycle (our calculation). https://seismo.berkeley.edu/~barbara/hum.html"
+  ],
+  "pre": "Even without an earthquake the whole Earth is faintly vibrating. Following that vibration, seismologists found storms at sea.",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261220-0333-now.webp",
+   "href": "https://seismo.berkeley.edu/~barbara/hum.html",
+   "alt": "Two sine curves, one above the other, on a dark ground: above, 2 mHz, about 8 minutes 20 seconds a cycle, a little over one cycle in ten minutes; below, 7 mHz, about 2 minutes 23 seconds a cycle, about four cycles in ten minutes.",
+   "caption": "In the same ten minutes, 2 mHz goes back and forth about 1.2 times and 7 mHz about 4.2 times. The curves compare speed only, not amplitude. Frequency range after Rhie and Romanowicz (2004). Drawn by this paper (labels in Chinese); a sketch, not a measurement."
+  }
+ },
+ "tattoo": {
+  "question": "",
+  "source": {
+   "title": "Mona: Tim (Wim Delvoye)",
+   "url": "https://mona.net.au/stuff-to-do/art/tim"
+  },
+  "tags": [
+   "The body",
+   "Art"
+  ],
+  "title": "The back that sat in the empty museum",
+  "body": "In March 2020 Mona, a private museum in Hobart, Tasmania, closed because of the pandemic. One work in it went on coming to work as usual: Tim Steiner, from Switzerland, sat on his plinth bare to the waist with his back to the camera. He had asked the owner, David Walsh, if he could go on sitting in the \"dormant museum,\" and Walsh agreed. The museum streamed it live every day from ten in the morning to half past four in the afternoon, Australian time [1][2].\n\nThe work is called TIM. It was designed by the Belgian artist Wim Delvoye and tattooed on Steiner's back between 2006 and 2008, and the museum gives its material as \"tattooed human skin\" [1]. At the centre of the composition is a Madonna with her hands together in prayer, with a skull floating above her head. Around them are roses, bats, birds, and two Chinese children riding carp. Delvoye said these were all favourites of the tattoo world [3]. What he chose was not new images but the ones people had been getting all along, arranged into one full back.\n\nWho held the needle, and how many sittings it took, neither the museum's page nor the reports of the time say. The work carries only the name of its designer [1][3].\n\nSteiner said, \"My back is the canvas, I am the temporary frame.\" He also said he wasn't an artist and this wasn't performance art; he was an ordinary guy from Zurich who sits on a box [2]. By the museum's count, he has sat there for nearly 4,200 hours since 2011 [1].\n\nLater he went back to Europe and sat at the Woods Art Institute near Hamburg in Germany, streamed live to Tasmania. For the season from 30 November 2020 to 30 April 2021 he sat by Tasmanian time, awake all night and asleep by day [1].",
+  "notes": [
+   "Mona's page for the work, \"Tim\": \"Tim, 2006–08, Wim Delvoye\"; \"Tattooed human skin\"; he has sat for \"nearly 4200 hours\" since 2011; \"When Mona shut in March 2020, Tim asked David if he could continue sitting in the dormant museum\"; he was then streamed from the Woods Art Institute near Hamburg, \"sticking to his normal hours in our time zone\", awake all night and asleep by day; on show from 30 November 2020 to 30 April 2021; the stream has ended. https://mona.net.au/stuff-to-do/art/tim",
+   "The Art Newspaper, Gareth Harris, 31 March 2020: streamed daily after Mona closed, 10:00–16:30 Australian time, until 30 April; Steiner's words: \"My back is the canvas, I am the temporary frame\"; \"I'm not an artist, this is not performance art. I'm a regular dude from Zurich that sits on a box\". https://www.theartnewspaper.com/news/mona-museum-live-streams-tattooed-man",
+   "NPR, 11 September 2008: the centre of the design is a praying Madonna with a skull above, and there are roses, bats, birds and two Chinese children riding carp, which Delvoye called \"the favorites of the tattoo world\"; the report says only that the design was Delvoye's and doesn't name the tattooist. https://www.npr.org/transcripts/94481690"
+  ],
+  "topic": "Aesthetics and display",
+  "pre": "The museum had closed, and Tim Steiner was still sitting inside. The tattoo on his back was on show as usual, only the audience was now on the other side of a camera.",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/IdYKjzJzkvU",
+   "href": "https://www.youtube.com/watch?v=IdYKjzJzkvU",
+   "title": "Tattoo Tim Interview",
+   "caption": "Video | \"Tattoo Tim Interview,\" linked from Mona's page for the work."
+  },
+  "ednote": "Video | ZKM, \"Medium Religion. Interview mit Tim Steiner\" (in German): https://zkm.de/de/media/videos/medium-religion-interview-mit-tim-steiner"
+ },
+ "news": {
+  "question": "",
+  "source": {
+   "title": "Reuters: India coal mine death toll rises to 50, eight still missing",
+   "url": "https://www.reuters.com/world/india/india-coal-mine-death-toll-rises-50-eight-still-missing-2026-12-19/"
+  },
+  "tags": [
+   "Labour",
+   "Inequality"
+  ],
+  "title": "Asansol, fifty-eight people on a list",
+  "body": "On Sunday 13 December there was an explosion at Chinakuri No. 3 coal mine near Asansol, in the Indian state of West Bengal. On the 19th the mine's operator told Reuters that 50 people had died and about 8 were still missing. Some of the bodies were still waiting to be brought out [1][2]. Officials suspect that a build-up of methane caused the explosion, which damaged the ventilation. The water below had to be pumped out by hand, there was methane and carbon monoxide too, and the rescue was slow [1].\n\nHow many people there were in all is not clear now. The chairman of Eastern Coalfields (ECL), the state company that owns the mine, said 48 were trapped. The chief minister, Suvendu Adhikari, said 57 [3]. A member of parliament said the number reported at the time was 58, but in the same remarks he also gave a higher figure [3]. Workers and families suspect that the attendance record for that shift was not accurate in the first place [3].\n\nThe state company doesn't dig this mine itself. Under a revenue-sharing contract, Eastern Coalfields handed it to a private company, Innovative Mining Projects, to run [1][2]. On 1 April this year Coal India, the parent of Eastern Coalfields, and its subsidiaries had more than 120,000 contract workers, about 36% of the workforce. In one year contract workers rose by 5.8% and permanent staff fell by 3.7% [1].\n\nThePrint reported that a contract workers' union says it wrote to the operator and the regulator before the explosion about its safety concerns. People on the operator's side say safety measures were followed. The workers' account has not been independently verified [3].\n\nOn the 19th the chairman of Eastern Coalfields said the company had begun steps to suspend the operator's contract, and would review the way it outsources mining once the rescue and the aftermath were finished [4].",
+  "notes": [
+   "The death toll follows Reuters of 19 December (Jatindra Dash and Sunil Kataria, written by Sethuraman NR): at least 50 dead and about 8 missing, with about 60 first reported missing; Reuters writes \"six days after\" the explosion. The operator is Innovative Mining Projects, which runs the mine on a revenue-sharing basis with Eastern Coalfields, a subsidiary of Coal India; the figures on contract workers are from the same report. Carried by The Star: https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/19/grief-and-anger-mount-as-death-toll-rises-to-50-in-india-mine-blast",
+   "Associated Press, 18 December 2026: an earlier report of 42 dead, with rescue resuming after the ventilation was repaired; this is an earlier figure. https://apnews.com/article/ac731228e358c4618576d9e6d4d056ce",
+   "ThePrint, Nootan Sharma, 16 December 2026: the chairman of Eastern Coalfields said 48 and the chief minister 57; the MP for Dhanbad claimed that 105 went down, and said 58 were reported at the time; a relative said \"We don't know whom to believe\". On 11 December the contract workers' union had written to the operator and the Directorate General of Mines Safety (DGMS) warning of dangers underground, and its president, Sudipta Pal, said \"There is no safety in the mines\"; the report notes that the workers' account had not been independently verified. Ashok Ninoniya, for the operator, said \"We follow the safety measures\". https://theprint.in/feature/asansol-coal-mine-blast-headcount-confusion/3128236/",
+   "Reuters, 19 December 2026: Eastern Coalfields said it was seeking to suspend the contract, and that after the rescue and aftermath it would review its outsourcing in light of the coal ministry's inquiry. https://www.reuters.com/world/india/india-coal-mine-disaster-prompts-review-private-mining-contract-safety-audits-2026-12-19/"
+  ],
+  "pre": "After the mine disaster, the company, the chief minister and a member of parliament gave different numbers for how many were trapped.",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261220-0333-news.webp",
+   "href": "https://www.mindat.org/feature-1265711.html",
+   "alt": "A simple map: a red dot on the left marks Chinakuri No. 3 mine and a black dot on the right marks Asansol, joined by a dotted line labelled \"about 13 kilometres in a straight line,\" with a north arrow at upper right.",
+   "caption": "Chinakuri No. 3 mine is west of Asansol, about 13 kilometres away in a straight line. The map marks positions on the surface only, not roads or rescue routes. Drawn by this paper (labels in Chinese); positions from Mindat and a West Bengal survey of the mining area."
+  }
+ },
+ "main": {
+  "question": "For a value to feel like one's own, does it first have to be something one can't change at will?",
+  "target": "The position under challenge: when you choose one of two photographs you want to keep, having a few days in which to change your mind will make you like the one you end up with more.",
+  "tags": [
+   "Nihilism",
+   "Psychology",
+   "Scientific tests"
+  ],
+  "title": "The photograph you can still exchange",
+  "body": "In a photography course at Harvard, students took twelve pictures on campus of things that were meaningful to them and represented their time there. They then enlarged and printed two of them. They could keep only one, and had to hand in the other. [1]\n\nHalf of them were told that the one they handed in would be held for a while, and they could swap within a few days if they wanted. For the other half it was settled on the spot. No swapping. [1]\n\nThe psychologists Daniel Gilbert and Jane Ebert published this experiment in 2002. In the group that could swap, only one person actually did. But after a few days, their preference for the picture they kept over the one they didn't had not risen the way it had in the group that couldn't swap. [1]\n\nThe researchers then found another 89 students and had them read the two procedures (this time it was choosing posters) and asked which they would want. 66.3% chose the one that allowed swapping, which is the side that was less satisfied in the experiment. [1]\n\nActive nihilism says that the world has not settled any values for people; you can give value yourself, and give it again. What this experiment turns over is a common intuition: that keeping the freedom to choose again makes people more satisfied.\n\nThe authors' explanation is that once something can't be changed, the mind starts finding good things about it and slowly comes to like it. While it can still be changed, that process stops halfway. [1]\n\nIn 2013 Bullens and others in the Netherlands went on to ask why, with three experiments. They found that while a decision can still be reversed, people are more likely to notice the faults of the one in their hand and the merits of the one they didn't choose. [2]\n\nPerhaps liking only grows after having. That would show precisely that value isn't in the thing; it is something people make, which is what active nihilism said all along.\n\nBut each group in the photography course had only a dozen or so people, and the authors themselves admit that this study, done in a classroom, can't show very clearly what \"being able to swap\" caused, which is why they went back to the laboratory and did it again. [1][3]\n\nDoes a value one gives oneself hold because one is free to give it again at any time, or does part of that freedom have to be given up before it can grow?",
+  "notes": [
+   "Gilbert & Ebert, \"Decisions and Revisions: The Affective Forecasting of Changeable Outcomes,\" Journal of Personality and Social Psychology 82(4), 2002, 503–514. Study 1: students took 12 photographs \"representative of your time here [at Harvard] that are meaningful to you\", printed two and kept one; the deadline for swapping was day 5; the analysed sample was 13 and 17 forecasters and 13 and 12 experiencers; only one person in the changeable group swapped. Study 2b: after reading the two procedures of study 2a (posters), 66.3% of 89 students preferred the changeable one, and 84.3% thought a typical student would prefer it. https://dtg.sites.fas.harvard.edu/Gilber%20t&%20Ebert%20(DECISIONS%20&%20REVISIONS).pdf",
+   "Bullens, van Harreveld, Förster and van der Pligt, \"Reversible decisions: The grass isn't merely greener on the other side; it's also very brown over here,\" Journal of Experimental Social Psychology 49(6), 2013, 1093–1099. The authors explain it with cognitive dissonance: an irreversible decision calls to mind the merits of what was chosen and the faults of what wasn't, and a reversible one does the opposite. https://doi.org/10.1016/j.jesp.2013.07.011",
+   "Limits given in the paper in note 1: study 1 did not assign forecasters and experiencers at random, and participants knew before choosing whether they could swap, which the authors call \"the most significant limitation\", writing that \"the data are less clear with regard to the actual effects of changeability\". In study 2a people were told whether they could swap only after choosing; liking did not rise in the changeable group and did rise in the unchangeable one."
+  ],
+  "label": "Counterpoint",
+  "pre": "Of two photographs you took yourself, you can keep only one. If you could still exchange it, would you like the one in your hand more a few days later?",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261220-0333-main.webp",
+   "href": "https://dtg.sites.fas.harvard.edu/Gilber%20t&%20Ebert%20(DECISIONS%20&%20REVISIONS).pdf",
+   "alt": "A bar chart, \"The photograph kept: change in relative preference.\" Forecast for day 4: changeable +0.5, unchangeable +0.8. Measured around day 3: changeable -1.8, unchangeable +1.3. Measured on day 11: changeable -1.3, unchangeable +1.4.",
+   "caption": "Redrawn from the values in figure 2, study 1, of Gilbert and Ebert (2002). The vertical axis is the change in relative preference; the forecasts and the measurements come from different people. Drawn by this paper (labels in Chinese)."
+  }
+ },
+ "astro": {
+  "question": "",
+  "source": {
+   "title": "Wellcome Collection: Manuscript illustration of Capricorn constellation",
+   "url": "https://wellcomecollection.org/works/yptt9ywb"
+  },
+  "tags": [
+   "Astrology",
+   "Symbols",
+   "Art history"
+  ],
+  "title": "A fish's tail behind the goat",
+  "body": "In an unidentified manuscript of the thirteenth century there is a goat with a fish's tail joined on behind its body, and a few numbered stars scattered over its back. The Wellcome Collection in Britain keeps a photograph of this illustration, and describes it as a goat with a fish tail behind numbered stars [1]. This is the old look of Capricorn: the sea-goat, half goat and half fish.\n\nIn modern Western astrology Capricorn is the tenth of the twelve signs of the zodiac, taking up the stretch from 270 to just under 300 degrees of ecliptic longitude [2]. Its element is earth, its mode is cardinal and its ruler is Saturn [2]. In modern astrology, earth is about conditions you can touch and set to work on with your hands. Cardinal means the start of a season; the tropical zodiac puts the four cardinal signs where spring, summer, autumn and winter begin [2]. Saturn, in this reading, looks after boundaries, responsibilities and commitments [2].\n\nThe start of Capricorn is the winter solstice. The tropical zodiac sets the moment of the northern winter solstice at 0 degrees Capricorn [3]. This year it falls at 4:50 in the early morning of Tuesday 22 December, Taipei time, when the Sun reaches 270 degrees [4].\n\nThe sea-goat has also been on money. The Mughal emperor Jahangir, who reigned from 1605 to 1627, wrote in his memoirs that it occurred to him to replace the name of the month on the back of the coins with a figure of the constellation belonging to that month [5]. The Metropolitan Museum of Art in New York has a gold coin struck in Agra, India, in 1621–22, one of this zodiac series, and says that the sign of Capricorn on it corresponds to the month in which the coin was struck [6].\n\nIn the manuscript the sea-goat is the figure behind a group of stars. On the coin it has become the mark of a month. The two objects are about four hundred years apart and each had its own use, and nothing shows that one followed the other.",
+  "notes": [
+   "Wellcome Collection M0007146, \"Manuscript illustration of Capricorn constellation\": from an unidentified thirteenth-century manuscript in the Imperial Library, Vienna, \"a goat with a fish tail behind numbered stars\"; photograph dated 30 July 1940, Public Domain Mark. https://wellcomecollection.org/works/yptt9ywb",
+   "Cafe Astrology, \"Capricorn Symbols\": range \"270 to just under 300\"; earth, \"reliable, practical, and sensual\"; cardinal corresponds to \"the beginning of each of the four seasons\"; Saturn and \"boundaries, responsibilities, and commitments\". https://cafeastrology.com/capricorn-symbols.html",
+   "Astrodienst AstroWiki, \"Cardinal point\": \"0° Capricorn at the Winter Solstice\". The signs of the tropical zodiac are set by the seasonal points, and their edges differ from those of the astronomical constellations. https://www.astro.com/astrowiki/en/Cardinal_point",
+   "Taipei Astronomical Museum on the winter solstice of 2026 (in Chinese): 4:50 on 22 December, Taipei time. https://tam.gov.taipei/News_Content.aspx?n=B64052C7930D4913&s=55CF832930136EEC",
+   "Live History India, \"Jahangir's Scandalous Coins,\" relating his memoirs (Tuzk-i-Jahangiri): he thought of replacing the name of the month on the back of the coins with a figure of the corresponding constellation. We have not read the memoirs themselves. https://livehistoryindia.com/story/art-history/jahangirs-scandalous-coins",
+   "The Metropolitan Museum of Art 99.35.7401: gold coin of the reign of Jahangir, struck in Agra, AH 1031 (1621–22), about 2.1 cm across; \"The sign of Capricorn corresponds to the month in which this coin was issued\". Bequest of Joseph H. Durkee, 1898. https://www.metmuseum.org/art/collection/search/444865"
+  ],
+  "domain": "Astrology",
+  "pre": "Capricorn is not only a goat. In a thirteenth-century manuscript it trails a fish's tail, and on a gold coin struck in Agra the same figure became the sign of a month.",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261220-0333-astro.webp",
+    "href": "https://wellcomecollection.org/works/yptt9ywb",
+    "alt": "A black-and-white manuscript illustration: a bearded goat with long horns whose hind part is a scaly fish tail, with numbered black stars scattered over its body.",
+    "caption": "Capricorn in a thirteenth-century manuscript. Wellcome Collection, M0007146, Public Domain Mark."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261220-0333-astro-2.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/444865",
+    "alt": "A gold coin on black. In relief on its face, a long-horned goat lies down, its hind part a curled fish tail covered in scales like round dots, with a ring of rays and a beaded border around it.",
+    "caption": "Gold coin of Jahangir with Capricorn, struck in Agra, 1621–22. The Metropolitan Museum of Art, 99.35.7401, Bequest of Joseph H. Durkee, 1898, Public Domain."
+   }
+  ]
+ },
+ "own": {
+  "question": "",
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/archive-material.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "title": "材料・期待",
+  "body": "期待是玻璃杯曾經裝滿著，晶瑩剔透的水，是窗前恣意生長的，綠色小草。是下過無數次的西洋棋，黑白分明的思緒，是在棋盤前，猜想關於你的心情。是牛仔的冒險，飛行在超時空公車站，是浪漫的子彈，穿過了心臟，將血液留在，初次見面的地方。是到處都有的期待，期待著，再次見面的一切，在那裏與這裡，開開心心的細節，與我的快樂一樣的真實。是一直存在的，無止盡的，不設條件的，在所有角落的期待。",
+  "notes": [],
+  "kind": "Prose",
+  "public": true,
+  "untranslated": true
+ },
+ "title": "\"Apoptose,\" from a recorder that never stops"
+}

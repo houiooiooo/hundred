@@ -171,5 +171,9 @@
   "kind": "詩",
   "public": true,
   "question": ""
+ },
+ "alt": {
+  "id": "20261130-0333-en",
+  "label": "English"
  }
 }

@@ -1,0 +1,39 @@
+{
+ "published": "2026-11-20T18:12:00+08:00",
+ "edition": "night",
+ "issue_no": 20,
+ "art": 43,
+ "id": "20261120-1812-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261120-1812",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "A fall divided into frames",
+   "figure": {
+    "src": "https://api.nga.gov/iiif/aa4aed65-9f23-4b14-a5e5-bef5d49041b4/full/!1400,1400/0/default.jpg",
+    "href": "https://www.nga.gov/artworks/166750-plate-number-272-stumbling-and-falling-ground",
+    "alt": "Plate 272 of Muybridge's Animal Locomotion: sequence photographs in a grid record the postures of a person from stumbling and losing balance to falling on the ground.",
+    "caption": "Eadweard Muybridge, Animal Locomotion, plate 272, \"Stumbling and falling on the ground,\" 1887, collotype. National Gallery of Art, Washington, 2014.79.299. Public domain (open access)."
+   },
+   "body": "When a person loses balance it is often a matter of an instant. Someone standing by may only have time to see the body lean forward, land, and get up again. Muybridge took this process apart, and let a series of bodily postures appear side by side on one sheet of paper.\n\nThis is plate 272 of Animal Locomotion, published in 1887. Its title isn't a heroic run but \"Stumbling and falling on the ground.\" The choice is an interesting one. A fall isn't a graceful movement that people perform on purpose, and yet it exposes how movement goes from a posture that can still be controlled to a reaction of the body that there is no time to take back.\n\nThe plate uses sequence photography, and arranges the postures of a short time on one plane. When we watch movement in ordinary life, we automatically join these postures into one event. The plate asks the eye to pause on a certain frame. When time is cut open, movement no longer has only the result \"fell down,\" but many postures between steadiness and losing balance. The photographs don't really take us back to what the person falling felt. They let us see another event, one made by the position of the camera and the moments at which samples were taken.\n\nThe daily edition of issue 20 says that when researchers regrouped brain waves by the participants' state of attention at the moment, differences appeared that had been averaged away before. What Muybridge did isn't brain science, and neither can prove the other. But this plate offers an intuitive reminder: a tool of observation doesn't only record reality. It also decides in what units reality is seen.\n\nOn paper we can slowly study how a person loses balance, but we can't learn from it whether that person, in a certain frame, felt fear or pain, or had no time to think anything at all. The camera has kept the posture, and the experience stays outside the image. This is exactly why the old photograph is still worth looking at today. It makes looking more precise, and it also makes clear where the boundary of precise looking is.",
+   "notes": [
+    "The title, year, medium and accession number follow the National Gallery of Art's page for the work. \"The camera decides the units of looking\" is this text's curatorial argument, not an intention stated by Muybridge, and the state of mind of the person photographed isn't inferred."
+   ],
+   "source": {
+    "title": "National Gallery of Art, Washington: Plate Number 272. Stumbling and falling on the ground (2014.79.299)",
+    "url": "https://www.nga.gov/artworks/166750-plate-number-272-stumbling-and-falling-ground"
+   },
+   "tags": [
+    "Art history",
+    "Photography",
+    "Science"
+   ]
+  }
+ ],
+ "title": "A fall divided into frames"
+}

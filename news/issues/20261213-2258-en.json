@@ -1,0 +1,41 @@
+{
+ "published": "2026-12-13T22:58:00+08:00",
+ "edition": "night",
+ "issue_no": 43,
+ "art": 122,
+ "id": "20261213-2258-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261213-2258",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "New Year's Eve, the foxes gather under the tree",
+   "body": "Look under the tree first, then to the right. Close by you can still see the foxes' ears and tails. Of the ones far away nothing can be seen any more but a few points of fire, coming all the way out of the dark.\n\nIt is said that every New Year's Eve the foxes gather under an old hackberry tree in Ōji, getting ready to visit the Inari shrine. Along the way they light their foxfires, and the farmers count the lights to guess at next year's rice harvest.",
+   "notes": [
+    "Utagawa Hiroshige (1797–1858) was an ukiyo-e artist of the late Edo period, known for landscapes. In One Hundred Famous Views of Edo, made in his last years, he went from bridges and shopping streets to shrines, putting places the people of Edo knew well into one colour woodblock print after another. The Ōji in this picture is in today's Kita ward, Tokyo. https://www.metmuseum.org/art/collection/search/57651",
+    "In the worship of Inari, the fox is the messenger of the god, not the god itself. In this print the foxfires are tied to the harvest because the worship of Inari had to do with rice growing from the start. https://inari.jp/zh-tw/faq/ ; https://www.metmuseum.org/art/collection/search/55553",
+    "A small detail: since 1993 Kita ward in Tokyo has held an Ōji fox parade. On New Year's Eve it is people who put on fox masks and carry lanterns, walking from Shōzoku Inari Shrine to Ōji Inari Shrine. https://www.city.kita.tokyo.jp/toshikeikaku/pabukome/documents/270320keikandukurikeikaku1-2.pdf#page=26 ; https://www.city.kita.tokyo.jp/koho/kuse/koho/news/documents/051120.pdf#page=3"
+   ],
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261213-2258-night.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/55553",
+    "alt": "A woodblock print by Utagawa Hiroshige: under a deep blue night sky an old tree with bare branches, and beneath it more than twenty white foxes, some sitting, some looking up, each with a small flame by its head. In the fields far off to the right a long line of foxfires comes out of the dark, and all you can see is points of fire and blurred shapes. There are red title cartouches and a signature at upper right and lower right.",
+    "caption": "Utagawa Hiroshige, New Year's Eve Foxfires at the Changing Tree, Ōji, about 1857, from One Hundred Famous Views of Edo. The Metropolitan Museum of Art, JP1470 (public domain)."
+   },
+   "source": {
+    "title": "The Metropolitan Museum of Art: Utagawa Hiroshige, New Year's Eve Foxfires at the Changing Tree, Ōji",
+    "url": "https://www.metmuseum.org/art/collection/search/55553"
+   },
+   "tags": [
+    "Art history",
+    "Ukiyo-e",
+    "Japan"
+   ]
+  }
+ ],
+ "title": "New Year's Eve, the foxes gather under the tree"
+}

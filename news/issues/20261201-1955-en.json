@@ -1,0 +1,40 @@
+{
+ "published": "2026-12-01T19:55:00+08:00",
+ "edition": "night",
+ "issue_no": 30,
+ "art": 98,
+ "id": "20261201-1955-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261201-1955",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "The monster's smile",
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261201-1955-night.webp",
+    "href": "https://www.nga.gov/artworks/40258-le-polype-difforme-flottait-sur-les-rivages-sorte-de-cyclope-souriant-et-hideux-deformed-polyp",
+    "alt": "The third plate of Odilon Redon's Les Origines, in black and white: a misshapen one-eyed polyp with a smile floats by the shore.",
+    "caption": "Odilon Redon, \"The misshapen polyp floated on the shores, a sort of smiling and hideous Cyclops\" (our translation of the title), 1883, lithograph, third plate of Les Origines. National Gallery of Art, Washington (Rosenwald Collection, 1951.10.460), public domain (open access)."
+   },
+   "body": "In 1883 Redon made a set of lithographs called Les Origines (The Origins). The third has a very long name: \"The misshapen polyp floated on the shores, a sort of smiling and hideous Cyclops.\" (Le Polype difforme flottait sur les rivages, sorte de cyclope souriant et hideux.)\n\nWhat is interesting is that he didn't only give this creature a strange shape. He also gave it an expression that humans know well. A smile can usually make people feel at ease, but here it seems… not so friendly. The title of the work brings together a creature from natural history, a giant from myth and an everyday expression in one picture.\n\nBackground | The artist and his time\n\nOdilon Redon (1840–1916) was a French Symbolist artist, born in the same year as Monet. While the Impressionists concentrated on the light and colour in front of their eyes, Redon used charcoal and lithography to draw dreams and imaginary creatures. He called these early works in black his noirs. In the second half of the nineteenth century the theory of evolution changed how people understood the origin of life. Les Origines answered the question of its time with imagined forms of life.\n\nThe whole set of Les Origines has eight lithographs and a cover-frontispiece; the first edition of 1883 was of 25 sets.",
+   "notes": [
+    "The title, date, medium and accession number follow the National Gallery of Art's page for the work; for another impression see The Museum of Modern Art, New York https://www.moma.org/collection/works/61934 . The set of eight plus the frontispiece follows MoMA's exhibition catalogue of 1952 https://www.moma.org/documents/moma_catalogue_3287_300062102.pdf ; for the bibliography see the Bibliothèque nationale de France https://catalogue.bnf.fr/ark:/12148/cb41471113m . The English version of the title is ours.",
+    "On Redon and the background of his time, see the National Gallery of Art's teaching material Picturing France 1830–1900 https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/picturing_france.pdf . The main text is an analysis of the title and of the museum's material, not a first-hand report of looking at the original or its image."
+   ],
+   "source": {
+    "title": "National Gallery of Art, Washington: Le Polype difforme flottait sur les rivages (1951.10.460)",
+    "url": "https://www.nga.gov/artworks/40258-le-polype-difforme-flottait-sur-les-rivages-sorte-de-cyclope-souriant-et-hideux-deformed-polyp"
+   },
+   "tags": [
+    "Art history",
+    "Printmaking",
+    "Europe"
+   ]
+  }
+ ],
+ "title": "The monster's smile"
+}

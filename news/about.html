@@ -18,6 +18,7 @@
 html.dark{--paper:#121110;--ink:#ebe6dc;--ink2:#b3ac9f;--ink3:#7a7469;--line:#2c2a26;--seal:#d0574a;--card:#1a1917}
 .mode{position:fixed;top:10px;right:14px;display:flex;align-items:center;gap:0;font-size:11px;color:var(--ink3);letter-spacing:.06em;background:var(--paper);padding:2px 4px;border-radius:6px}
 .mode a.ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;margin:-13px 0;color:var(--ink2)}
+.mode a.lg{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:44px;margin:-13px 0;color:var(--ink2);text-decoration:none;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:14px;letter-spacing:.12em}
 .mode a.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .mode button{font:inherit;font-family:"Noto Serif TC",serif;font-size:11px;line-height:1;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink3);cursor:pointer}
 .mode button{width:16px;height:16px;padding:0;border:1.5px solid var(--ink2);border-radius:50%;color:transparent;font-size:0;background:transparent}.mode button{position:relative;margin:0 2px 0 12px}.mode button::after{content:"";position:absolute;inset:-14px -13px}@media(max-width:360px){.mode a.ic{width:32px}.mode button{margin-left:8px}.mode button::after{inset:-14px -8px}}
@@ -56,7 +57,7 @@ ul.list li .tg{font-size:12px;color:var(--ink3)}
 button.sh{font:inherit;font-size:14px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
 button.sh{display:inline-flex;align-items:center;gap:4px;height:36px;line-height:1}button.sh{padding:0 12px;color:var(--seal)}.shm{font-size:13px;color:var(--ink3)}
 nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:14px}
-.toc{margin:8px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.toc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 14px;cursor:pointer;list-style:none;color:var(--ink)}.toc summary::-webkit-details-marker{display:none}.toc summary i{flex:none;font-style:normal;color:var(--seal)}.toc summary i::after{content:"展開目錄"}.toc[open] summary i::after{content:"收起"}.toc ol{list-style:none;margin:0;padding:0 14px 6px}.toc li{border-top:1px solid var(--line)}.toc li>*{display:block;padding:9px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.55}.toc small{display:block;font-size:12px;color:var(--ink3)}.toc li>span{color:var(--ink3)}.toc em{font-style:normal;font-size:12px;color:var(--seal);margin-left:8px;white-space:nowrap}
+.toc{margin:8px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.toc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 14px;cursor:pointer;list-style:none;color:var(--ink)}.toc summary::-webkit-details-marker{display:none}.toc summary i{flex:none;font-style:normal;color:var(--seal)}.toc summary i::after{content:"展開目錄"}.toc[open] summary i::after{content:"收起"}.toc.en summary i::after{content:"Contents"}.toc.en[open] summary i::after{content:"Close"}.toc ol{list-style:none;margin:0;padding:0 14px 6px}.toc li{border-top:1px solid var(--line)}.toc li>*{display:block;padding:9px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.55}.toc small{display:block;font-size:12px;color:var(--ink3)}.toc li>span{color:var(--ink3)}.toc em{font-style:normal;font-size:12px;color:var(--seal);margin-left:8px;white-space:nowrap}
 footer{margin-top:30px;font-size:13px;color:var(--ink3)}
 .intro .body ul{padding-left:20px;margin:0 0 14px}.intro .body li{margin-bottom:6px}
 .letter h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;margin:0 0 12px}
@@ -112,7 +113,7 @@ document.querySelectorAll('form.msg').forEach(f=>f.addEventListener('submit',asy
   catch(err){h.textContent='沒送出，稍後再試，或寄信到 monbaician@gmail.com';}
 }));
 </script><script>
-document.querySelectorAll('button.sh:not(.ig)').forEach(function(b){b.onclick=async function(){
+document.querySelectorAll('button.sh:not(.ig):not(.cp)').forEach(function(b){b.onclick=async function(){
   var t=b.dataset.t,u=b.dataset.u,m=b.nextElementSibling;
   if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return;}catch(e){if(e&&e.name==='AbortError')return;}}
   try{await navigator.clipboard.writeText(t+' '+u);m.textContent='已複製連結';}

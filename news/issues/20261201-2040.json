@@ -188,5 +188,9 @@
   "title": "刺了黑的皮，和沒刺的皮",
   "topic": "美學"
  },
- "weekday": "星期二"
+ "weekday": "星期二",
+ "alt": {
+  "id": "20261201-2040-en",
+  "label": "English"
+ }
 }

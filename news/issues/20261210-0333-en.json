@@ -1,0 +1,197 @@
+{
+ "published": "2026-12-10T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 40,
+ "art": 1,
+ "order": [
+  "now",
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "craft",
+  "own"
+ ],
+ "id": "20261210-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261210-0333",
+  "label": "中文版"
+ },
+ "opening": "A radio signal sent by Voyager 1 needs more than a day to reach the Earth.",
+ "now": {
+  "title": "A signal sent a day ago",
+  "tags": [
+   "Science",
+   "Time"
+  ],
+  "pre": "On 18 November Voyager 1 was one full light-day from the Earth. When people on the ground confirmed it, another day had gone by.",
+  "source": {
+   "title": "NASA: Voyager 1 makes history, reaching one light-day from Earth (19 November 2026)",
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+  },
+  "body": "The machine that people have sent the furthest is Voyager 1, and a radio signal it sends back to Earth needs more than a day to arrive. On 18 November 2026 it became the first spacecraft to be one light-day from the Earth, about 25.9 billion kilometres. Light setting out from there takes 24 hours to get here. [1]\n\nSo if you send an instruction from the Earth and wait for it to answer, it takes two days. NASA listens to it every day and sends it instructions once a week. When it reached one light-day the ground was still receiving its radio carrier wave, but no science or engineering data. [1]\n\nIt is travelling outward at about 61,000 kilometres an hour, or about 17 kilometres a second. With every minute that passes it has gone about another thousand kilometres along its path. [1]",
+  "notes": [
+   "NASA press release of 19 November: one light-day is about 25.9 billion km; the milestone was at 02:16 PST on 18 November, and the ground confirmed the carrier wave about 24 hours later. NASA said at the time that it had received no science or engineering data since 14 November but could still pick up the carrier. The speed is about 61,155 km an hour; about 1,019 km a minute is converted from it, and isn't the same as the momentary increase in the distance between the Earth and the probe. https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "Video | Animation of Voyager 1's trajectory (NASA Scientific Visualization Studio, animation by Tom Bridgman; a visualisation of the trajectory made in 2017, not images from the day it reached one light-day): https://svs.gsfc.nasa.gov/4139/"
+  ],
+  "question": "",
+  "figure": {
+   "src": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA26353.jpg",
+   "href": "https://www.jpl.nasa.gov/images/pia26353-nasas-voyager-probe-speeds-through-space-artists-concept/",
+   "alt": "An artist's impression of a Voyager probe flying in interstellar space.",
+   "caption": "A Voyager probe in interstellar space, artist's impression (not a photograph). NASA/JPL-Caltech (PIA26353)."
+  }
+ },
+ "music": {
+  "title": "Bad mp3s on a phone, and \"Galaxy In Silence\"",
+  "tags": [
+   "Making things",
+   "Sampling"
+  ],
+  "pre": "A broken laptop cost Djrum most of his project files. What he still had were some rough mixes that had only been meant for listening to on walks.",
+  "source": {
+   "title": "Djrum, Under Tangled Silence, official Bandcamp",
+   "url": "https://djrum.bandcamp.com/album/under-tangled-silence"
+  },
+  "body": "In 2020 the British producer Djrum (his name is Felix Manuel) thought his new album was nearly done. Then something went wrong with the power. He told MusicRadar that the surge \"basically melted my laptop.\" To Bandcamp Daily he said that the power supply overheated and burned out the motherboard, and that the backup drive failed as well. [1][2] The two articles differ in the details. What they have in common is that the computer was destroyed and most of the project files were gone.\n\nA project file and an audio file are two different things. A project file is the whole workbench inside the production software (he uses Ableton). Every drum track, every piano passage, the settings of every effect are still separate and can be changed at any time. What he had put on his phone were rough stereo mixes. The drums and the piano in them were already mixed together, and he couldn't simply turn one track down as he could in a project file.\n\nHe has a habit. He makes a rough mix of whatever he is working on, puts it on his phone, and listens to it on headphones while he walks. After the files burned, these were what was left. He calls them \"shit mp3s.\" He estimates that in 2020 the album was sixty or seventy per cent finished, and that after the failure it was back to about twenty. For many months afterwards he couldn't bring himself to open Ableton. [2]\n\nWhen he rebuilt it, those audio files became material. MusicRadar writes that the surviving fragments are scattered through the album and often sound damaged, full of glitches. [1] Another habit that helped was with the piano: \"My piano is always mic'd up so I can record pretty quickly.\" [1]\n\nThe album, Under Tangled Silence, was released by Houndstooth on 25 April 2025, with 11 tracks. Bandcamp gives the years of its making as 2017 to 2023. He plays piano, harp, mbira and percussion himself, and the cellist Zosia Jagodzinska took part in writing three of the tracks. [3]",
+  "notes": [
+   "MusicRadar (Si Truss, 5 May 2025, interviewed in the studio at his home in Oxford): \"a power surge. It basically melted my laptop\"; \"I lost most of the session files\"; because he was in the habit of bouncing work in progress to listen to on headphones, some passages survived and are scattered through the album, often sounding damaged or glitchy; \"My piano is always mic'd up so I can record pretty quickly\"; his set-up is centred on Ableton, and his only hardware synthesiser, a Novation Peak, is hardly used on the new album. https://www.musicradar.com/artists/i-have-a-very-emotional-relationship-with-my-machines-djrum-on-how-a-catastrophic-technological-failure-led-to-one-of-2025s-best-electronic-album",
+   "Bandcamp Daily (Sam Davies, 23 April 2025): the power supply overheated and burned out the motherboard, the backup drive had failed too and the backup was incomplete; rough mp3 mixes were on his phone for walks, and he rebuilt from those \"shit mp3s\"; he couldn't open Ableton for many months; the album was sixty to seventy per cent done in 2020 and about twenty after the loss. The two interviews describe the failure from different angles. We attribute each separately and don't draw conclusions about the exact cause. https://daily.bandcamp.com/features/djrum-under-tangled-silence-interview",
+   "Official Bandcamp: released 25 April 2025, 11 tracks, Houndstooth; written, produced and arranged 2017–2023; Felix Manuel, piano, harp, mbira, percussion; Zosia Jagodzinska, cello, and co-writer of tracks 1, 6 and 7. https://djrum.bandcamp.com/album/under-tangled-silence",
+   "Djrum is Felix Manuel, an electronic producer born in the south of England. He first released records as DJ Rum, and later took out the space; the j in the name is silent. When he plays as a DJ he often uses three turntables, and doesn't just play one track after another. See the interview in Bandcamp Daily and MusicRadar's interview on \"Frekm Pt.2\". https://daily.bandcamp.com/features/djrum-under-tangled-silence-interview https://www.musicradar.com/artists/im-always-starting-up-sessions-and-not-finishing-them-but-i-dont-see-that-as-unproductive-virtuosic-uk-producer-djrum-talks-creativity-and-making-frekm-pt-2"
+  ],
+  "question": "",
+  "topic": "Production and files",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/OXu4D6wmMQA",
+   "href": "https://www.youtube.com/watch?v=OXu4D6wmMQA",
+   "title": "Djrum — Galaxy In Silence",
+   "caption": "This issue's track | Djrum, \"Galaxy In Silence,\" official album visual, from Under Tangled Silence (Houndstooth, 2025)"
+  }
+ },
+ "tattoo": {
+  "title": "Three branches in a vase",
+  "tags": [
+   "Japan",
+   "Craft"
+  ],
+  "pre": "The three main lines of ikebana gave the Osaka tattooist Sink a way of looking at composition. She and Ivoly imagine Japanese tattooing from another starting point.",
+  "source": {
+   "title": "Tattoo Life: Sink, the sensitivity of tattooing through ikebana (15 May 2026)",
+   "url": "https://www.tattoolife.com/sink-the-sensitivity-of-tattooing-through-ikebana/"
+  },
+  "body": "Before she became a tattooist, Sink, of Osaka, did zombie make-up and body painting at Universal Studios Japan, and later worked at a paint company. She began to tattoo after she met her husband, the tattooist Ivoly. [1] The two now run a studio together in Osaka. [2]\n\nThey have given their way of working a name: Alter Traditional. As Sink puts it, they imagine \"what Japanese tattooing would look like if its origins had been different.\" At the same time she says that the existing traditional tattoos of Japan \"are already perfect.\" [1] So she sets up another starting point and looks for inspiration in ikebana, kimono and ceramics. [1]\n\nShe is now studying ikebana. In an interview with Tattoo Life she names three sets of traditional Japanese principles, shin, soe and hikae; shu, ha, ri; and jo, ha, kyu, and says that they have deeply influenced her sense of composition, which she carries into her tattoo work. [2]\n\nShin, soe and hikae are the three main lines of the basic moribana arrangement in the Sogetsu school. When you look at a vase of flowers you can first find the main direction, and then see how the other two lines go with it. [3]\n\nWhen you look at a large tattoo, too, you can first find the main form, the direction, and where the image comes to rest. Sink says that ikebana has influenced her composition. In the interview she doesn't match any particular tattoo, piece by piece, to these three lines. [2]\n\nHer working name, Sink, makes her think of a deep red. She also connects her own name, Aiko, with deep blue, and \"sin\" with the Japanese word for needle. [2]\n\nIn 1854 Utagawa Kunisada drew a kabuki actor in the part of Nozarashi Gosuke and borrowed the image of Shi Jin, the Nine-Dragoned, from The Water Margin. Shi Jin's tattoo is of nine dragons. Print artists of Edo at the time also added patterns to characters whom the original novel doesn't describe as tattooed. The \"tradition\" of those days was already going back and forth between novels, prints, the stage and people's skin. [4]\n\nSink looks for another starting point for Japanese tattooing in ikebana, kimono and ceramics. If you put Kunisada's print beside her work, you can first look for what each side has borrowed: where the figures and the patterns come from, and what can still be recognised after it has moved into another medium. [1][2][4]\n\nWhat is tradition? Can every culture make up its own? Or does it only count as tradition once a group of people have gone on doing it?\n\nPictures: photographs of Sink's work in the Tattoo Life interview https://www.tattoolife.com/sink-the-sensitivity-of-tattooing-through-ikebana/",
+  "notes": [
+   "Interview with World Tattoo Events (6 January 2026, no author given on the page): \"I used to work at Universal Studios Japan doing zombie makeup and body painting, and later at a paint manufacturer\"; \"Together with Ivoly, I developed the \"Alter Traditional\" style, imagining what Japanese tattooing would look like if its origins had been different\"; \"I believe the existing traditional tattoos in Japan are already perfect\"; her inspiration comes from ikebana, kimono and ceramics, and she is now studying ikebana; she first listens to what the client wants and then proposes a design based on Japanese aesthetics. https://www.worldtattooevents.com/tattoo-magazine/interviews/sink-alter-tradition-and-the-quiet-evolution-of-japanese-tattooing",
+   "Tattoo Life (Tattoo Life Crew, 15 May 2026): ikebana embodies \"shin, soe, and hikae; shu, ha, ri; and jo, ha, kyu\", and these principles \"have deeply influenced my sense of composition, which I carry into my tattoo work\"; Sink can be read as a deep red, her own name Aiko stands for deep blue, and \"sin\" can call to mind the Japanese word for needle; she runs a studio in Osaka with Ivoly and they plan an Osaka Tattoo Library (another interview, with Ivoly, calls it the Osaka Tattoo Museum; the names differ). The interview doesn't give examples of how particular works are placed on the body. https://www.tattoolife.com/sink-the-sensitivity-of-tattooing-through-ikebana/",
+   "A record of a Sogetsu moribana demonstration at the Japan Creative Centre of the Japanese embassy in Singapore lists shin, soe and hikae as the three main lines. The Britannica entry on shoka, cited in an earlier draft, is about another form in which the third branch is called tai, and we don't use it to explain the hikae that Sink mentions.",
+   "Utagawa Kunisada, 1854, right-hand sheet of the triptych Matsu, from a series on heroes of the day, The Met, JP3359. The museum points out that a kabuki role is likened to Shi Jin, the Nine-Dragoned. Exhibition material of the Museum of Fine Arts, Boston, also gives the example of Utagawa Kuniyoshi adding tattoos of lions and peonies, which the novel doesn't specify, to warriors of The Water Margin. https://www.metmuseum.org/art/collection/search/55527 https://www.mfa.org/news/showdown-kuniyoshi-vs-kunisada https://www.sg.emb-japan.go.jp/JCC/E-Magazine-Dec-2026-Workshop.html"
+  ],
+  "question": "",
+  "topic": "Aesthetics / composition",
+  "figure": [
+   {
+    "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/55527/141898/main-image",
+    "href": "https://www.metmuseum.org/art/collection/search/55527",
+    "alt": "The right-hand sheet of Utagawa Kunisada's 1854 triptych Matsu, likening a kabuki role to Shi Jin, the Nine-Dragoned.",
+    "caption": "Utagawa Kunisada, right-hand sheet of the triptych Matsu (1854), with a kabuki role likened to Shi Jin, the Nine-Dragoned. The Metropolitan Museum of Art, JP3359, Open Access (CC0)."
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/76/Ikebana_Japanese_flower_arrangement_88%2C_Ikebana-_%E3%81%84%E3%81%91%E3%81%B0%E3%81%AA_%2824791656859%29.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:Ikebana_Japanese_flower_arrangement_88,_Ikebana-_%E3%81%84%E3%81%91%E3%81%B0%E3%81%AA_(24791656859).jpg",
+    "alt": "A Japanese ikebana arrangement.",
+    "caption": "Ikebana, to give an idea (not a work by Sink). Nullumayulife, CC BY 2.0."
+   }
+  ]
+ },
+ "news": {
+  "title": "Chillies in Chiang Rai, 13 baht a kilo",
+  "tags": [
+   "Land",
+   "Environment",
+   "Geopolitics"
+  ],
+  "pre": "By the Kok River a kilo of chillies has fallen from 120 baht to 13. Thailand is tracing the mines upstream, and has first found clues about the muddy water.",
+  "source": {
+   "title": "CNA: Thailand finds more than 57 mining sites on the Myanmar border, 17 suspected of muddying rivers (9 December 2026, in Chinese)",
+   "url": "https://www.cna.com.tw/news/aopl/202612090307.aspx"
+  },
+  "body": "Kob Kordkham, a farmer in Tha Ton village in Chiang Rai, Thailand, no longer fishes in the Kok River. He has moved his mango orchard to a place about 56 kilometres away, and goes on growing chillies by the river with a newly dug well. Buyers are afraid that the chillies are contaminated. Last year he could sell them for 120 baht a kilo, this year only for 13. At the posted exchange rate of a single day that is a fall from about NT$120 to NT$13. [7] \"I don't know how much I've taken in,\" he told Reuters. [1]\n\nWhat he was talking about is arsenic. The Kok River flows down from Shan State in eastern Myanmar into northern Thailand and joins the Mekong in Chiang Rai. A stretch of the Sai River is the border between Thailand and Myanmar. The mines upstream are in Myanmar, and yet affected fields and villages are on the Thai side too. [2][3][8] In tests from May 2025 to August 2026, arsenic was above the standard for surface water at nearly every sampling point on the Kok, at its highest 13 times the standard. [3] In Chiang Rai 31 people have too much inorganic arsenic in their bodies, and 24 of them live by the river. [1]\n\nOn 9 December Thai media and CNA reported that the Thai government had compared satellite images and survey data from 2019 to 2026 and found more than 57 mining sites along the riverbanks. Seventeen of them may have to do with the muddy water flowing into Thailand, and it can't yet be decided whether they are the source of the arsenic. [3][4] The deputy prime minister, Yodchanan Wongsawat, ordered the trail to be followed onward: the mine owners, the investors, the companies that buy the ore, all the way to the final buyers. [3][4]\n\nThai researchers had earlier used the thorium in mineral sands as a \"fingerprint,\" and estimated that fifty to sixty per cent of the extra arsenic in the Kok comes from gold or sulphide mines. [2] At talks on 2 December the Thai side proposed that mines whose pollution exceeds the standard should stop work at once for six months. What Thailand announced is a proposal, not a decision to stop work. [5] The two countries have agreed in principle to a year of joint monitoring at 12 sampling points in all, with the first sampling expected this December or next January. [6] The Thai government also says that until it has firm evidence it won't conclude that any mine is breaking the law. [4]",
+  "notes": [
+   "Reuters, original report (from Chiang Rai, 1 December 2026): Kob Kordkham, 43, a farmer in Tha Ton village, Chiang Rai, has given up fishing for good and moved his mango orchard about 56 km to the south-west; the well cost 1,180 US dollars; the price of chillies fell from 120 baht (3.45 US dollars) a kilo last year to 13 baht (0.38 US dollars); \"I don't know how much I've taken in\" (the report doesn't say that the fall in price was due entirely to pollution). Thailand's health ministry said last month that 31 people in Chiang Rai had excess inorganic arsenic, 24 of them living by the river, and the response level was raised from monitoring to alert; Thailand has banned the export of chemicals used in mining; Myanmar's military-backed government did not respond; China's foreign ministry said that Chinese companies abroad should obey local laws. https://www.reuters.com/business/environment/farmers-shun-thailands-kok-river-over-toxic-pollution-2026-12-01/",
+   "The Nation (26 November 2026): on 24 November Thai researchers presented evidence at three-way talks between Thailand, Myanmar and China; with thorium as a marker, an estimated 50–61% of the excess arsenic in the Kok corresponds to gold or sulphide mines and 39–50% to rare earth mines (in the Sai, 67–68% to gold or sulphide mines); Yodchanan: \"I asked them to close the mines for six months\", a proposal still under consideration on 26 November; both sides agreed in principle to a one-year monitoring plan, with 6 of the 12 sampling points in each country and the first joint sampling set provisionally for December 2026 or January 2027; Raweewan Bhuridej, permanent secretary of Thailand's environment ministry, said that some mining areas can be entered only after negotiating with representatives in Shan State. According to Mongabay (19 November 2026), the text of the bilateral agreement signed in August had had joint sampling and joint tracing deleted. https://www.nationthailand.com/news/policy/40073968",
+   "The Nation (9 December 2026): satellite images from 2019–2026, field and laboratory data show more than 57 mining sites along the banks, 17 of them provisionally linked to the muddy water entering Thailand, with whether they discharge arsenic still under investigation; from May 2025 to August 2026 arsenic exceeded the standard at every point on the Kok except the tributary Khlong Ma Klang, the highest being 0.131 mg/L (standard 0.01); owners, investors and buyers are being traced; the space agency GISTDA compared images from three years; the investigation has been widened to 204 excavated sites in the Salween basin and 45 in the Kraburi basin. https://www.nationthailand.com/news/general/40074431",
+   "Central News Agency, Lee Tsung-hsien (from Bangkok, 9 December 2026, in Chinese, citing the Bangkok Post and Yodchanan's Facebook page): 17 of the more than 57 sites may have increased the muddiness of rivers flowing into Thailand; owners, investors and ore-buying companies are being traced through to the final buyers; no mine will be held to be operating illegally until there is firm evidence. https://www.cna.com.tw/news/aopl/202612090307.aspx",
+   "Public Relations Department of the Thai government, 3 December 2026: looking back on the talks of 2 December, the Thai side proposed an immediate six-month stoppage where pollution standards are exceeded. https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/565758",
+   "Public Relations Department of the Thai government: a one-year framework for cross-border monitoring with 12 sampling points, and the first joint sampling expected between December 2026 and January 2027. https://thailand.prd.go.th/en/content/category/detail/id/52/iid/564262",
+   "Both prices are roughly converted at the Bank of Taiwan's posted spot selling rate for the baht on 9 December 2026, NT$0.9981, and rounded; this isn't last year's rate, nor the price of chillies in Taiwan. https://rate.bot.com.tw/xrt/quote/ltm/THB",
+   "Reuters, 27 November, on Shan State, Chiang Rai and the river along the border; a 2025 report on the Kok also confirms that it joins the Mekong downstream. https://www.reuters.com/legal/litigation/thailand-moves-pin-down-source-myanmar-mine-river-pollution-2026-11-27/ https://www.reuters.com/sustainability/climate-energy/toxic-mines-put-southeast-asias-rivers-people-risk-study-says-2025-11-24/"
+  ],
+  "question": ""
+ },
+ "main": {
+  "title": "A bail of 455 dollars",
+  "tags": [
+   "Nihilism",
+   "Psychology",
+   "Scientific tests"
+  ],
+  "pre": "Twenty-two judges answered a questionnaire. Some were first asked about their own death and some weren't, and the two groups set different bail for the same case.",
+  "target": "The position under challenge: active nihilism (the world has no given meaning, and people can freely create their own)",
+  "question": "If you know that part of the meaning you believe in is there so that you won't fear death, does it still count as something you freely chose?",
+  "body": "In an experiment published in 1989, 22 municipal court judges in a large city in the south-western United States sent back a questionnaire. [1] Inside it was the description of a case: a woman was charged with prostitution, and the judge was asked to set her bail. In half of the questionnaires the researchers had inserted two questions before the case. What will happen when your body dies? And what emotions does the thought of your own death arouse in you?\n\nThe judges who hadn't answered these two questions set 50 dollars on average, which the original author says was typical for this kind of case at the time. In the group that had, the average was 455 dollars, nine times as much. [1][2]\n\nThis is an experiment by the psychologists Rosenblatt, Greenberg, Solomon and others, used to support \"terror management theory.\" [1] The theory comes from the anthropologist Ernest Becker's The Denial of Death (1973). [3] It argues roughly this. People know that they will die, and that knowledge is too heavy. So they hold tightly to a view of the world, believing that they live in an order that has meaning and that they are of value in it, and use this to keep the knowledge out. When reminded of death, people defend that order harder, and are more severe toward those who damage it and more generous toward those who protect it. [1]\n\nThis brings active nihilism one more difficulty. People can create their own meaning, but they don't necessarily know why they chose this one. If anxiety about death makes people want all the more to defend the order that is already there, the choice may not be as free as they think. What the questionnaire measured was a difference in bail. It didn't measure how judges choose the meaning of their lives.\n\nLater 21 laboratories and 2,220 people took part in Many Labs 4, which tried another experiment from the same school, and didn't reproduce the original result. [4] It wasn't the one with the judges that was repeated. A team at the University of Amsterdam looked at the data again with 33 analytic settings, and 29 of them favoured the view that \"there is no effect overall.\" [5]\n\nEven if some meanings begin in the fear of death, that doesn't make them worthless. When someone knows why they are holding on to a certain belief, they can still decide whether to go on believing it.",
+  "notes": [
+   "Rosenblatt, Greenberg, Solomon, Pyszczynski and Lyon (1989), \"Evidence for terror management theory: I,\" JPSP 57(4):681–690. Experiment 1 was given to 24 municipal court judges and 22 returned it (15 men, 7 women); the paper says only \"a large southwestern city\"; mean bail was 455 dollars in the mortality salience group and 50 in the control group; among students it was reproduced only in those with a negative attitude to prostitution; in another experiment mortality salience raised the reward for a hero who upheld cultural values; later experiments ruled out explanations by self-awareness and physiological arousal. https://pubmed.ncbi.nlm.nih.gov/2795438 ; full text at https://www.csueastbay.edu/psychology/files/docs/articles/terror-management-theory.pdf",
+   "That the place was Tucson, and that 50 dollars \"was typical for this charge in actual cases at the time\", are from an interview with one of the authors, Sheldon Solomon, by Jonah Lehrer (Scientific American, no date on the page). https://www.scientificamerican.com/article/fear-death-and-politics/",
+   "Ernest Becker's The Denial of Death won the 1974 Pulitzer Prize for General Nonfiction. https://www.pulitzer.org/winners/ernest-becker",
+   "Many Labs 4 (which repeated study 1 of Greenberg et al. 1994, with some groups advised by the original authors and some working from the paper alone; Klein et al., Collabra: Psychology 8(1), 2022): 21 laboratories and 2,220 people, \"unable to replicate the finding under any conditions\". COS blog (10 December 2019): at least one of the original authors explicitly declined to take part because the data were collected during the 2016 US election; \"none of this means the original authors endorse the work\". https://research.tilburguniversity.edu/en/publications/many-labs-4-failure-to-replicate-mortality-salience-effect-with-a/ ; https://cos.io/blog/many-labs-4-failure-replicate-mortality-salience-effect-and-without-original-author-involvement/",
+   "Haaf et al. (University of Amsterdam, 2020, PsyArXiv), reanalysis: 29 of 33 Bayes factors favoured no effect, and any effect would be very small (d=0.03–0.18); Chatard et al. argue that there is still an effect in some subsets, and the reanalysis concludes that more data are needed. https://pure.uva.nl/ws/files/109876040/Thesis.pdf#page=134"
+  ]
+ },
+ "craft": {
+  "title": "Swept to the centre into a small heap of grey",
+  "tags": [
+   "Craft",
+   "Materials",
+   "Religion"
+  ],
+  "pre": "A sand mandala is drawn outward from the centre. When it is taken apart, the monks and nuns sweep the sand back toward the centre.",
+  "source": {
+   "title": "Mia: The Tibetan Sand Mandala: A Short History",
+   "url": "https://new.artsmia.org/stories/the-tibetan-sand-mandala-a-short-history"
+  },
+  "body": "On Saturday morning, 21 September 2024, at the Minneapolis Institute of Art (Mia), nuns from Jangchub Choeling, a nunnery at Mundgod in southern India, took apart the mandala of Green Tara that they had made in coloured sand in the museum the week before, and poured the sand into the Mississippi. [1]\n\nIn Tibetan this kind of picture is called dul tson kyil khor, which means \"made of coloured powders.\" Mia's text says that records of sand mandalas in Tibet go back as far as the 11th century. [1]\n\nThere is a drawing before the sand. According to Mia, the geometric design is first drawn by qualified lamas, then a purification ceremony is held, and only after that does the laying of sand begin. [1] For Losang Samten, a monk who demonstrated at the Smithsonian Folklife Festival, drawing the lines underneath takes several hours in itself. [2]\n\nThe tool for laying sand is called a chak-pur (also spelled chakpu), a long, thin metal tube like a funnel, with rings of ridges along its body. Sand goes into the tube, and when a metal rod is scraped along the ridges the tube vibrates gently, and the sand flows out of the tip in a thin, smooth stream. [1] Losang Samten's way is to rub two chakpu against each other. [2]\n\nThe order is from the centre outward. When Losang Samten made a mandala of the Medicine Buddha, he began with the blue Medicine Buddha in the centre and laid it outward, circle by circle. The sand isn't coloured by nature. He uses fine sand from Arizona and New Mexico and dyes it himself with watercolours, with more than twenty colours in one mandala. [2] The kind of mandala Mia describes takes several days to lay from the centre outward. [1]\n\nTaking it apart isn't the cleaning after an exhibition. Losang Samten says that the dismantling is part of the making. [2] The direction is fixed as well: in toward the centre, not pushed outward. Mia's text says that the sand is swept to the centre until it is a small heap of grey, then put into a jar and returned to nature. [1]\n\nIn the photographs from the Smithsonian festival the design of the mandala can no longer be made out. People put some of the grey-green grains that were left into little bags to take away, and the rest of the sand was put back into the water. [2]",
+  "notes": [
+   "Minneapolis Institute of Art, Rob Bedeaux (26 August 2025): nuns of the Jangchub Choeling nunnery laid the sand in the week of 9 September 2024, and on 21 September dismantled the mandala and poured the sand into the Mississippi. The museum also notes that historical records go back to the 11th century, and describes the tools and the order in which the sand is gathered. https://new.artsmia.org/hub/programming-events/tibetan-sand-mandala-history",
+   "Smithsonian Folklife Festival blog (Delaney Marrs, no date on the page): Losang Samten uses fine sand from Arizona and New Mexico and dyes it himself with watercolours, more than twenty colours for the Medicine Buddha mandala; a chakpu is a ridged metal tube, and two are rubbed together to make the sand flow; several hours go first into drawing the lines underneath; it goes outward from the blue Medicine Buddha in the centre; the dismantling is part of the making; in photographs from the festival the sand can be seen mixed into a grey-green, and the report records that part of it was taken away by those who came and the rest put back into the water. https://collections.si.edu/search/detail/edanmdm%3Aposts_0b0a22fc0c9c30dd0b682146db1837f1",
+   "Video | Mia's film of the Green Tara mandala (the scene described in the text): https://vimeo.com/1031988350"
+  ],
+  "question": "",
+  "domain": "Painting",
+  "figure": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Lama_guiding_His_Holiness_Dagchen_Rinpoche%27s_vajra_in_hand%2C_destroying_the_Hevajra_Mandala%2C_close_up_of_colored_sand_mandala%2C_Tharlam_Monastery_of_Tibetan_Buddhism%2C_Boudha%2C_Kathmandu%2C_Nepal.jpg",
+   "href": "https://www.flickr.com/photos/71401718@N00/4333755459/",
+   "alt": "Close-up of a monk taking apart a sand mandala with a vajra.",
+   "caption": "A Hevajra mandala being dismantled at Tharlam Monastery, Kathmandu, Nepal, in 2007 (not the scenes in Minneapolis or at the Smithsonian described in the text). Wonderlane, CC BY 2.0."
+  }
+ },
+ "own": {
+  "title": "顏色・橘子與灰",
+  "tags": [
+   "Prose",
+   "Colour"
+  ],
+  "source": {
+   "title": "侯百千・顏色",
+   "url": "https://houiooiooo.github.io/hundred/writing/colors-04.html"
+  },
+  "body": "橘子走向鋼琴，用衣角擦拭蓋上的灰，回想曾經認真練習的時間，那是用一萬小時編織成形的夢，天真的心情在幾年裡催促著她走過，彎曲的山路，泥土在指縫裡留下了細微的傷口，直到城市的灰滲透她的白色襯衫，在纖維裡，呼吸裡，每一次略帶緊張的微笑裡，她很冷靜，同時不抱著任何怨恨。\n\n她知道，那是為了灰色的她，許多年前許的生日願望。她想要一些證明，一些熱切眼神，一些因為距離而自然發酵的期待，一些故意不戳破的神秘感，增添遊戲的籌碼，自由的假象，延長愛的有效期限，把握住所有，溫暖的，可以消化的，安全感。\n\n終究，隨著旅程，所有空白的慾望都被海水清洗，留下冷空氣與鹽粒，在肌膚的表面陳列。她發現了。她的所有願望都會被實現，只是未必是她以為的樣子。就這樣，灰色的她，不知不覺死在九月。\n\n輕鬆，自然，不抱任何期待。",
+  "notes": [],
+  "question": "",
+  "kind": "Prose",
+  "public": true,
+  "untranslated": true
+ },
+ "title": "A signal sent a day ago"
+}

@@ -1,0 +1,223 @@
+{
+ "published": "2026-12-06T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 36,
+ "art": 44,
+ "order": [
+  "now",
+  "lit",
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "lesson",
+  "own"
+ ],
+ "id": "20261206-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261206-0333",
+  "label": "中文版"
+ },
+ "opening": "Taipei's earliest dusk of the year is already behind us, and the days are still getting shorter.",
+ "now": {
+  "title": "Dusk in Taipei has already begun to move back",
+  "body": "Sunset in Taipei today is at about 5:04 in the afternoon, less than a minute later than a week ago. The earliest sunset of this year has already passed, at the end of November, at about 5:03. [1]\n\nAnd yet the day is still getting shorter, because sunrise is moving back faster. Only around the winter solstice, on 21 and 22 December, will the day be at its shortest, about 10 hours 35 minutes. The latest sunrise has to wait until the middle of January, at about 6:41. [1]\n\nThe two don't coincide because the Sun and the clock don't keep the same kind of time. Once winter sets in, the tilt of the Earth's axis shortens the Sun's path above the horizon in the northern hemisphere. The tilt and the elliptical orbit also produce the equation of time. At the same time, the moment when the Sun is highest moves back a little on the clock every day. From December on, it is this second effect that acts more on the sunset. [2]",
+  "notes": [
+   "Sunrise and sunset for Taipei (25.03° north, 121.57° east) were calculated by this paper with the astral program, without particular differences of terrain or atmospheric refraction, to within about a minute: sunset on 29 and 30 November, 17:03:23, is the earliest of the year; on 6 December about 17:03:55; the day on 21 December is about 10 hours 34 minutes 31 seconds long; sunrise around 15 January, about 06:40:50, is the latest. The winter solstice of 2026 in Taipei is at 4:50 in the early morning of Tuesday 22 December, and the 21st and 22nd are almost the same length. Taipei Astronomical Museum on the time of the solstice (in Chinese): https://tam.gov.taipei/News_Content.aspx?n=B64052C7930D4913&s=55CF832930136EEC&sms=2CF1F5E2E0B96411 . Official times of sunrise and sunset can be looked up on the website of the Central Weather Administration.",
+   "The US Naval Observatory explains that the \"geometrical effect\" of the length of the Sun's daily path adds to the \"clock effect\" of the equation of time; from early December the clock effect acts more on the sunset, so the earliest sunset is before the winter solstice and the latest sunrise after it. At 40° north the earliest sunset is about 8 December and the latest sunrise about 5 January; the lower the latitude, the further the two dates are from the solstice, and at the equator they are about 2 November and 11 February. https://aa.usno.navy.mil/faq/rs_solstices"
+  ],
+  "tags": [
+   "Time",
+   "Science",
+   "Taiwan"
+  ],
+  "question": "",
+  "pre": "The earliest sunset doesn't necessarily fall on the winter solstice. From the times of sunrise and sunset in Taipei, this piece explains why the course of the Sun and noon on the clock aren't quite in step.",
+  "source": {
+   "title": "U.S. Naval Observatory: Sunrise and Sunset Times Near the Solstices",
+   "url": "https://aa.usno.navy.mil/faq/rs_solstices"
+  },
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0333-now.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Taipei_-_Skyline_Sunset.jpg",
+   "alt": "The centre of Taipei seen from a hill at dusk, with Taipei 101 on the left and mountains in the distance",
+   "caption": "Dusk in Taipei in 2017, not taken today. Jorge Cancela, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), reduced in size."
+  }
+ },
+ "lit": {
+  "title": "The midnight bell outside Gusu",
+  "body": "The moon goes down, crows cry, frost fills the sky.\nRiver maples, fishing lights: I lie down facing sorrow.\nFrom Cold Mountain Temple, outside the walls of Gusu,\nthe sound of the midnight bell reaches the traveller's boat.\n—Zhang Ji, \"Mooring at Night by Maple Bridge\" [1]\n\nIn plain words: the moon has set, crows are calling, and there is cold frost all over the sky. I look at the maples by the river and the lights of the fishing boats, and go to sleep with my sorrow. At midnight the sound of the bell of Cold Mountain Temple, outside the city of Gusu, carries to the boat I am in.\n\nThe most famous line in this poem has been checked against the facts since the Northern Song. In the Southern Song, Chen Yanxiao wrote down Ouyang Xiu's opinion in Gengxi's Remarks on Poetry. The line is a good one, but midnight isn't a time when bells are rung. [2]\n\nChen went on to answer him from his own experience. When he used to be an official in Suzhou, he wrote, at the end of the third watch and the beginning of the fourth the bells of all the temples would ring, and he supposed that it had been like that since the Tang. He also lined up verses by five Tang poets who had written of midnight bells as evidence, one of them Bai Juyi's: in the shade of the pines in early autumn, after the sound of the midnight bell. [2] Other Song writers joined in. Ye Mengde said that Ouyang Xiu had probably never been to the region of Wu, and Lu You supposed that Tang temples simply did have midnight bells. [3]\n\nSome thought it was taking things too seriously to argue about this. Zhang Nancun, of the Qing, said that to dispute whether there really was a bell at midnight was \"too rigid.\" [4] Yang Shihong, of the Yuan, looked at it from another side. In the first line the moon has already set and frost fills the sky, so it is nearly dawn. How could it really be midnight? [5]\n\nEven the words weren't settled. Several notebooks of the Southern Song that copied the poem have \"river village, fishing lights\" in the second line. At the end of the Qing, when Yu Yue rewrote the poem for a stone at Cold Mountain Temple, he said in his inscription that the words \"river maples, fishing lights\" were \"rather doubtful.\" [5]",
+  "notes": [
+   "Zhang Ji, courtesy name Yisun, of Xiangzhou, passed the jinshi examination in 753 and rose to an office in the Ministry of Revenue, according to Xin Wenfang's Biographies of Tang Talents, a Yuan work more than five hundred years later than Zhang Ji. The poem follows the current text as recorded in Gengxi's Remarks on Poetry. The English versions of the poem and quotations are ours. https://www.gutenberg.org/ebooks/28714",
+   "Gengxi's Remarks on Poetry, vol. 1. The other four poets cited are Yu Hu, Wen Tingyun, Huangfu Ran and Chen Yu. Ouyang Xiu's own words are in his Remarks on Poetry of Liuyi; there, too, the criticism is introduced as something people say (checked against the Siku Quanshu text), and the main text here keeps to Chen Yanxiao's report. https://ctext.org/wiki.pl?chapter=536870&if=en ; https://zh.wikisource.org/wiki/%E5%BA%9A%E6%BA%AA%E8%A9%A9%E8%A9%B1",
+   "Ye Mengde, Shilin's Remarks on Poetry, and Lu You, Notes from the Hut of an Old Scholar, both quoted at second hand from Beijing Youth Daily, 22 March 2023 (carried by the China Writers website, in Chinese). https://www.chinawriter.com.cn/n1/2023/0322/c442005-32649016.html",
+   "Zhang Nancun's words, and Liu Yongji's remark that it is rather laughable how later readers argue over whether there was a bell at midnight, are quoted from Pan Xiangli's essay in Zhongshan, 2020, no. 2 (in Chinese). https://www.chinawriter.com.cn/n1/2020/0419/c419926-31679082.html",
+   "Liu Yuyun, Guangming Daily (carried by China News, 8 September 2022, in Chinese): Gong Mingzhi, Wu Zeng and Hu Zi, of the Southern Song, all have \"river village\"; Yu Yue's inscription says that only the four characters \"river maples, fishing lights\" in the second line are rather doubtful, and that old Song books are precious; Yang Shihong's words are also in this article. Chien Chin-sung, of National Sun Yat-sen University, worked from the actual sky and argued that \"midnight\" in the poem is in fact close to dawn (TVBS, 22 July 2012). https://www.chinanews.com.cn/cul/2022/09-08/9847783.shtml"
+  ],
+  "tags": [
+   "Poetry",
+   "China"
+  ],
+  "question": "",
+  "pre": "The sound of a bell in a Tang poem kept readers of the Song, the Yuan and the Qing arguing all the way to today. We follow them as they check the bell and check the words, and look at how a poem stands to reality.",
+  "source": {
+   "title": "Wikisource: Gengxi's Remarks on Poetry (in Chinese)",
+   "url": "https://zh.wikisource.org/wiki/%E5%BA%9A%E6%BA%AA%E8%A9%A9%E8%A9%B1"
+  },
+  "kind": "Poem",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0333-lit.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Hanshan_bells-1.JPG",
+   "alt": "A large bronze bell hanging from a wooden frame in the courtyard of Hanshan Temple, with a Taihu rock and visitors beside it",
+   "caption": "The bell of Hanshan Temple (Cold Mountain Temple), Suzhou, in 2006. A modern photograph, not the original Tang bell. Jonas Ericsson, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), reduced in size."
+  }
+ },
+ "music": {
+  "title": "\"Andreaen Sand Dunes,\" from the bottom of the sea",
+  "body": "In 1999 Drexciya, an electronic duo from Detroit, released Neptune's Lair on the German label Tresor. The two members were James Stinson and Gerald Donald. The skeleton of their music is electro, with drum machines, synthesisers and the pulse of funk. The names of the pieces often point to a world under water. [1][2]\n\n\"Andreaen Sand Dunes,\" from the album, can be heard on the label's official page. The critic Ben Cardew describes the duo's early work as having the styles of both electro and techno. [2]\n\nThe background to this world had appeared in the sleeve notes of the 1997 compilation The Quest. Pregnant African women were thrown into the sea from slave ships. If their unborn children could survive in the water, would they build another civilisation? Drexciya rewrote the historical wound of the slave trade as the starting point of a science fiction. [2]\n\nThis is one way of doing Afrofuturism: imagining Black history and the Black future again through science fiction, technology and art. On the dance floor these tracks can still be just dance music. But once you know the story, even the name of the album has another layer of meaning. In 2022 Tresor, working with the rights holders and the family, commissioned the Detroit artist Matthew Angelo Harrison to redesign the sleeves of the records. [1]\n\nListen: Tresor, official Bandcamp https://tresorberlin.bandcamp.com/album/neptunes-lair",
+  "notes": [
+   "Tresor's official page for the album, for the year of first release, the track list and the design of the reissue. https://tresorberlin.bandcamp.com/album/neptunes-lair",
+   "DJ Mag, How Drexciya's 'The Quest' embedded the Detroit act's mythology in dance music history, 2023. https://djmag.com/features/how-drexciyas-quest-embedded-detroit-acts-mythology-dance-music-history"
+  ],
+  "tags": [
+   "Electronic music",
+   "Electro",
+   "Detroit",
+   "Afrofuturism"
+  ],
+  "question": "",
+  "pre": "From Detroit's electronic dance music to an imagined civilisation under the sea, Drexciya wrote science fiction and Black history into an album. With an official link for listening.",
+  "topic": "Albums; electro",
+  "source": {
+   "title": "Tresor, official Bandcamp: Neptune's Lair",
+   "url": "https://tresorberlin.bandcamp.com/album/neptunes-lair"
+  },
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/5vcCF1Q328JhaZj4MS6XqO",
+    "title": "Drexciya, \"Andreaen Sand Dunes,\" from Neptune's Lair (Spotify)",
+    "caption": "Drexciya, \"Andreaen Sand Dunes,\" from Neptune's Lair (Spotify)"
+   }
+  ]
+ },
+ "tattoo": {
+  "title": "Patterns printed on skin from a carved wooden block",
+  "body": "The Penn Museum has a carved wooden block from Sarawak, in Borneo, 4.7 centimetres long and 7.7 wide, made before 1897. The raised pattern on it wasn't for printing on paper. It was dipped in ink and pressed onto the skin, as the drawing for a tattoo. [1]\n\nIt is a tool of the traditional tattooing of the Kayan. According to the ethnography of Charles Hose and William McDougall, published in 1912, the men carved the blocks and the women did the tattooing, and it was the women who knew what the patterns meant and could judge whether they were good. The tattooist carried the ink into the skin by tapping the needles. [2]\n\nThe figure on the block can be stamped again and again to make up a pattern much larger than the block itself. This one is a unit of the tattoo on a woman's thigh. The name of the pattern has to do with a human head, and historical material connects its make-up of five lines with the ranks of the society of that time. [1]\n\nIt is worth noticing that the block is only a tool for composition and not the finished work. How to arrange the units, and how to let the pattern run along the body, still depended on the tattooist's judgment. Repeated and combined, one and the same unit could form a whole field of tattoo with a rhythm to it.\n\nThese records come from a collection and an ethnography of a hundred years ago, and can't be equated directly with what all Kayan communities do today. The patterns also have particular cultural meanings, and shouldn't be treated as a ready-made stock of images without a context.",
+  "notes": [
+   "Penn Museum, object P236, Tattoo Pattern, wood, before 1897, acquired in 1898; the museum describes it as a repeating unit of a pattern for a woman's thigh. https://collections.penn.museum/collections/object/98412",
+   "Hose & McDougall, The Pagan Tribes of Borneo (1912), chapter on tattooing. The original sometimes names peoples by the categories of the colonial period; here we take only descriptions of technique that are supported by actual objects. https://www.gutenberg.org/cache/epub/3307/pg3307.html"
+  ],
+  "tags": [
+   "Craft",
+   "Tattoo history",
+   "Indigenous peoples"
+  ],
+  "question": "",
+  "pre": "How does a carved wooden block less than eight centimetres across become a tattoo that covers a thigh? From an object in a museum and records a hundred years old, we look at units of pattern and composition on the body.",
+  "source": {
+   "title": "Penn Museum, object P236",
+   "url": "https://collections.penn.museum/collections/object/98412"
+  },
+  "topic": "Tradition; tools",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0333-tattoo.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:The_pagan_tribes_of_Borneo;_a_description_of_their_physical,_moral_and_intellectual_condition,_with_some_discussion_of_their_ethnic_relations_(1912)_(14781655311).jpg",
+   "alt": "A black-and-white plate of tattoo patterns, with seven groups of spirals, lozenges and crossings",
+   "caption": "A plate of tattoo patterns from The Pagan Tribes of Borneo, 1912, not the wooden block P236 described in the text. Charles Hose and William McDougall, public domain."
+  }
+ },
+ "news": {
+  "title": "A hotel room in Philadelphia, and a pardon seventy-nine years later",
+  "body": "Billie Holiday was one of the most influential American jazz singers of the twentieth century. In May 1947 federal agents searched the hotel room where she was staying in Philadelphia. She pleaded guilty to possessing drugs, was sentenced to a year and a day, and was held in a prison in West Virginia for about ten months. [1][2]\n\nThis week President Trump gave her a posthumous pardon. The list of 63 pardons and commutations made public on Friday 4 December also has the tax case of the legendary American heavyweight champion Joe Louis; a gun case of Anuel AA, a Puerto Rican rapper and an important figure in Latin trap, who campaigned for Trump in 2024; and a businessman who had defrauded federal health insurance of more than 200 million dollars. The White House did not explain why it had pardoned Holiday. [1][2]\n\nA posthumous pardon has almost only symbolic meaning, and the Justice Department doesn't normally accept applications for one. [2] What changed the second half of her life back then was more than the prison term. After the conviction the New York authorities revoked her \"cabaret card,\" the permit required to perform in places that sold alcohol. She could still sing at Carnegie Hall, but she couldn't get into the nightclubs of New York. [3]\n\nIn 1959, while she was in hospital, she was arrested for possessing drugs once more, and soon died there at the age of 44. [3] In 1939 she had recorded \"Strange Fruit,\" a song against lynching, and for this some see her as a civil rights figure who had been singled out. [1] Whether the federal government went after her in particular is something researchers still disagree about. [4]",
+  "notes": [
+   "AP (carried by PBS NewsHour, 4 December 2026): the White House said that Trump signed 63 pardons and commutations on Thursday, and the Justice Department published the list on Friday; the 1947 case was in the federal court for the Eastern District of Pennsylvania; federal agents searched her room at the Attucks Hotel in South Philadelphia, and arrest, trial and imprisonment all came within a few weeks in May 1947 (the same article also mentions a search of a nightclub; accounts differ). Anuel AA, on the same list, publicly supported Trump during the 2024 presidential election. https://www.pbs.org/newshour/politics/trump-awards-posthumous-pardon-to-singer-billie-holiday-for-1940s-federal-drug-conviction",
+   "Al Jazeera (5 December 2026): the Federal Bureau of Narcotics searched the hotel room in Philadelphia, she pleaded guilty and served about ten months in West Virginia; it gives the day of signing as Wednesday, and Complex writes 2 December, unlike AP's Thursday. Posthumous pardons are mostly symbolic, and the Justice Department doesn't process such applications. It also says that because of \"Strange Fruit\" the FBI kept watch on her and on the song's author, Abel Meeropol. https://www.aljazeera.com/news/2026/12/5/why-has-trump-granted-a-posthumous-pardon-to-billie-holiday",
+   "Complex (December 2026): \"New York authorities revoked her cabaret card after the conviction, shutting her out of clubs that served alcohol\"; in 1959 she was arrested over drugs again while in hospital, and died the same year at 44. She was released early on 16 March 1948 and sang at Carnegie Hall on 27 March (as compiled by Wikipedia). https://www.complex.com/music/a/bernadette-giacomazzo/billie-holiday-posthumous-pardon",
+   "In a 2015 book the journalist Johann Hari argues that the Federal Bureau of Narcotics, under its commissioner Harry Anslinger, had been after her since at least 1939. The jazz historian Lewis Porter disputes this and holds that there was no such federal campaign, and that the claim first came from Hari's book (Wikipedia sets out both sides). The 2021 film The United States vs. Billie Holiday follows the former. https://en.wikipedia.org/wiki/Billie_Holiday"
+  ],
+  "tags": [
+   "Prison",
+   "People",
+   "Law"
+  ],
+  "question": "",
+  "pre": "The American jazz singer Billie Holiday has been given a posthumous pardon. Looking back at her conviction, and at how she lost her permit to perform, we try to see what the pardon stands for.",
+  "source": {
+   "title": "AP",
+   "url": "https://apnews.com/article/2e920130d0ed865c5f0af51ebbdec099"
+  },
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0333-news.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Billie_Holiday,_Downbeat,_New_York,_N.Y.,_ca._Feb._1947_(William_P._Gottlieb_04251).jpg",
+   "alt": "A black-and-white photograph of Billie Holiday singing into a microphone with her eyes closed",
+   "caption": "Billie Holiday at the Downbeat, New York, around February 1947. Photograph by William P. Gottlieb, public domain; Library of Congress."
+  },
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/P4oaSWT1wt4",
+   "href": "https://www.youtube.com/watch?v=P4oaSWT1wt4",
+   "title": "Billie Holiday - Strange Fruit",
+   "caption": "\"Strange Fruit,\" official audio; for the version see the official page."
+  }
+ },
+ "main": {
+  "title": "Letters to a friend in prison",
+  "body": "In September 1979 Jeffrey MacDonald, an army doctor, had just been convicted of murdering his pregnant wife and two daughters and had been put in prison. The writer Joe McGinniss wrote to him that total strangers could recognise within five minutes that he had not received a fair trial. [1]\n\nThat summer McGinniss had lived with MacDonald and his legal team. The arrangement was that he would write about the case, and that part of the income from the book would go to MacDonald for his legal costs. McGinniss also had him sign a release so that he himself could write freely. [2] In 1981 he wrote to his editor, worried that the MacDonald in the book would seem \"too loathsome too soon.\" Fatal Vision, published in 1983, presents MacDonald as the killer. MacDonald sued him for fraud and breach of contract. In 1987 they settled, and he received 325,000 dollars. [3]\n\nIn March 1989 Janet Malcolm wrote about this in The New Yorker. Her first sentence says that every journalist who isn't too stupid, or too full of himself, to notice what is going on knows that what he does is \"morally indefensible.\" The journalist, she says, is a kind of confidence man, who uses people's vanity, ignorance or loneliness to gain their trust and then betrays them without remorse. [4]\n\nThis argument doesn't accuse journalists of writing falsehoods. What McGinniss wrote may all have been what he believed. What Malcolm says is this. A subject is willing to talk because he believes that this person is on his side. If the journalist's view has changed and he doesn't say so, then every word the other gives after that is handed over under a mistaken understanding. She later wrote that the moral ambiguity of journalism lies not in the texts but in the relationships they come from. [5] On this account, \"as long as what is written is true\" doesn't answer her. She was never asking about true or false.\n\nMcGinniss replied that the letters were compassionate, anguished and entirely genuine, written in answer to letters from MacDonald that were just as anguished. The one who had been deceived, he thought, was in fact himself. [6] Critics also pointed out that Malcolm herself was at that time being sued by one of her subjects for making up quotations. [7]\n\nAnother reply comes from the rules of the trade. The code of ethics of the Society of Professional Journalists in the United States asks journalists to be cautious in making promises, to keep the ones they make, and to avoid gathering information in secret. [8] McGinniss could argue that he had obtained a release, and had never promised to write a story of innocence. But the code also asks journalists to avoid surreptitious methods unless information vital to the public can't be obtained openly, and a release doesn't in itself lift every ethical responsibility.\n\nThe dispute is caught at a place the code doesn't write about. When a journalist's view has changed and he doesn't say so out loud, is that deception? The code has requirements of principle on promises and on surreptitious methods, but doesn't directly decide whether this letter was a deception. What Malcolm was pointing at was exactly that letter.",
+  "notes": [
+   "McGinniss's letter as quoted in Malcolm's book: \"Total strangers can recognize within five minutes that you did not receive a fair trial.\" (Encyclopedia.com entry). The crime took place on 17 February 1970 at Fort Bragg, North Carolina; those who died were his wife, Colette, and daughters, Kimberley and Kristen. MacDonald is still serving three consecutive life sentences, and in 2021 withdrew his appeal for compassionate release (US Attorney's Office, Eastern District of North Carolina). This paper doesn't judge whether he is guilty. https://www.encyclopedia.com/arts/culture-magazines/journalist-and-murderer ; https://www.justice.gov/usao-ednc/pr/convicted-murderer-jeffrey-macdonald-s-appeal-dismissed-and-consecutive-life-sentences",
+   "Wikipedia, \"Fatal Vision\": MacDonald \"offering himself as subject in return for a share of the book's proceeds\"; \"McGinniss would live alongside MacDonald and his legal team\"; \"McGinniss insisted on a signed release from MacDonald\". MacDonald's side holds that the agreement was for a book that would prove him innocent. https://en.wikipedia.org/wiki/Fatal_Vision",
+   "For \"too loathsome too soon\" see Encyclopedia.com. McGinniss admitted no wrongdoing in the settlement. By his own account he was sued in August 1984, the trial lasted about six weeks from July 1987, and a mistrial was declared when the jury split 5 to 1 on the first of 37 questions; the settlement was about 100,000 dollars held in trust plus 225,000 from the insurer, paid only in January 1988. Accounts of how the jury split differ. https://www.joemcginniss.net/?p=896",
+   "\"Every journalist who is not too stupid or too full of himself to notice what is going on knows that what he does is morally indefensible.\" It goes on: \"a kind of confidence man, preying on people's vanity, ignorance, or loneliness\", \"gaining their trust and betraying them without remorse\". Published in The New Yorker in two parts in March 1989, and as a book, The Journalist and the Murderer, in 1990. https://www.encyclopedia.com/arts/culture-magazines/journalist-and-murderer",
+   "\"The moral ambiguity of journalism lies not in its texts but in the relationships out of which they arise.\" From the book's afterword, first published in The New York Review of Books, 1 March 1990. Quoted from The Common Reader (Washington University): https://commonreader.wustl.edu/janet-malcolm-and-emmanuel-carrere-debate-journalism-and-murder/",
+   "McGinniss's epilogue to the new edition of 1989: the letters were \"compassionate, anguished, and utterly genuine\"; \"far from being my attempt to con him—represent the degree to which he'd succeeded in conning me\"; \"There is no statute of limitations on truth.\" He also says that Malcolm's article has a number of omissions and errors. https://www.joemcginniss.net/?p=896",
+   "The press reacted strongly at the time, and an editorial in The New York Times was unhappy with her \"sweeping indictment of all journalists\" (Salon, Craig Seligman, 29 February 2000). The person who sued her was Jeffrey Masson, a former projects director of the Freud Archives; in 1991 the US Supreme Court, in Masson v. New Yorker Magazine, let five disputed quotations go to a jury, and in 1994 the jury found for Malcolm. Malcolm's own defence was that the two cases had nothing to do with each other: one was about an act of deceiving, the other about a written text. https://www.salon.com/2000/02/29/malcolm/ ; https://www.law.cornell.edu/supct/html/89-1799.ZS.html",
+   "SPJ Code of Ethics (revised 2014): \"Be cautious when making promises, but keep the promises they make.\" \"Avoid undercover or other surreptitious methods of gathering information.\" https://www.spj.org/spj-code-of-ethics/"
+  ],
+  "tags": [
+   "Media",
+   "Thought experiments"
+  ],
+  "question": "To get the truth written, how long may a journalist let someone think that he is on their side?",
+  "pre": "When a journalist has gained a subject's trust, does he have a duty to say that his own view has changed? From one set of interviews and one lawsuit, we think again about the ethics of news.",
+  "target": "The position under challenge: a view of news and truth (in-depth interviewing and winning a subject's trust are a proper way to the truth; as long as what is finally written is true, the closeness along the way is not deception)"
+ },
+ "lesson": {
+  "title": "The hand that closes and opens in the scanner",
+  "body": "The neurologist Nicholas Schiff has lain in an MRI scanner himself and done the task he uses to test patients. When you hear the instruction, you imagine closing and opening your hand, for ten or twenty seconds, then rest, then do it again. \"It's hard,\" he said. [1]\n\nThe patients he tests have had severe injuries to the brain. At the bedside the doctor asks them to move a finger, to blink, and there is no response at all.\n\nIn 2024 Schiff, Yelena Bodien and others published a study in the New England Journal of Medicine that brought together six centres in Europe and America and 353 patients with disorders of consciousness. Of these, 241 showed no visible response at all to commands at the bedside. When they were asked to do the imagining task under functional magnetic resonance imaging (fMRI) or electroencephalography (EEG), then in 60 of them, about a quarter, brain activity changed back and forth with the instructions and the rests. [2] When no response to commands can be seen at the bedside, but activity that fits the task is detected in a test of the brain, this is called \"cognitive motor dissociation.\"\n\nIt began with a single case in 2006. In Britain a woman of 23, who had been in a vegetative state for five months after a car accident, was asked in the scanner to imagine playing tennis, and activity rose in areas of the brain to do with movement. Even then some scholars questioned whether it was only the brain's automatic response to hearing the word \"tennis.\" [3] Eighteen years later, one person has become a proportion.\n\nThere is another number among these same patients. At the bedside 112 of them could respond to spoken commands in a way that could be observed. When they were given task-based fMRI or EEG, a response could be measured in only 43. In other words, for about sixty per cent of the patients who could respond to commands at the bedside, this kind of test found nothing. The detection rates of the centres ranged from 2% to 45%, and their methods weren't the same. [4]\n\nSo the result pushes both ways. When something is detected, it means that observation at the bedside misses some people who are conscious. When nothing is detected, that can't prove there is no consciousness. In 2025 a group of neurologists proposed an ethical framework in The Lancet Neurology. They argue that one should assume by default that any patient without a response may still be conscious, first carry out standardised assessments of behaviour again and again, and add tests of the brain where conditions allow. [5] When it has to be decided whether to withdraw life support, this is the evidence doctors have in their hands.\n\nWhether people in whom a response is detected go on to recover better is something on which the findings so far don't agree, and this study itself didn't test it. [6]",
+  "notes": [
+   "Schiff is a neurologist at Weill Cornell Medicine in New York and the study's senior author: \"I've been in the MRI, and I've done this experiment, and it's hard.\" He also said, \"It makes a difference every time you find out that somebody is responsive.\" Examples of the task are imagining playing tennis, or closing and opening the hand. Report carried by Scientific American (14 August 2024): https://www.scientificamerican.com/article/1-in-4-unresponsive-people-with-brain-injuries-may-be-conscious/",
+   "Bodien et al., \"Cognitive Motor Dissociation in Disorders of Consciousness,\" N Engl J Med 2024;391:598–608. https://pubmed.ncbi.nlm.nih.gov/39141852/ . Many of the participants joined because their families got in touch, so a quarter can't be taken as the share among all patients with disorders of consciousness (Harvard Gazette). Some scholars also point out that the centres assessed in different ways. Schiff proposed the term cognitive motor dissociation in 2015 (NewYork-Presbyterian). https://scholars.houstonmethodist.org/en/publications/cognitive-motor-dissociation-in-disorders-of-consciousness/ ; https://news.harvard.edu/gazette/story/2024/08/international-study-detects-consciousness-in-unresponsive-patients/ ; https://www.nyp.org/advances/article/neurology-neurosurgery/new-study-highlights-understanding-of-brain-activity-in-cognitive-motor-dissociation",
+   "Owen et al., published in Science in 2006; the patient was also asked to imagine walking around her home. A critic, Paul Matthews, said at the time: \"You don't really know whether the patient is imagining a tennis game or simply responding to the word 'tennis'.\" Nature News: https://www.nature.com/news/2006/060904/full/news060904-11.html",
+   "For 43 out of 112 see the abstract of the study (note 2); for 2%–45% and about 62% false negatives see Young, Koch, Claassen, Edlow et al., Lancet Neurology 2025;24:195–196. The University of Cambridge press release also states that a negative result can't rule it out, because in some healthy volunteers no response can be measured either. https://orbi.uliege.be/bitstream/2268/328833/1/Lancet_Neurology_March2025.pdf ; https://www.cam.ac.uk/research/news/one-in-four-patients-in-vegetative-or-minimally-conscious-state-able-to-perform-cognitive-tasks",
+   "The framework has three tiers: repeated standardised behavioural assessment, task-based EEG/fMRI, and at least a resting-state EEG. The guidelines of the American Academy of Neurology (2018) and the European Academy of Neurology (2020) make only weak recommendations; a 2026 paper by Young, the philosopher Thomas Nagel, Liad Mudrik, Adina Roskies and others argues that a positive scan alone isn't enough to settle it and that systematic validation is needed. https://profiles.wustl.edu/en/publications/covert-consciousness-epistemic-limits-of-its-definition-and-detec/",
+   "A single-centre study by Claassen et al. in 2019 (104 patients with acute brain injury) found that of the 16 in whom EEG detected a response, 7 had recovered a year later enough to look after themselves for some of the time, against 12 of the 84 in whom it didn't; but the sample is small and the confidence intervals wide, and a report from an intensive care round table in 2025 says that at least two studies of acute trauma did not find this association. https://www.cuimc.columbia.edu/news/hidden-consciousness-detectable-eeg-just-days-after-brain-injury ; https://orbi.uliege.be/bitstream/2268/339419/1/s00134-025-08224-1.pdf"
+  ],
+  "tags": [
+   "Consciousness",
+   "The brain",
+   "Scientific tests"
+  ],
+  "question": "",
+  "pre": "No visible response to a command doesn't mean that there is no consciousness. A study across several centres reminds us that both observation at the bedside and tests of the brain can miss something important.",
+  "series": "Science of consciousness",
+  "no": 30
+ },
+ "own": {
+  "title": "材料・公車",
+  "body": "在公車上看著一站一站，人上去下來。他們表情像是植物一樣。或許是因為不想哀愁，所以將快樂一起捨去了。早晨的微笑與夜晚的疲憊連成一線。什麼話都不想說。\n\n晚上經常失眠的日子，我會在公車上睡覺，660線的班次一圈大約一個半小時，經過學校、山路與捷運站，我在行進的路線上，睡著然後醒來，醒來然後再睡著。\n\n到總站的時候我先下車，然後等下一班發車。司機向我走來。是他的休息時間。他認得我。他抽著菸什麼話都不說。我不知道要在哪站下車。不知為何我開口。他點點頭。說不定不在路線範圍。他說。我將帽沿往下拉。菸抽完他就走了。回程我在景美站下，在夜市吃了蛋包飯。",
+  "notes": [],
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "question": "",
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-08.html"
+  },
+  "kind": "Prose",
+  "public": true,
+  "untranslated": true
+ },
+ "title": "Dusk in Taipei has already begun to move back"
+}

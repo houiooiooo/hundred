@@ -137,5 +137,9 @@
   "music",
   "far",
   "own"
- ]
+ ],
+ "alt": {
+  "id": "20261111-0333-en",
+  "label": "English"
+ }
 }

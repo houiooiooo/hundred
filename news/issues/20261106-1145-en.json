@@ -1,0 +1,82 @@
+{
+ "published": "2026-11-06T11:45:00+08:00",
+ "edition": "morning",
+ "issue_no": 1,
+ "id": "20261106-1145-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261106-1145",
+  "label": "中文版"
+ },
+ "opening": "One's horizon grows at the moment of being persuaded. For this first issue we begin with a belief that many people are most certain of.",
+ "news": {
+  "title": "The US midterm elections: 41 local votes on data centres, and 40 against",
+  "body": "In the US midterm elections of Tuesday 3 November the Central News Agency reports a great victory for the Democrats, who have won control of Congress. What fewer people have noticed than the state of the race is another set of figures. According to Ballotpedia's count, there were 41 local ballot measures across the country that day to do with the development of data centres, and in 40 of them the result was unfavourable to data centres.\n\nA data centre is the physical body of AI: a great deal of land, electricity and water for cooling. For the people who live there it brings very few jobs, while the pressure on electricity bills and on water is real. After the election the technology companies immediately adjusted what they say. Google announced that it would invest 17 billion US dollars to build its first data centre in Wyoming, and said that it would pay the costs of electricity and infrastructure itself. OpenAI also promised to pay its own energy costs, to make the environmental impact public, and to add local jobs. Most analysts consider a complete halt to building unlikely, but projects that will still be waiting for approval after 2028 will find it harder to get through.\n\nTaiwan has felt the shock directly. After the election US technology shares fell heavily. Over these few days Taiwan's market has gone on falling and has dropped below 42,000 points, and in early trading on Friday 6 November the Taiwan dollar at one time slid to 33 to the US dollar. Taiwan's exports and stock market are heavily staked on AI chips, and the ballots of local communities in the United States, one by one, are in the end passed back to Taiwan's supply chain.\n\nLook at it from another angle: this is a new kind of struggle over land. In the past it was against factories, incinerators and development projects. Now it is against computation itself.",
+  "notes": [],
+  "question": "If the cost of AI is a locality's land, water and electricity, who is paying the bill each time you open a conversation with an AI?",
+  "source": {
+   "title": "Central News Agency (Taiwan, in Chinese): Google goes on investing in AI infrastructure, with 17 billion US dollars for a data centre in Wyoming",
+   "url": "https://www.cna.com.tw/news/aopl/202611060031.aspx"
+  },
+  "tags": [
+   "Politics",
+   "AI",
+   "Economy"
+  ]
+ },
+ "main": {
+  "target": "The position under challenge: everything is consciousness",
+  "title": "The rebuttal of a dose of anaesthetic",
+  "body": "The most powerful blow that physicalists have against \"everything is consciousness\" isn't a philosophical argument. It is the operating theatre.\n\nA dose of propofol is pushed into a vein, and within a few tens of seconds you are gone. There is no dream and no sense of time, and on waking it is as if a piece had been cut out. Turn the dose down and consciousness comes back. Turn it up and it disappears. The switch is precise and repeatable, and it is thrown hundreds of thousands of times a day all over the world.\n\nThere is more in the same body of evidence. When a certain small part of the brain is damaged, a person loses the experience of seeing colour, while the rest of vision is intact. When the connection between the left and right brain is cut, two systems appear in one body, each answering questions for itself. Consciousness doesn't only depend on the brain. It is also cut into pieces and switched on and off along with the brain's structure.\n\nThe physicalists' conclusion is simple: the most economical explanation is that consciousness is what the brain is doing. If it is consciousness that is the ground of everything, why can an organ of a little over a kilogram, plus a few chemicals, switch it off?\n\nThe strongest response on the side of \"everything is consciousness\" (in the version of the idealist Bernardo Kastrup) is that correlation doesn't tell the direction. The brain may be what the activity of consciousness looks like from outside, just as a whirlpool is a form of the water. When the whirlpool is dispersed the water is still there. What anaesthesia changes is the whirlpool, not the water.\n\nSo there is really only one point at issue: between the brain and consciousness, which is producing which, or are they two sides of the same thing?",
+  "notes": [],
+  "question": "If consciousness is the ground of everything, where did \"your\" consciousness go in those hours under anaesthesia? Could this answer be overturned by any experience?",
+  "tags": [
+   "Consciousness",
+   "The brain",
+   "Idealism"
+  ]
+ },
+ "lesson": {
+  "series": "Science of consciousness",
+  "no": 1,
+  "title": "The hard problem of consciousness: why is red \"red\"?",
+  "body": "In 1995 the philosopher David Chalmers cut the study of consciousness into two kinds of problem.\n\nThe \"easy problems\": how the brain tells wavelengths apart, how it puts its attention on something, how it controls behaviour, how it reports \"I see red.\" These aren't easy, but we know in principle what to do: find the mechanism, and that is enough.\n\nThe \"hard problem\": why are these processes \"accompanied by feeling\"? Why, when one sees red, isn't it only that information is being processed, but that there is \"a feeling of red\"? Even if you mapped out the activity of every neuron in the brain, it seems that \"the feeling itself\" still wouldn't have been explained.\n\nThis distinction is important, because all the theories that came after can be seen as different stands on the hard problem. Some say that the hard problem is a false one (eliminativism). Some say that a mechanism will be able to explain it one day (physicalism). Some say that feeling itself is a basic component of the universe (panpsychism). Some say that only consciousness is basic, and that matter comes out of consciousness (idealism).\n\nAn account such as \"everything is consciousness\" belongs to the last. Its advantage is that the hard problem simply disappears, because there is no need to conjure feeling out of matter. Its price is that it has to explain the other way round why a world made of consciousness looks so much like matter that runs by the laws of physics.\n\nIn the next few issues we shall look at the strongest version of these positions, one by one.",
+  "notes": [],
+  "question": "In the matter of \"seeing red,\" is there anything that neuroscience can in principle never describe? If there is, what is it?",
+  "tags": [
+   "Consciousness",
+   "Theories of consciousness",
+   "Idealism"
+  ]
+ },
+ "craft": {
+  "domain": "Sound / DJ",
+  "title": "Music that \"can be ignored\": Eno's airport experiment",
+  "body": "In 1978 Brian Eno released Ambient 1: Music for Airports, and it was with the liner notes of this record that the word \"ambient\" formally began as a kind of music. His motive was quite concrete. Waiting for a plane at Cologne airport in Germany, he couldn't stand the background music of public spaces, forced on you and pretending to be cheerful.\n\nThe conditions that he set were unusual. This music has to allow people to listen with different degrees of attention, without forcing any one of them. It must be possible to ignore it, and at the same time it must be worth listening to closely. As for the method, he played several tape loops of different lengths at the same time. Because their lengths don't divide into one another, the combinations in which they overlap almost never repeat, and the music grows by itself. The composer no longer arranges every note, but designs a system that runs by itself.\n\nFor a DJ this idea is a challenge that goes against instinct. The instinct of a DJ is to catch hold of people and drive the energy. Eno asks the other way round whether music can withdraw to the back of a space and change the texture of the space itself, instead of occupying people's attention. Early morning, waiting, the moment before anything has begun: these are just where he imagined this kind of music existing.\n\nWorth listening to: \"1/1,\" the first piece on Music for Airports. Don't concentrate when you listen. Let it play while you are doing something else.",
+  "notes": [],
+  "question": "In a DJ set, can the audience be allowed \"not to listen\"? If a performance is a success but no one remembers what they heard, does it count as a failure?",
+  "source": {
+   "title": "Wikipedia: Ambient 1: Music for Airports",
+   "url": "https://en.wikipedia.org/wiki/Ambient_1:_Music_for_Airports"
+  },
+  "tags": [
+   "Ambient music",
+   "DJ"
+  ]
+ },
+ "far": {
+  "title": "Beyond Pluto, one more possible dwarf planet",
+  "body": "At the end of October the Rubin Observatory in Chile found an icy object beyond Pluto, with the provisional name 2026 ED138. It is about 46 astronomical units from the sun, farther than Pluto's average distance, and its size is estimated at between 600 and 1,500 kilometres. If later observations confirm that it is large enough to have been pulled into a sphere by its own gravity, it will become the sixth recognised dwarf planet of the solar system, after Pluto, Ceres, Eris, Haumea and Makemake. At present it is still only a candidate.\n\nThe reason astronomers could find it is that the Rubin Observatory scans the whole sky again and again and automatically compares the points of light that move. Before this it had been hiding in an area dense with stars, where it was hard to tell apart from those in the background.\n\nFor astrology this has a special angle. Every time a new object is discovered, astrology has to face the same question. Pluto was discovered only in 1930 and was later included in charts, and after Eris was discovered in 2005 some astrologers began to use it too. Then before they were seen by human beings, had they been influencing people or not?",
+  "notes": [],
+  "question": "If 2026 ED138 has been there all along, and the charts of the past never counted it, were those charts wrong, or incomplete? Which of the two does more harm to astrology?",
+  "source": {
+   "title": "Ubergizmo (in Chinese): New icy object found beyond Pluto may become the sixth dwarf planet",
+   "url": "https://www.ubergizmo.com/2026/11/new-icy-world-discovered-beyond-pluto-could-become-solar-systems-sixth-dwarf-planet/"
+  },
+  "tags": [
+   "Science",
+   "Astrology"
+  ]
+ },
+ "title": "The US midterm elections: 41 local votes on data centres, and 40 against"
+}

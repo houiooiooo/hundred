@@ -1,0 +1,73 @@
+{
+ "published": "2026-11-06T23:48:00+08:00",
+ "edition": "night",
+ "issue_no": 5,
+ "id": "20261106-2348-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261106-2348",
+  "label": "中文版"
+ },
+ "opening": "No arguments tonight. Only listen to a window, and think of a bat.",
+ "sleep": "The last sound that you hear before you fall asleep tonight: do you know where it comes from?",
+ "items": [
+  {
+   "body": "From 1 November tax-free shopping in Japan works in a different way. Before, one showed a passport in a tax-free shop and paid the price without tax. Now the full amount with tax has to be paid first, and the consumption tax is refunded only after customs has confirmed on departure that the things really are being taken away [1].\n\nThe procedure has become three steps. When paying, register the method of refund in the shop. On the day of departure, before checking in luggage, take the passport and the tax-free goods to the self-service machines at customs and scan the passport. Finally the shop or a refund company refunds the money by the method that you registered, perhaps to a credit card, an account or an app, or in cash at the airport. The goods have to be taken out of Japan within 90 days of purchase.\n\nThe head of the Japan Shopping Tourism Organization says in an interview with the Central News Agency that if the machine shows a green light there is in principle no need to open the bags, and that at the fastest it takes five seconds [2].\n\nThere are two places where it is easy to lose out. One is that if even one item on a receipt has already been opened and used, or isn't with you, nothing on the whole receipt can be refunded. The other is that the fee for the refund differs from company to company, and may differ between cash and credit card. The reason for the change is that some people bought tax-free goods, didn't take them away, and resold them within Japan.",
+   "notes": [
+    "Things bought before 31 October follow the old system. Japan's consumption tax is generally 10%, and 8% for food and some other things. The threshold for tax-free shopping is still 5,000 yen. Before, consumables such as cosmetics and medicines had to be put in a sealed tax-free bag, and there was an upper limit of 500,000 yen; under the new system both have been abolished.",
+    "He is Kenichi Niitsu, the representative director of the Japan Shopping Tourism Organization (JSTO). He also says that whether there will actually be queues at airports can be known only after the new system has been running for a while."
+   ],
+   "source": {
+    "title": "TechNews (Central News Agency interview, in Chinese): Japan brings in a new tax refund system from November",
+    "url": "https://finance.technews.tw/2026/10/30/japan-new-tax-refund-system-unboxing-required-5-second-green-light-clearance/"
+   },
+   "sub": "Practical",
+   "tag": "News",
+   "title": "Shopping in Japan: now you pay the tax first and get it back when you leave",
+   "tags": [
+    "Japan",
+    "Travel"
+   ]
+  },
+  {
+   "body": "The consciousness lesson of issue 4 was about a question that the philosopher Nagel asked in 1974: what is it like to be a bat?\n\nA bat finds its way by echoes, and that is a sense that we don't have. Nagel says that even if its ears and brain are studied through and through, all that we get are descriptions seen from the outside, while experience exists only within a certain point of view. The more objective science becomes, the farther it is from that point of view. It is no use imagining yourself hanging upside down and seeing the road with your ears. That is only you being a bat.\n\nOne sentence is enough to take with you before sleep: to be conscious means that there is something it is like to be it. In a little while, when you have turned off the light and closed your eyes, the feeling that is still there is what this sentence is talking about.",
+   "notes": [
+    "Those on the other side, for example Dennett, consider that if enough is studied from the outside, one can still work out what there is and isn't in a bat's experience."
+   ],
+   "sub": "The thread of late",
+   "tag": "Looking back",
+   "title": "What it is like to be a bat",
+   "tags": [
+    "Consciousness",
+    "Thought experiments",
+    "Science"
+   ]
+  },
+  {
+   "body": "In 1982 the Japanese composer Hiroshi Yoshimura recorded this album at home [1]. The method was simple. He looked out of the window and played short phrases, bar by bar, trying to play what he saw. His equipment was only a keyboard and a Fender Rhodes electric piano.\n\nHalfway through he went to the Hara Museum in Shinagawa, Tokyo. It is a white, plain building, and the trees in its courtyard were moving in the wind. He decided to make these nine pieces the museum's environmental music, and the museum accepted and played them in the building. Later visitors kept asking about it, and only then was it formally released [2].\n\nThere is no need to concentrate when listening. The melodies are short. They repeat, and then slowly change a little, like the light moving outside the window. The titles are like postcards too: clouds, a blink, the rain outside the window, snow in the city, a dream. In \"Urban Snow\" he says something in a low voice, telling you that this is the snow of Tokyo.\n\nWhen it was reissued abroad in 2017 the record company enclosed a reminder: this recording is very quiet, and if there seems to be noise, just adjust the stylus to press a little more heavily.",
+   "notes": [
+    "Hiroshi Yoshimura (1940–2003) made conceptual art in his early years, and later became one of the pioneers of Japanese environmental music. The whole album is about 45 minutes, just the length of falling asleep.",
+    "This record is the first in a series planned by the producer Satoshi Ashikawa. In the notes to the original release Ashikawa cautions that this age of ours, drowned in sound, is without precedent in history. The Hara Museum closed in 2021."
+   ],
+   "source": {
+    "title": "Resident Advisor: Hiroshi Yoshimura - Music For Nine Post Cards (review)",
+    "url": "https://pl.ra.co/reviews/21714"
+   },
+   "sub": "Sound, before sleep",
+   "tag": "Listening",
+   "title": "Music for Nine Post Cards, played while looking out of the window",
+   "tags": [
+    "Ambient music",
+    "Japan"
+   ],
+   "spotify": [
+    {
+     "url": "https://open.spotify.com/album/0rsMWl21hQOGOwBr6yMtrA",
+     "title": "Hiroshi Yoshimura, Music for Nine Post Cards (Spotify)",
+     "caption": "Hiroshi Yoshimura, Music for Nine Post Cards (Spotify)"
+    }
+   ]
+  }
+ ],
+ "title": "Shopping in Japan: now you pay the tax first and get it back when you leave"
+}

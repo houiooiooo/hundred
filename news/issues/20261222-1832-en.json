@@ -1,0 +1,247 @@
+{
+ "published": "2026-12-22T18:32:00+08:00",
+ "edition": "morning",
+ "issue_no": 52,
+ "art": 2,
+ "order": [
+  "craft",
+  "music",
+  "now",
+  "tattoo",
+  "news",
+  "astro",
+  "own"
+ ],
+ "id": "20261222-1832-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261222-1832",
+  "label": "中文版"
+ },
+ "opening": "Two pairs of iris screens, both with a gold ground and blue flowers. The difference is whether the gold leaf runs under the flowers or sits around them.",
+ "craft": {
+  "domain": "Painting",
+  "question": "",
+  "title": "The gold beneath the petals",
+  "source": {
+   "title": "The Met: Irises at Yatsuhashi (Eight Bridges)",
+   "url": "https://www.metmuseum.org/art/collection/search/39664"
+  },
+  "tags": [
+   "Japan",
+   "Painting",
+   "Craft",
+   "Art history"
+  ],
+  "body": "Ogata Kōrin painted two pairs of iris screens. Both have a gold ground from edge to edge, and across it clumps of blue-violet flowers and long green leaves. One pair is in the Nezu Museum in Tokyo, the other in the Metropolitan Museum of Art in New York [1][2].\n\nOgata Kōrin (1658–1716) was a painter of Japan's Edo period [2]. Each work is a pair of folding screens with six panels to a screen. The Nezu pair is painted in colour on gold-leafed paper, each screen 358.8 centimetres wide [1]. The Met dates its pair \"after 1709\" and gives each painted surface as 163.7 centimetres high [2]. The two museums measure in different ways, so the numbers can't be used to say which is bigger.\n\nThe difference is which came first, the gold or the paint. Researchers at the Met looked closely at a single petal in Irises at Yatsuhashi and found this order: gold leaf at the very bottom, a thin outline in ink on the gold, then a layer of white, and on top of that a thick blue [3]. The white, they think, is most likely gofun, a pigment made from shells [3]. So in this pair the gold was laid first, and the flowers are painted on top of it.\n\nThe same catalogue describes the Nezu pair differently. There the gold leaf was fitted with care around the flowers [3]. It doesn't run beneath them; their place was left for the paint. The Nezu Museum says the blues and greens are azurite and malachite, both ground from minerals [4].\n\nStand in front of the screens and either way you see a field of gold and clumps of flowers. To tell the two methods apart you have to get very close, or read the museums' technical notes.\n\nBoth pairs come from the same story. In the ninth episode of The Tales of Ise, a man who has left Kyoto reaches Yatsuhashi, \"Eight Bridges,\" where the river splits into eight channels, each with its own bridge. He sees the irises on the bank and composes a waka. Put the first sound of each line together and they spell kakitsubata, the name of the iris [5]. Neither pair of screens shows the man. The Nezu pair has only flowers. The Met pair also has a wooden bridge, crossing both screens at a slant [2].",
+  "notes": [
+   "Nezu Museum, object 10301, Irises (folding screens), Ogata Kōrin, Edo period, 18th century, colour on gold-leafed paper, pair of six-panel screens, \"w: 358.8cm each\". https://www.nezu-muse.or.jp/en/collection/detail.php?id=10301",
+   "The Metropolitan Museum of Art, Ogata Kōrin, Irises at Yatsuhashi (Eight Bridges), after 1709, \"ink and color on gold leaf on paper\"; image 163.7 × 352.4 cm per screen, overall 179.1 × 371.5 cm; 53.7.1, .2; Purchase, Louisa Eldridge McBurney Gift, 1953. Marked Public Domain on the museum's page: https://collectionapi.metmuseum.org/api/collection/v1/iiif/39664/148435/main-image . Object page: https://www.metmuseum.org/art/collection/search/39664",
+   "Metropolitan Museum catalogue Designing Nature: The Rinpa Aesthetic in Japanese Art, pp. 25–26. On the Nezu pair: \"the gold leaf was carefully applied around the irises\". On the petals of the Met pair: a thin ink outline over the gold leaf, then a white ground (\"most likely gofun\"), then thick azurite on top. https://resources.metmuseum.org/resources/metpublications/pdf/Designing_Nature_The_Rinpa_Aesthetic_in_Japanese_Art.pdf#page=26",
+   "Nezu Museum exhibition text: \"azurite blue and malachite green\". https://www.nezu-muse.or.jp/en/exhibitions/view-111.html",
+   "The Tales of Ise, episode 9, Yatsuhashi: Nezu Museum exhibition text https://www.nezu-muse.or.jp/en/exhibitions/view-49.html ; the Met's object page says \"The first syllable of each line\" of the poem spells kakitsubata."
+  ],
+  "pre": "Both pairs of iris screens have a gold ground, but Kōrin made them in two different ways. For one he laid the gold leaf first. For the other he fitted the gold around the flowers.",
+  "figure": [
+   {
+    "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/39664/148435/main-image",
+    "href": "https://www.metmuseum.org/art/collection/search/39664",
+    "alt": "A six-panel screen with a gold ground: clumps of blue-violet irises with green leaves, and a wooden bridge crossing the picture at a slant.",
+    "caption": "Ogata Kōrin, one of the pair Irises at Yatsuhashi (Eight Bridges), after 1709. The Metropolitan Museum of Art, 53.7.1, .2, public domain. The wooden bridge runs across at a slant."
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/KORIN-Irises-L.jpg/1280px-KORIN-Irises-L.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:KORIN-Irises-L.jpg",
+    "alt": "A six-panel screen with a gold ground: clumps of blue-violet irises with green leaves, and no bridge.",
+    "caption": "Ogata Kōrin, Irises, left screen. Nezu Museum, 10301. Faithful reproduction, public domain. There is no bridge."
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/KORIN-Irises-R.jpg/1280px-KORIN-Irises-R.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:KORIN-Irises-R.jpg",
+    "alt": "The other six-panel screen of the pair: irises in clump after clump, from right to left across the gold.",
+    "caption": "The right screen of the same pair. Faithful reproduction, public domain. The picture shows the composition; the order of gold and paint follows the museum catalogue."
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "topic": "Production",
+  "title": "Recording one part of \"riot in Lagos,\" then writing the next",
+  "source": {
+   "title": "Spotify: Ryuichi Sakamoto, \"riot in Lagos\"",
+   "url": "https://open.spotify.com/track/3fHV0eorhtyS21MNeVhEWw"
+  },
+  "tags": [
+   "Japan",
+   "Mixing",
+   "Equipment"
+  ],
+  "body": "In 1980 Ryuichi Sakamoto was in Southwark, on the south bank of the Thames in London, recording his solo album B-2 Unit in a studio that wasn't finished yet [1][2]. Its owner, Dennis Bovell, was a producer known for his dub mixes. He later said Sakamoto was the first artist to use his private studio [2].\n\nThis is how Bovell remembered it. They recorded the drums first, the bass drum and then the snare [2]. Sakamoto would say \"right, play that back,\" and while Bovell played it, he listened and wrote on manuscript paper. When he had it down he called out \"Roll,\" and they recorded the next part [1]. Bovell took the sound they had just recorded, cut it up and dubbed it. Layer went on over layer, and the mix moved along with them [1][2]. Sakamoto heard it and said this was what he wanted [1]. The synthesiser they used most was a brand-new Prophet-10, recorded to 24-track analogue tape [2]. By this account, the composing and the mixing went on at the same time, beside the same sheet of paper.\n\nBut when Sony reissued the album in 2019, the editors added a note to the interview page. According to the liner notes, for most of the pieces, \"riot in Lagos\" included, most of the tracks had been recorded in Japan first; what was done in London was overdubs and mixing [2]. Bovell says the piece was built from nothing in his studio. The liner notes say its main tracks came from Japan. The two accounts sit on the same page, and the editors don't say which one is right [2].\n\nOn vinyl it is the second track on side B. The 2019 reissue on Spotify runs 5 minutes 40 seconds [3].",
+  "notes": [
+   "Test Pressing, Apiento, \"Dennis Bovell On Recording Ryuichi Sakamoto's Riot In Lagos At His Studio\" (25 February 2019): \"He said 'right, play that back'\"; \"As I played back something he'd be jotting on his manuscript paper\"; \"he'd say 'Roll'\"; \"Then I proceeded to cut it up and dub it and he was like 'Yeah thats what I want'\". Bovell also says Sakamoto's equipment was sent over from a studio in Germany, and he remembers it as Kraftwerk's; that is his own recollection. https://www.testpressing.org/magazine/dennis-bovell-on-recording-ryuichi-sakamotos-riot-in-lagos-at-his-studio",
+   "Sony Music, B-2 UNIT, interview with Dennis Bovell by Eiichi Yoshimura (5 August 2019): Sakamoto was the first artist to use his private studio, which was still unfinished; kick recorded first, then snare; the Prophet-10; a 24-track analogue recorder; Bovell did not work at Air Studios. The editors' note says that for most of the pieces the larger part was recorded in Japan first, with overdubs and mixing at Studio 80 and Air Studios (our translation from the Japanese). https://www.110107.com/s/oto/page/B-2UNIT_interview?ima=0410",
+   "Listen: Spotify, \"riot in Lagos\" https://open.spotify.com/track/3fHV0eorhtyS21MNeVhEWw ; the 2019 reissue of B-2 Unit, track 6 https://open.spotify.com/album/4YR25C97afN2M0zeHVbelI ; Sony's official YouTube upload (2019 remaster) https://www.youtube.com/watch?v=GPuBOYsl--M"
+  ],
+  "pre": "Ryuichi Sakamoto listened back to the drums he had just recorded and wrote the next part on manuscript paper. That is how Dennis Bovell later remembered the recording of \"riot in Lagos.\"",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/3fHV0eorhtyS21MNeVhEWw",
+    "title": "Ryuichi Sakamoto, \"riot in Lagos,\" 2019 reissue (Spotify)",
+    "caption": "Ryuichi Sakamoto, \"riot in Lagos,\" 2019 reissue (Spotify)"
+   }
+  ]
+ },
+ "now": {
+  "question": "",
+  "title": "The few centimetres Lanyu moves toward Penghu",
+  "source": {
+   "title": "Yu, Chen & Kuo 1997, Tectonophysics 274",
+   "url": "https://basin.earth.ncu.edu.tw/Course/SeminarII/abstract2015_1/2015.12.03/Chen-Tung%20Chung/Velocity-field-of-GPS-stations-in-the-Taiwan-area-1997-Yu.pdf"
+  },
+  "tags": [
+   "Taiwan",
+   "Science",
+   "Land"
+  ],
+  "body": "The islands east of Taiwan are, right now, moving little by little to the northwest. From 1990 to 1995, researchers made repeated GPS measurements at 140 stations across Taiwan, treating the station at Baisha, in the Penghu islands off the west coast, as the point that doesn't move [1]. The stations on Lanyu (Orchid Island), on Ludao (Green Island) and in the Coastal Range all moved northwest, by 5.6 to 8.2 centimetres a year [1]. Over that period the line from Baisha to Lanyu, about 269 kilometres long, grew shorter by an average of 8.25 centimetres a year [1]. Stations on the two sides of the Huadong Valley differed in speed by about 3 centimetres a year [1]. Later GPS work, from 2007 to 2013, still found the plates around Taiwan converging by about 8 centimetres a year [2].",
+  "notes": [
+   "Yu, Chen & Kuo (1997), \"Velocity field of GPS stations in the Taiwan area,\" Tectonophysics 274: 41–59. 131 mobile stations and 9 continuous ones, March 1990 to November 1995, relative to Baisha, Penghu (S01R). \"the velocity vectors of stations in Lanhsu, Lutao, and the Coastal Range trend in the directions of 306–322° with rates of 56–82 mm/yr\"; the Baisha–Lanyu baseline shortened by 82.5 ± 0.3 mm/yr; \"A discontinuity of about 30 mm/yr in the rates ... across the Longitudinal Valley\". Lanhsu is Lanyu, Lutao is Ludao, and the Longitudinal Valley is the Huadong Valley. https://basin.earth.ncu.edu.tw/Course/SeminarII/abstract2015_1/2015.12.03/Chen-Tung%20Chung/Velocity-field-of-GPS-stations-in-the-Taiwan-area-1997-Yu.pdf",
+   "Velocity Field Derived from Taiwan Continuous GPS Array (2007–2013), TAO (2015): plate convergence of about 80 mm/yr. https://tao.cgu.org.tw/index.php/articles/archive/geophysics/item/1365-2015052101t"
+  ],
+  "pre": "Baisha in the Penghu islands and the island of Lanyu are about 269 kilometres apart. GPS measurements in the 1990s found the line between them getting shorter by about 8 centimetres a year.",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261222-1832-now.webp",
+    "href": "https://basin.earth.ncu.edu.tw/Course/SeminarII/abstract2015_1/2015.12.03/Chen-Tung%20Chung/Velocity-field-of-GPS-stations-in-the-Taiwan-area-1997-Yu.pdf",
+    "alt": "A simple map of Taiwan with Penghu, Green Island and Lanyu. Baisha in Penghu is marked as the reference point, and a line of about 269 kilometres runs from it to Lanyu. Lanyu, Green Island and the Coastal Range each have a red arrow pointing northwest. The Huadong Valley is drawn as a line.",
+    "caption": "Drawn by this paper; a sketch, not a measured map (labels in Chinese). After GPS observations from 1990–1995 in Yu, Chen and Kuo (1997): relative to Baisha, Penghu, the stations on Lanyu, Green Island and the Coastal Range move northwest by 5.6–8.2 centimetres a year. Coastline and arrow lengths are not to scale."
+   }
+  ],
+  "ednote": "Figures | Horizontal GNSS velocity field of eastern Taiwan, 2008–2023, arrows relative to Baisha, Penghu: Hsu Ya-Ju et al. (2024), Central Weather Administration report (in Chinese), fig. 1, printed page 42: https://scweb.cwa.gov.tw/Uploads/Reports/MOTC-CWA-113-E-02.pdf#page=42 | Yu et al. 1997, fig. 4: changes in the length of three baselines, 1991–1995, with Baisha–Lanyu at the top: https://basin.earth.ncu.edu.tw/Course/SeminarII/abstract2015_1/2015.12.03/Chen-Tung%20Chung/Velocity-field-of-GPS-stations-in-the-Taiwan-area-1997-Yu.pdf#page=8 | Interactive | Academia Sinica, Institute of Earth Sciences, TGM crustal deformation monitoring platform: https://tgm.earth.sinica.edu.tw/"
+ },
+ "tattoo": {
+  "question": "",
+  "topic": "Tools",
+  "title": "The current flows when the forefinger presses down",
+  "source": {
+   "title": "US Patent 1,724,812 (original PDF)",
+   "url": "https://patentimages.storage.googleapis.com/05/26/db/d331c81fe3ea79/US1724812.pdf"
+  },
+  "tags": [
+   "Equipment",
+   "Tattoo history"
+  ],
+  "body": "On 30 January 1929, Percy Waters of Detroit filed for a patent on an \"Electric Tattooing Device.\" It was granted on 13 August as US Patent No. 1,724,812 [1]. Eight figures come with it. The third shows more than the machine. It shows a hand holding it, and the text says the drawing explains how to work the \"finger switch\" [1].\n\nThe switch is on the tube: a rubber sleeve with a metal contact bar set into it, standing up slightly from the surface, with one end of the wire connected to it [1]. Press the bar with the forefinger and the circuit closes. Two electromagnets drive a make-and-break mechanism that swings the armature back and forth, and the needle bar attached to the armature goes back and forth with it [1]. At the top of the needle bar is a small loop. It fits over a stud on the armature and is held there by a rubber band [1]. So the forefinger is in charge of whether there is current. How the needle jumps is up to the mechanism; the finger isn't tapping out each stroke. The current can come from a dry cell, or from a transformer connected to the house supply [1].\n\nFigure 6 shows three kinds of point that can be fitted. A is a bundle of needles for outlining, C a bundle of fine needles for shading or filling in colour [1]. B is different. It is a single point ground from tool steel, and the patent says it is for engraving or etching [1]. Figures 7 and 8 show a small sheet of metal standing in front of the contacts, which the patent calls a spark shield [1]. The ink goes into a small tapering well at the lower end of the tube [1].\n\nThe last paragraph of the specification says the instrument can be used to mark or tattoo the ears of fur animals, to do electro-engraving, and for whatever else instruments of this kind are generally used for [1].",
+  "notes": [
+   "US Patent 1,724,812, Percy Waters (Detroit), \"Electric Tattooing Device,\" filed 30 January 1929, granted 13 August 1929. Fig. 3, \"showing the manner of operating the finger switch\"; \"Pressure applied on the contact bar 27 by means of the fore finger ... closes the circuit thereby causing the electro-magnets to actuate the make and break mechanism\"; the needle bar is held by \"a rubber band 32\"; fig. 6: A \"to be used in outlining,\" B \"a point of tool steel so shaped as to be adapted for engraving or etching,\" C \"fine needles adapted for shading or filling in colors\"; figs. 7–8, spark shield; power from \"a dry-cell battery or from a transformer connected to a house circuit\"; uses, \"marking or tattooing of the ear of a fur animal as well as for an electro engraving purpose\". The drawings were published by the US Patent Office in 1929 and are in the public domain. https://patentimages.storage.googleapis.com/05/26/db/d331c81fe3ea79/US1724812.pdf"
+  ],
+  "pre": "Percy Waters's 1929 tattoo machine patent includes a drawing of a hand holding the machine. The needle starts to jump only when the forefinger presses the contact bar.",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261222-1832-tattoo.webp",
+    "href": "https://patentimages.storage.googleapis.com/05/26/db/d331c81fe3ea79/US1724812.pdf",
+    "alt": "Patent line drawing: a hand holds the slender tube of a tattoo machine, the forefinger pressing the contact bar near the front of the tube. \"Fig. 3\" is written at upper left.",
+    "caption": "Percy Waters, US Patent 1,724,812, 1929, fig. 3: the finger presses the contact bar on the tube. Cropped from sheet 1 of the original drawings, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261222-1832-tattoo-2.webp",
+    "href": "https://patentimages.storage.googleapis.com/05/26/db/d331c81fe3ea79/US1724812.pdf",
+    "alt": "Patent line drawing: three long needles side by side, marked A, B and C at the left, with \"Fig. 6\". A and C end in a bundle of needles; B is a sharpened steel point.",
+    "caption": "Fig. 6 of the same patent: A, outlining; B, steel point for engraving or etching; C, fine needles for shading or filling in colour. Cropped with the original figure number kept, public domain."
+   }
+  ]
+ },
+ "news": {
+  "question": "",
+  "title": "Xincheng Mountain, cut down by 640 metres, has its first environmental review",
+  "source": {
+   "title": "CNA: Asia Cement's Xincheng Mountain quarry has first EIA after 50-odd years, must add restoration plan and return (in Chinese)",
+   "url": "https://www.cna.com.tw/news/afe/202612220136.aspx"
+  },
+  "tags": [
+   "Indigenous peoples",
+   "Land",
+   "Taiwan"
+  ],
+  "body": "On the morning of 22 December, a task force on environmental impact assessment (EIA) at the Ministry of Environment held its first review of Asia Cement's Xincheng Mountain quarry in Hualien, on Taiwan's east coast. The quarry opened in 1974, and this year is the first time it has gone through an EIA. The task force advised that the report be supplemented and corrected and then reviewed again. This is not the final conclusion [1].\n\nThe review comes after more than fifty years of quarrying because of the Mining Act as amended in 2023. It requires large mines that were approved long ago and never assessed to complete an EIA within three years. Asia Cement says Xincheng Mountain is the first large mine to do so since the law was changed [3].\n\nThe mountain here used to be 776 metres high. Now it is about 135 [1][2]. Citizen of the Earth, Taiwan, an environmental foundation, estimates from the remaining reserves and the output of recent years that it will be quarried out in about ten years [2]. The site is in Xiulin and Fushi, two villages in Xiulin Township. Residents of Fushi's 10th neighbourhood, who are Truku, fear that the slope above them could collapse and put their homes in danger [4].\n\nMost of what the reviewers asked Asia Cement to add has to do with the time after the quarrying. Blasting is getting closer and closer to the community, so there has to be a plan for that, and an assessment of the psychological strain on residents. They asked whether the slopes will stay stable in the long run once the quarry is finished, how soil and water conservation and monitoring will be done, and until what year; and what the authorities and Asia Cement are each responsible for, and who will supervise [1].\n\nBefore the meeting Cheng Wen-chuan, a landowner, held up a stone. He said it was thrown out by Asia Cement's blasting in June last year and hit the roof of his house [1][2]. Lowking Yudaw, of the self-help association that opposes Asia Cement and demands the land back, said the company can leave once the mine closes, while residents will have to face the risk for a long time [3]. Huang Ching-ting, deputy executive director of Citizen of the Earth, called for the question of who is responsible, and long-term monitoring of the slopes, to be written into the EIA commitments [2]. Residents also asked that the return of land, which has been discussed in three-way talks, be made one of the items under official control [3].\n\nThe Ministry of Environment said that when the review is over it will formally send the record to the Ministry of Economic Affairs, which will make an administrative decision according to law [1]. Article 76 of the Mining Act also says that holders of mining rights must act in accordance with the EIA documents and the conclusions of the review [5].",
+  "notes": [
+   "Central News Agency, Chang Hsiung-feng (22 December 2026, in Chinese): the case is to be \"supplemented and corrected, then reviewed again\"; reviewers asked for measures and an assessment of psychological strain as blasting moves closer to the community, a scenario in which output is cut and the working life extended, long-term slope stability after closure, soil and water conservation, environmental monitoring and its timetable, and the duties and supervision of the authorities and the developer. The area under assessment is about 185.7 hectares, of which about 35.2 are being worked. The Ministry of Environment said the competent authority is the Ministry of Economic Affairs, which decides whether development may continue or the mining land use is revoked. https://www.cna.com.tw/news/afe/202612220136.aspx",
+   "Radio Taiwan International, Liu Pin-hsi (in Chinese, carried by Yahoo): worked since 1974, from 776 metres down to 135, about 20 million tonnes left, finished within ten years at the average output of recent years; Cheng Wen-chuan showed the stone that came into his home during blasting in June last year; Huang Ching-ting of Citizen of the Earth asked that responsibility and long-term slope monitoring be put into the EIA commitments; three-way talks between the government, the community and Asia Cement have been held since 2018. https://tw.news.yahoo.com/%E4%BA%9E%E6%B3%A5%E6%8E%A1%E7%A4%A653%E5%B9%B4%E4%BB%8A%E9%A6%96%E6%AC%A1%E7%92%B0%E8%A9%95-%E7%92%B0%E5%9C%98%E8%88%87%E6%97%8F%E4%BA%BA%E7%B1%B2%E7%B4%8D%E9%95%B7%E6%9C%9F%E7%9B%A3%E6%B8%AC%E8%88%87%E5%9C%9F%E5%9C%B0%E8%BF%94%E9%82%84-030248162.html",
+   "United Daily News (22 December 2026, in Chinese): under the 2023 amendment to the Mining Act, mines approved before 20 October 1995 that have had no EIA, cover more than 2 hectares and have averaged more than 50,000 tonnes a year over the last five years must complete one within three years of the amendment taking effect; Asia Cement says its Hualien plant is the first large mine to do so; Lowking Yudaw said there is still a risk of large-scale collapse above the mine, and that the company can leave after closure while residents face the risk for a long time; residents asked for the slope monitoring and the return of land discussed in the three-way talks to be made controlled items in the EIA. https://udn.com/news/story/7266/9955168",
+   "Central News Agency (3 February 2026, in Chinese): the mining area is in Xiulin and Fushi villages, Xiulin Township; Fushi's 10th neighbourhood lies below the upper slope of the mining area, and its residents are Truku. https://www.cna.com.tw/news/aloc/202602030324.aspx",
+   "Mining Act, Article 76: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0020001 (conditions for ordered suspension and revocation; acting in accordance with the review conclusions). Further reporting after the meeting (in Chinese): https://udn.com/news/story/7266/9955401"
+  ],
+  "pre": "The Xincheng Mountain quarry has been worked for more than fifty years, and today it had its first environmental review. The reviewers want Asia Cement to explain how the slopes will be kept safe once the quarrying ends.",
+  "figure": [
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Asia_Cement_Mt._Xincheng_Quarry.jpg/1280px-Asia_Cement_Mt._Xincheng_Quarry.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:Asia_Cement_Mt._Xincheng_Quarry.jpg",
+    "alt": "A mountainside cut into stepped quarry terraces, with grey-white rock exposed.",
+    "caption": "The cement quarry at Taroko on 19 November 2016, not the scene of today's review. Simballin / Wikimedia Commons, CC BY-SA 4.0."
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/HEC0oRpcL9I",
+   "href": "https://ourisland.pts.org.tw/content/2649",
+   "title": "PTS Our Island: \"Quarrying the Mountain\"",
+   "caption": "Video | PTS (Taiwan Public Television), Our Island, \"Quarrying the Mountain,\" 26 June 2017, in Mandarin. Archive report, not today's scene."
+  }
+ },
+ "astro": {
+  "domain": "Astrology",
+  "question": "",
+  "title": "The ☿ printed above a man's head",
+  "source": {
+   "title": "National Gallery of Art: Abraham de Bruyn, Mercury, 1569",
+   "url": "https://www.nga.gov/artworks/11859-mercury"
+  },
+  "tags": [
+   "Astrology",
+   "Symbols",
+   "Art history"
+  ],
+  "body": "Mercury is the planet nearest the Sun, and the smallest. It goes round the Sun in 88 days, quicker than any other planet, and its name comes from the fastest god in Roman myth [1].\n\nIn modern astrology Mercury stands for how a person handles information: how they perceive, reason and sort, and how they decide what a thing means [2]. It is about the way of thinking, not about being clever or not. It also stands for learning [2], and for communication, which includes writing as well as talking [3]. The astrologer Dana Gerhardt comes at Mercury through naming. Finding a clear word for a tangle of experience, and passing a message to someone else, are two ends of the same symbol [3].\n\nFor reading a birth chart, Gerhardt gives a beginner's way in. The sign Mercury falls in describes how this person thinks and expresses things; the house says which part of life they tend to use that thinking on [4]. Mercury rules Gemini and Virgo [2]. The same Mercury, in Gemini, can be asking questions and changing the angle; in Virgo it can be telling details apart and putting differences in order. These are Gerhardt's examples, not labels to stick on people [4].\n\nWhat astrology calls \"Mercury retrograde\" is, in astronomy, an apparent motion. Seen from Earth, Mercury seems for a while to go backwards against the background stars. Mercury itself has not turned round in its path about the Sun [5].\n\nMercury's symbol, ☿, has an arc on top, a circle in the middle and a cross below [6].\n\nThis symbol has been engraved into pictures. The National Gallery of Art in Washington has a small print from 1569 by the Netherlandish engraver Abraham de Bruyn. The whole sheet is only 4.2 × 3.2 centimetres [7]. It shows a man, and above his head is engraved MERCVRIVS, followed by the astrological symbol. It belongs to a set called The Seven Planets [7].\n\nA hundred years before that, in fifteenth-century Italy, there was a set of engravings now called the E-series Tarocchi. Its group A, \"Firmaments of the Universe,\" shows the seven planets of classical astronomy and the three spheres that separate them from the Supreme Being [8]. Number 42 is Mercury, drawn as a man playing a flute. In his raised right hand is a herald's staff with two winged snakes wound round the top. At his feet is a cockerel, which the museum says is his sacred animal, and beside it a severed head with its eyes open [8].",
+  "notes": [
+   "NASA, \"Mercury: Facts\": \"Mercury is the smallest planet in our solar system and nearest to the Sun\"; \"speeds around the Sun every 88 days\"; \"appropriately named for the swiftest of the ancient Roman gods\". https://science.nasa.gov/mercury/facts/",
+   "Astrology.com, \"Mercury\": \"logic and reasoning\"; \"and learning\"; \"It rules both Gemini and Virgo\". https://www.astrology.com/planets/mercury",
+   "Dana Gerhardt, Astrodienst, on the planets: communication includes writing and other forms besides speech; \"the power of naming\". https://www.astro.com/astrology/in_dgplanets_e.htm",
+   "Dana Gerhardt, \"Mercury\": \"how one thinks and its house what one thinks about\"; the Gemini and Virgo examples. https://www.astro.com/astrology/in_dg_mercury_e.htm",
+   "NASA glossary, retrograde: \"actual or apparent motion\"; the direction of Mercury's orbit does not change. https://science.nasa.gov/universe/glossary/",
+   "Unicode names list: \"263F ☿ MERCURY\". https://unicode.org/Public/18.0.0/charts/nameslist/2600/",
+   "National Gallery of Art, Abraham de Bruyn, Mercury, 1569, etching and engraving on laid paper, 4.2 × 3.2 cm, Rosenwald Collection, 1943.3.9344; on the plate, \"MERCVRIVS / [astrological sign]\"; from the series The Seven Planets. Marked public domain and free to download: https://api.nga.gov/iiif/9217e293-8b92-439f-a4cc-3d8fc09e9054/full/full/0/default.jpg?attachment_filename=mercury_1943.3.9344.jpg . Object page: https://www.nga.gov/artworks/11859-mercury",
+   "Cleveland Museum of Art, Master of the E-Series Tarocchi, Mercury (from the Tarocchi, series A: Firmaments of the Universe, #42), before 1467, engraving, Dudley P. Allen Fund, 1924.432.42: \"while blowing a flute\"; a caduceus in the right hand; \"At his feet is a cock—animal sacred to him\", and \"the decapitated full-eyed head of Argo\". Marked Public Domain, free to copy, modify and distribute. https://www.clevelandart.org/art/1924.432.42"
+  ],
+  "pre": "Mercury's symbol, ☿, once appeared in a print only a few centimetres high. It is engraved above the head of the man in the picture.",
+  "figure": [
+   {
+    "src": "https://api.nga.gov/iiif/9217e293-8b92-439f-a4cc-3d8fc09e9054/full/!1200,1200/0/default.jpg",
+    "href": "https://www.nga.gov/artworks/11859-mercury",
+    "alt": "A tiny engraving: a figure in a winged helmet holds up a staff wound with snakes; MERCVRIVS and the symbol ☿ are engraved at the top.",
+    "caption": "Abraham de Bruyn, Mercury, 1569. National Gallery of Art, Rosenwald Collection, 1943.3.9344, public domain. MERCVRIVS and ☿ are engraved on the plate."
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Master_of_the_E-Series_Tarocchi_-_Mercury_%28from_the_Tarocchi%2C_series_A-_Firmaments_of_the_Universe%2C_42%29_-_1924.432.42_-_Cleveland_Museum_of_Art.tif/lossy-page1-960px-Master_of_the_E-Series_Tarocchi_-_Mercury_%28from_the_Tarocchi%2C_series_A-_Firmaments_of_the_Universe%2C_42%29_-_1924.432.42_-_Cleveland_Museum_of_Art.tif.jpg",
+    "href": "https://www.clevelandart.org/art/1924.432.42",
+    "alt": "A fifteenth-century engraving: a man plays a flute and raises in his right hand a herald's staff wound with two winged snakes; at his feet are a cockerel and a severed head.",
+    "caption": "Master of the E-Series Tarocchi, Mercury, before 1467. Cleveland Museum of Art, 1924.432.42, Dudley P. Allen Fund, CC0. The flute, the staff, the cockerel and the head of Argus."
+   }
+  ]
+ },
+ "own": {
+  "kind": "Prose",
+  "public": true,
+  "title": "百的某日・鞦韆",
+  "source": {
+   "title": "侯百千・百的某日",
+   "url": "https://houiooiooo.github.io/hundred/archive-bairi.html"
+  },
+  "tags": [
+   "Prose",
+   "A Day of Hundred"
+  ],
+  "body": "昨天想起她時，是關於鞦韆的事。晚上我們去公園散步。那時已接近午夜，白天下過雨，公園的空氣冷冷的。\n\n平常一樣的公園，有涼亭。七彩鳥頭造型的遊樂場。還有鞦韆。是一個極簡風格，剛建好不久的鞦韆，兩根大鐵管打入地面，鐵鍊連結著木板。深夜的公園空蕩蕩的。但我們不是很在意，好幾個夜晚我們都在晚上散步，聊學校家人還有一些她的心情諸如此類的事情，大部分忘記了。只記得她鞦韆玩得很認真，不說話。擺盪的角度接近九十度，就好像要飛起來一樣。\n\n小學時清晨還沒有開始上課的操場，提早到的小朋友都會在那邊玩鞦韆。我雖然也是會比較提早到的一群，但從來沒有加入過他們。有天幾個人玩得太厲害飛出去受傷。學校在上面貼了黃布條上面寫著故障，雖然鞦韆其實沒有壞。\n\n我坐在旁邊的鞦韆看她玩，只是隨便晃晃，直到她盡興之後我們才離開。繼續聊那些不太重要的事。有天晚上我們發現鞦韆附近有本筆記，撿起來翻，裡面寫著蛋糕的食譜，有一些關於烤箱的溫度和麵粉種類的重點整理。我好像說了哪天一起做菜之類的。後來沒成。\n\n小時候我總是在課本上畫畫，不記筆記，我想那只是轉化感覺的一種方式，我的字不像其他人一樣工整漂亮，速度也跟不上。我直到很後來才發現自己不需要跟任何人比較，也不用在乎誰的評價。\n\n後來也都沒有關係了。因為大部分都忘記了。只記得她鞦韆玩得很認真，不說話。擺盪的角度接近九十度，就好像要飛起來一樣。",
+  "notes": [],
+  "untranslated": true
+ },
+ "title": "The gold beneath the petals"
+}

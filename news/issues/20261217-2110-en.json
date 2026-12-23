@@ -1,0 +1,41 @@
+{
+ "published": "2026-12-17T21:10:00+08:00",
+ "edition": "night",
+ "issue_no": 47,
+ "art": 114,
+ "id": "20261217-2110-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261217-2110",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "The fire is on the other side of the river",
+   "body": "At lower right a thin black pole sticks out from the bow of a boat. To its left is orange, in the water, and only further off is the burning Parliament. The crowd at lower left is squeezed into a black edge. The fire looks as if it had almost reached them, and still the boat goes forward.\n\nBackground | A note on the artist\n\nIn 1835 Turner painted the great fire of the year before at the Houses of Parliament in London; there is another version of the same fire. This one looks downstream from the south-east bank of the Thames. The Cleveland Museum of Art points out that the water was low at the time, which made it hard to pump up to the bank and also got in the way of the steamers towing fire engines.\n\nWhat caught fire was the old Palace of Westminster. That day two furnaces were being used to burn wooden tallies the Exchequer no longer needed. The sticks had accounts cut into them and had once kept track of money coming in and going out. But the fire travelled from under the floor to the wooden walls of the House of Lords. People gathered on both banks of the Thames to watch, and Turner was among them.\n\nThe other version, in the Philadelphia Museum of Art, brings Westminster Bridge into the right-hand side. In the Cleveland one, the river lies between the viewer and Parliament. The museum points out that Turner painted the flames higher than they really were. The stretch of water still to be crossed has not grown shorter, but the fire has got to this side first.",
+   "notes": [
+    "UK Parliament: the fire of 1834 and the tally sticks https://www.parliament.uk/about/living-heritage/building/palace/estatehistory/reformation-1834/destruction-by-fire/",
+    "Philadelphia Museum of Art: Turner's other version https://www.philamuseum.org/objects/103831",
+    "The Cleveland Museum of Art: the versions, the low water and the composition https://www.clevelandart.org/art/1942.647"
+   ],
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-2110-night.webp",
+    "href": "https://www.clevelandart.org/art/1942.647",
+    "alt": "An oil painting by Turner: night on the Thames. Left of centre a great mass of orange-red flame rushes up into the sky and is reflected in the river, and in the distance a stone bridge crosses the water. At lower left a large crowd of black figures is packed along the bank; at lower right a boat full of people heads toward the middle of the picture, with a thin black pole standing at its bow.",
+    "caption": "Joseph Mallord William Turner, The Burning of the Houses of Lords and Commons, 16 October 1834, 1835, oil on canvas. The 1834 in the title is the year of the fire, not of the painting. The Cleveland Museum of Art, Bequest of John L. Severance, 1942.647 (CC0)."
+   },
+   "source": {
+    "title": "The Cleveland Museum of Art: Turner, The Burning of the Houses of Lords and Commons, 16 October 1834",
+    "url": "https://www.clevelandart.org/art/1942.647"
+   },
+   "tags": [
+    "Art history",
+    "Painting",
+    "United Kingdom"
+   ]
+  }
+ ],
+ "title": "The fire is on the other side of the river"
+}

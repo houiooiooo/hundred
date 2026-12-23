@@ -1,0 +1,39 @@
+{
+ "published": "2026-11-23T16:45:00+08:00",
+ "edition": "night",
+ "issue_no": 23,
+ "art": 22,
+ "id": "20261123-1645-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261123-1645",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "In a park, who is looking at whom",
+   "figure": {
+    "src": "https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/843,/0/default.jpg",
+    "href": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+    "alt": "Georges Seurat's A Sunday on La Grande Jatte: on the grass by the Seine, many figures with parasols, standing or sitting, are side by side but have little to do with one another; on the right a man and a woman stand in profile, and in the middle there is a little girl in white.",
+    "caption": "Georges Seurat, A Sunday on La Grande Jatte, 1884–1886. The Art Institute of Chicago (1926.224), CC0 Public Domain. Image: artic.edu."
+   },
+   "body": "From a distance this is a crowd at leisure on a river bank. Some are standing, some sitting, some holding parasols, and there are boats on the water. The figures come one after another, but they don't seem to be at the same gathering. On the right a tall man and woman stand almost like silhouettes. The people on the grass in front are cut up into outlines of dark and light. Everyone occupies a place of their own.\n\nOne thing that can be observed in this painting is the distance between people. On the same piece of grass you can find people of different classes and ages, but it is hard to read from their postures any conversation that is going on. Many look toward the river, into the distance, or out of the picture. There is no evidence in the painting for us to diagnose anyone's state of mind. It would be more accurate to say that Seurat makes a public place look very orderly, and also very quiet.\n\nNext, go closer and look at the brushwork. Light and shade in the painting aren't colours spread out at will, but are organised by small dots and patches of colour, and by the colours that lie side by side. This produces a contrast in the looking. From a distance the bank and the figures have definite shapes; from close up, those complete shapes break down again into countless contacts of colour.\n\nLook again at the little monkey by the hem of the woman's skirt on the right, and at the other animals that have been brought into the picture. They don't only add charming details to a landscape. The animals, the parasols, the fine clothes and the various postures make this \"natural\" river bank at the same time a place for showing a city way of life.\n\nSeurat didn't write a story for these people, nor did he let any one of them become the only main character. He put many lives into one painting, lives that lie side by side and don't have to know each other. They share an afternoon, but they don't necessarily share the same world.\n\nThe middle of the picture. A little girl in white isn't turned sideways to gaze into the distance like many of the people around her. She faces out of the painting, straight at the viewer.\n\nThe adult beside her is looking somewhere else. On the quiet and crowded grass the two are very close, and their eyes go in different directions.",
+   "notes": [
+    "The artist, date (1884–1886), medium (oil on canvas), collection and accession number (1926.224) were checked between the Art Institute of Chicago's page for the work https://www.artic.edu/artworks/27992 and the Wikimedia Commons file page (public domain; the digital reproduction is marked CC0 1.0). The description of the composition, positions and lines of sight is a curatorial reading of a public digital image, not from seeing the original. \"The distance between people\" and \"a public space in the city\" are this text's interpretation, not intentions confirmed by the painter, and the class of the individual figures isn't identified."
+   ],
+   "source": {
+    "title": "The Art Institute of Chicago: A Sunday on La Grande Jatte — 1884 (1926.224)",
+    "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884"
+   },
+   "tags": [
+    "Art history",
+    "Painting",
+    "Europe"
+   ]
+  }
+ ],
+ "title": "In a park, who is looking at whom"
+}

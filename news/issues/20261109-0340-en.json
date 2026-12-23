@@ -1,0 +1,154 @@
+{
+ "published": "2026-11-09T03:40:00+08:00",
+ "edition": "morning",
+ "issue_no": 9,
+ "id": "20261109-0340-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261109-0340",
+  "label": "中文版"
+ },
+ "opening": "The body that has been taken for \"the average person\" is in fact a particular person. A standard has never been a blank.",
+ "news": {
+  "title": "The honey trap: when the state steps into an intimate relationship",
+  "body": "On 8 November Nvidia's chief executive, Jensen Huang, admitted to employees that he had had an affair, and the board immediately announced an independent investigation to establish whether he had become the target of a foreign intelligence operation. Before that the New York Times had reported that he was close to Alice Huang, a former executive of the Singapore company Megaspeed. US intelligence agencies suspect that she had been recruited by China's Ministry of State Security, and the company was also under investigation on suspicion of helping China to obtain chips under export control. [1]\n\nWhich intelligence agency made the judgement, and what evidence it holds, outsiders have no way of checking. China has denied the accusations, and Nvidia says that there is no reason to believe that secrets were leaked. [1] On 4 November three Republican committee chairs in the House of Representatives asked Jensen Huang to give a closed-door briefing in Congress on the 18th. [2] The investigation isn't finished, and whether Alice Huang worked for China still can't be taken as a proven fact.\n\nSo the \"honey trap\" has become a topic of the news again. But in the best-known operations of this kind during the Cold War the ones who carried them out were men.\n\nEast Germany's Ministry for State Security trained male agents to approach, under false identities, women who worked in the government offices of West Germany. They were known as \"Romeo spies.\" An internal training document of 1987 analysed the value of secretaries: they had access to secret documents, and when their superiors changed they were often still in the same place. [3]\n\nThe CIA has recorded a woman with the code name Inge. After she knew that her lover was an East German agent, she still collected West German government documents for East Germany. She wanted to get married, and so East Germany arranged a wedding: rings were exchanged, vows read out, a register signed. Only when she was arrested in 1977 did she learn that the marriage had no legal force, and in the end she was sentenced to four years and three months. [4] She had chosen to be a spy, and yet an intelligence agency had also cheated her of a stretch of her life.\n\nNor does a honey trap necessarily have to really happen. The historian Amanda Zhang, studying the counter-espionage propaganda of the first years of the People's Republic of China, found that official documents, newspapers and works of literature and art repeatedly created female agents who approached men by their charm, connecting women's beauty and intimate relationships with political betrayal. [5] An intelligence operation needs evidence. Propaganda needs only a story that people will believe.\n\nBefore the results of the investigation have come out, Alice Huang has already entered public view, through anonymous intelligence sources and media reports, in the image of a \"Chinese female spy.\" This doesn't mean that the accusations are fabricated. It is a reminder that when the media expose intelligence operations they may at the same time be passing on the narrative of the intelligence agencies.\n\nThe \"honey trap\" seems to be about how women seduce men. What is more worth recognising is who has the power to arrange this meeting and to use this relationship, and who decides what story we hear in the end.",
+  "notes": [
+   "On Jensen Huang and Nvidia's investigation: Reuters, 8 November 2026. It reports Huang's admission of an affair, Nvidia's setting up an independent investigation, and the related accusations about Chinese intelligence activity. https://www.reuters.com/world/china/nvidia-launches-probe-after-report-ceo-huang-was-target-foreign-intelligence-2026-11-08/",
+   "On Congress's request for an explanation from Jensen Huang: Reuters, Alexandra Alper, 5 November 2026. According to a congressional letter of 4 November, three Republican committee chairs asked Huang to provide a closed-door briefing on 18 November. https://www.investing.com/news/stock-market-news/key-republicans-seek-briefing-from-nvidia-ceo-over-chinese-spy-allegationsdocument-5005367",
+   "Internal training document of East Germany's Ministry for State Security: German Federal Archives, 1987, \"Schulungsmaterial mit 'ausgewählten Erkenntnissen' über die 'Berufsgruppe der Sekretärinnen'\" (in German). Archive number BArch, MfS, BV Gera, Abt. XV, Nr. 282. https://www.stasi-mediathek.de/medien/schulungsmaterial-mit-ausgewaehlten-erkenntnissen-ueber-die-berufsgruppe-der-sekretaerinnen/blatt/36/",
+   "On East Germany's Romeo spies and the case of Inge: CIA, \"Romeo Spies,\" 2018. It records how East German agents used love affairs to obtain intelligence, and Inge's false wedding and sentence. https://www.cia.gov/stories/story/romeo-spies",
+   "On narratives of female agents in the first years of the People's Republic: Amanda Zhang, 2023, \"Engendered Perceptions: Reconsidering Wartime Female Tewu (Special Agent) Activities and Narratives of 'Honey Traps' in the Early People's Republic of China, 1949–1959,\" Journal of Chinese Military History 12(2), 188–216. https://doi.org/10.1163/22127453-bja10019"
+  ],
+  "question": "",
+  "source": {
+   "title": "Reuters: Nvidia launches probe after report CEO Huang was target of foreign intelligence (8 November 2026)",
+   "url": "https://www.reuters.com/world/china/nvidia-launches-probe-after-report-ceo-huang-was-target-foreign-intelligence-2026-11-08/"
+  },
+  "tags": [
+   "Women",
+   "AI",
+   "Geopolitics",
+   "Semiconductors"
+  ]
+ },
+ "main": {
+  "target": "The position under challenge: the \"average person,\" with the male as the default, is neutral",
+  "title": "The \"average person\" in a crash test is 177 centimetres tall and weighs 78 kilograms",
+  "body": "When a car gets five stars, it means that it can protect its occupants in a collision. But the \"person\" in the test car has a particular body: 177 centimetres, 78 kilograms, an adult male of medium build. [1] An Australian report in August this year points out that of the four kinds of adult dummy used in the local rating of new cars three have a male build. The remaining \"female\" dummy is a male one shrunk to about 150 centimetres and 49 kilograms, close to the build of a girl of 12.\n\nThe US Insurance Institute for Highway Safety (IIHS) analysed accident data from 1998 to 2015 and found that women's risk of dying in a car crash was 20% to 28% higher than men's, and their risk of serious injury 37% to 73% higher. [2]\n\nWhen the Swedish engineer Astrid Linder was studying neck injuries from rear-end collisions, she found that women suffer whiplash more easily, and so developed a female dummy of medium build: 162 centimetres, 62 kilograms, with a different structure of the chest and different properties in the joints. Test the same seat with another body, and the result may be very different.\n\nThe so-called \"average person\" has never been an abstract person, but a concrete body. When the male build is taken as the standard, the risks to other bodies may have been skipped before the test begins.\n\nBut the same IIHS study also points out that when the type of car and the kind of collision are taken into account the gap shrinks greatly. About seventy per cent of the women drove cars, and about sixty per cent of the men; more than twenty per cent of the men drove pickups, and fewer than 5% of the women; and when two vehicles collided, men were also more often in the one that did the striking. The researcher Jessica Jermakian considers that crash testing has improved the protection of women no less than that of men, and that the gap can't all be blamed on the dummies.\n\nYet the gap hasn't disappeared. In frontal collisions under similar conditions women's risk of moderate injury was still about twice that of men, and for the legs more than two and a half times. To the account that \"women's safety has already improved,\" Linder's response is that the trouble is that we never defined her in the first place. [3]",
+  "notes": [
+   "The \"50th percentile male\" is the dummy that stands for an adult male of medium build in crash tests. For the Australian report see The Canberra Times, 6 August 2026; the figures for the shrunken female dummy follow Smithsonian magazine.",
+   "IIHS, 11 February 2021, \"Vehicle choice, crash differences help explain greater injury risks for women.\" https://www.iihs.org/news/detail/vehicle-choice-crash-differences-help-explain-greater-injury-risks-for-women",
+   "The female dummy of medium build developed by Linder's team is called SET 50F. Her words are cited from The Canberra Times. According to Smithsonian magazine, the regulations concerned don't at present require the use of a female dummy of medium build across the board."
+  ],
+  "question": "If a standard makes everyone safer, and yet certain bodies still bear a higher risk, is the standard good enough, or is there a part that has never been measured?",
+  "tags": [
+   "Women",
+   "Cars"
+  ]
+ },
+ "lesson": {
+  "series": "Science of consciousness",
+  "no": 8,
+  "title": "Twelve people each remember one word. Who has read the whole sentence?",
+  "body": "Find twelve people and tell each of them one word, so that the twelve words together make a sentence. However close together they stand, no one will be conscious of the whole sentence. This is an example written by the American psychologist William James in 1890 [1]. His conclusion was that many minds won't pile up by themselves into one larger mind.\n\nMore than a hundred years later this example has become the greatest trouble of panpsychism.\n\nPanpsychism holds that mind is the most basic component of nature and is everywhere. It doesn't say that stones think, but that the elementary particles that make up a stone carry within themselves an extremely tiny experience.\n\nIt sounds absurd, but there is a strong reason for it. What physics tells us is all about how things move and how they act on one another: mass, charge, equations. It is like a manual that explains clearly what every part will do, but doesn't say what the part itself is. Russell had noticed this blank by 1927 [2]. What panpsychism proposes is that what fills the blank may be experience. In that case the hard problem of lesson 1 is no longer how matter suddenly gives rise to feeling, because feeling was there from the beginning.\n\nThe trouble is that one hole has been filled and another has opened. If every particle has a little bit of experience, how do the tiny experiences of the countless particles in your brain become one \"you,\" a single subject that sees red and hears the rain at the same time? These are James's twelve people, with particles in their place. It is called the combination problem.\n\nThe philosopher David Chalmers gives it an even sharper point. Take a hundred and one subjects: that the first hundred exist doesn't guarantee that the hundred and first exists. From adding small subjects together, one large subject can't be deduced logically [3].\n\nThere are several roads for a response. Some go the other way and say that it is the whole universe that is the most basic consciousness, and that individual minds are separated out of it. This is called cosmopsychism, but then it has to be explained how the whole divides into you and me. The philosopher Hedda Hassel Mørch draws on integrated information theory (lesson 11), and argues that only a system in which information is integrated to a certain degree will form a subject.\n\nChalmers's own assessment, at the beginning of his paper, is that so far no solution has won much support.",
+  "notes": [
+   "From chapter 6 of The Principles of Psychology, where James is criticising the theory of \"mind-dust.\" The problem was given its name by the philosopher William Seager in 1995.",
+   "Russell, The Analysis of Matter, 1927; the astronomer Eddington had a similar idea in his Gifford Lectures of the same year. Representatives of panpsychism today include Philip Goff, Galen Strawson and some of Chalmers's own writings.",
+   "See Chalmers, \"The Combination Problem for Panpsychism\"; he calls it the \"subject-summing problem.\" One of the representatives of cosmopsychism is also Goff."
+  ],
+  "question": "",
+  "tags": [
+   "Consciousness",
+   "Theories of consciousness"
+  ]
+ },
+ "tattoo": {
+  "topic": "Tattooists",
+  "title": "A citrus thorn tapped into the skin: Whang-Od, tattooist of Kalinga",
+  "body": "In Kalinga, in the mountains of the northern Philippines, a tattoo is called batok, which means \"to tap.\" The name comes from the sound, tek, of the stick striking the tool [1].\n\nWhang-Od is a mambabatok there, a tattooist. She began in her teens. Her first tattoos were done by her father, and he taught her the craft as well. She practised first on her own legs, and on women friends. The craft is passed on only to blood relatives, and those she later taught were her grandnieces. In 2023, at 106, she was on the cover of Vogue.\n\nThe tools are few: a thorn from a citrus tree, stuck into a handle. The design is first drawn on the skin with a stalk of grass or rice straw dipped in ink, and then a light stick taps, stroke after stroke, ninety to a hundred and twenty times a minute. The ink is soot from the bottom of a pot or the hearth, mixed with water [2]. Black is valued. One account is that it reminds the elders of the black native pigs that were once given as payment.\n\nBatok is divided into men's and women's. The patterns on a man's chest stand for courage in defending the village, and are also taken as an amulet. Women have them on the forearms, the upper arms and the shoulder blades, with designs of centipedes and ferns, or patterns like necklaces. A woman with tattoos was regarded as ready to marry, and for parents to pay for a daughter's tattoos was a sign of the family's means and of beauty. A report from the Philippines cautions that Western ethnographies of the past overdid the equation of tattoos with headhunting [3]. In Kalinga's own account they are also beauty, adulthood and protection. The elders of the Butbut say that when a person dies the only thing that goes into the ground with them is the batok.\n\nA documentary by an American anthropologist in 2009 made her famous, and since then people from all over the world have travelled twelve hours by road from Manila, and then walked for about an hour in the mountains, to queue in the village of Buscalan. Tourism has brought income, and also a new word. For outsiders the elders of the village have invented a kind of tattoo called emben a whatok, \"invented tattoos,\" which borrow a part of the traditional designs and are only decorative. Which patterns belong to their own people and which can be given to guests is a line that they draw themselves.",
+  "notes": [
+   "Also spelled batek, and called patik in the Visayas and Mindanao. Whang-Od is also spelled Whang-ud. The father who taught her has left no name; the grandniece who helps her to complete large designs is called Grace.",
+   "The records differ on where the thorn comes from: the South China Morning Post and VERA Files write a lemon tree, and Culture Trip a pomelo tree; the handle is recorded as bamboo and also as heat-bent buffalo horn. The documentary is Lars Krutak's Tattoo Hunters.",
+   "See the report by R.C. Ladrido, VERA Files, April 2023; emben a whatok and the words of the Butbut elders are also from this article."
+  ],
+  "question": "",
+  "source": {
+   "title": "VERA Files: Batok, traditional tattoos: A revival here and elsewhere (2023)",
+   "url": "https://verafiles.org/articles/batok-traditional-tattoos-a-revival-here-and-elsewhere"
+  },
+  "tags": [
+   "Indigenous peoples",
+   "Women"
+  ]
+ },
+ "music": {
+  "topic": "Equipment",
+  "title": "The drum machine in \"Planet Rock\" that nobody would buy",
+  "body": "In 1980 Roland brought out the TR-808 drum machine at a price of 1,195 US dollars. Its rival at the time recorded the sound of real drums and played it back, like today's sampling. The 808 had no recordings, and every drum sound was synthesised on the spot by circuits [1]. The reason was a practical one. Storing sound needed memory chips, which were too expensive then. The team led by the engineer Tadao Kikumoto used analogue circuits instead, and made the drum sounds out of nothing.\n\nThe result didn't sound like drums. The bass drum is a sine wave with a filter and a volume control. Turn the decay knob, and the tail can be drawn out very long, so low that it is like a note, and it even sinks slightly. What people wanted then was realism. The 808 was scorned as fake and too simple, fewer than twelve thousand were sold, and it was discontinued in 1983.\n\nThe reason for discontinuing it is a peculiar one. The rustling hiss of the 808 comes from the noise of a certain transistor. What Roland used was a batch of 2SC828 transistors that had been judged substandard, and it was exactly because they were \"faulty\" that they produced this noise [2]. Later the manufacturing process improved, and the factory could no longer make rejects with just this flaw. When the parts ran out, the 808 couldn't be made any more either.\n\nAfter it was discontinued it often cost less than a hundred dollars second-hand, and those who could afford it were young people without much money. Yellow Magic Orchestra of Japan had already used it in 1980 at a performance at the Budokan [3]. In 1982 Marvin Gaye's \"Sexual Healing\" became the first American hit single to use an 808, and in the same year Afrika Bambaataa's \"Planet Rock\" beat out a rhythm of the future with it and influenced the later Miami bass and Detroit techno. Today everyone still simply calls that long bass in hip-hop and trap an \"808.\"\n\nThree recommendations. Ryuichi Sakamoto, \"Riot in Lagos\" (1980): listen to what it was like when a drum machine was first treated as an instrument, and not as a replacement for a drummer. Marvin Gaye, \"Sexual Healing\" (1982): listen to how a cool machine rhythm and a warm voice live together. Afrika Bambaataa & the Soulsonic Force, \"Planet Rock\" (1982): listen to how the bass drum and the hiss of the 808 hold up a whole track.",
+  "notes": [
+   "The rival was the Linn LM-1, which used samples of real drums. TR is short for transistor rhythm.",
+   "According to Hackaday's summary of 2018, this batch of faulty 2SC828s was sold to Roland in the 1970s; Wikipedia writes that Roland's founder, Ikutaro Kakehashi, bought the faulty transistors deliberately.",
+   "The piece performed was \"1000 Knives\"; the group's album BGM, of 1981, also makes great use of the 808."
+  ],
+  "question": "",
+  "source": {
+   "title": "Hackaday: You Can't Build A Roland TR-808 Because You Don't Have Faulty Transistors (2018; see also Wikipedia: Roland TR-808)",
+   "url": "https://hackaday.com/2018/09/06/you-cant-build-a-roland-tr-808-because-you-dont-have-faulty-transistors/"
+  },
+  "tags": [
+   "Equipment",
+   "Hip-hop"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/6ysWHPbTCVuBPweb20rYpD",
+    "title": "Ryuichi Sakamoto, \"Riot in Lagos,\" from the album B-2 Unit (Spotify)",
+    "caption": "Ryuichi Sakamoto, \"Riot in Lagos,\" from the album B-2 Unit (Spotify)"
+   },
+   {
+    "url": "https://open.spotify.com/track/3VZmChrnVW8JK6ano4gSED",
+    "title": "Marvin Gaye, \"Sexual Healing,\" from the album Midnight Love (Spotify)",
+    "caption": "Marvin Gaye, \"Sexual Healing,\" from the album Midnight Love (Spotify)"
+   },
+   {
+    "url": "https://open.spotify.com/track/5aD3fAa1fy8XUesj3lgr19",
+    "title": "Afrika Bambaataa & the Soulsonic Force, \"Planet Rock\" (original 12-inch) (Spotify)",
+    "caption": "Afrika Bambaataa & the Soulsonic Force, \"Planet Rock\" (original 12-inch) (Spotify)"
+   }
+  ]
+ },
+ "own": {
+  "kind": "Prose",
+  "title": "關於我們如何學會語言・微塵",
+  "body": "午餐煮南洋咖哩鍋，食材有番茄與雞腿肉，椰子油與奶油的比例是重點，起司用北海道牌。\n\n瓦斯爐的角落。微塵與另一個微塵。\n\n所以，要結束了嗎。是啊。等他把火關了。煮過頭了吧。可以吃就好。好吃嗎。不知道，微塵不吃火鍋。你很漂亮。謝謝，你也是。或許微塵才知道微塵的美。畢竟是微塵啊。要很近才能看見。存在很短暫。短暫的事物都很美。其實也蠻久了，從過年後到現在。相對來說也是。\n\n你會想到嗎？什麼？關於抹布與清潔劑。不會。是嘛？不知道的事情，就只是想像而已。那為什麼還要說話呢。我也不知道，可能因為覺得不重要吧。說什麼或是不說什麼都不重要。因為不知道會說什麼？因為微塵最後都會被掃除掉。是嘛。但說了也蠻好的吧。我也覺得。總之很高興。我也是。謝謝你。謝謝。\n\n洗了碗之後掃除廚房。白色的泡沫沾滿廚檯，桶裡黑色的水旋轉，像是在跳舞一樣。",
+  "notes": [],
+  "public": true,
+  "source": {
+   "title": "侯百千・關於我們如何學會語言",
+   "url": "https://houiooiooo.github.io/hundred/writing/lang-02.html"
+  },
+  "tags": [
+   "Prose",
+   "On How We Learned Language"
+  ],
+  "untranslated": true
+ },
+ "lit": {
+  "kind": "Poem",
+  "title": "Su Shi, \"To Liu Jingwen\": the best time of the year is after the lotus leaves have gone",
+  "body": "荷盡已無擎雨蓋，菊殘猶有傲霜枝。\n一年好景君須記，最是橙黃橘綠時。\n\nThe lotus is over, and the canopy that held up the rain is gone;\nthe chrysanthemums are spent, but there are still branches that stand proud in the frost.\nThe best of the year's scenes, you must remember,\nis most of all the time when oranges are yellow and tangerines green.\n\nThe lotus flowers have all withered, and even the big leaves that held off the rain are gone. The chrysanthemums are spent, and the branches that are left still stand upright in the frost. You must remember that the best scenery of the year is just now, when the oranges have turned yellow and the tangerines are still green.\n\nThis is a poem of early winter, just about these few days. The Beginning of Winter has just passed, and the things of summer have all closed for the season.\n\nWhen Su Shi wrote this poem he was in his fifties and was serving as an official in Hangzhou once more [1]. He had been in Hangzhou when he was young. In between he had been through the Crow Terrace Poetry Case, had been in prison, and had been banished to Huangzhou. When he came back to Hangzhou he was already someone who had walked a long stretch of road. The poem was given to his friend Liu Jingwen.\n\nThe first two lines write of loss first. \"Is gone\" and \"there are still\" are a pair of contrasts: on one side something is no longer there, and on the other it still is. Look at the choice of words. The lotus leaf isn't only a \"canopy,\" but one that \"held up the rain,\" like a hand raised to hold the rain off, and this gesture is gone. The branches of the chrysanthemum \"stand proud in the frost,\" and the one word \"proud\" gives a dry branch a bearing. It hasn't been left over. It is standing by itself.\n\nThe third line suddenly turns into an injunction: you must remember. Usually one tells people to remember spring, to remember when the flowers open. Su Shi will have his friend remember this time instead.\n\nThe \"most of all\" of the last line [2] turns the whole poem over. The end of the lotus and the withering of the chrysanthemums aren't the opposite of the best scenery. The best scenery is here. The oranges are yellow and the tangerines green: one is ripe and the other isn't yet, and in the same season there is a harvest, and there is also something still on the way.\n\nTwenty-eight characters, and not one of them is consoling. It only turns our eyes to a fruit tree.",
+  "notes": [
+   "According to the brief chronology of Su Shi's life in the Hong Kong Education Bureau's Famous Lines from the Chinese Classics 2025/2026, this poem belongs to the fourth to sixth years of Yuanyou (1089–1091), the period when Su Shi, aged fifty-four to fifty-six by Chinese reckoning, was serving in Hangzhou again. The English version is ours.",
+   "Some versions have \"is exactly the time\" instead. \"Most of all\" is the best by comparison, and \"exactly\" means that it happens to be just this time, and the tone is different."
+  ],
+  "question": "",
+  "source": {
+   "title": "Hong Kong Education Bureau (in Chinese): Famous lines from the Chinese classics 2025/2026 (Su Shi)",
+   "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/chinese-culture/2025/2526_Classic_sayings_selection_ul.pdf"
+  },
+  "tags": [
+   "Poetry"
+  ]
+ },
+ "title": "The honey trap: when the state steps into an intimate relationship"
+}

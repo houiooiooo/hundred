@@ -1,0 +1,154 @@
+{
+ "published": "2026-11-14T03:34:00+08:00",
+ "edition": "morning",
+ "issue_no": 14,
+ "art": 19,
+ "order": [
+  "far",
+  "own",
+  "tattoo",
+  "news",
+  "main",
+  "lesson",
+  "music"
+ ],
+ "id": "20261114-0334-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261114-0334",
+  "label": "中文版"
+ },
+ "opening": "In 1920 someone gave a skull to a museum, and the species it belongs to had no name until this year.",
+ "far": {
+  "body": "In October 1920 the South Australian Museum received a skull. The donor was Mrs Symonds Clark, whose husband had died in July of that year, and the skull was from his collection. The museum later labelled it as a golden bandicoot, an Australian marsupial the size of a rabbit with a pointed nose. [1]\n\nFrom 2016 Kenny Travouillon of the Western Australian Museum went round the museums of many countries, measuring the skulls and teeth of bandicoots and taking DNA from old specimens. The paper that he and his colleagues published in October 2026 says that the skull belongs to a species that had never been named, and calls it the little brown bandicoot. Only three skulls are known in the world, and a few jawbones dug out of the ground. The researchers consider that it became extinct about a hundred years ago, and that its home was quite probably a peninsula in South Australia that had already been cleared on a large scale by the end of the 19th century. [2]\n\nThis isn't rare. A study of 2010 estimated that about seventy thousand flowering plants in the world haven't been described yet, and that more than half of them may have been collected long ago and be lying in herbaria. From collection to recognition as a new species takes about thirty or forty years. [3] The next new species may be in some drawer.\n\nThe same paper also redraws the distribution of other bandicoots, and the range of one endangered bandicoot is smaller than was thought. The authors caution that some conservation plans to move animals and mix different populations have to be assessed again.\n\nA species has to be told apart before it can enter the ledger of conservation. By the time the little brown bandicoot was told apart, there was nothing left to protect. Its relatives still have time.",
+  "notes": [
+   "The skull is numbered SAMA M1981 and was originally labelled as a golden bandicoot. The other two skulls are in Museums Victoria in Melbourne, labelled only \"Isoodon sp.\"; the fossil jawbones come from near Edillilie on the Eyre Peninsula. The authors suppose that if it survived until after the introduction of foxes, foxes \"likely\" had a part in its extinction. https://www.earth.com/animals/little-brown-bandicoot-extinct-species-museum-skulls/",
+   "Travouillon and others, \"Genetic and morphological reassessment of the genus Isoodon and description of new species and subspecies,\" Australian Journal of Taxonomy, published on 14 October 2026, DOI 10.54102/ajt.3ej9p. The scientific name of the new species is Isoodon microtis; at the same time the New Guinea brown bandicoot (I. moresbyensis) is raised to a separate species, making seven in the genus; the molecular data come from thousands of nuclear loci. The abstract mentions that the distribution of the endangered I. obesulus obesulus has shrunk, and translocation plans that would mix populations. https://www.taxonomyaustralia.org.au/ajt/papers/5aqguga1r7 https://bioplatforms.com/two-new-species-of-short-nosed-bandicoot-identified/",
+   "Bebber and others, \"Herbaria are a major frontier for species discovery,\" PNAS, 2010. https://www.sciencedaily.com/releases/2010/12/101210111714.htm"
+  ],
+  "question": "",
+  "source": {
+   "title": "Australian Journal of Taxonomy: Travouillon and others, 2026",
+   "url": "https://www.taxonomyaustralia.org.au/ajt/papers/5aqguga1r7"
+  },
+  "title": "By the time it got a name it had been gone for a hundred years",
+  "tags": [
+   "Science",
+   "Conservation"
+  ]
+ },
+ "lesson": {
+  "no": 13,
+  "question": "",
+  "series": "Science of consciousness",
+  "title": "Is seeing the same thing as knowing that you have seen?",
+  "body": "Suppose that you are walking along the road and a brindled dog flashes past the corner of your eye.\n\nYou don't pay it any special attention, but a few seconds later someone asks, \"Was that a dog just now?\"\n\nYou think for a moment. \"I think there was one.\"\n\nThere are two different things here. Your brain has processed the image of the dog. Whether you yourself felt \"I saw a dog\" is another question.\n\nA school of theories of consciousness called \"higher-order theory\" considers that the brain's having processed the image doesn't by itself necessarily make a conscious experience. Another mental state is needed, one that is aware of the first.\n\nPut simply, the first layer is \"there is a dog,\" and the second is \"I am seeing a dog.\" Higher-order theory considers that it is the second layer that makes the first into a conscious experience. This doesn't mean that you have to say the sentence in your mind. It can also be a kind of mental activity without language. [1]\n\nIn 2006 researchers had participants look at a diamond or a square that flashed up quickly and was immediately masked, and then asked them, \"Which shape was it just now? Did you really see it?\"\n\nThe researchers found two situations in which participants were about equally accurate in recognising the shape, but in one of them they more often said that they had really seen it.\n\nThe ability to recognise was the same, and yet the feeling of having seen or not was different. [5]\n\nBrain scans also found that this subjective difference was related to activity in the prefrontal cortex. The result has been used to support higher-order theory: that the brain processes an image, and that one is aware of seeing, may be different things. [2]\n\nBut in 2012 another study pointed out that in the original two situations the participants may have used different clues to recognise the shape. When the basis of the judgement was controlled to be more alike, the earlier subjective difference disappeared. [3]\n\nSo this experiment can't yet prove that higher-order theory is right.\n\nThe theory itself has difficulties too. If consciousness requires being aware of one's own mental state, are dogs and babies conscious? If the brain has produced the higher-order state of \"I am in pain,\" but there is in fact no state of pain underneath, will the person feel pain? [4]\n\nThese questions are still disputed today.\n\nWhat is most distinctive about higher-order theory is that it raises a possibility. We think that we experience the world directly, but conscious experience may also need the brain to have some awareness of its own states.",
+  "notes": [
+   "What is higher-order theory? Higher-order theories of consciousness hold that a mental state's being conscious has to do with the subject's being aware of, or representing, itself in some way as being in that state. It isn't a single theory. The main ones are: higher-order thought theory, represented by David Rosenthal, which stresses the representation of the underlying mental state by a higher-order thought; inner sense theory, connected with David Armstrong, William Lycan and others, which understands higher-order awareness as a mechanism like internal perception; and dispositional higher-order thought theory, connected with Peter Carruthers, which considers that certain mental states may be conscious as long as they have a suitable availability or disposition for higher-order representation. The versions have different answers on whether the higher-order state has actually to occur, whether it needs language, and whether animals and infants can be conscious. Source: Stanford Encyclopedia of Philosophy, Higher-Order Theories of Consciousness (Rocco Gennaro, revised 2026). https://plato.stanford.edu/entries/consciousness-higher/",
+   "The relative blindsight experiment of 2006: Hakwan Lau and Richard Passingham, \"Relative blindsight in normal observers and the neural correlate of visual consciousness,\" PNAS, vol. 103, no. 49, 2006. The study used metacontrast masking to manipulate the visibility of the stimulus, and compared objective recognition with subjective reports of visibility. The researchers found that performance in recognition was similar in two conditions while subjective visibility differed, and connected the difference with activity in the dorsolateral prefrontal cortex (especially area 46). This provides experimental evidence in support of higher-order theory, but that prefrontal activity is correlated with subjective report isn't the same as proving that the prefrontal cortex is the only or the necessary place where consciousness is produced. https://pure.skku.edu/en/publications/relative-blindsight-in-normal-observers-and-the-neural-correlate-/",
+   "The rebuttal of 2012: Jannati and Di Lollo, \"Relative blindsight arises from a criterion confound in metacontrast masking,\" Consciousness and Cognition, vol. 21, no. 1, pp. 307–314, 2012. The researchers pointed out that the different masking conditions of the original experiment may have made participants adopt different criteria or visual cues. When these differences were controlled, the earlier difference in subjective visibility no longer appeared. What this questions is the interpretation of a particular experiment, and it doesn't mean that all higher-order theories have been overthrown. https://labs.childrenshospital.org/ajannati/publications/relative-blindsight-arises-criterion-confound-metacontrast-masking",
+   "Animal consciousness, and pain that doesn't exist: higher-order theory faces two philosophical difficulties. The first is animals and infants. If consciousness needs a higher-order representation of one's own mental state, are animals or infants without a complex capacity for thinking about themselves still conscious? Some supporters of the theory consider that higher-order representation doesn't need language or a mature concept of the self, and so the answer may be yes. The second is misrepresentation. Suppose that a person has the higher-order representation \"I am in pain,\" but the underlying state of pain that it points to doesn't exist. David Rosenthal's higher-order thought theory allows this person still to have a conscious experience of pain. Critics such as Ned Block question whether this can really explain why pain is unpleasant. These questions concern whether higher-order representation is enough to make subjective experience, and there is no settled conclusion yet. Source: Stanford Encyclopedia of Philosophy, Higher-Order Theories of Consciousness. https://plato.stanford.edu/entries/consciousness-higher/",
+   "\"Saying that one has seen\" isn't the same as measuring consciousness directly: the study of consciousness has to distinguish between the processing of information, subjective experience, awareness of one's own state, and the ability to report experience to others. A participant's saying \"I saw it\" is a method of measuring subjective experience, not a direct observation of consciousness itself. So a difference in subjective reports doesn't necessarily mean a difference in consciousness itself, and not being able to report doesn't necessarily mean that there is no subjective experience at all."
+  ],
+  "tags": [
+   "Consciousness",
+   "Theories of consciousness",
+   "Perception"
+  ]
+ },
+ "main": {
+  "body": "For three years after the Russian Revolution the New York Times told its readers again and again that the Bolshevik regime couldn't hold out. Walter Lippmann and Charles Merz decided to check. They went through several thousand reports in more than a thousand issues over three years, and in August 1920 published \"A Test of the News.\" [1]\n\nThe result was that \"no less than ninety-one times\" the paper had said that this regime was about to collapse. It hadn't collapsed. The paper had also written of events that hadn't happened, and of atrocities that didn't exist.\n\nThe conclusion of the two wasn't that the newspaper had lied deliberately. They wrote that the chief censor and the chief propagandist were hope and fear in the minds of reporters and editors.\n\nThis is the core of the argument against. The bias of news doesn't have to come from fabrication. It can build up from a series of small choices that seem reasonable: which source to believe, which story to put on the front page, how to write the caption. The two found that the paper relied heavily on official accounts, and that at key moments the position of the editorials seeped into the selection of news. Every step could be justified. Added together, what readers saw was the world that the editors hoped for.\n\nTwo years later, in Public Opinion, Lippmann pushed it farther: people have no way of touching the world directly, and can understand it only through the pictures in their heads, and journalists are the same. [2] If so, the belief that rigorous journalism can bring people close to the truth may overestimate what a method can do.\n\nThose who defend journalism will reply from the same report: the mistakes were found out. What the two used were exactly the tools of journalism: going back to the original record, comparing article by article, and publishing for others to test. Nor was the prescription they wrote to give up. It was professional training, not taking the accounts of governments and political groups as facts, and separating comment from news. The journalism scholars Kovach and Rosenstiel later pointed out that this method was what \"objectivity\" originally referred to: not that journalists have no position, but that with a procedure that others can check they offset the positions that people are bound to have. [3]\n\nThe point at issue falls on time. A method can catch mistakes, but what \"A Test of the News\" checked were three years of newspapers that had already been printed. Those 91 times, the readers had read it on the day.",
+  "notes": [
+   "Lippmann and Merz, \"A Test of the News,\" published on 4 August 1920 as a supplement to The New Republic, with the assistance of Faye Albertson Lippmann. The report covers 36 months and more than a thousand issues, and noted three to four thousand items. In the original: \"no less than ninety-one times was it stated that the Soviets were nearing their rope's end\"; \"The chief censor and the chief propagandist were hope and fear in the minds of reporters and editors.\" Full text of the original (scanned OCR): https://archive.org/details/LippmannMerzATestoftheNews , https://msuweb.montclair.edu/~furrg/essays/lippmanntest1920.pdf ; for help: https://en.wikipedia.org/wiki/A_Test_of_the_News",
+   "Walter Lippmann, Public Opinion (1922), chapter 1, \"The World Outside and the Pictures in Our Heads.\"",
+   "For the report's recommendations see the last chapter of the original (there is a summary on the wiki page); on readers: \"through organizations which will become centers of resistance.\" For the account of Kovach and Rosenstiel see the chapter on the discipline of verification in The Elements of Journalism. https://en.wikipedia.org/wiki/A_Test_of_the_News"
+  ],
+  "question": "If every step of the judgement is reasonable, by what can the bias be discovered at the time?",
+  "target": "The position under challenge: a view of news and truth (rigorous journalism can bring readers close to the truth)",
+  "title": "The New York Times said it 91 times: that regime was about to fall",
+  "tags": [
+   "Media"
+  ]
+ },
+ "music": {
+  "body": "In 1969 Shuichi Obata, an engineer at Matsushita Electric, made a new kind of turntable motor: the platter was no longer driven by a belt, but the motor was put directly underneath it. This is called \"direct drive,\" and the first product was the SP-10, for radio stations. [1]\n\nCompared with belt drive it has high torque, reaches the right speed almost as soon as it is started, and also turns more steadily.\n\nIn October 1972 Technics brought out the SL-1200, which used this technology. It was positioned as a \"general purpose middle-market record player,\" to be sold to people who listen to records at home. The MK2, of 1979, changed two things: the speed was locked by quartz, and the fine adjustment of speed was changed from two knobs to one slider, which could go faster and slower continuously. [2]\n\nThese designs were for playing accurately. In the hands of DJs they became something else. Because the torque is high, you can hold a turning record still with your hand, let go when the beat is right, and the music comes out at once at the correct speed. Because it is sturdy, records can be turned backward and rubbed to and fro without fear of breaking it. The slider lets the speeds of two records be matched. The magazine of the American institute of electrical and electronics engineers says that the direct-drive turntable is \"the only music-playback device to become a musical instrument itself.\" The scratching of early hip-hop grew out of this kind of turntable. [3]\n\nThis product line ran for 38 years and was discontinued in 2010. Tetsuya Itani of Technics says that the world economy was in a slump at the time, demand was falling, and the moulds were old too. After the brand was launched again, production resumed in 2016. He says, \"It actually made the DJ culture.\" [2]",
+  "notes": [
+   "IEEE Spectrum, \"The Consumer Electronics Hall of Fame: The Matsushita/Technics SL-1200\": Shuichi Obata designed the SP10 in 1969, the first electronic direct-drive turntable; the product line was discontinued in 2010 and resumed in 2016. https://spectrum.ieee.org/the-consumer-electronics-hall-of-fame-the-matsushitatechnics-sl1200",
+   "Interview in StereoNET, November 2019, in the original words: \"general purpose middle-market record player\"; \"It actually made the DJ culture, and that's why we kept on making it when most other turntables were discontinued.\" https://www.stereonet.com/uk/features/inside-track-the-second-coming-of-the-technics-sl-1200",
+   "The technique mentioned in the article is slip-cuing: the platter turns while the record is held still by hand, and it plays as soon as the hand lets go. https://spectrum.ieee.org/the-consumer-electronics-hall-of-fame-the-matsushitatechnics-sl1200"
+  ],
+  "question": "",
+  "source": {
+   "title": "IEEE Spectrum: Technics SL-1200",
+   "url": "https://spectrum.ieee.org/the-consumer-electronics-hall-of-fame-the-matsushitatechnics-sl1200"
+  },
+  "title": "A turntable for the living room, and \"The Adventures of Grandmaster Flash on the Wheels of Steel\"",
+  "topic": "Equipment",
+  "tags": [
+   "Equipment",
+   "DJ",
+   "Hip-hop"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/6w1SU4cj1wWiIRhxTyynSz",
+    "title": "Added by this paper | Grandmaster Flash, \"The Adventures of Grandmaster Flash on the Wheels of Steel\" (1981), a whole track put together on turntables (Spotify)",
+    "caption": "Added by this paper | Grandmaster Flash, \"The Adventures of Grandmaster Flash on the Wheels of Steel\" (1981), a whole track put together on turntables (Spotify)"
+   }
+  ]
+ },
+ "news": {
+  "body": "On 12 November over a hundred taxis drove to the front of the Ministry of Transportation. The reason is a rule that takes effect on 19 December: besides their existing passenger insurance, buses, tour coaches and taxis also have to take out \"third-party liability insurance.\" [1]\n\nA taxi's passenger insurance pays only for people in the car. If it hits a pedestrian or a rider on the road, anything beyond the compulsory insurance depends on whether the operator has taken out more. After the Legislative Yuan amended the Highway Act, the Ministry of Transportation set the minimum cover for taxis: 1.5 million Taiwan dollars for bodily injury per person, 3 million for bodily injury per accident, and 200,000 for damage to property. A taxi operator without the insurance can be fined up to 30,000, and a bus or coach operator up to 500,000. The ministry says that the purpose is to protect the rights of the \"third parties outside the vehicle\" in accidents. [2]\n\nThe dispute is over the premium. Lin Sheng-ho, chief executive officer of the Taoyuan taxi drivers' union, says that the compulsory insurance for commercial vehicles was about two thousand to more than four thousand, and that under the new system the total premium is estimated at eighteen thousand to twenty-three thousand. The quotations obtained by PTS were for at least eleven thousand more a year, and higher for those with a record of accidents. [3]\n\nThe drivers have proposed several ways of doing it. The Taipei taxi drivers' union argues for a separate act on the model of the compulsory insurance, with the rates regulated by law. The groups that protested demand that the three kinds of insurance be taken out together at the vehicle inspection, that the government give graded subsidies, and that it be postponed by half a year if the supporting measures aren't in place.\n\nThe ministry's response at present is that the premium is an operating cost, calculated by risk; that for the government to subsidise it raises questions of fairness and reasonableness, and there are no plans for subsidies at this stage; and that whether the premium can be reflected in fares is for local governments to deliberate.\n\nThe same policy is tied to the people outside the car who may be hit, and to the people who drive every day. A separate act has to wait for legislation. What can be discussed before 19 December is how the premium is calculated, and who shares the cost.",
+  "notes": [
+   "Central News Agency, Huang Chiao-wen, 12 November 2026 (in Chinese); Lin Sheng-ho's title follows the report. The protest was started by two taxi cooperatives, 大全民 and 人人; Wang Chi-chou, a senior specialist of the ministry's Department of Public Transportation and Supervision, received the petition. The four demands were that premiums not be included in fare adjustments, graded subsidies under a publicly built and privately run scheme, the three kinds of insurance to be taken out together at the vehicle inspection, and a postponement of six months if the supporting measures aren't complete. https://www.cna.com.tw/news/ahel/202611120304.aspx",
+   "Under the amendment of Article 65 of the Highway Act, the ministry gave notice on 27 July of the draft minimum cover (United Daily News, Hu Jui-ling, 28 July 2026, in Chinese). The limits of the compulsory automobile liability insurance are 2 million Taiwan dollars per person for death and 200,000 for medical treatment of injuries, and third-party liability insurance is another layer of compensation above it. The penalties are in the same article: for those not insured according to the rules, fines of 3,000 to 30,000 for taxi operators, and 100,000 to 500,000 for operators of highway buses, city buses and tour coaches (United Daily News, 28 July 2026). https://udn.com/news/story/7266/9656397 https://udn.com/news/story/7266/9656238",
+   "PTS News, 13 November 2026 (in Chinese): the quotations were for 11,000 to 16,000 a year, depending on the record of accidents and damage. The union's spokesman, Li Wei-erh, says that once there is a separate act the rates will follow those of the compulsory liability insurance and will come down (our translation). Chen Chiao-chen, a section chief at the ministry, says that operators can propose fare adjustments to local governments according to actual operating costs. The figures of the two sides aren't on the same basis: Lin Sheng-ho's is the total premium under the new system, and that of PTS is the added premium. https://news.pts.org.tw/article/835579"
+  ],
+  "question": "",
+  "source": {
+   "title": "PTS News (in Chinese): Commercial vehicles to be required to have third-party liability insurance",
+   "url": "https://news.pts.org.tw/article/835579"
+  },
+  "title": "One more insurance for taxis: it protects the people outside the car, so who is charged the premium?",
+  "tags": [
+   "Cars",
+   "Taiwan",
+   "Labour"
+  ]
+ },
+ "own": {
+  "body": "他習慣在每個休假日去離家裡三十分鐘腳踏車程的後山，拿著望遠鏡看那些鳥。\n\n綠繡眼、白頭翁、麻雀、樹鵲、黑冠麻鷺、家八哥、五色鳥、紅嘴黑鵯、小彎嘴畫眉、白腰文鳥，那些鳥並沒有一隻在乎他的存在。\n\n就他一樣不在乎。\n\n無論保育工作做得如何，只要他有一件可以持續進行下去的活動，而不感覺到自己逐漸被不斷重複的日常淹沒，就可以持續下去。\n\n而這半年的活動，就是看著這些鳥。\n\n早上七點出發，他會在煙盒剩下三隻時回家，通常是下午四點左右。\n\n最後在晚餐後抽掉最後一根幸運煙，結束他兩個星期一次的假日。\n\n因為醫生開的藥的緣故，他已經對大部分事物沒有冷靜以外的情緒，沒有憤怒，也沒有性慾。\n\n只是很像呼吸，對每日清單寫上確認，然後整理好必要的日用品清單，往下個禮拜前進。\n\n也是因為如此，他很清楚現在的他，對於任何有意義的人際關係，都是非常需要珍惜的。\n\n而且在大部分時候，沈默是最好的答案。",
+  "kind": "Prose",
+  "notes": [],
+  "public": true,
+  "source": {
+   "title": "侯百千・他",
+   "url": "https://houiooiooo.github.io/hundred/writing/ta-05.html"
+  },
+  "title": "他・在所有鳥都銷聲匿跡的日子",
+  "tags": [
+   "Prose"
+  ],
+  "untranslated": true
+ },
+ "tattoo": {
+  "body": "In 1827 Utagawa Kuniyoshi, an ukiyo-e artist in Edo who had been without success for many years, began to bring out a set of prints, One Hundred and Eight Heroes of the Popular Water Margin. Each print was of one of the outlaws of Mount Liang in the Chinese novel Water Margin, and the set made his name. [1]\n\nMany of the heroes in the pictures are covered in tattoos: dragons, lions, snakes, peonies, demons. The exhibition text of the Royal Ontario Museum in Toronto points out that the original novel writes of only six heroes as having tattoos, while Kuniyoshi drew fifteen. He gave tattoos to characters of whom the book mentions none, because tattoos suited the image of the otokodate of the time, the street gallants who stood up for the common people. [2]\n\nThere were two kinds of tattoo in the Edo period. One was a punishment, a mark tattooed on the body of a criminal. The other was decorative, with designs, meant to be seen, and popular among part of the common people, above all firemen. A fireman without tattoos was a rare thing in those days.\n\nHow were prints and tattoos connected? An exhibition at the Museum of Fine Arts, Boston, in 2021 said that at the beginning of the 19th century the tattooists of Edo looked to coloured ukiyo-e prints for inspiration. An account is also handed down among Japanese tattooists that large tattoos, like a whole picture, began with this set of Kuniyoshi's. The exhibition writes of this as the oral tradition of tattooists, not as a historical fact proved by documents. [3]\n\nThe starting point can't be fixed exactly, but the direction of flow is clear. The six people in the novel became fifteen on paper, and then walked from the paper onto bodies in the street. The pictures that an artist had added for his characters became pictures that other people carried all their lives.",
+  "notes": [
+   "The original title of the series is Tsūzoku Suikoden gōketsu hyakuhachinin no hitori. An art website of the Tokyo metropolitan government writes that it was published in 1827 and that more than seventy prints survive; the Museum of Fine Arts, Boston, gives about 1827–30. Both 1797 and 1798 are given as the year of Kuniyoshi's birth. https://tokyoartnavi.jp/en/column/8228 https://www.mfa.org/node/77426",
+   "From \"Tattooed Heroes of Edo Period Japan,\" Royal Ontario Museum, which showed the exhibition Tattoos: Ritual. Identity. Obsession. Art., organised by the Musée du quai Branly in Paris. On firemen, in the English translation given there: \"Although it may be considered as a preposterous motto, the union of firemen must be tattooed.\" https://www.rom.on.ca/en/node/15204",
+   "Museum of Fine Arts, Boston, Tattoos in Japanese Prints, 20 November 2021 to 20 February 2022, with nearly 80 works by Kuniyoshi, Kunisada, Yoshitoshi and others. For tattooing as punishment see Chang Wei-yen, \"The tattooed man,\" StoryStudio (in Chinese). https://www.mfa.org/node/77426 https://storystudio.tw/article/gushi/man-with-tattoo"
+  ],
+  "question": "",
+  "source": {
+   "title": "Museum of Fine Arts, Boston: Tattoos in Japanese Prints",
+   "url": "https://www.mfa.org/node/77426"
+  },
+  "title": "A set of prints that made the people of Edo tattoo heroes on themselves",
+  "topic": "History",
+  "tags": [
+   "Tattoo history",
+   "Japan"
+  ]
+ },
+ "title": "By the time it got a name it had been gone for a hundred years"
+}

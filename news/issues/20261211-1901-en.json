@@ -1,0 +1,36 @@
+{
+ "published": "2026-12-11T19:01:00+08:00",
+ "edition": "night",
+ "issue_no": 41,
+ "art": 3,
+ "id": "20261211-1901-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261211-1901",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "In the third frame, the horse isn't touching the ground",
+   "body": "Top row, third frame. All four hooves are off the ground. The legs aren't stretched out front and back. They are gathered under the belly.\n\nOne frame to the right, one hoof is already down. Between the two, on the paper, there is only a thick line.\n\nPrinted at the foot of the card: a picture was taken each time the horse had gone forward about 69 centimetres, about 0.04 seconds apart. At the very bottom right, the horse is standing.\n\nBackground | A note on the artist\n\nEadweard Muybridge (1830–1904) was born in England and worked as a photographer in the United States. In the early 1870s Leland Stanford, a former governor of California, asked him to photograph a galloping horse, wanting to know whether there is a moment when all four hooves are off the ground at once. Muybridge later used a row of cameras firing one after another to keep in photographs the postures that the naked eye can hardly tell apart, and he went on studying the movements of animals and people.",
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261211-1901-night.webp",
+    "href": "https://www.nga.gov/artworks/206147-horse-motion",
+    "alt": "Muybridge's card The Horse in Motion: twelve silhouettes in three rows of a rider on a galloping horse, each with numbered vertical lines behind it. In the third frame all four hooves are off the ground and gathered under the belly; in the last the horse is standing still. The title and notes on the photography are printed below.",
+    "caption": "Eadweard Muybridge, The Horse in Motion, 1878, albumen silver print. National Gallery of Art, Gift of Robert B. Menschel (2022.154.13). Public domain."
+   },
+   "source": {
+    "title": "National Gallery of Art: Eadweard Muybridge, The Horse in Motion",
+    "url": "https://www.nga.gov/artworks/206147-horse-motion"
+   },
+   "tags": [
+    "Art",
+    "Photography",
+    "Time"
+   ]
+  }
+ ],
+ "title": "In the third frame, the horse isn't touching the ground"
+}

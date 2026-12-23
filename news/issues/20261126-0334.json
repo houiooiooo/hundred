@@ -163,5 +163,9 @@
     "question": "",
     "kind": "散文",
     "public": true
+  },
+  "alt": {
+    "id": "20261126-0334-en",
+    "label": "English"
   }
 }

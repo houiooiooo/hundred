@@ -1,0 +1,200 @@
+{
+ "published": "2026-12-08T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 38,
+ "art": 69,
+ "order": [
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "now",
+  "far",
+  "own"
+ ],
+ "id": "20261208-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261208-0333",
+  "label": "中文版"
+ },
+ "opening": "One synthesiser and one cassette deck: record a track, wipe it, and begin the next passage from nothing.",
+ "music": {
+  "title": "\"Flour,\" and a memory wiped as soon as it was full",
+  "topic": "Records and equipment",
+  "tags": [
+   "Japan",
+   "Equipment"
+  ],
+  "notes": [
+   "banbantonton interview, 19 October 2022: the music was \"Composed entirely on the Casio CZ-5000\"; Makoto: \"The built-in sequencer in the CZ-5000 can only record one track at a time\", and before starting a new track they recorded to cassette \"before dumping the data\"; Satoshi: \"Just the CZ-5000 and a cassette deck\"; 198,000 yen, and Makoto \"promised them that I would work hard on my studies\"; Young Marco saw the videos on YouTube, got in touch through Bandcamp and signed them in 2017. The brothers differ slightly on when they got the synthesiser (third year of junior high or first year of senior high); the official bio says 15, and born in Hiratsuka in 1970. https://banbantonton.com/2022/10/19/interview-satoshi-makoto-safe-trip/ ; https://sites.google.com/view/satoshiandmakoto/bio",
+   "Perfect Circuit, Brandon Stoner, 13 August 2024: phase distortion is \"skewing the phase of a waveform without altering its perceived frequency\"; the CZ-101 came out at the end of 1984 for under 500 US dollars. Google Arts & Culture, \"Timeline of Synthesis Part 3\": phase distortion was developed by Masanori Ishibashi in 1982, and the CZ-101 kept costs down by not using filters. https://www.perfectcircuit.com/signal/casio-cz-series ; https://artsandculture.google.com/story/FgUhIHXEbcW5rA",
+   "Electronics & Music Maker, June 1985, review by Simon Trask: \"Casio have put the emphasis on hard-edged digital clarity\"; the sequencer has eight tracks and holds 6,800 steps or 3,400 notes in real time. Eight tracks doesn't contradict recording one track at a time: one track is recorded at once, and the capacity is limited. https://www.muzines.co.uk/articles/casio-cz5000/9056",
+   "The Vinyl Factory, 20 May 2020: all ten tracks of Vol. II were made with the CZ-5000; released by Safe Trip on 24 July. It can be heard on Safe Trip's SoundCloud and on Spotify. https://www.thevinylfactory.com/news/satoshi-makoto-cz-5000-synth-volume-ii",
+   "Invisible City Editions, product page: the text says that the material was \"created entirely using this music-making device in the early 1990s\", and calls it \"synthesized audio transmissions picked up by the deep space telescope at regular intervals since 1986\". Accounts of when it was recorded differ: the bio says from the age of 15 (about 1985). https://invisiblecityeditions.com/products/satoshi-makoto-cz-5000-sounds-sequences"
+  ],
+  "source": {
+   "title": "banbantonton: Interview / Satoshi & Makoto / Safe Trip (2022)",
+   "url": "https://banbantonton.com/2022/10/19/interview-satoshi-makoto-safe-trip/"
+  },
+  "pre": "Twin brothers in Japan made music with one Casio CZ-5000 and a cassette deck, and its limited memory changed the way they recorded. Many years later Young Marco's label put the work out again.",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/eActQu6n5Q8",
+   "href": "https://www.youtube.com/watch?v=eActQu6n5Q8",
+   "title": "Satoshi & Makoto — Flour",
+   "caption": "This issue's track | Satoshi & Makoto, \"Flour\" (2017), the first track on CZ-5000 Sounds & Sequences. Official release audio on YouTube; also on Bandcamp: https://nemutai.bandcamp.com/track/flour-2"
+  },
+  "body": "Around 1985, in Hiratsuka, Kanagawa, a pair of fifteen-year-old twins, Satoshi and Makoto (who later worked under the name Satoshi & Makoto), wrote to their parents asking for a Casio CZ-5000 synthesiser that cost 198,000 yen, and promised to study hard. All they had at the start, the brothers said later, was \"just the CZ-5000 and a cassette deck.\" [1]\n\nThe CZ series used phase distortion synthesis, which Casio had developed in 1982. It doesn't rely on analogue filters. It squeezes the phase of a waveform out of shape, which changes the overtones while the pitch you hear stays the same. That made digital synthesisers much cheaper: the CZ-101, which came out at the end of 1984, cost less than 500 US dollars. [2] A British review in 1985 said that Casio had put the emphasis on \"hard-edged digital clarity.\" [3]\n\nThe CZ-5000 had a built-in sequencer, but its capacity was limited. Makoto says that it can only record one track at a time. When one track was done, they recorded it onto cassette, wiped the data in the machine, and only then recorded the next passage. [1] That is how a piece was built up, passage by passage, between the machine and the cassette.\n\nAround 2009 they put their demos online. Young Marco, a DJ in Amsterdam, saw their CZ-5000 videos on YouTube and got in touch through Bandcamp. In 2017 his label Safe Trip released CZ-5000 Sounds & Sequences, and in 2020 a second volume. [1][4] The text that goes with the release describes these recordings as synthesised transmissions received at regular intervals \"since 1986\" by a deep space telescope. That is a fiction made for the packaging. [5]\n\nBackground | Satoshi & Makoto\n\nAn electronic music duo of identical twins, born in 1970 in Hiratsuka, Kanagawa, Japan. From the age of fifteen they made electronic, new age and ambient music with a Casio CZ-5000. In 2017 Safe Trip, run by Young Marco, released their early recordings. In 2021 and 2022 they played at Rainbow Disco Club, an electronic music festival in Japan.\n\nAbout them: https://sites.google.com/view/satoshiandmakoto/bio ; https://nemutai.bandcamp.com/track/flour-2",
+  "question": ""
+ },
+ "tattoo": {
+  "title": "The stretch left between the back and the legs",
+  "topic": "Tools; composition on the body",
+  "figure": [
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/80/Samoan_tatau_-_tattooing_circa_1895_-_photo_Thomas_Andrew.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:Samoan_tatau_-_tattooing_circa_1895_-_photo_Thomas_Andrew.jpg",
+    "alt": "Traditional hand-tapped tattooing in Samoa, about 1895.",
+    "caption": "Traditional hand-tapped tattooing in Samoa, about 1895. Thomas Andrew, public domain."
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/99/Traditional_Samoan_Tattoo_-_back.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:Traditional_Samoan_Tattoo_-_back.jpg",
+    "alt": "A pe'a seen from the side and back, running from the waist to the knees.",
+    "caption": "A pe'a seen from the side and back, running from the waist to the knees. CloudSurfer, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."
+   }
+  ],
+  "tags": [
+   "Tattoo history",
+   "Craft",
+   "The body"
+  ],
+  "notes": [
+   "Sean Mallon, extracts from an interview of March 1999, Te Papa blog, 30 May 2014: on the bus \"something was said about me and my brothers not having the guts to take it up\"; \"I made a set of about five tools and I went and saw my father\"; \"All he said to me was 'okay, okay.'\"; when he did the legs \"there was a gap between the back and the leg, but I left it to my father to complete\". The extracts don't say what the tools he made were made of. https://blog.tepapa.govt.nz/2014/05/30/samoan-tatau-a-tufuga-begins-his-work/",
+   "RNZ, 30 August 2018: tatau literally means to strike; Mallon and Sébastien Galliot wrote Tatau: A History of Sāmoan Tattooing together (Te Papa Press, 2018). https://www.rnz.co.nz/international/pacific-news/365209/the-story-of-samoan-tattooing",
+   "Te Papa object FE010597/3: 'au, made in Apia in 1996 by Su'a Sulu'ape Alaiva'a Petelo; a small piece of boar's tusk with fine teeth ground into it, fixed to turtle shell and a wooden handle and struck with a sausau; \"Some are used for filling in large dark areas while others are used to make very fine lines and dots\"; nylon in place of coconut fibre lets the tool be boiled to disinfect it. Sources differ on materials: the Pitt Rivers Museum describes a bone comb tied with copper wire, and NZ Geographic pig's tusk or bone. https://collections.tepapa.govt.nz/object/233005",
+   "Pitt Rivers Museum, \"Samoan tattooing\": the sausau strikes the handle, \"not the blade itself\"; an assistant stretches the skin; five sessions, from top to bottom and back to the top, in theory over ten days and often over several weeks; the pe'a runs from waist to knee and stands for a bat with its wings wrapped round the legs; to have only half finished is seen as a disgrace. https://web.prm.ox.ac.uk/bodyarts/index.php/permanent-body-arts/tattooing/175-samoan-tattooing.html"
+  ],
+  "source": {
+   "title": "Te Papa Blog: Samoan tatau: a tufuga begins his work (2014)",
+   "url": "https://blog.tepapa.govt.nz/2014/05/30/samoan-tatau-a-tufuga-begins-his-work/"
+  },
+  "pre": "A traditional Samoan tattooist taps a comb-like tool with a wooden stick, and teeth of different widths do different lines and areas. We come to this craft through the recollection of a tattoo that a father and son finished between them.",
+  "body": "On a bus in Samoa an older man said that the brothers of the Sulu'ape family didn't have the guts to take up tattooing. Su'a Sulu'ape Paulo II, who was seventeen, made about five tools by himself and took them to show his father. All his father said was, \"okay, okay.\" [1]\n\nIn Samoan, tattooing is called tatau, which literally means \"to strike.\" [2] The main tool, the 'au, is a small comb. Fine teeth are ground out of tusk or bone, fixed to a piece of turtle shell and tied to a wooden handle. With another stick, the sausau, the tattooist taps the handle, not the teeth, and the teeth carry the pigment into the skin. Beside him an assistant stretches the skin tight. Some combs are wide and some narrow. The wide ones fill in large areas of black, and the narrow ones do fine lines and dots. [3][4] Some modern 'au are tied with nylon instead of coconut fibre so that the tool can be boiled. That is a change in the material of the tool, and doesn't mean that boiling reaches the sterilisation standard of modern tattoo equipment. [3]\n\nA man's pe'a goes from the waist to the knee. The whole of it is described as a bat with its wings wrapped round both legs. It is done in five sessions, in theory over ten days and often over several weeks. In traditional culture an unfinished pe'a may be seen as a disgrace. [4]\n\nLater someone asked Paulo II to tattoo his legs. The back had already been begun by Paulo's father. When he had finished the legs he left a gap between the back and the leg, for his father to complete. [1]",
+  "question": ""
+ },
+ "news": {
+  "title": "Gaza, a rainwater basin full of sewage",
+  "tags": [
+   "Palestine",
+   "War",
+   "Middle East"
+  ],
+  "notes": [
+   "The National, 7 December 2026: the winter emergency committee (set up by the local authorities) declared the camps \"disaster zones\" and called for \"urgent intervention\"; affected camps rose from 901 to 1,569 (Sunday evening), 192 of them badly damaged; more than 37,000 households, about 144,000 people, affected and more than 31,000 tents damaged; 649 camps had \"no assistance at all\". Mazen Al Najjar, mayor of Jabalia Al Nazla, said that Israeli forces were blocking the repair of pumps and the draining of the Sheikh Radwan basin (near the \"yellow line\"), and that the city's request for mobile pumps had not been answered; the basin holds about 35,000 cubic metres, and a plan to enlarge it to 42,000 has been suspended. Hosni Muhanna, spokesman for Gaza City: the water is above 5.1 metres. Figures differ: Reuters' headline says that more than 1,000 camps were declared disaster zones. https://www.thenationalnews.com/news/mena/2026/12/07/gaza-displacement-camps-declared-disaster-zones-after-repeated-flooding/",
+   "Reuters, Nidal al-Mughrabi, 7 December 2026 (carried by Al-Monitor): about 103,600 tents flooded in a week, affecting more than 220,000 people (figures from Gaza's government media office); more than a year after the ceasefire, over two million people are confined to about a third of the land, with the rest under Israeli military control; COGAT says it has helped more than 114,000 tents and 9,700 truckloads of winter supplies to enter, with another 67,000 tents approved and not yet in; the Palestinian ministry of local government called for a humanitarian passage for heavy machinery, pumps and fuel. https://www.al-monitor.com/originals/2026/12/rain-turns-1000-gaza-displacement-camps-disaster-areas",
+   "Times of Israel, Nurit Yohanan, 3 December 2026: because of war damage the Sheikh Radwan detention basin has in effect become a sewage pool, and it flooded in 2024, in 2025 and a few weeks ago; UNICEF leads the repair and has been negotiating with COGAT for a long time; Israel lists much of the equipment needed for the pumping system as \"dual-use\"; on 24 November COGAT approved a batch including pumps and generators, which had not gone in by early December; on 1 December it approved an alternative plan, expected to go in \"next week, subject to UNICEF's decision\". Toby Fricker, UNICEF's head of communications: \"We wanted to do full rehabilitation, and then we sort of scaled that down to more specific emergency repairs\", which can be done \"within a few weeks\" of the material arriving. The UN says that more than 70% of sewage pumping facilities are out of action. https://www.timesofisrael.com/floods-hit-gaza-for-fourth-winter-straight-as-solutions-stall-along-with-reconstruction/amp/",
+   "Al Jazeera, Maram Humaid, 7 December 2026: a new low-pressure system began on Sunday, with rain and strong winds expected until Tuesday; three storms since 7 November have affected more than 220,000 displaced people; OCHA estimates that 1.98 million people need shelter and non-food aid; more than 950,000 live in 989 camps rated at medium to high risk of flooding. https://www.aljazeera.com/features/2026/12/7/no-respite-gaza-families-struggle-as-rain-floods-their-tents-again"
+  ],
+  "source": {
+   "title": "The National: Gaza displacement camps declared disaster zones after repeated flooding (7 December 2026)",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/07/gaza-displacement-camps-declared-disaster-zones-after-repeated-flooding/"
+  },
+  "pre": "Because of war damage, sewage has got into a stormwater basin in Gaza. Repairing the pumps is tied up with limits on bringing in humanitarian supplies, and people in tents nearby go on living with the risk of flooding.",
+  "body": "On Monday 7 December the winter emergency committee of the local authorities in Gaza declared the camps for displaced people \"disaster zones.\" By the committee's count the camps affected had increased from 901 to 1,569. More than 31,000 tents were damaged, and 649 camps had still received no help at all. [1] Reuters reports that more than a year after the ceasefire, over two million people in Gaza are still crowded into about a third of the land, most of them living in tents. [2]\n\nIn Sheikh Radwan, in Gaza City, there is a detention basin that was built to collect rainwater. The war broke the pipes and pumps around it, and it has in effect become a pool of sewage. When heavy rain comes, water mixed with sewage spills into the tents beside it. [3] A spokesman for the city said that the water had risen above 5.1 metres, and that if it rained again it could overflow into the neighbourhoods around. [1]\n\nUNICEF is in charge of repairing the basin. But what is repaired, and when, has to be negotiated with COGAT, the Israeli military body that controls the passage of aid. Israel lists much of the equipment needed to repair the pumping system as \"dual-use,\" for both civilian and military purposes. COGAT says that on 24 November it approved a batch of pumps and generators, and on 1 December an alternative plan. UNICEF has already scaled its plan down from full rehabilitation to emergency repairs, and says it can finish within a few weeks once the material is in. [3] The mayor of neighbouring Jabalia says that the army is blocking the repair of pumps, and that there has been no answer to the city's request for mobile ones. [1]\n\nCOGAT says that it has let 114,000 tents into Gaza, and that another 67,000 have been approved and not yet gone in. [2] Al Jazeera reported on 7 December that the rain and strong winds of this low-pressure system were expected to last until Tuesday 8 December. [4]",
+  "question": ""
+ },
+ "main": {
+  "title": "Footsteps the personnel manager made for her",
+  "figure": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/d3/WYSO_Concert_Orchestra_rehearsal.jpg",
+   "href": "https://commons.wikimedia.org/wiki/File:WYSO_Concert_Orchestra_rehearsal.jpg",
+   "alt": "The Wisconsin Youth Symphony Orchestras in rehearsal in 2024. A general illustration, not an orchestra from the paper or a blind audition.",
+   "caption": "The Wisconsin Youth Symphony Orchestras in rehearsal in 2024. A general illustration, not an orchestra from the paper or a blind audition. Fastreindeer45, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)."
+  },
+  "tags": [
+   "Women",
+   "Scientific tests",
+   "Classical music"
+  ],
+  "notes": [
+   "Goldin & Rouse 2000, note 19: where there is no carpet \"the personnel manager may ask a woman to take off her shoes\", and \"he provides the compensating footsteps\". https://dash.harvard.edu/bitstream/handle/1/30703974/aer.90.4.715.pdf?sequence=1",
+   "Same paper, American Economic Review 90(4): 715–741. The screen \"increases— by 50 percent—the probability that a woman will be advanced from certain preliminary rounds\" and in the final \"increases by severalfold\"; the abstract acknowledges that \"some of our estimates have large standard errors and there is one persistent effect in the opposite direction\"; the effect in the semi-finals \"remains strongly negative\"; for all rounds together about one percentage point, \"the effect is not statistically significant\". The authors also estimate that blind auditions can explain 30% of the increase in the share of women among new hires and \"possibly 25 percent\" of the increase in the share of women in the orchestras from 1970 to 1996. Of the top five orchestras, \"none contained more than 12 percent women until about 1980\"; the Boston Symphony Orchestra adopted a screen for preliminary rounds in 1952.",
+   "Gelman: \"You shouldn't be running around making a big deal about point estimates when the standard errors are so large\"; \"this was 2000, after all, the stone age in our understanding of statistical errors\" (he also says that he doesn't blame the authors). Quoted by Robby Soave, Reason, 22 October 2019. In 2019 a long article on Medium also reread the paper table by table and concluded that it \"presents no statistically significant evidence that blind auditions increase the chances of\" women. https://reason.com/2019/10/22/orchestra-study-blind-auditions-gelman/ ; https://gwern.net/doc/www/jsmp.medium.com/0b9410ad1a51bf0a5a52c96c3177223217b013af.html",
+   "Behavioural Economics Team of the Australian Government (BETA), Department of the Prime Minister and Cabinet, June 2017, \"Going blind to see more clearly\": \"Over 2,100 public servants from 14 agencies\"; among the judges there was \"subtle affirmative action\"; \"the results indicate the need for caution when moving towards 'blind' recruitment processes\"; when their identity could be seen, women from ethnic minorities were 8.6% more likely to be selected and Indigenous women 22.2%. This was an experiment with an imaginary vacancy and tested only the step of sifting CVs. https://www.pmc.gov.au/sites/default/files/2025-06/unconscious-bias.pdf",
+   "Faye Flam, Bloomberg column, 2 November 2019 (carried by the Japan Times): that the data are noisy \"doesn't prove that there's no effect, or that discrimination didn't exist\"; the paper claims only to throw light on \"a cultural phenomenon at a particular place and time\"; \"blind auditions were independently adopted by real orchestras\". The Boston Symphony had used a screen in preliminary rounds since 1952 (see note 2). She also gives the example that after applications for time on the Hubble Space Telescope were made anonymous, women's success rate was higher than men's. https://www.japantimes.co.jp/opinion/2019/11/09/commentary/world-commentary/blind-auditions-help-women-succeed"
+  ],
+  "pre": "Blind auditions are often cited as an example of reducing gender bias, but the estimates in the original study don't all agree. An experiment with CVs in Australia shows that anonymity may also take away a leaning toward equality that the judges already had.",
+  "target": "The position under challenge: a view of gender (inequality between men and women at work comes mainly from judges' bias, and hiding who people are makes it fair)",
+  "question": "When gender is hidden, is what has been taken away the judges' bias, or a gap that the judges had wanted to make up for?",
+  "body": "After several of the big American orchestras began to hold auditions behind a screen, one leak remained: footsteps. Some orchestras laid a carpet on the way to the middle of the stage. Where there was none, the personnel manager would ask a woman to take off her shoes, and then make up the sound of the footsteps himself. [1]\n\nThis detail is in a paper of 2000 by the economists Claudia Goldin and Cecilia Rouse. They dug out the audition records of eight orchestras, and estimated that the screen raised by half the chance that a woman would be advanced from certain preliminary rounds, and raised several times over her chance of being chosen in the final. [2] These two figures have often been used since then to show that anonymous selection may reduce gender bias.\n\nThe other side begins by reading the paper itself. The abstract already says that some of the estimates have large standard errors, and that one effect goes in the opposite direction. A large standard error means that the figure shakes a great deal. The real effect may not be small, and it may also be close to zero. In the semi-finals women behind the screen actually did worse. With all rounds taken together the difference is about one percentage point, which the authors themselves state is not significant. [2] Andrew Gelman, a statistician at Columbia University, said in 2019 that with errors this large one shouldn't make a big deal of single estimates. [3]\n\nThe second objection comes from a randomised experiment. In 2017 the Australian government's behavioural economics team brought in more than 2,100 public servants, each of whom picked 5 people for interview out of 16 fictitious CVs. Some of them were given CVs with names and gender taken out. Compared with the anonymous CVs, being marked as a woman raised the chance of selection by 2.9% on average, and being marked as a man lowered it by 3.2% (relative changes as given in the report). The report says that there was a subtle kind of affirmative action among the judges, and advises caution about introducing blind recruitment. [4]\n\nThe reply carries equal weight. The columnist Faye Flam points out that noisy data don't mean there is no effect, still less that there was no discrimination in those days. The paper only ever said that it throws light on a cultural phenomenon \"at a particular place and time,\" and the screens were adopted by real orchestras of their own accord. [5] In that place and time, none of the top five orchestras had more than 12% women until about 1980. [2] The Australian result, too, only shows that this group of judges in that year leaned toward women. It doesn't show that bias never existed.\n\nSo the dispute isn't only over whether there is bias, but also at which step it appears, in which direction, and how large it is."
+ },
+ "now": {
+  "title": "Forty-odd lightning flashes in this second",
+  "figure": {
+   "src": "https://svs.gsfc.nasa.gov/vis/a000000/a003100/a003144/lightning.png",
+   "href": "https://svs.gsfc.nasa.gov/3144",
+   "alt": "Map of the long-term density of lightning around the world (not live).",
+   "caption": "Map of the long-term density of lightning around the world (not live). NASA/Goddard Space Flight Center Scientific Visualization Studio."
+  },
+  "tags": [
+   "Science",
+   "Environment"
+  ],
+  "notes": [
+   "Christian HJ et al. (2003), \"Global frequency and distribution of lightning as observed from space by the Optical Transient Detector,\" Journal of Geophysical Research 108(D1): 4005. Abstract: a global annual average of 44 ± 5 flashes a second (within clouds and cloud to ground together), about 10:1 between land and sea; section 3: about 55 a second in the northern summer and about 35 in the northern winter. Another conference paper by Christian in 2003 gives a revised estimate of 46 a second. https://ghrc.nsstc.nasa.gov/pub/doc/preservation/lis/documents/otd/instrument_description/GlobalFreqDistLightningObsfromSpacebyOTD.pdf",
+   "NASA Scientific Visualization Studio, \"Lightning Climatology\": \"The annually averaged global flash rate is 44 flashes per second\"; \"about 90% over land and only 10% over the world's oceans\". https://svs.gsfc.nasa.gov/hyperwall/index/data/events/2012/2012-ams/lightning.txt.html"
+  ],
+  "source": {
+   "title": "JGR 2003: Global frequency and distribution of lightning as observed from space (Christian et al.)",
+   "url": "https://ghrc.nsstc.nasa.gov/pub/doc/preservation/lis/documents/otd/instrument_description/GlobalFreqDistLightningObsfromSpacebyOTD.pdf"
+  },
+  "pre": "Long-term satellite observation puts the world's average at about 44 lightning flashes a second, with far more over land than over the sea. How often they happen around the globe also changes with the seasons.",
+  "body": "In the second it takes you to read this, going by long-term statistics, there have been on average forty-odd flashes of lightning on Earth. A NASA team counted lightning from orbit with an optical sensor on a satellite, and in 2003 estimated a global average of about 44 a second, counting both the lightning inside clouds and the lightning that reaches the ground. [1]\n\nAbout ninety per cent of lightning happens over land, and there is much less over the sea. [1][2] The seasons differ too: about 55 a second in the northern summer and about 35 in the northern winter. It is December now, at the lower end. [1]",
+  "question": ""
+ },
+ "far": {
+  "title": "The waves arrive before the island comes into sight",
+  "figure": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Marshallese_Stick_Chart.jpg",
+   "href": "https://commons.wikimedia.org/wiki/File:Marshallese_Stick_Chart.jpg",
+   "alt": "A traditional stick chart on show at the museum in Majuro, Marshall Islands. It isn't the same as a modern sea chart drawn to scale.",
+   "caption": "A traditional stick chart on show at the museum in Majuro, Marshall Islands. It isn't the same as a modern sea chart drawn to scale. Angela K. Kepler, public domain."
+  },
+  "tags": [
+   "The sea",
+   "Indigenous peoples",
+   "Science"
+  ],
+  "notes": [
+   "Genz, Aucan, Merrifield, Finney, Joel and Kelen (2009), \"Wave navigation in the Marshall Islands: comparing indigenous and Western scientific knowledge of the ocean,\" Oceanography 22(2); fieldwork from June 2005 to September 2006. The crossing pattern on the sheltered side \"extends tens of kilometers downstream of the island\"; navigation signals \"can be detected up to 40 km away\"; the reflected wave was \"too weak to be detected by the wave buoy\". That is the result of a particular voyage around Arno Atoll and doesn't mean that navigators are in general more sensitive than instruments. On dilep: \"we cannot presently explain its formation\". https://tos.org/oceanography/article/wave-navigation-in-the-marshall-islands-comparing-indigenous-and-western-sc",
+   "Smithsonian Magazine, \"Science and Tradition Are Resurrecting the Lost Art of Wave Piloting\" (about 2016; the page gives no date): Joel says he can feel four main swells and most sailors only one or two; learners float in the sea for hours with their eyes covered; John Huth conjectures that dilep \"has more to do with the motion of the vessel\" (unpublished). It also records that the United States tested 67 nuclear bombs there between 1946 and 1958 and moved communities away, and that for a time the traditional knowledge declined. https://www.smithsonianmag.com/arts-culture/science-and-tradition-are-resurrecting-lost-art-wave-piloting-180958005/",
+   "RNZ, 16 January 2017: Korent Joel died in Majuro at 68; he was a licensed captain; \"The swells never change\"; to the crew of a canoe lost in cloud he said \"Feel it\". https://www.rnz.co.nz/international/pacific-news/322360/one-of-the-last-marshall-islands-navigators-dies"
+  ],
+  "source": {
+   "title": "Oceanography 2009: Wave navigation in the Marshall Islands",
+   "url": "https://tos.org/oceanography/article/wave-navigation-in-the-marshall-islands-comparing-indigenous-and-western-sc"
+  },
+  "pre": "Traditional navigators of the Marshall Islands can tell from the waves that there is an island their eyes can't see yet. Researchers have found that some of this knowledge can be explained by wave models, and some still can't be fully matched.",
+  "body": "The atolls of the Marshall Islands are very low. The people in the boat still can't see the island, and the island has already left its mark on the sea. When swell from the open ocean strikes an atoll, part of it is reflected and part bends round the two sides of the island and crosses on the sheltered side. The pattern of the crossing extends tens of kilometres downstream. [1]\n\nTraditional navigators read these waves with their bodies. They divide the swell into four directions, east, west, south and north, and learners practise by feeling the swell with the body and telling which direction it comes from. [1][2] The navigator Korent Joel says that he can feel four main swells, and that most sailors feel only one or two. When some young crew lost their way in cloud, all he said was, \"Feel it.\" [2][3]\n\nIn 2005 and 2006 the anthropologist Joseph Genz went out to sea with Joel, and then compared the waves that Joel pointed out with buoys and computer models of waves. In 2009 they published the results with oceanographers in Oceanography. Some of it matched. About forty kilometres offshore, Joel recognised a wave reflected back from an island, one so weak that the buoy couldn't measure it. [1]\n\nAnd some of it didn't match. The navigators say that between neighbouring atolls there is a ridge of waves called dilep. The paper says that they can't presently explain how it forms. [1] In 2015 the Harvard physicist John Huth, who went along on a voyage, conjectured that it may have more to do with the movement of the boat itself. That is still a conjecture. [2]",
+  "question": ""
+ },
+ "own": {
+  "title": "一千個名字的貓・海浪與骨折",
+  "kind": "Prose",
+  "tags": [
+   "Prose",
+   "The Cat with a Thousand Names"
+  ],
+  "notes": [],
+  "source": {
+   "title": "侯百千・一千個名字的貓",
+   "url": "https://houiooiooo.github.io/hundred/writing/cats-07.html"
+  },
+  "public": true,
+  "body": "一千個名字的貓，昨天與海浪一起隨波逐流。海浪有的時候劇烈，有的時候溫柔，是藍色的星辰，也是白色的棉花糖。\n\n一千個名字的貓在永不間斷的昨天裡，被海浪乘載著，包覆著。然後，海面的天空下起了雪。雪花與浪花，將一千個名字的貓，甩到了消波塊上。\n\n一千個名字的貓，右小腿骨折了，耳朵也破破爛爛的，腹部的傷口，因為海水的鹽分刺刺的。血將他灰色的毛皮染黑，他在沙灘上，感受雪碰到皮膚的感覺，他吐出白色的霧氣，感受身體的溫度。\n\n他知道今天的夕陽落下之後，他會離開沙灘，往城市的光前進。\n\n但此刻他還在沙灘的邊緣，看著遠方海平線輕輕飄動，像是心電圖的頻率上下起伏，記錄著他的現在。\n\n一千個名字的貓，今天沒有名字，因為誰都沒說。海與他沒有說出口的話，都是真實的。",
+  "question": "",
+  "untranslated": true
+ },
+ "title": "\"Flour,\" and a memory wiped as soon as it was full"
+}

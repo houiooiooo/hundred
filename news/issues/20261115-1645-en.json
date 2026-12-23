@@ -1,0 +1,189 @@
+{
+ "published": "2026-11-15T16:45:00+08:00",
+ "edition": "morning",
+ "art": 7,
+ "order": [
+  "far",
+  "main",
+  "news",
+  "lesson",
+  "craft",
+  "music",
+  "lit",
+  "own"
+ ],
+ "id": "20261115-1645-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261115-1645",
+  "label": "中文版"
+ },
+ "opening": "A chip is drawn in California, made in Hsinchu and carved with a Dutch machine, and in the end it is stuck in a warehouse in Hong Kong.",
+ "special": "The world's chips (1): Between two doors",
+ "title": "The world's chips (1): Between two doors",
+ "far": {
+  "title": "The machine that smashes fifty thousand drops of tin a second",
+  "body": "The most advanced chips in the world all have to pass through the same kind of machine. It is assembled in the Netherlands. Inside it fifty thousand drops of molten tin fall every second, each thinner than a hair, crossing a vacuum chamber at about 70 metres a second [1].\n\nEach drop is hit twice by a laser. The first blow is lighter and flattens the drop into a pancake. The second is much stronger and heats the pancake into a plasma, which is a state so hot that atoms are taken apart and give out light by themselves, dozens of times hotter than the surface of the sun. In the light that it gives out there is a kind with a wavelength of 13.5 nanometres, called extreme ultraviolet (EUV). One nanometre is a billionth of a metre, and 13.5 nanometres is about one five-thousandth of the thickness of a hair. The whole machine is there to collect this light.\n\nIt takes this much trouble because the circuits on a chip are \"printed\" on it with light. Light is like a pen for drawing lines. The shorter the wavelength, the finer the point, and the finer the lines that can be printed. The trouble is that almost everything absorbs light of 13.5 nanometres, even air and glass. So the inside of the machine has to be pumped to a vacuum, and lenses can't be used either. The light can only be reflected onward, from one mirror to the next.\n\nThese mirrors are made by Zeiss, in Germany. On each of them about a hundred layers of silicon and molybdenum are stacked, each only a few nanometres thick. The way Zeiss puts it is that if the mirror were enlarged to the size of the whole of Germany, the highest bump would be only 0.1 millimetres [2].\n\nThe laser that hits the tin comes from another German company, TRUMPF. It amplifies a laser pulse more than ten thousand times in succession, and then strikes the flying drops accurately. Every hit throws out debris of tin, and hydrogen has to flow through the machine all the time to keep it back, so that it doesn't dirty the optics of the laser [3].\n\nASML is the only company in the world that can make this machine. But from where these parts come from it looks more like a final assembly plant. The technology of the light source comes from Cymer, a company in San Diego in the United States that it acquired; the laser and mirrors come from Germany; and those who use the machine to make advanced chips include the foundries of Taiwan and South Korea [3].\n\nWhat a country most wants to have in its own hands is something that no country can make by itself.",
+  "notes": [
+   "For the speed of the drops, the two pulses and the fifty thousand times a second see ASML, \"The hottest thing about ASML machines\": https://www.asml.com/en/discover/hot-machines . ASML writes that the temperature of the plasma is about 500,000 K; the industry page of the German photonics fair writes 220,000 degrees Celsius, about 40 times the surface of the sun. The two figures differ, and the main text writes only \"dozens of times.\"",
+   "Zeiss's comparison and the coating of about 100 layers of silicon and molybdenum are cited from the industry portal of World of Photonics, \"EUV lithography – how does it work?\": https://world-of-photonics.com/en/photonics-industry-portal/detail/euv-lithography.html . The same page also says that the corresponding error for the mirror of a space telescope would be 2 centimetres.",
+   "For TRUMPF's laser and the protective hydrogen system see TRUMPF: https://www.trumpf.com/en_CN/anwendungen/euv-lithography/ and https://www.trumpf.com/it_IT/rivista/next-year-therell-be-smartphones-with-euv-chips/ . ASML announced the acquisition of Cymer in October 2012 and completed it in 2013."
+  ],
+  "question": "",
+  "source": {
+   "title": "ASML: The hottest thing about ASML machines",
+   "url": "https://www.asml.com/en/discover/hot-machines"
+  },
+  "tags": [
+   "Semiconductors",
+   "Europe",
+   "Technology"
+  ],
+  "pre": "Why does a machine for making advanced chips need the technology of several countries before it can be completed? This piece starts from the lasers and mirrors in a Dutch factory, and shows why the making of chips is hard for any one country to complete by itself."
+ },
+ "main": {
+  "title": "Why people were shouting \"Jensen\" at TSMC's sports day",
+  "body": "On the morning of 8 November about ten thousand TSMC employees poured into the Hsinchu County stadium. At eight o'clock Jensen Huang, who was then still the chief executive of Nvidia, came in together with TSMC's chairman, C.C. Wei. On both sides of the aisle people held up their phones and shouted his English name. He changed into that year's sports day polo shirt, went on stage, and said that without TSMC there would be no Nvidia [1].\n\nThis wasn't only politeness. Nvidia only designs chips and doesn't make them itself. It draws the blueprints in California, and the one that really makes the chips is TSMC. Take the H200, which has been in the news most often these two years. The chip itself is made with TSMC's 4-nanometre process (the smaller the number, the finer the lines and the more circuits fit on a chip of the same size). Then, with a TSMC packaging technology called CoWoS, the chip and several pieces of high-bandwidth memory, which are responsible for holding data temporarily, are stuck side by side on the same sheet of silicon [2]. The memory comes from SK Hynix and Samsung in South Korea and Micron in the United States. The extreme ultraviolet machines that carve these lines can be made by only one company in the world, ASML in the Netherlands.\n\nOne chip passes through at least the United States, Taiwan, South Korea and the Netherlands. At each stage only a few companies can do the work, and if one stage breaks the whole chain stops. This is why chips turn into an affair of state.\n\nTaiwan sits at the stage that is hardest to replace. A report by the US Semiconductor Industry Association and the Boston Consulting Group in 2024 estimates that in 2022 the world's capacity for making the most advanced logic chips (below 10 nanometres) was concentrated mainly in Taiwan and South Korea, and that in that year the United States had almost none [3]. The report forecasts that with investment in new plants in various places the share of the United States in the world's capacity for this kind of chip can rise to 28% by 2032. This is a forecast of capacity, not the actual market share of chips shipped in those years.\n\nJensen Huang himself also spans several countries. He was born in Taiwan, and at nine he and his elder brother were sent to the United States. Their uncle thought that Oneida Baptist Institute, in Kentucky, was a good boarding school, and found out only after sending them there that it took in troubled youths. He cleaned the toilets there every day. From the age of 15 he washed dishes, cleared tables and waited at the Denny's restaurant chain, and in 1993 he and two engineers founded Nvidia in a Denny's in San Jose [4].\n\nSo his technology and his connections are needed by several countries at the same time. In Taiwan he is often called the pride of Taiwan. In the United States he led one of the companies with the highest market value in the world, and also had contact with Trump, trying to have the export controls on chips relaxed. He also argues that controlling too strictly will only push Chinese companies toward Huawei [5]. In January this year he went to China for an event at his company's branch there, and then came to Taiwan to have dinner with partners in the supply chain. On 12 November Nvidia's board announced that he had resigned as chief executive and director, and that the chief financial officer, Colette Kress, would act as chief executive for the time being [6].\n\nNo country can make a chip by itself, and so every country wants to control it.",
+  "notes": [
+   "Business Next, report from the scene, 8 November 2026 (in Chinese): https://www.bnext.com.tw/article/85022/TSMC%20jenson",
+   "Both the H200 and the H100 use TSMC's N4 process and CoWoS-S packaging, see the introduction to Yole Group's teardown report: https://www.yolegroup.com/product/report/nvidia-gpu-gh200-hopper/ . For Nvidia's memory partners see Commercial Times, 30 January 2026 (in Chinese): https://www.ctee.com.tw/news/20260130700045-430501",
+   "US Semiconductor Industry Association (SIA) and BCG, \"Emerging Resilience in the Semiconductor Supply Chain,\" May 2024; \"advanced\" means below 10 nanometres: https://www.semiconductors.org/wp-content/uploads/2024/05/Emerging-Resilience-in-the-Semiconductor-Supply-Chain_SIA-Summary.pdf ; the SIA's official summary confirms 0% for the United States in 2022 and a forecast of 28% for 2032, and what it counts is manufacturing capacity for advanced logic chips below 10 nanometres: https://www.semiconductors.org/wp-content/uploads/2024/05/Emerging-Resilience-in-the-Semiconductor-Supply-Chain_SIA-Summary.pdf . The older report by SIA and BCG, of 2021, used data from 2019 and wrote 92% for Taiwan; the \"ninety per cent\" that is often cited comes from that one.",
+   "For cleaning the toilets see Fortune, 28 August 2024 and 5 December 2025: https://fortune.com/2024/08/28/nvidias-billionaire-boss-i-used-to-clean-bathrooms-and-now-im-the-ceo/ , https://fortune.com/2025/12/05/jensen-huang-nine-year-old-janitor-before-nvidia-joe-rogan-podcast . For the founding in Denny's see the Associated Press report of 9 November 2026 (carried by Spectrum News): https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/09/nvidias-investigation-into-ceo-huangs-affair-puts-a-spotlight-on-chip-billionaires-personal-life . On LinkedIn he lists only two jobs: Nvidia, and Denny's from 1978 to 1983.",
+   "Financial Times report of December 2025, as summarised by TVBS on 9 November 2026 (in Chinese): https://news.tvbs.com.tw/world/4047923 . For his trip to China see Want-Rich, 28 January 2026 (in Chinese): https://wantrich.chinatimes.com/news/20260128900684-420201",
+   "Nvidia Newsroom, \"NVIDIA Announces CEO Transition,\" 12 November 2026: https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition ; the 8-K filed with the US Securities and Exchange Commission on the same day states that the board accepted his resignation on 11 November and appointed Harvey C. Jones chairman: https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm . The announcement of the transition doesn't mention the result of the independent investigation that the board announced on 8 November."
+  ],
+  "label": "Primer",
+  "target": "",
+  "question": "",
+  "tags": [
+   "Semiconductors",
+   "AI",
+   "Taiwan"
+  ],
+  "pre": "A chip isn't the work of one company. It needs someone to design it, someone to make it, and someone to supply the machines and the memory. From something said at TSMC's sports day, this piece gets to know how this work is spread over different countries, and why chips have become an affair of state."
+ },
+ "news": {
+  "title": "600,000 chips stuck between two doors",
+  "body": "On Thursday 5 November Reuters reported exclusively that about 600,000 Nvidia H200 chips are stored in Hong Kong, waiting to be shipped into China [1]. The size of this stock had never been reported before.\n\nThe H200 isn't Nvidia's newest chip, but in training AI models China's own chips still can't catch up with it, all the more so when it is used with Nvidia's software. By rights China's technology companies ought to be fighting over it.\n\nWhat is holding it up is Beijing. The United States has restricted the sale of advanced chips to China since 2022. At the end of last year the Trump administration changed its position and allowed the H200 to be sold to vetted Chinese customers, and in January this year it formally made the rules: every export licence is reviewed case by case, the chips first have to be tested by a third party in the United States, and the buyers have to prove that they have compliance procedures for export controls [2]. The American door has opened a crack, but Beijing has been slow to approve imports in quantity. Reuters quotes people familiar with the matter as saying that in recent months only a few large internet companies have each received about ten thousand. The report points to Beijing's unwillingness to depend more on American technology as the reason. China's Ministry of Industry and Information Technology and its National Development and Reform Commission didn't respond.\n\nWith the door shut, the price goes up. One person familiar with the matter says that by the end of October a server with eight H200s was quoted at more than 6 million yuan on the Chinese market, about three times as much as a year before. A server with the newer Blackwell chips was quoted at more than 20 million.\n\nNvidia faces a difficulty too. Even if the United States relaxes some of its export restrictions, whether the Chinese market can take in these chips in quantity still depends on Beijing's approval.\n\nThese chips are controlled by two countries at the same time. Washington decides whether they can be exported, and Beijing decides whether they can be imported. So Nvidia has more than one government to face. A greater change took place on 12 November, when Nvidia announced that Jensen Huang had resigned as chief executive and director and that the chief financial officer, Colette Kress, would act as chief executive for the time being. Before that, three Republican committee chairs in the US House of Representatives had asked Huang to give a closed-door briefing in Congress on 18 November, and to explain the national security concerns raised by his association with Alice Huang, a former executive of Megaspeed. These concerns are still matters of investigation and allegation, and can't be taken as proven espionage (the news of issue 9 reported on it). Nvidia is also due to publish its results on 17 November [3].\n\nBackground | Who controls a chip\n\n• The US Department of Commerce: decides which chips can be sold to China, to whom, and on what conditions.\n• The Chinese government: decides whether to approve imports and how many, and at the same time encourages companies to buy domestic chips such as Huawei's instead.\n• TSMC: the H200 is produced at TSMC. How the United States controls and whether China approves will in the end come back to the schedules of production lines in Taiwan.",
+  "notes": [
+   "Reuters, \"Nvidia chips pile up in Hong Kong as China withholds import approval,\" 5 November 2026, original: https://www.reuters.com/world/china/nvidia-chips-pile-up-hong-kong-china-withholds-import-approval-2026-11-05/ ; for Chinese see the Central News Agency's roundup of foreign reports on the same day: https://cna.com.tw/news/aopl/202611050329.aspx and Liberty Times: https://ec.ltn.com.tw/article/breakingnews/5631044 . The account of about ten thousand for each company comes from only one person familiar with the matter.",
+   "For the rule of the US Commerce Department's Bureau of Industry and Security of 13 January 2026 see the Associated Press report (carried by WTOP): https://wtop.com/national/2026/01/sales-of-a-powerful-nvidia-ai-chip-to-china-gets-the-greenlight-with-conditions/ . Another condition is that the amount bought by Chinese customers mustn't be more than 50% of what is sold to American customers. In January China approved the first batch of H200 imports, see TechNews, 28 January 2026, citing Reuters (in Chinese): https://technews.tw/?p=1505015 .",
+   "For the date of the results and the briefing in Congress see TechNews, 9 November 2026 (in Chinese): https://finance.technews.tw/2026/11/09/jensen-huang-admits-to-extramarital-affair/ . The three chairs are Brian Mast of the Foreign Affairs Committee, John Moolenaar of the Select Committee on China and Rick Crawford of the Intelligence Committee, see eeNews Europe: https://eenewseurope.com/en/nvidia-board-investigation-jensen-huang-spying . The statement of Nvidia's board of 8 November said that at that time there was no reason to believe that US national security or company secrets had been compromised: https://investor.nvidia.com/news/press-release-details/2026/Statement-from-NVIDIA-Board-of-Directors/ . On 12 November Nvidia announced the transition of the chief executive: https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition . The allegations against Alice Huang are assessments by US intelligence agencies and haven't been tested by a court; she herself hasn't responded to the media; China's foreign ministry called the reports groundless speculation."
+  ],
+  "question": "",
+  "source": {
+   "title": "Reuters: Nvidia chips pile up in Hong Kong as China withholds import approval (5 November 2026)",
+   "url": "https://www.reuters.com/world/china/nvidia-chips-pile-up-hong-kong-china-withholds-import-approval-2026-11-05/"
+  },
+  "tags": [
+   "Semiconductors",
+   "AI"
+  ],
+  "pre": "Someone wants to buy and someone wants to sell, and yet 600,000 chips are piled up in Hong Kong and can't get into China. This piece wants to understand how the export restrictions of the United States and the import controls of China decide at the same time whether a chip can be delivered to the buyer."
+ },
+ "lesson": {
+  "title": "If the world no longer needed Taiwan's chips so much",
+  "body": "On 28 September 2025 the US commerce secretary, Lutnick, said in a television interview that he had proposed to Taiwan a \"50-50\" split of chip production, with the United States making half and Taiwan half. He also said that the United States could protect Taiwan only if it had enough chips of its own [1].\n\nThis touches directly on the \"silicon shield\" that many people in Taiwan believe in. The term became popular in the early 2000s through a book by the journalist Craig Addison: Taiwan's chips are too important, and so the United States will protect it, and China won't dare to move lightly.\n\nAfter those words of Lutnick's, Denny Roy, a researcher at the East-West Center in Hawaii, wrote an article setting out the reasons for doubting the silicon shield [2].\n\nFirst, chips may be an inducement and not a deterrent. Beijing might act precisely to make sure that it can get chips itself, or to cut off supplies to the United States.\n\nSecond, whether Beijing acts may not depend on chips at all. Roy's view is that what Beijing cares about most is the security of its regime. The examples of Hong Kong and Tiananmen show that for things that it considers a matter of survival it is willing to pay a very large economic price.\n\nThird, the shield is getting thinner. The United States, China, Japan and South Korea are all pouring money into building their own foundries. Taiwan itself also faces limits, such as fewer people trained in science and engineering, and a shortage of water.\n\nThe fourth reason is the most disquieting. In 2021 two scholars put forward the idea of a \"broken nest\" in the journal of the US Army War College: let China know that if Taiwan is taken, TSMC's plants won't be left intact either. By this logic the chip plants not only can't stop a war, but may be the first to be destroyed in one [3].\n\nThose who believe in the silicon shield have several answers. Taiwan's vice premier, Cheng Li-chiun, clearly rejected the 50-50 split and said that the negotiating team had never made such a promise [4]. Stephen Ezell, a vice president of the American think tank the Information Technology and Innovation Foundation, considers that the concept of the silicon shield holds: Taiwan needs a strong, high-value semiconductor industry in order to withstand economic and geopolitical pressure from China. He also estimates that a 50-50 split is extremely unlikely to be achieved within three years. Their premise is that it is exactly because chips are concentrated in Taiwan that others have to protect it. About a third of China's own chips also come from Taiwan, and a war would first cut off its own supply. Even Roy admits in his conclusion that, at least for now, the silicon shield still raises the cost of a war in the Taiwan Strait.\n\nSo the point at issue is concrete. The strength of the shield comes from others' not being able to do without you. When others are working to be able to do without you, how much of this shield is left? There is also a question that is asked less often: is what this shield protects the people who live in Taiwan, or the factories of Taiwan?",
+  "notes": [
+   "Focus Taiwan, the Central News Agency's English service, 29 September 2025: https://focustaiwan.tw:443/politics/202509290015 ; Taipei Times, 1 October 2025, quotes Lutnick's words, \"let's get to 50-50. We're producing half, and you're producing half,\" and writes that he said the goal by the end of the term was 40%: https://www.taipeitimes.com/News/biz/archives/2025/10/01/2003844695 . Whether he meant Taiwan's production as a whole or the part that supplies the American market isn't certain in the reports either.",
+   "Denny Roy, \"The limits of Taiwan's 'silicon shield,'\" Asia Times, 6 October 2025 (an opinion piece): https://asiatimes.com/2025/10/the-limits-of-taiwans-silicon-shield/ . That about a third of China's chips come from Taiwan is also cited from this article.",
+   "\"Broken nest\" comes from Jared McKinney and Peter Harris, \"Broken Nest: Deterring China from Invading Taiwan,\" in Parameters, the journal of the US Army War College, winter 2021. It is a policy proposal by two scholars, and not the policy of the US government. Entry to the original paper in Parameters: https://press.armywarcollege.edu/parameters/vol51/iss4/4/ . It is a scholars' proposal, not an official war plan.",
+   "For Cheng Li-chiun's account see Asia Times: https://asiatimes.com/?p=931055 . Ezell was interviewed by the Central News Agency, see Taipei Times, 1 October 2025: https://www.taipeitimes.com/News/biz/archives/2025/10/01/2003844695 . His estimates: Taiwan's monthly capacity is about 5.7 million wafers, and that of the United States in 2022 was about 1.12 million; by the end of the 2020s the share of the United States in world capacity may rise from ten per cent to about twenty, still lower than Taiwan's present output. He also agrees with Lutnick that the United States needs diverse domestic chip manufacturing. TSMC's total investment in Arizona is 165 billion US dollars."
+  ],
+  "target": "The position under challenge: the \"silicon shield,\" the idea that the whole world depends on Taiwan's chips and so won't let there be a war over Taiwan",
+  "series": "Counterpoint",
+  "question": "",
+  "tags": [
+   "Semiconductors",
+   "Taiwan",
+   "Geopolitics"
+  ],
+  "pre": "Taiwan's chip industry is very important, so other countries will protect Taiwan. This is the idea of the \"silicon shield.\" But is economic interdependence really enough to prevent war? This piece compares the arguments of those who support the silicon shield and those who doubt it."
+ },
+ "craft": {
+  "title": "Making Taiwan's sovereign AI with American chips",
+  "body": "In November 2023, at an AI conference in Paris, Jensen Huang said that every region and every country needed to build its own sovereign AI [1]. In February the next year he said it again at the World Governments Summit in Dubai. Since then \"sovereign AI\" has become a new term for governments everywhere: a country should have its own computing power (the capacity to run AI), its own data and its own models, and not hand its fate over to others.\n\nTaiwan does this too. It is investing in AI infrastructure, and developing TAIDE, a large language model in Traditional Chinese [2]. In December 2025 the Ministry of Digital Affairs launched a corpus for training Taiwan's sovereign AI, which gathers Traditional Chinese data provided by government agencies for use in training models. By mid-October this year the corpus had accumulated about 3.3 billion tokens, and had begun to widen its call for data that private parties license voluntarily.\n\nThose against it begin their question from a very simple place: made with whose things?\n\nTAIDE took Llama 3, a model that Meta has opened to everyone, as its base, and was trained further with data from Taiwan, running on Nvidia chips. This year Stanford University's Institute for Human-Centered AI published a report examining the \"sovereign AI\" offerings of Nvidia, Microsoft, Google, Amazon and OpenAI. Its conclusion is that these offerings do give countries some more control over infrastructure, data and the deployment of models, but that often they only change the form of dependence on these companies, and don't remove it [3]. One of the report's authors, James Landay, says that very few of the offerings are entirely domestic, and that most still rely on American chips, American clouds or foreign models.\n\nThe investor Nathan Benaich puts it more directly: the harder countries pursue AI independence, the deeper the dependence. Some researchers also caution about another risk: authoritarian governments can equally use the word \"sovereignty\" to bring AI under state control.\n\nThe side in favour answers that sovereignty never meant doing everything oneself. Landay himself also says that the core of the question isn't to remove dependence, but to adjust its proportions and keep the key control. The example of Taiwan is concrete. That models can't read Taiwan is a real problem. If the data stay in Taiwan and the model understands Taiwan's laws and languages, there is already one more layer of protection, even if the chips are someone else's. Partial dependence is always better than complete dependence.\n\nSo the point at issue isn't whether to have sovereign AI. The real question is: if one day you were cut off, what would still be left in your hands?",
+  "notes": [
+   "For the words in Paris see the Stanford HAI report, \"The Commercial Landscape of AI Sovereignty Offerings\": https://hai.stanford.edu/assets/files/hai-issue-brief-the-commercial-landscape-of-ai-sovereignty-offerings.pdf ; for those in Dubai see Business Next (in Chinese): https://www.bnext.com.tw/article/88027/sovereign-ai-20240612123106-mpbwmme3 .",
+   "For reports on Taiwan's AI infrastructure and TAIDE see Business Next, 22 November 2024 (in Chinese): https://www.bnext.com.tw/article/88572/taiwan-ai-power-up-20241122092052-ijij34qj ; for the Ministry of Digital Affairs' press release on the launch of the corpus, 24 December 2025 (in Chinese): https://ipfs.moda.gov.tw/press/press-releases/18314.html ; the ministry's press release of 22 October 2026 (updated on 10 November, in Chinese) confirms that the corpus was launched at the end of 2025 and had accumulated 3.3 billion tokens as of mid-October 2026: https://web.moda.gov.tw/en/press/press-releases/21142 .",
+   "Page of the report: https://hai.stanford.edu/policy/the-commercial-landscape-of-ai-sovereignty-offerings ; interview with Landay: https://hai.stanford.edu/news/the-ai-sovereignty-paradox-should-countries-buy-build-or-lease-to-maintain-strategic-control-of-their-ai . Benaich's article was first published in Fortune on 9 June 2025: https://fortune.com/2025/06/09/ai-chips-geopolitics-tech-data-centers/ . For the authoritarian risk see the Atlantic Council's Digital Forensic Research Lab, \"The sovereignty trap,\" 17 July 2024: https://dfrlab.org/2024/07/17/the-sovereignty-trap/"
+  ],
+  "target": "The position under challenge: \"sovereign AI,\" the idea that every country should have an AI of its own",
+  "tag": "Thread",
+  "sub": "Counterpoint",
+  "domain": "",
+  "question": "",
+  "source": {
+   "title": "Stanford HAI: The Commercial Landscape of AI Sovereignty Offerings",
+   "url": "https://hai.stanford.edu/policy/the-commercial-landscape-of-ai-sovereignty-offerings"
+  },
+  "tags": [
+   "AI",
+   "Taiwan",
+   "Semiconductors"
+  ],
+  "pre": "If Taiwan's artificial intelligence uses foreign chips and the models of foreign companies, can it still be called its own AI? What this piece discusses isn't being one hundred per cent home-made, but what exactly a country needs to have in hand before it can really decide its own technological future."
+ },
+ "music": {
+  "title": "\"Turenas,\" and the chips that made the eighties sound like the eighties",
+  "body": "In 1967 John Chowning, a composer at Stanford University, was experimenting on a computer: he used one sound wave to push the frequency of another quickly up and down. He found that with only two very simple waves he could make sounds rich in overtones, like brass or bells. This is called FM synthesis [1].\n\nStanford applied for a patent on the method, and looked for a company that was willing to make it into an instrument. The one that took up the technology in the end was Yamaha, in Japan, which negotiated an exclusive licence in 1975 [2].\n\nWhat came next took nearly ten years. In 1981 Yamaha brought out an FM synthesiser, the GS1, which needed 50 chips inside and was too expensive to sell. At the same time Yamaha was developing large-scale integrated circuits of its own, the technology of putting a great many circuits into a small chip, and it squeezed the FM calculations into dedicated chips. The DX7, brought out in 1983, used only two chips and sold for 1,995 US dollars, and became the first synthesiser to sell more than a hundred thousand [3].\n\nThat sound was soon everywhere. It was brighter than analogue synthesisers, with something of glass in it, and was especially good at imitating brass and bells. Chowning says himself that he later heard FM synthesis on records by Tina Turner, Whitney Houston and Genesis [4].\n\nThis patent earned Stanford more than 20 million US dollars, and was once one of the university's most profitable licences. The income supported the research of CCRMA, Stanford's centre for computer music. FM synthesis later also went into the sound chips of video games.\n\nAn idea from a laboratory at an American university was in the end made into chips by a Japanese company. What stands between a sound and its becoming the sound of an age is often who can make that chip.\n\nWorth listening to: one of Chowning's works of computer music, compared with a ballad of the eighties that uses the electric piano of the DX7. The former is how the inventor used FM, and the latter how the whole world used it.",
+  "notes": [
+   "Chowning says that he discovered FM synthesis in 1967, see the interview in the McGill Reporter: https://reporter.mcgill.ca/stanford-professor-john-chowning/ . Stanford obtained the patent in 1977, see the Stanford News Service press release of June 1994: https://news.stanford.edu/pr/94/940607Arc4222.html",
+   "For Yamaha's exclusive licence and the later development see the Stanford News Service press release of June 1994: https://news.stanford.edu/pr/94/940607Arc4222.html . In it Yamaha's Ishimura says that it was very hard to make FM into an instrument that could be played in real time, and that it took ten years to bring out the first product, far longer than he had expected.",
+   "For about 50 FM processing chips in the GS1 and two in the DX7 see the original interview with John Chowning of 1985 (Electronics & Music Maker, September 1985): https://worldradiohistory.com/UK/Elecctronics-Music-Maker/Electronics-%26-Music-Maker-1985-09-S-OCR.pdf . For the price of 1,995 US dollars see Yamaha's advertisement in DownBeat, September 1983 (American suggested retail price): https://www.worldradiohistory.com/Archive-All-Music/DownBeat/80s/83/Down-beat-1983-09.pdf . Mix magazine writes that about 180,000 DX7s were sold: https://www.mixonline.com/recording/talk-john-chowning-377270",
+   "McGill Reporter, as above. Income from the licence: Stanford's press release of 1994 writes more than 20 million US dollars, the second most profitable licence in Stanford's history; Mix writes 22.9 million and third. The two may not have the same period or way of ranking, and the main text doesn't adopt an exact rank. Chowning says that the money set up a fund for CCRMA."
+  ],
+  "topic": "Equipment",
+  "question": "",
+  "source": {
+   "title": "Stanford News Service (1994): Music synthesis approaches sound quality of real instruments",
+   "url": "https://news.stanford.edu/pr/94/940607Arc4222.html"
+  },
+  "tags": [
+   "Equipment",
+   "Japan"
+  ],
+  "pre": "How did the bright, glass-like sound of electronic keyboards in the pop songs of the eighties come about? This piece goes from research on sound at an American university to electronic instruments in Japan, and looks at how chips changed the way music is made and what it costs.",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/7BhI1OfF0JiA02gCi1gIsF",
+    "title": "Added by this paper | John Chowning, \"Turenas\" (1972), computer music made with FM synthesis (Spotify)",
+    "caption": "Added by this paper | John Chowning, \"Turenas\" (1972), computer music made with FM synthesis (Spotify)"
+   }
+  ]
+ },
+ "lit": {
+  "title": "Kazuo Ishiguro, Klara and the Sun: how a machine looks at people",
+  "body": "The narrator of this novel is a machine. She is called Klara, and is a kind of \"Artificial Friend,\" sold to families with teenagers to keep the children company as they grow up. When the novel begins she is standing in the window of a shop, waiting to be chosen [1].\n\nKlara runs on the light of the sun, and so she likes best to stand at the front of the window, where she can be in the sun and also see the people in the street. She looks very carefully. She sees two people meeting again in the street after a long time, and says to the manager of the shop that they looked very happy, but that the strange thing was that they also looked very sad.\n\nIt is this kind of observation that makes the book especially quiet to read. What Klara doesn't understand she doesn't pretend to understand. She only describes accurately what she has seen, and lets readers realise by themselves what it is. Through the eyes of a machine we see the contradictions of people anew.\n\nShe also slowly builds up a faith in the sun. The sun gives her strength, and so she believes that the sun can also help the people she cares about. Critics have read the book as a fable: if we make a mind in our own image, we shouldn't be surprised that it will make itself a god as well.\n\nLater a sick girl of fourteen, Josie, picks her. Most of the novel is about the life of Klara with Josie's family. A character in the book suspects that in everyone's heart there is something that others can't touch and that can't be copied. Klara's existence turns this suspicion into a real question.\n\nThis is Ishiguro's first novel since he won the Nobel Prize in Literature in 2017, and it was published in 2021. It has almost no terms from science fiction, and its world is explained only a little, because the narrator can see only what she can see.\n\nWhat stays after reading isn't what AI can do, but whether, when a being loves a person with its whole heart, that love counts.",
+  "notes": [
+   "For an introduction and the plot see the Star Tribune review of 26 February 2021: https://www.startribune.com/review-klara-and-the-sun-by-kazuo-ishiguro/600027814 ; for the scene of the reunion see the Guardian's review of the audiobook (carried by inkl): https://inkl.com/news/klara-and-the-sun-by-kazuo-ishiguro-audiobook-review-a-ghost-in-the-machine ; for the reading that we make a mind and the mind makes a god see Beejay Silcox's review in Australian Book Review, March 2021: https://australianbookreview.com.au/abr-online/archive/2021/960-march-2021-no-429/7486-beejay-silcox-reviews-klara-and-the-sun-by-kazuo-ishiguro ; for the thing in the heart that can't be touched see the WFAE review: https://www.wfae.org/2021-03-03/klara-and-the-sun-is-a-masterpiece-about-life-love-and-mortality"
+  ],
+  "kind": "Reading",
+  "question": "",
+  "source": {
+   "title": "Star Tribune: Review: 'Klara and the Sun,' by Kazuo Ishiguro",
+   "url": "https://www.startribune.com/review-klara-and-the-sun-by-kazuo-ishiguro/600027814"
+  },
+  "tags": [
+   "Fiction",
+   "AI"
+  ],
+  "pre": "If a machine can observe people, keep them company, and even love a person with its whole heart, does that feeling count? Through Ishiguro's novel, this piece reads how an artificial intelligence understands human beings, and thinks again about how we understand love."
+ },
+ "own": {
+  "title": "材料・椅子上發呆",
+  "body": "早起他坐在椅子上，望向沒有開啟的電腦螢幕，一片漆黑中的一片空白，沒有在休息，沒有在工作，沒有在練習休息，也沒有在偷懶著工作，只是坐在椅子上發呆，沒有要做其他事。想法像雲一樣出現，他用有限的心神去想像未來可能會發生，或是不會發生的事情。愛人，受傷，看電影，生病，吃火鍋，助人，開車，寫文章，游泳，期待，流眼淚，聽音樂，掙扎，開心，讀小說，說話，被人幫助，說諧音梗笑話，吃起司火鍋，被愛，看六人行，與狗狗去公園散步，騎機車，走路，畫畫，失望，看漫畫，害怕，接受，工作，休息，在電腦桌前面的椅子想事情。然後，他發現，無論是他想要，或是不想要，各種事情，大概都會發生，或是已經發生了。然後，他以前就知道這件事了，只是忘記了。然後，他打開電腦的記事本，手放上鍵盤，打字。",
+  "kind": "Prose",
+  "notes": [],
+  "public": true,
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-16.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "untranslated": true
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "published": "2026-11-22T17:25:00+08:00",
+ "edition": "night",
+ "issue_no": 22,
+ "art": 31,
+ "id": "20261122-1725-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261122-1725",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "A horse market isn't a gallop",
+   "figure": {
+    "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/435702/2078727/main-image",
+    "href": "https://www.metmuseum.org/art/collection/search/435702",
+    "alt": "Rosa Bonheur's The Horse Fair: in the horse market of Paris many horses and handlers cross one another, with bright white horses a little to the right of the centre, and a row of trees and buildings behind.",
+    "caption": "Rosa Bonheur, The Horse Fair, 1852–1855. The Metropolitan Museum of Art, New York (87.25), Public Domain. Source: metmuseum.org."
+   },
+   "body": "A little to the right of the centre, several white horses are turning in different directions. The greyish white ones in the foreground show powerful flanks and hind legs, and make one large area of brightness. They aren't specimens lined up in a row. Some raise their heads, some twist their bodies, and their hooves aren't in the same rhythm. Beside them someone stretches out an arm, and someone pulls at the reins, trying to guide these enormous bodies.\n\nThe dark horses on the left are crowded together with darker figures, and their outlines aren't as easy to make out as those of the white horses in the middle. The row of trees, the street and the distant buildings in the background give this seeming gallop a definite address. It isn't a battlefield but the horse market of Paris.\n\nThere is a contradiction in this painting. The horses' movements are so large, and yet there is no single direction in which they are going. The museum's audio guide says that the handlers would lead the horses round in a circle, for the buyers sitting on the grassy slope on the right to look at. What seems to be a gallop turns out to be a display and a sale. The horses are being led, but that doesn't make them an orderly line. The raised hooves, the bodies that cross one another and the people holding them back make this circle look very hard to draw.\n\nBonheur didn't paint these horses from imagination alone. The museum's description of the work records that for about a year and a half she went twice a week to sketch at the horse market in Paris. It also records that she went there in men's clothing, in order to attract less attention. This is historical information provided by the museum's research, not fact inferred directly from the picture.\n\nThe painting is more than five metres wide. Bonheur called The Horse Fair her own \"Parthenon frieze.\" On the reliefs of the ancient Greek temple, too, there are the crossing bodies of horses and riders. She brought this grand scale into the livestock market of Paris. Horses, which usually served as tools of transport, labour and trade, here take up a canvas as huge as that of a history painting. This isn't the same as the painter proclaiming the liberation of animals, but people are no longer the only main characters in the picture either.\n\nThe black horse at the far right almost merges with the figures around it. From a distance it is one dark outline. Only on looking closely do a horse's head, people's shoulders and legs that cross one another gradually come apart.",
+   "notes": [
+    "The artist, date, medium (oil on canvas), size (244.5 × 506.7 cm), accession number, the sketching twice a week for about a year and a half, the men's clothing, the Salon of 1853 and the painter's own words \"Parthenon frieze\" are taken from the Metropolitan Museum of Art's page for the work: https://www.metmuseum.org/art/collection/search/435702 . The handlers leading the horses in a circle, and the prospective buyers on the grassy slope on the right, are from Rebecca Rabinow's audio guide on the same page, \"6004. The Horse Fair.\" These historical details come from the museum and can't be inferred directly from looking at the painting. The reading of colour, outline and lines of sight is a curatorial reading of a digital image, not from seeing the canvas itself, and doesn't speak for the inner intentions of the painter, the people or the animals."
+   ],
+   "source": {
+    "title": "The Metropolitan Museum of Art: The Horse Fair (87.25)",
+    "url": "https://www.metmuseum.org/art/collection/search/435702"
+   },
+   "tags": [
+    "Art history",
+    "Painting",
+    "Women",
+    "Europe"
+   ]
+  }
+ ],
+ "title": "A horse market isn't a gallop"
+}

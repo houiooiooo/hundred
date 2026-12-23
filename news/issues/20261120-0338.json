@@ -156,5 +156,9 @@
     ],
     "kind": "散文",
     "public": true
+  },
+  "alt": {
+    "id": "20261120-0338-en",
+    "label": "English"
   }
 }

@@ -1,0 +1,204 @@
+{
+ "published": "2026-12-17T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 47,
+ "art": 114,
+ "order": [
+  "far",
+  "now",
+  "tattoo",
+  "music",
+  "main",
+  "astro",
+  "own"
+ ],
+ "id": "20261217-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261217-0333",
+  "label": "中文版"
+ },
+ "opening": "In September 2023, in a fjord in Greenland, the water rocked back and forth between the two shores for nine days. Seismographs all over the world wrote it down.",
+ "far": {
+  "body": "Every 92 seconds there was a peak in the signal. In September 2023 seismographs all over the world received it. It wasn't like an earthquake, which gives one hard shake and scatters. It had a single frequency, like a clock that ran for nine days [1]. At first the researchers didn't know what it was. One of the co-authors, Stephen Hicks, a seismologist at University College London, said they called it \"an unidentified seismic object, or USO\" [2].\n\nThey later found the answer in Dickson Fjord, in East Greenland. On 16 September about 25 million cubic metres of rock and ice came down from the mountain above the fjord and raised a tsunami about 200 metres high [1]. The fjord is narrow and winding, about 200 kilometres in from the open sea. The wave couldn't get out. Like water in a bathtub that has been given a push, it swung from this shore to that one and back. This is called a seiche. The water went back and forth about once every 92 seconds, and in the same beat it pushed the solid ground beneath it. That was the signal the seismographs wrote down [1][2].\n\nThe answer was put together by 68 scientists from 40 institutions in 15 countries and published in Science in September 2024. The first author is Kristian Svennevig, of the Geological Survey of Denmark and Greenland [1][3]. They think that the glacier at the foot of the slope had thinned and could no longer hold up the mountain above it [1].\n\nIn 2025 another group of researchers looked at the height of the water as the SWOT satellite had recorded it while passing over. One side of the fjord was high and the other low. Only by putting this difference together with the seismic data could they estimate that when the seiche began, the two sides differed by about 7.9 metres [4]. If you averaged the water level over the whole fjord, the rise on one side would just cancel the fall on the other, and you wouldn't see that the water was rocking [4].",
+  "notes": [
+   "Svennevig et al., \"A rockslide-generated tsunami in a Greenland fjord rang Earth for 9 days,\" Science 385(6714):1196–1205, 13 September 2024. Abstract: about 25 million cubic metres of rock and ice fell into the fjord, \"200-meter-high tsunami\", \"7-meter-high long-duration seiche\", \"92-second\". The 7 metres is a model estimate. That thinning of the glacier set off the collapse is the authors' attribution; Svennevig also says that a single event can't prove that such tsunamis are becoming more frequent. https://pubmed.ncbi.nlm.nih.gov/39264997/ ; https://doi.org/10.1126/science.adm9247",
+   "Hicks: \"We called it an unidentified seismic object, or USO.\"; \"This landslide happened about 200 kilometers inland from the open ocean\". UCL press release and Smithsonian, 2024. Smithsonian also reports about 200,000 US dollars of damage to an unoccupied research station nearby, and that a Danish navy ship passed through the fjord three days later and noticed nothing unusual (seen only in media reports). https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/climate-change-triggered-landslide-caused-earth-vibrate-nine-days ; https://www.smithsonianmag.com/smart-news/a-mysterious-seismic-signal-lasted-nine-days-last-year-it-was-a-mega-tsunami-caused-by-climate-change-researchers-say-180985073/",
+   "GEUS press release: \"68 scientists from 40 institutions in 15 countries\". https://eng.geus.dk/about/news/news-archive/2024/september/climate-change-triggered-landslide-caused-earth-to-vibrate-for-9-days",
+   "Monahan et al., Nature Communications, 2025: SWOT observed the water surface tilted across the fjord, and together with seismic data this gave an \"initially 7.9 m tall seiche\"; in the same paper, \"the mean SLA of the fjord does not exhibit signs of seiching\". The satellite did not film nine days without a break. On 11 October of the same year the same gully collapsed again and raised a smaller seiche. https://www.nature.com/articles/s41467-025-59851-7"
+  ],
+  "question": "",
+  "source": {
+   "title": "Science: A rockslide-generated tsunami in a Greenland fjord rang Earth for 9 days",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39264997/"
+  },
+  "tags": [
+   "Environment",
+   "The sea",
+   "Science"
+  ],
+  "title": "Every 92 seconds, for nine days",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-0333-far.webp",
+   "alt": "Two trapezoid cross-sections of the fjord side by side, marked \"moment A\" and \"moment B.\" The red line is the surface: in A it is high on the left and low on the right, in B the reverse. A pale line is the mean level. The heading reads \"The surface of the fjord: one side rises, the other falls.\"",
+   "caption": "The level on one side of the fjord falls as the other rises. Not an observation, not to scale. A sketch by The Hundred (labels in Chinese)."
+  }
+ },
+ "now": {
+  "body": "As you read this line, your nails are still growing. A study in 2010 measured 22 healthy young Americans. Fingernails grew on average about 0.35 centimetres a month (3.47 millimetres) and toenails about 0.16 centimetres (1.62 millimetres), less than half. The nail on the little finger grew more slowly than the others. The difference between left hand and right was not statistically significant [1].\n\nAt 3.47 millimetres a month, a fingernail grows about 1.3 nanometres a second, or 0.00000013 centimetres. By this average it is about 80 nanometres a minute; actual growth may not be so even [1].",
+  "notes": [
+   "Yaemsiri, Hou, Slining and He, Journal of the European Academy of Dermatology and Venereology, 2010: \"Average fingernail growth rate was faster than that of toenails (3.47 vs. 1.62 mm/month, P < 0.01)\"; the little finger is slower, with no significant difference between left and right; the authors say this is faster than estimates from decades ago. The figures per second and per minute are our conversion from the monthly average (30.4 days to a month); actual growth is not at a constant speed. https://pubmed.ncbi.nlm.nih.gov/19744178/"
+  ],
+  "question": "",
+  "source": {
+   "title": "Yaemsiri et al. 2010: Growth rate of human fingernails and toenails in healthy American young adults",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19744178/"
+  },
+  "tags": [
+   "The body",
+   "Time"
+  ],
+  "title": "Your nails are being pushed outward",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-0333-now.webp",
+   "alt": "Two horizontal bars: fingernails 3.47 mm, toenails 1.62 mm, under the heading \"One month, two speeds of growth.\"",
+   "caption": "Averages from a sample of 22 people; they don't mean that everyone's nails grow at a steady speed. A sketch by The Hundred (labels in Chinese)."
+  }
+ },
+ "tattoo": {
+  "body": "Four small combs ground out of bone were dug up years ago at site TO.1 on Tongatapu, the main island of Tonga. Everyone thought they had been lost, until in 2008 researchers found them in another storeroom [1]. The archaeologists Clark and Langley, of the Australian National University, later judged them to be tattooing tools about 2,700 years old, the oldest multi-toothed tattooing tools now known in the Pacific [1][2].\n\nThe combs are small. The three that could be measured have 8, 7 and 6 teeth, and the whole body of the comb is only about 5.8 to 6.5 millimetres wide [1]. Two can be identified as bird bone, and the other two are very likely human bone [1].\n\nNo piece of tattooed skin has survived. What has survived is the tips of the teeth. There are tiny chips on them, and some places have been worn round. The researchers compared these marks with the wear that other studies had recorded on bone points after they had been used to pierce skin, and concluded that the wear on the combs fits repeated light tapping on skin [1]. Comb no. 4 also has a dark residue, not only on the tips but soaking in along the tiny channels in the bone. The authors say that it is \"probably the remnants of tattooing ink,\" but what the ink was made of could not be determined [1].\n\nWhat the study dated directly were fragments that had come off two of the combs. With the layers of earth and the pottery found at the same level, that layer is placed at about 2,750 to 2,650 years ago [1][2]. What designs the combs were used to make, the study has no way to reconstruct.",
+  "notes": [
+   "Clark & Langley, \"Ancient Tattooing in Polynesia,\" Journal of Island and Coastal Archaeology 15(3):407–420 (2020; first online 2019). Found in 2008 in \"another storage facility\"; table 2 gives combs 2, 3 and 4 as having 8, 7 and 6 teeth and gives no number for comb 1; \"likely made on human bone\"; the residue is \"probably the remnants of tattooing ink\" (figure 3, comb 4); \"direct AMS dating of two detached fragments\"; 2,750–2,650 cal BP is inferred from the layers and pottery, not measured for each comb. https://doi.org/10.1080/15564894.2018.1561558 ; full text at https://www.academia.edu/38487371/Ancient_Tattooing_in_Polynesia",
+   "Abstract on the Australian National University's research portal: \"they are the oldest multi-toothed tattooing implements in the Pacific\", \"∼2,700 years ago\". https://researchportalplus.anu.edu.au/en/publications/ancient-tattooing-in-polynesia/"
+  ],
+  "question": "",
+  "source": {
+   "title": "Clark & Langley: Ancient Tattooing in Polynesia (Journal of Island and Coastal Archaeology)",
+   "url": "https://doi.org/10.1080/15564894.2018.1561558"
+  },
+  "tags": [
+   "Tattoo history",
+   "Craft",
+   "Equipment"
+  ],
+  "title": "The chips at the tips of the teeth",
+  "topic": "Tools and archaeology",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-0333-tattoo.webp",
+   "alt": "Line drawings of three combs, marked \"No. 2: 8 teeth,\" \"No. 3: 7 teeth\" and \"No. 4: 6 teeth,\" under the heading \"Three bone combs, three numbers of teeth.\"",
+   "caption": "Number of teeth on combs 2, 3 and 4. The drawing doesn't imitate the shape or proportions of the originals. A sketch by The Hundred (labels in Chinese)."
+  }
+ },
+ "music": {
+  "body": "There was only a still photograph on the television. In the early 1990s the British programme The Chart Show wanted to play Seefeel's \"Starethrough.\" The band hadn't made a video, so the programme used a still with a short clip of the song. The singer, Sarah Peacock, later told The Wire that the bass of the song couldn't get out of the small speaker of a cathode ray TV, \"so it was almost silence!\" [1] This is her recollection. We haven't found a recording of the broadcast.\n\nSeefeel released records on the British independent label Too Pure in 1993, and their later work was reissued by Warp [2]. Peacock says that the voice in \"Starethrough\" was put together piece by piece from samples by Mark Clifford, a member of the band [1].\n\nAround the same time Aphex Twin offered, of his own accord, to remix \"Time to Find Me.\" He handed in two versions, one fast and one slow. As Peacock remembers it, a large part of the original was left in place [1]. The rights holder marks the tracks of both remixes 1993 and Too Pure [2].\n\nIn 2025 the band's official remastered collection put the three versions on one album. The original is track 2, 5 minutes 5 seconds; the Fast Mix is track 8, 7 minutes 34 seconds; the Slow Mix is track 9, 9 minutes 30 seconds [3].",
+  "notes": [
+   "Interview in The Wire: Peacock says the programme \"played a little tiny clip of \"Starethrough\" with a still photo because we didn't have a video\", \"bass just didn't register out of the little cathode ray TV, so it was almost silence!\"; Clifford \"constructed a vocal out of samples\"; on Aphex Twin's remix, \"he kept so much of the original track\". All of this is her recollection, not measurement. https://www.thewire.co.uk/in-writing/interviews/giving-it-the-treatment-sarah-peacock-on-seefeel-s-succour",
+   "The official page for Quique is marked \"1993, Too Pure Records Ltd\": https://seefeel.bandcamp.com/album/quique ; the official shop of Too Pure's parent company, Pure, Impure (EPs 1992–93), includes the Time to Find Me EP and the Aphex Twin remixes: https://store.beggarsbanquetrecords.com/products/pure378-pure-impure-eps-1992-93 ; the band's official shop at Warp: https://seefeel.warp.net/",
+   "Listen: Pure, Impure, expanded edition https://seefeel.bandcamp.com/album/pure-impure-expanded-eps-edition ; \"Starethrough\" (7 minutes 48 seconds) is on St / Fr / Sp https://seefeel.bandcamp.com/album/st-fr-sp"
+  ],
+  "question": "",
+  "source": {
+   "title": "The Wire: Giving it the treatment: Sarah Peacock on Seefeel's Succour",
+   "url": "https://www.thewire.co.uk/in-writing/interviews/giving-it-the-treatment-sarah-peacock-on-seefeel-s-succour"
+  },
+  "tags": [
+   "Equipment",
+   "Experimental music",
+   "Mixing"
+  ],
+  "title": "\"Starethrough\" through a small television speaker",
+  "topic": "Playback and versions",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-0333-music.webp",
+   "alt": "Three horizontal bars: original 5:05, Fast Mix 7:34, Slow Mix 9:30, under the heading \"One song, three lengths.\"",
+   "caption": "Lengths of the original and the two remixes; see note 3 for the band's official links. A sketch by The Hundred (labels in Chinese)."
+  },
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/1bFwRX0Z9nuE6qJ0gvryBc",
+    "title": "Seefeel, \"Starethrough\" (Spotify)",
+    "caption": "Seefeel, \"Starethrough\" (Spotify)"
+   },
+   {
+    "url": "https://open.spotify.com/track/3Lmvmv1ELFhVPuQzl4Hne2",
+    "title": "Seefeel, \"Time to Find Me,\" Aphex Twin's fast remix (AFX Fast Mix) (Spotify)",
+    "caption": "Seefeel, \"Time to Find Me,\" Aphex Twin's fast remix (AFX Fast Mix) (Spotify)"
+   },
+   {
+    "url": "https://open.spotify.com/track/1izsgs9f4orfcyp91rOjZr",
+    "title": "Seefeel, \"Time to Find Me,\" Aphex Twin's slow remix (AFX Slow Mix) (Spotify)",
+    "caption": "Seefeel, \"Time to Find Me,\" Aphex Twin's slow remix (AFX Slow Mix) (Spotify)"
+   }
+  ]
+ },
+ "main": {
+  "body": "On 23 April 1855, during the Crimean War, the British photographer Roger Fenton set up his camera on a road in a ravine near Sevastopol [1]. Writing home the next day, he mentioned this ravine, \"known by the name of the valley of the shadow of Death\" [2]. From the same position he took two pictures. In one the road is strewn with round cannonballs. In the other the road is empty, and the balls are all in the ditch beside it [3].\n\nTo argue against the idea that an unaltered photograph records what happened, there is no need to say first which one is false. Even if neither was altered and everything in front of the lens was real, one looks as if it had just come under fire, and the other shows you an empty road before anything else. The Library of Congress in the United States holds only the one with cannonballs on the road [3]. If the balls were moved there later, the photograph hasn't lied, but it isn't how the road was either. Was the shutter pressed before the moving, or after? And which one is picked out to be shown? These decisions are already telling a story.\n\nIn 2007 the documentary film-maker Errol Morris followed up the order of the two pictures in a series on his New York Times blog, and went to Sevastopol himself to find the place where they were taken [4]. The cannonballs gave nothing away about the order. What decided it for him in the end were small stones by the roadside. When people walk about on a road they kick the stones, and the stones move down the slope. Dennis Purcell, an optical engineer who worked with him, compared the two pictures: in the one with cannonballs the stones were further down. Purcell concluded that the one with the cannonballs on the road \"was the second picture\" [5].\n\nSeen the other way round, a photograph can also give evidence for itself. You don't have to believe anything Fenton said. The positions of the stones alone give a clue to the order of the two. What the lens keeps may be more than the person taking the picture wanted to say. But the photographs by themselves can't establish how the stones moved, or prove who moved the cannonballs and why. Asked what this says about what Fenton was doing, Morris said, \"I'm not sure.\" The balls may have been collected for reuse, or Fenton may have thought the road looked better with cannonballs on it [6].\n\nMorris also noticed that Fenton kept both pictures, gave them the same title, and sometimes showed them side by side [6].",
+  "notes": [
+   "Date of the photograph, 23 April 1855: collection of the Museum of Modern Art, New York. https://www.moma.org/collection/works/44216/",
+   "Fenton's letter to his wife Grace, 24 April 1855: \"a ravine known by the name of the valley of the shadow of Death\", from Psalm 23. The photograph was later published and exhibited under that name. https://fentonletterbooks.dmu.ac.uk/annTranscripts.php?letterNo=10",
+   "Library of Congress blog: \"Two variants of the photo exist\"; the Library \"has only the latter photo\", that is, the one with cannonballs on the road. https://blogs.loc.gov/picturethis/2017/03/witness-to-history-roger-fentons-photographs-of-the-crimean-war/",
+   "Morris's investigation was later collected in his 2011 book Believing Is Seeing: Observations on the Mysteries of Photography. https://lareviewofbooks.org/article/take-a-picture-on-errol-morriss-believing-is-seeing/",
+   "Purcell: \"The one with the cannonballs on the road was the second picture.\" The order is an inference from the positions of the stones. https://www.errolmorris.com/content/lecture/brattle.html ; https://radiolab.org/podcast/239499-in-the-valley-of-the-shadow-of-doubt/transcript",
+   "Morris in conversation with Lawrence Weschler, Public Books: \"ON does occur after OFF\"; \"I'm not sure. I'm not sure what it ultimately tells us.\"; \"There are endless possibilities as to why the balls were moved\", giving recycling and \"made a better photograph\" as two of them; \"Fenton preserved both of those photographs\", \"gave them the same title, and exhibited them both, sometimes side by side\". https://www.publicbooks.org/errol-morris-forensic-epistemologist/"
+  ],
+  "question": "If a photograph hasn't been altered, only chosen from two, is it still a faithful record?",
+  "tags": [
+   "Photography",
+   "Media",
+   "War"
+  ],
+  "target": "The position under challenge: a news photograph that has not been altered records what happened (a view of news and truth)",
+  "title": "The one with cannonballs on the road",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-0333-main.webp",
+   "alt": "An old black-and-white photograph: a dirt road runs through a bare ravine, with many round cannonballs scattered on it and beside it.",
+   "caption": "Roger Fenton, The Valley of the Shadow of Death, the version with cannonballs on the road. Library of Congress, ppmsca.35546, no known restrictions on publication.",
+   "href": "https://www.loc.gov/item/2001698869/"
+  }
+ },
+ "astro": {
+  "body": "An old man stands on a height, one hand on his staff, the other raising a lamp. He is wrapped in a cloak, and what shines in the lamp is a six-pointed star [1]. This is the ninth card of the Waite–Smith tarot, the Hermit. The American illustrator Pamela Colman Smith painted it, and the British occult writer A. E. Waite wrote the explanation.\n\nIn The Pictorial Key to the Tarot Waite makes a point of saying that the lamp in this version isn't half hidden under the cloak, and that the light inside it is a star [2]. Nor does he read the card as those before him did. In the eighteenth century Court de Gébelin said this was a wise man looking for truth and justice. In the nineteenth Éliphas Lévi saw the shutting out of the world as a way of protecting one's own power. Waite doesn't agree. The card he reads is one of having arrived. The lamp is held up high as a signal to others: \"where I am, you also may be\" [2].\n\nPeople carrying lamps had been in European art for a long time. The National Gallery of Art in the United States holds an etching by the Italian artist Castiglione from 1640 to 1647, which it titles Diogenes Searching for an Honest Man, after the story of the Greek philosopher Diogenes going about with a lamp looking for someone [3]. The same museum has a red chalk drawing of 1724 by the French printmaker Picart, Male Nude with a Lamp (Diogenes), of a man sitting on the ground with a lamp in his hand [4].\n\nPut the three together. The two pictures of Diogenes keep the lamp close to the body, and the title says he is searching. Waite's Hermit holds the lamp up high so that people far away can see it. We put them together to show that difference, not to say that Smith had them in mind when she painted the card. There is no evidence of that [3][4].",
+  "domain": "Tarot",
+  "notes": [
+   "Scan of the Rider–Waite–Smith \"Pam-A\" Hermit on Wikimedia Commons, marked 1910, Public Domain Mark. https://commons.wikimedia.org/wiki/File:RWS_Tarot_09_Hermit.jpg",
+   "Waite, The Pictorial Key to the Tarot, \"The Hermit\": \"It is a star which shines in the lantern\"; the lamp is not partly covered by the cloak; he calls it \"a card of attainment\", and disagrees with Court de Gébelin's reading of \"a wise man in search of truth and justice\" and with Lévi's idea of occult isolation; the meaning of the signal is \"where I am, you also may be\". This is Waite's own reading. https://sacred-texts.com/tarot/pkt/pktar09.htm ; scan of the original page https://en.wikisource.org/wiki/Page:The_Pictorial_Key_to_the_Tarot.pdf/117",
+   "National Gallery of Art: Giovanni Benedetto Castiglione, Diogenes Searching for an Honest Man, 1640–1647, etching, image in the public domain. https://www.nga.gov/artworks/98192-diogenes-searching-honest-man",
+   "National Gallery of Art: Bernard Picart, Male Nude with a Lamp (Diogenes), 1724, red chalk, image in the public domain. https://www.nga.gov/artworks/73505-male-nude-lamp-diogenes"
+  ],
+  "question": "",
+  "source": {
+   "title": "A. E. Waite: The Pictorial Key to the Tarot (Sacred Texts)",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar09.htm"
+  },
+  "tags": [
+   "Tarot",
+   "Symbols",
+   "Art history"
+  ],
+  "title": "The star inside the Hermit's lamp",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261217-0333-astro.webp",
+   "alt": "The tarot card of the Hermit: a white-bearded old man in a grey cloak stands on a snowy height, one hand on a long staff, the other holding up a lamp with a star shining in it. THE HERMIT is written at the foot, with the Roman numeral IX above.",
+   "caption": "Pamela Colman Smith, the Hermit, Pam-A card, scan from Wikimedia Commons, public domain.",
+   "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_09_Hermit.jpg"
+  }
+ },
+ "own": {
+  "body": "與白白約好要一起看月亮。和他很久沒見面了。\n\n我們都很安靜。因為發生了太多事情。\n\n你覺得接下來會怎樣？我問白白。將冰淇淋遞給他。\n\n都好吧。他將空盒子還給我。\n\n說的也是。我們一起看月亮。",
+  "kind": "Prose",
+  "notes": [],
+  "public": true,
+  "question": "",
+  "source": {
+   "title": "侯百千・一千個名字的貓",
+   "url": "https://houiooiooo.github.io/hundred/writing/cats-10.html"
+  },
+  "tags": [
+   "Prose",
+   "The Cat with a Thousand Names"
+  ],
+  "title": "一千個名字的貓・在月亮消失的日子",
+  "untranslated": true
+ },
+ "title": "Every 92 seconds, for nine days"
+}

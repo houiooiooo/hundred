@@ -34,9 +34,9 @@
    "url": "https://crackmagazine.net/?p=109944"
   },
   "tags": [
-   "巴勒斯坦",
+   "Palestine",
    "DJ",
-   "女性"
+   "Women"
   ],
   "video": {
    "embed": "https://www.youtube-nocookie.com/embed/x9VYKrtziSg",
@@ -60,10 +60,10 @@
    "url": "https://razzouktattoo.com/pages/history"
   },
   "tags": [
-   "巴勒斯坦",
-   "刺青史",
-   "工藝",
-   "女性"
+   "Palestine",
+   "Tattoo history",
+   "Craft",
+   "Women"
   ]
  },
  "main": {
@@ -78,8 +78,8 @@
   "target": "",
   "label": "Primer",
   "tags": [
-   "巴勒斯坦",
-   "戰爭"
+   "Palestine",
+   "War"
   ]
  },
  "news": {
@@ -96,9 +96,9 @@
    "url": "https://www.aljazeera.com/news/2026/9/4/villagers-vow-rebuild-despite-devastating-mass-demolition-west-bank"
   },
   "tags": [
-   "巴勒斯坦",
-   "社會運動",
-   "中東"
+   "Palestine",
+   "Social movements",
+   "Middle East"
   ]
  },
  "lesson": {
@@ -113,25 +113,26 @@
   ],
   "question": "",
   "tags": [
-   "巴勒斯坦",
-   "地緣政治"
+   "Palestine",
+   "Geopolitics"
   ]
  },
  "own": {
-  "title": "Serial 2026 · dj rum (original in Chinese)",
-  "kind": "Serial",
-  "public": true,
+  "title": "2026 連載中・dj rum",
   "body": "前兩天去朋友家拿花，知道他要來就決定要去了，刮了鬍子，穿了牛仔褲與外套，在柏油發亮的復興南路吸著寒流雨水的氣味前進，到了之後寒暄，有一個穿著綠色外套的外國人不明原因的在發啤酒，然後等著留容人數消化的過程，跟著人群排隊，玩不能用成語的成語接龍，接到富達片搭過後不久在2:40進入舞池，dubstep、drum and bass、breakcore、garage，再加上爵士和一點點古典、ambient、trip-hop還有聽到一個post punk樂團，結束後與人聊天，說agi的時代說不定快要降臨，到時說不定會有超厲害的ai dj，屆時所有現在還聽得到接歌時的失誤都會彌足珍貴，因為那都是人味⋯⋯",
   "notes": [],
   "question": "",
   "source": {
-   "title": "Hou Bai-Cian · Personal Essays 2026",
+   "title": "侯百千・2026 個人散文",
    "url": "https://houiooiooo.github.io/hundred/writing/essay26-01.html"
   },
+  "kind": "Serial",
+  "public": true,
   "tags": [
-   "散文",
+   "Prose",
    "DJ"
-  ]
+  ],
+  "untranslated": true
  },
  "lit": {
   "title": "Darwish: the Palestinian poet who didn't want to be only a \"poet of resistance\"",
@@ -148,8 +149,8 @@
    "url": "https://www.palquest.org/en/node/6550"
   },
   "tags": [
-   "巴勒斯坦",
-   "詩"
+   "Palestine",
+   "Poetry"
   ]
  }
 }

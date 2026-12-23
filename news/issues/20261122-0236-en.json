@@ -1,0 +1,39 @@
+{
+ "published": "2026-11-22T02:36:00+08:00",
+ "edition": "night",
+ "issue_no": 21,
+ "art": 72,
+ "id": "20261122-0236-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261122-0236",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "The crest of the wave and Mount Fuji",
+   "figure": {
+    "src": "https://images.metmuseum.org/CRDImages/as/web-large/DP130155.jpg",
+    "href": "https://www.metmuseum.org/art/collection/search/45434",
+    "alt": "Katsushika Hokusai's Under the Wave off Kanagawa: a towering deep blue crest hangs over three small boats, white foam interlaces, and in the distance is Mount Fuji with snow on its top.",
+    "caption": "Katsushika Hokusai, Under the Wave off Kanagawa, c. 1830–1832. The Metropolitan Museum of Art (JP1847); Open Access / CC0. Source: metmuseum.org."
+   },
+   "body": "If we look only at what catches the eye first, there is probably nothing left of this picture but a wave. But the most interesting thing about it may be that Hokusai lets the viewer see two scales at the same time. The wave close by is so huge that it almost covers the picture, while Mount Fuji in the distance has shrunk to a quiet triangle.\n\nThe crest of the wave isn't one smooth arc. It puts out many small white forks, like fingers about to spread. The boats below tilt along the direction of the wave, and the people in them bend low. The curve of the wave and the long lines of the boats aren't the same, and so although the picture is frozen, the eye is forced to move back and forth between the two.\n\nLook further back, and in the gap of the wave there is Mount Fuji. It isn't the largest thing in this picture, but it is the common subject of the whole series, Thirty-Six Views of Mount Fuji. The most wonderful arrangement here is that the outline of the mountain and certain shapes of the white wave nearby echo each other: one is far and one is near; one is steady and the other may break up at any moment. The work doesn't really make the wave move, and yet it makes the person looking feel the pressure of an instant of time.\n\nLook again at the blue of the belly of the wave. It wasn't printed with a single pigment. When the Metropolitan Museum of Art studied this print in its collection, it found that the printers had mixed Prussian blue with indigo to print the dark lines, and then overprinted Prussian blue, so that deep and bright blues appear in the wave at the same time. The image on the screen seems flat, but the colour gives the wave its thickness.\n\nThere is another thing that is even harder to see on a screen. Woodblock printing presses faint hollows into the paper. Scanning with a microscope, the museum found that the dark blue areas, which were printed twice, are sunk more deeply than the blue areas that were printed only once. This wave comes not only from Hokusai's composition, but also from the block carvers and printers, who left no names.\n\nTonight one could look at the wave first, then move one's eyes to the boats, and last of all look for Mount Fuji. When you have found the mountain, come back and look at the lighter and darker blues in the belly of the wave. The name signed on the picture is Hokusai's, but this sea also keeps the marks of the printers' work.",
+   "notes": [
+    "The printing with mixed Prussian blue and indigo, and the deeper hollows in the paper in the dark blue areas printed twice, are taken from the Metropolitan Museum of Art's research, not measured independently from an image on a screen: Marco Leona, \"The Great Wave: Anatomy of an Icon\" (10 April 2020), https://www.metmuseum.org/essays/hokusai-great-wave . The two scales and the echo between mountain and wave are this text's curatorial reading, and don't presume Hokusai's creative intention."
+   ],
+   "source": {
+    "title": "The Metropolitan Museum of Art: Under the Wave off Kanagawa (JP1847)",
+    "url": "https://www.metmuseum.org/art/collection/search/45434"
+   },
+   "tags": [
+    "Art history",
+    "Ukiyo-e",
+    "Japan"
+   ]
+  }
+ ],
+ "title": "The crest of the wave and Mount Fuji"
+}

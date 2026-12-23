@@ -1,0 +1,37 @@
+{
+ "published": "2026-12-19T19:25:00+08:00",
+ "edition": "night",
+ "issue_no": 49,
+ "art": 92,
+ "id": "20261219-1925-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261219-1925",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "The blank paper is water",
+   "body": "On the left a great rock hangs halfway down, its ink line closing into a hook. To the right of the hook, a fish. Lower, another, in a thin brush, still some way from the rock on the right. Between the two, the water has no ripple.\n\nBackground | A note on the artist\n\nBada Shanren was born Zhu Da (1626–1705). The painting is dated 1699, a hanging scroll in ink on paper. The museum identifies the two rocks as ornamental stones at the edge of a pond. We won't guess what kind of fish these are. We only look at how, with no water drawn, they make the water appear.",
+   "notes": [],
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261219-1925-night.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/41491",
+    "alt": "A hanging scroll in ink by Bada Shanren, mounted in pale yellow silk. At upper left a large rock hangs down from the top edge, narrowing as it falls and ending in a curved hook; beside the hook is a small fish. At lower right are another rock and a low, flat stretch of stone, with a few tiny fish scattered over the bare paper between them. There is an inscription with red seals at upper right, and a line of small characters halfway down the left side.",
+    "caption": "Bada Shanren (Zhu Da), Fish and Rocks, 1699. The Metropolitan Museum of Art, New York, Bequest of John M. Crawford Jr., 1988, 1989.363.137 (CC0). The museum's full image, uncropped. Not the handscroll of the same title in Cleveland."
+   },
+   "source": {
+    "title": "The Met: Bada Shanren, Fish and Rocks",
+    "url": "https://www.metmuseum.org/art/collection/search/41491"
+   },
+   "tags": [
+    "Art history",
+    "Painting",
+    "China"
+   ]
+  }
+ ],
+ "title": "The blank paper is water"
+}

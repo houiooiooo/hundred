@@ -1,0 +1,42 @@
+{
+ "published": "2026-11-26T18:30:00+08:00",
+ "edition": "night",
+ "issue_no": 26,
+ "art": 120,
+ "id": "20261126-1830-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261126-1830",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "A war started by a flower",
+   "video": {
+    "embed": "https://www.youtube-nocookie.com/embed/e_aSowDUUaY",
+    "href": "https://www.nfb.ca/film/neighbours_voisins/",
+    "title": "Neighbours, Norman McLaren, 1952",
+    "caption": "Neighbours, Norman McLaren, 1952, Canada, about 8 minutes. The full film on the official YouTube channel of the National Film Board of Canada (NFB); it contains violent scenes."
+   },
+   "body": "Two neighbours who had been friendly begin to fight over a flower that has grown in the middle. The flower hasn't changed. What has changed is the way the two look at each other.\n\nMcLaren used real people as the subject of stop-motion filming. This technique is called pixilation: the actors change their position between one exposure and the next, so that when the frames are played one after another they make movements unlike those of everyday life. The film has no spoken dialogue, and the movement of the body becomes the language of the story.\n\nFor quite a few years, what circulated wasn't the whole film. With McLaren's consent, the National Film Board released a version with two shots cut out, the ones in which the two men attack each other's wife and child. When public opinion turned during the Vietnam War, McLaren was asked to put that part back.\n\nBackground | The director and the film\n\nNorman McLaren was a Scottish-born director of experimental animation. He joined the National Film Board of Canada in 1941 and set up its animation department. His work ranges over painting, music and dance, and he even made sound directly on the film. The electronic-seeming sounds in Neighbours were produced by patterns on the optical soundtrack, and not played on traditional instruments.\n\nThe idea for the film came from McLaren's experience after he had gone to China to work for UNESCO. By the time he returned to Canada, the Korean War had made China one of the enemy. He was uneasy about this idea of friend and enemy, and so he made a fable against war. The film was shot in the summer of 1951 by a team of four, without any formal shooting script, by improvisation. In 1953 it won the Academy Award for best documentary short, and in 2009 it was inscribed on UNESCO's Memory of the World Register.",
+   "notes": [
+    "Life of the director: National Film Board of Canada https://www.nfb.ca/directors/norman-mclaren/",
+    "The making of the film and its award: NFB Blog, \"Neighbours: the NFB's second Oscar winner\" https://blog.nfb.ca/blog/2011/02/27/neighbours-the-nfbs-second-oscar-winner/ ; photograph of the shoot https://blog.nfb.ca/blog/2016/02/26/10-great-pictures-from-the-set-of-norman-mclarens-neighbours/ ; McLaren's technical notes https://www3.nfb.ca/archives_mclaren/notech/NT_EN.pdf",
+    "The cut version: TIFF's Canadian Film Encyclopedia, entry for Neighbours https://cfe.tiff.net/content/films/neighbours ; Wikipedia, Neighbours (1952 film) https://en.wikipedia.org/wiki/Neighbours_(1952_film) ; the NFB Blog also records that the shortened version was once the official release print https://blog.nfb.ca/blog/2011/02/27/neighbours-the-nfbs-second-oscar-winner/",
+    "The film is provided by the National Film Board of Canada. The full film uploaded to the NFB's official YouTube channel is embedded https://youtu.be/e_aSowDUUaY ; neither the film nor any still is reproduced."
+   ],
+   "source": {
+    "title": "National Film Board of Canada: Neighbours (Norman McLaren, 1952)",
+    "url": "https://www.nfb.ca/film/neighbours_voisins/"
+   },
+   "tags": [
+    "Film",
+    "War",
+    "Animation"
+   ]
+  }
+ ],
+ "title": "A war started by a flower"
+}

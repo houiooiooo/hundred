@@ -1,0 +1,242 @@
+{
+ "published": "2026-12-19T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 49,
+ "art": 92,
+ "order": [
+  "now",
+  "astro",
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "craft",
+  "own"
+ ],
+ "id": "20261219-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261219-0333",
+  "label": "中文版"
+ },
+ "opening": "In every cubic centimetre around you, right now, there are about four hundred of the oldest photons in the universe.",
+ "now": {
+  "question": "",
+  "source": {
+   "title": "Particle Data Group: Cosmic Microwave Background (2025)",
+   "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-cosmic-microwave-background.pdf"
+  },
+  "tags": [
+   "Science",
+   "Physics",
+   "Time"
+  ],
+  "title": "Four hundred photons in every cubic centimetre",
+  "body": "At this moment, each cubic centimetre of the space around you holds on average about 411 photons of the cosmic microwave background [1].\n\nThey have existed since the universe was very young. Only when it had cooled enough for atoms to form did most photons stop scattering off free electrons and could travel on and on [1]. NASA calls it the oldest light in the universe, let go about 375,000 years after the universe was born [2]. By today it has been stretched into microwaves, and the temperature of the radiation is down to 2.7255 K, less than three degrees above absolute zero [1].\n\nIn the 1960s a horn antenna of the American Bell Laboratories, at Holmdel, New Jersey, kept picking up a faint signal that could not be got rid of, as strong as 3 K. It was this light [3].",
+  "notes": [
+   "Figures from the Particle Data Group's 2025 review \"Cosmic Microwave Background,\" revised by D. Scott and G.F. Smoot: blackbody temperature \"T = 2.7255 K\"; photon number density \"nγ = (2ζ(3)/π²) T³ ≃ 411 cm⁻³\"; the universe recombined at a redshift of about z ∼ 1100. https://pdg.lbl.gov/2025/reviews/rpp2025-rev-cosmic-microwave-background.pdf",
+   "NASA's WMAP page calls the cosmic microwave background \"the oldest light in the universe\" and says it was released about 375,000 years after the birth of the universe; other sources often give about 380,000. https://science.nasa.gov/mission/wmap/wmap-overview/",
+   "The 1978 Nobel Prize in Physics went to Arno Penzias and Robert Wilson \"for their discovery of cosmic microwave background radiation\". The presentation speech says the Holmdel station was set up in the early 1960s to communicate with the Echo and Telstar satellites, that the antenna was a steerable horn, and that the radiation measured \"corresponded to what technicians call an antenna temperature of 3 K\". https://www.nobelprize.org/prizes/physics/1978/summary/ ; https://nobelprize.org/prizes/physics/1978/ceremony-speech"
+  ],
+  "pre": "You don't have to look far away. The oldest light in the universe is right beside you. The colours of the all-sky map show tiny differences in temperature from one direction to another.",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261219-0333-now.webp",
+   "href": "https://lambda.gsfc.nasa.gov/product/wmap/dr5/m_images.html",
+   "alt": "An oval all-sky map covered in fine specks of blue, green, yellow and red.",
+   "caption": "The nine-year WMAP all-sky map. The colours stand for tiny temperature differences in different directions, not numbers of photons, and this is not a photograph in visible light. NASA / LAMBDA Archive Team."
+  },
+  "ednote": "Images | NASA, \"WMAP—From the Archives,\" which uses images from the mission to explain how this light was measured: https://svs.gsfc.nasa.gov/11008/"
+ },
+ "astro": {
+  "domain": "Tarot",
+  "question": "",
+  "source": {
+   "title": "A. E. Waite, The Pictorial Key to the Tarot (1910)",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar00.htm"
+  },
+  "tags": [
+   "Tarot",
+   "Symbols",
+   "Art history"
+  ],
+  "title": "The one looking up at the edge of the cliff",
+  "body": "The Fool in the Waite tarot stands at the edge of a cliff. He wears embroidered clothes and a feather in his cap, holds a white rose in one hand, and carries over his shoulder a staff with a small bag hanging from it. At his feet a little white dog is leaping up, and behind him is the sun [1]. His face is turned to the sky. The card was painted by Pamela Colman Smith. On a 1910 printing the Fool is marked 0, and it belongs to the major arcana, not to the four suits [2].\n\nThe man who wrote the explanations for this deck was Arthur Edward Waite. In The Pictorial Key to the Tarot he writes that the Fool's step is light, as if the earth and its ties had little hold on him; he has stopped at the brink, and what he looks at is the wide sky, not the view below [1]. The word he uses is \"pauses.\" He doesn't say that the Fool has already stepped off. He calls this person \"the spirit in search of experience\" [1].\n\nThe meanings for divination are listed separately, in the later part of the book. Upright: folly, mania, extravagance. Reversed: negligence, carelessness, apathy, vanity [3]. Upright is not the \"freedom\" or \"new beginning\" one often hears today, and reversed isn't the upright words turned over one by one. Many later readings treat number 0 as the start of a journey. That is closer to the feeling the picture gives than to the words in Waite's list.\n\nEarlier Fools look different. In the fifteenth-century Visconti-Sforza cards from Milan, the Fool wears rags, holds a stick and has feathers in his hair [4]. When the Morgan Library in New York describes the deck, it counts the Fool as one special card outside the twenty-one trumps [4]. Smith's Fool has a feather too, but the rags have become embroidered clothes, and there is now a cliff in the ground.",
+  "notes": [
+   "A. E. Waite, The Pictorial Key to the Tarot (1910), part II, \"Zero. The Fool\": \"With light step, as if earth and its trammels had little power to restrain him\"; \"pauses at the brink of a precipice\"; he looks at \"its expanse of sky rather than the prospect below\"; \"the spirit in search of experience\". https://sacred-texts.com/tarot/pkt/pktar00.htm ; https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_2",
+   "Wikimedia Commons, \"The Fool—'Pam-A' tarot card,\" 1910 printing, Public Domain Mark 1.0. https://commons.wikimedia.org/wiki/File:RWS_Tarot_00_Fool.jpg",
+   "Divinatory meanings in part III of the same book: upright, \"Folly, mania, extravagance\" and others; reversed, including \"Negligence\", \"carelessness, apathy\" and vanity. https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_3",
+   "The Morgan Library & Museum, M.630.15: the page for the single card describes the Fool \"with feathers in his hair, wearing rags\"; the description of the deck counts it as \"one wild card (the Fool)\". Who painted the deck is still disputed, so we use only the shelf number here. https://ica.themorgan.org/manuscript/page/15/158525 ; https://www.themorgan.org/manuscript/158525"
+  ],
+  "pre": "The Fool is looking up, and his foot has not yet stepped into the air. We put Waite's words beside two cards made centuries apart.",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261219-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_00_Fool.jpg",
+    "alt": "Under a yellow sky a young person in embroidered clothes stands at the edge of a cliff looking up, with a staff and small bag over the shoulder and a white rose in hand; a little white dog leaps at his feet, the sun is at upper right, and THE FOOL is written at the foot of the card.",
+    "caption": "The Fool of the Waite tarot, painted by Pamela Colman Smith, 1910 Pam-A printing. Public Domain Mark 1.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261219-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Visconti-sforza-00-fool.jpg",
+    "alt": "On a patterned gold ground, a barefoot man in rags with feathers on his head stands on grass with a stick over his shoulder.",
+    "caption": "The Fool of the fifteenth-century Visconti-Sforza deck, Morgan Library M.630.15. Public-domain reproduction."
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "source": {
+   "title": "BARKS: interview with Dry & Heavy (in Japanese)",
+   "url": "https://barks.jp/news/550623/"
+  },
+  "tags": [
+   "Japan",
+   "Mixing"
+  ],
+  "title": "The other name of \"Love Explosion\"",
+  "topic": "Mixing",
+  "body": "In 2000 the Japanese band Dry & Heavy released the album Full Contact on Beat Records, with a song on it called \"Love Explosion\" [1]. In the same year the same label had a double LP, King Jammy Meets Dry & Heavy: In the Jaws of the Tiger, and the third track on side D is \"Love Explosion Dub\" [2]. King Jammy is a Jamaican producer and mixing engineer.\n\nOne more word in the title means another version. A common way of making dub is to take the finished multitrack of a reggae song and mix it again: pull the voice out or cut it up, let the drums and bass come through, put echo on some of the parts. What comes out can be a song, or a record, in its own right. This paper hasn't compared the two versions section by section, so we don't describe where they differ.\n\nShigemoto Nanao, the band's drummer, was asked in an interview why music with this floating feeling still sounds so powerful. He said that when they started the band, a thick bass was simply something they took for granted. He also doesn't like it that as soon as dub is mentioned, everyone thinks only of the sound processing. In his words, dub exists because there is reggae first [3]. That is how he describes his own band's way of working, not a definition of all dub. In the same interview the bassist, Takeshi Akimoto, said they went in to record whenever the studio had a gap, and that the budget was limited [3].\n\nBoth versions of \"Love Explosion\" are listed on Dry & Heavy's page on Spotify [1].",
+  "notes": [
+   "Apple Music marks Full Contact \"℗ 2000 Beat Records\"; the artist page lists both \"Love Explosion\" and \"Love Explosion Dub\". \"Landing,\" from the same album, is B5 on the original vinyl, 4:47. https://music.apple.com/us/album/full-contact/258370545 ; https://music.apple.com/us/artist/dry-and-heavy/258362426 ; https://viewrecordshop.com/product/dry-heavy-full-contact-lp/ ; on Spotify both are credited to DRY&HEAVY: \"Love Explosion\" (Full Contact) https://open.spotify.com/track/52aj920Nd9VlhlehQVsfwS ; \"Love Explosion Dub\" (King Jammy Meets Dry & Heavy: In the Jaws of the Tiger) https://open.spotify.com/track/6BBNtziqKDGwmMyEuac4IE",
+   "The double LP, BRLP-30, lists \"D3 Love Explosion Dub\"; the copyright year of 2000 for the Japanese pressing is from disco.dog, and we haven't checked release dates for other regions. https://ticro.com/en/products/k00000239 ; https://disco.dog/release/233972-in-the-jaws-of-the-tiger",
+   "BARKS interview, text by Junko Hirata (in Japanese). Shigemoto Nanao, in our translation: \"we feel that a fat bass is a matter of course (laughs)\"; \"dub comes out of reggae\". The page is marked 2000.08.16; we couldn't confirm whether that is the date of publication. https://barks.jp/news/550623/"
+  ],
+  "pre": "The same song, \"Love Explosion,\" has an extra word, Dub, on another record. The two players make it easy to hear how one song is mixed again.",
+  "ednote": "Listen | Apple Music, \"Love Explosion,\" original: https://music.apple.com/us/song/258371552 ; \"Love Explosion Dub,\" remix: https://music.apple.com/us/album/love-explosion-dub/258459081?i=258460839",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/52aj920Nd9VlhlehQVsfwS",
+    "title": "Original | Dry & Heavy, \"Love Explosion,\" from Full Contact (Spotify)",
+    "caption": "Original | Dry & Heavy, \"Love Explosion,\" from Full Contact (Spotify)"
+   },
+   {
+    "url": "https://open.spotify.com/track/6BBNtziqKDGwmMyEuac4IE",
+    "title": "Dub | \"Love Explosion Dub,\" from King Jammy Meets Dry & Heavy: In the Jaws of the Tiger (Spotify)",
+    "caption": "Dub | \"Love Explosion Dub,\" from King Jammy Meets Dry & Heavy: In the Jaws of the Tiger (Spotify)"
+   }
+  ]
+ },
+ "tattoo": {
+  "question": "",
+  "source": {
+   "title": "Horiharu: hand-poked shading, clouds (in Japanese)",
+   "url": "https://www.horiharu.com/posts/post2.html"
+  },
+  "tags": [
+   "Japan",
+   "Craft"
+  ],
+  "title": "The cloud cut in half",
+  "topic": "Composition",
+  "body": "On 27 February 2017 Horiharu, a tattooist in Tennoji, Osaka, posted a photograph on his own website: a back piece of a deity, not yet finished, a detail showing the lotus throne and clouds. The red petals are already coloured. Beside them a mass of cloud is cut in half by the edge of the picture. He writes that it is still in progress, and then what he asks people to look at is not the deity but the black shading in the cloud. The gradation there, he says, is even, with no patchiness [1].\n\nIn the composition of a full back, clouds are seldom the main thing. They fill the space between the deity, the throne and the outer frame, and put what overlaps in front or behind. In this photograph the cloud is made of layer on layer of grey, paler than the red petals and darker than the skin left bare, and so it falls back behind the throne.\n\nIn his note he writes that all the shading in this piece, colour and black, was done by hand [1]. He doesn't say the outlines were. So on this work \"hand-poked\" comes down to one definite step: the shading.\n\nIn 2022 the tattoo magazine GAIN interviewed him. The needles he usually works with are a bundle stacked at a slant in three rows, on a bamboo handle [2]. He passes on something his teacher said when he was an apprentice: don't move your hand too fast. His own way of putting it is that the needle is placed on the skin [2]. He also says that the drawing he was once trained in is still of use when he arranges light and dark [2].",
+  "notes": [
+   "Horiharu's website, post2, dated 27 February 2017 (in Japanese), titled \"Hand-poked shading, clouds; Japanese tattooing.\" In our translation: it is still in progress; colour shading and black shading are all done by hand; he hopes people will look especially at the even gradation of the hand-poked black shading in the clouds. There is only a photograph of work in progress, with no comparison after healing. We link to the original page for the photograph: https://www.horiharu.com/posts/post2.html",
+   "GAIN, 20 April 2022, interview with Horiharu of Tennoji (in Japanese), in our translation: needles stacked at an angle in three rows; \"the needle is placed on the skin\"; his teacher said, \"don't move your hand too fast\". These are his personal methods, not a general technique. https://www.gainmgzn.com/2022/04/20/tennoji-horiharu/"
+  ],
+  "pre": "Look first at the cloud beside the lotus petals, only half of it in the picture. What Horiharu asks readers to notice is not the deity but the black shading of the cloud.",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/cmWzb6epHe0",
+   "href": "https://www.youtube.com/watch?v=cmWzb6epHe0",
+   "title": "Horiharu at work by hand: black shading on the lower back",
+   "caption": "Video | Horiharu hand-poking black shading on the lower back. This is another work, not the lotus throne and cloud in this piece."
+  },
+  "ednote": "Video | Horiharu hand-poking the colour shading of a dragon (another work): https://www.youtube.com/watch?v=G-Hfqd8UogM | For the photograph in this piece see Horiharu's page: https://www.horiharu.com/posts/post2.html"
+ },
+ "news": {
+  "question": "",
+  "source": {
+   "title": "French Senate: ending the \"conjugal duty\" (in French)",
+   "url": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-visant-a-mettre-fin-au-devoir-conjugal.html"
+  },
+  "tags": [
+   "Women",
+   "Law",
+   "Europe"
+  ],
+  "title": "The article read aloud at weddings in French town halls",
+  "body": "When people marry in a French town hall, the official reads several articles of the Civil Code aloud to them. One is Article 215, which says that spouses owe each other a \"community of life.\" The words don't mention sex, but for years courts read them to mean that a spouse must have sexual relations with the other. The one who refused could be found at fault in a divorce. [1]\n\nOn 17 December, Paris time, the French Senate passed the version agreed between the two houses. The National Assembly had passed it first, on 9 December. Article 215 will have one more sentence: the community of life creates no obligation for spouses to have sexual relations. Next, the President has to promulgate it. [2]\n\nWhat pushed the change along was a divorce case. A woman known as H.W. had married in 1984. She said that from 2004, because of her health and her husband's violence, she no longer had sexual relations with him. She filed for divorce in 2012. In 2019 the appeal court granted it and, on the grounds of her long refusal, put all the fault on her. On 23 January 2025 the European Court of Human Rights ruled that France had violated her right to respect for private life. In its view the very existence of such a marital obligation went against sexual freedom. [3]\n\nAfter the judgment, Muriel Jourda, who chairs the Senate's law committee, said, \"We don't need this law.\" The committee also struck out the second article of the original bill, which said that a divorce for fault could not be based on a refusal of sexual relations. In the end only the sentence in Article 215 was left. According to the Senate's news site, this reading was still at the heart of about fifteen appeal judgments in 2025. [4]",
+  "notes": [
+   "The marital obligations listed in the French Civil Code are four: respect and support, fidelity, assistance, and community of life. The text never says \"conjugal duty\" (devoir conjugal); that is something the courts read out of \"community of life.\" The Senate's news channel, Public Sénat, 27 November 2026 (in French): https://www.publicsenat.fr/actualites/societe/la-proposition-de-loi-mettant-fin-au-devoir-conjugal-en-passe-detre-definitivement-adoptee-par-le-parlement ; on what is read at town hall weddings, French Civil Code, Article 75: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027432006/",
+   "The bill was brought by Marie-Charlotte Garin, a Green member of the National Assembly, and Paul Christophe of Horizons (Public Sénat, 9 April 2026). The added sentence in French: \"la communauté de vie ne crée aucune obligation pour les époux d'avoir des relations sexuelles\". It is the version from the joint committee of the two houses (CMP), passed by the National Assembly on 9 December and by the Senate on 17 December. The President should promulgate it within 15 days unless it is referred to the Constitutional Council. French Senate, \"la loi en clair\": https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-visant-a-mettre-fin-au-devoir-conjugal.html ; Central News Agency (in Chinese): https://www.cna.com.tw/news/aopl/202612180150.aspx . At first reading in the Senate on 9 April, the law committee had changed \"sexual relations\" to the broader \"intimate relations\" (relations intimes), and the full house voted to change it back (Public Sénat, 9 April 2026: https://www.publicsenat.fr/actualites/parlementaire/le-senat-met-fin-au-devoir-conjugal-au-terme-dun-debat-semantique-anime).",
+   "European Court of Human Rights, H.W. v. France (application no. 13805/21), judgment of 23 January 2025. The Court held that \"the very existence of such a marital obligation ran counter to sexual freedom\". Full judgment: https://hudoc.echr.coe.int/?i=001-240199 . She applied to the Court in 2021 after exhausting remedies in France; her lawyer, Lilia Mhissen, said the courts will at last no longer read French law through the lens of canon law. Euronews: https://www.euronews.com/2025/01/23/french-woman-who-refused-sex-with-husband-is-not-to-blame-for-divorce-eu-court-rules ; NPR: https://www.npr.org/2025/01/24/nx-s1-5273658/french-woman-divorce-fault-human-rights",
+   "Jourda's words: \"nous n'avons pas besoin de la loi\"; in the same debate she said the Civil Code should not be written like a leaflet from a family planning association, and the Socialist senator Marie-Pierre de la Gontrie said she disagreed entirely (Public Sénat, 9 April 2026, link in note 2). That the second article was struck out at first reading and not restored in the agreed version, and that this was still \"au cœur d'une quinzaine d'arrêts d'appel en 2025\", are from Public Sénat, 27 November 2026 (link in note 1). The figure of fifteen is that report's; we have not seen a list of the judgments."
+  ],
+  "pre": "French town halls read out the words \"community of life.\" The courts have in the past read them as a sexual duty. A sentence passed by both houses says plainly that they are not.",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/lHn_1IoSJAg",
+   "href": "https://www.youtube.com/watch?v=lHn_1IoSJAg",
+   "title": "France 24: background to the French law on \"conjugal duty\"",
+   "caption": "Video | France 24's background report from before the vote, not footage of the vote on 17 December."
+  },
+  "ednote": "Video | French Senate, recording of the morning sitting of 17 December (in French): https://videos.senat.fr/video.6060052_6b239a099afb2"
+ },
+ "main": {
+  "label": "Counterpoint",
+  "question": "If you can give a reason, does that mean you know why you chose what you chose?",
+  "tags": [
+   "Consciousness",
+   "Psychology",
+   "Scientific tests"
+  ],
+  "target": "The position under challenge: the reason I can clearly feel is the reason I made that choice just now.",
+  "title": "The slip of paper stuck to the back of the clipboard",
+  "body": "Researchers from Lund University in Sweden went to a park and asked passers-by to fill in a questionnaire on morals. Each item was one sentence, and people marked how far they agreed or disagreed. When they had finished, the researcher asked them to fold the first page over to the back of the clipboard, read out a few of the items, and say why they had answered like that.\n\nWhat they didn't know was that a slip of paper was lightly stuck to the first page. When the page was turned, the slip stuck to the back of the clipboard and uncovered a sentence with the opposite meaning. The marks stayed where they were [2]. What had said that large-scale government surveillance of the internet \"ought to be forbidden\" now said that it \"ought to be permitted\" [2].\n\nOf the 160 volunteers, 69% failed to point out at least one of the changed items [1]. And people who didn't point it out would give a coherent set of reasons for a position they had not chosen [1]. Psychologists call this \"choice blindness.\"\n\nThat a reason is clearly stated doesn't mean it was the cause. A set of reasons can come out quite smoothly, and yet have been made on the spot for an answer that was not one's own choice.",
+  "notes": [
+   "Lars Hall, Petter Johansson and Thomas Strandberg, \"Lifting the Veil of Morality: Choice Blindness and Attitude Reversals on a Self-Transforming Survey,\" PLOS ONE, 19 September 2012. 160 volunteers were recruited in a park, in two groups (81 and 79) rating general moral principles or specific issues of the day; answers at the midpoint were not counted. \"a full 69% of the participants failed to detect at least one of two changes\" is a share of people; 31.4% is the share of manipulated trials with ratings at the ends of the scale, and the two have different denominators. \"Failed to detect\" is measured by whether people corrected the answer; it doesn't mean they had no suspicion at all, nor is it a rate of change in values. The paper records people saying \"I must have misread\". Each item was one sentence with a nine-point scale from completely disagree to completely agree. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0045457",
+   "For the procedure see figure 1 of the paper. The example reads \"large scale governmental surveillance of e-mail and Internet traffic ought to be forbidden\", reversed to \"ought to be permitted\", in both cases as a means to combat international crime and terrorism. This is a study of stated positions in a single setting over a short time. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0045457"
+  ],
+  "pre": "The numbers didn't move, but the sentences were reversed. Some people didn't point out that the statement had been changed, and could still say why they thought so.",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261219-0333-main.webp",
+   "href": "https://doi.org/10.1371/journal.pone.0045457.g001",
+   "alt": "Six photographs: a person with a clipboard answers a questionnaire; when the page is turned the slip stays on the back of the clipboard and another set of sentences shows on the first page, while the marks on the scale have not moved.",
+   "caption": "The procedure: when the page is turned, the slip stays on the back of the clipboard and uncovers the opposite sentence, while the marks don't move. Hall, Johansson and Strandberg (2012), figure 1, PLOS ONE, CC BY."
+  },
+  "ednote": "Video | The experiment on film, by the cognitive science team at Lund University: https://www.lucs.lu.se/article/lifting-the-veil-of-morality/"
+ },
+ "craft": {
+  "domain": "Film",
+  "question": "",
+  "source": {
+   "title": "American Cinematographer: The Fly — New Buzz on an Old Theme",
+   "url": "https://theasc.com/article/the-fly-irwin-cronenberg/"
+  },
+  "tags": [
+   "Film",
+   "The body",
+   "Craft"
+  ],
+  "title": "A latex skin that changed colour every day",
+  "body": "The hero of David Cronenberg's The Fly (1986) is a scientist, played by Jeff Goldblum, whose skin has to turn into something else step by step in the course of one film. The company of the special effects make-up artist Chris Walas made one set of latex after another. The colour went from an ordinary white man's skin through yellow, ochre and copper to brown, and then close to black. The last stage was no longer an actor but a full-size puppet, worked from under the laboratory set [1].\n\nThe make-up was on the actor, but the difficulty also fell on the camera's side. In the September 1986 issue of American Cinematographer, the cinematographer Mark Irwin said that the hardest thing for him on this film was lighting a latex suit that kept changing every day in different directions [1]. The scenes weren't shot in order. The make-up Goldblum wore today and the one he wore tomorrow could be several stages apart [1].\n\nThe darker the latex, the more light it swallows. Irwin put a lot of frontal light on the dark latex, then held it down with gobos and coloured light so as not to show too much [1]. The distorting contact lenses made Goldblum's eyes deep and dark, and \"I had to fight to get light into them,\" he said [1]. With the puppets, the sculpted form was already enough, so he used less of the exaggerated rim light. In the cross-lit laboratory scenes he avoided hard light, because it would show the shadows of the cables Walas used to work the mechanisms [1]. The colour and texture of the puppets, he said, were nothing like human skin. To light them he set his key light first and judged the rest by eye [1].\n\nTime was tight on Walas's side too. He later recalled that there were only about three months to prepare, when he felt he needed six. The reason was that Canadian film incentives required at least two weeks of shooting before the end of the fiscal year [2]. The outsides of the puppets were brought to about ninety per cent in the workshop in California, then shipped to Toronto to be finished. Working in two places like that, he said, \"is not really a good way to do it\" [2]. In 1987 Walas and Stephan Dupuis won the Academy Award for Best Makeup for this film [3].",
+  "notes": [
+   "Tim Lucas, \"The Fly — New Buzz on an Old Theme,\" American Cinematographer, September 1986, republished on the ASC website. Irwin: \"The hardest thing about this film for me was lighting a latex suit that kept changing every day in different directions.\"; \"The distorting contact lenses made his eyes so deep and dark that I had to fight to get light into them.\"; \"I find that spot meter readings are upsetting, so I set my key and use my eye from there.\" The make-up \"goes from a basic Caucasian skin tone through yellows to ochers to copper and brown\"; \"it was neither skin nor anything approximating the color or texture of skin\". Avoiding hard light so as not to show the cables' shadows applies only to the cross-lit laboratory scenes. https://theasc.com/article/the-fly-irwin-cronenberg/",
+   "Inverse, 2026 interview looking back with Chris Walas: the puppets were made to \"about 90%\" in California and finished in Toronto, and working in two places \"is not really a good way to do it\". The three months and the terms of the Canadian incentive are his recollection; we did not find the text of the incentive. Figures often seen online for the hours of daily make-up have no clear source, and we leave them out. https://www.inverse.com/entertainment/the-fly-retrospective-chris-walas-interview",
+   "59th Academy Awards (1987), Best Makeup: Chris Walas and Stephan Dupuis. https://www.oscars.org/oscars/ceremonies/1987"
+  ],
+  "pre": "The scenes weren't shot in order, and Goldblum's latex make-up and the puppets took turns in front of the camera. With each change the cinematographer had to find the light again.",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/g3hiJkYyIp4",
+   "href": "https://www.youtube.com/watch?v=g3hiJkYyIp4",
+   "title": "The Fly, laboratory scene",
+   "caption": "Video | A laboratory scene from The Fly, Scream Factory release."
+  },
+  "ednote": "Video | The Best Makeup award at the 59th Academy Awards (official Oscars channel): https://www.youtube.com/watch?v=_s_3QF5JOGI"
+ },
+ "own": {
+  "kind": "Prose",
+  "public": true,
+  "source": {
+   "title": "侯百千・我",
+   "url": "https://houiooiooo.github.io/hundred/archive-wo.html"
+  },
+  "tags": [
+   "Prose",
+   "The self"
+  ],
+  "title": "我・愚人節",
+  "body": "翻開與他的訊息紀錄。其中一則寫著：你是笨蛋！然後是一張鬼臉的貼圖。我不是聰明的人，但也不至於是笨蛋吧。我這樣想。\n\n總之，愚人節成為了我們的節日。後來，是我自己一個人的節日。雖然那本來就是大家的節日，我還是忍不住想要告訴大家，今天是我的生日！大家以為我在開玩笑。\n\n我想像著如果在今天死去，也就真的會成為玩笑了。雖然不好笑。而且沒有人會相信。\n\n後來，在某一個愚人節，某一個生日。我下定決心要誠實。至少在這天，無論是對自己，還是對誰，都要誠實。因為其他日子裡，人們都在毫無節制的騙人，眼神是謊言，笑容也是謊言。\n\n他曾經對我說，你是笨蛋。騙人都不會。我希望他說的是真的。但我最擅長的，或許就是說謊。照照鏡子，眼神是謊言，笑容也是謊言。\n\n於是在這一天，我盡我所能的安靜，看著鏡子裡面的臉。他曾經對我說，我是一個笨蛋，安靜都不會。於是我，安靜了一天。鏡子裡的眼神是我，笑容也是我。\n\n鏡子裡面的我，用無聲的語言，說著話，他說，我在今天出生了，然後在今天死去了。今天是我生命中唯一的一天。\n\n於是，我在這一天，無論如何都要誠實的一天，安靜地看著他，笑了。",
+  "notes": [],
+  "untranslated": true
+ },
+ "title": "Four hundred photons in every cubic centimetre"
+}

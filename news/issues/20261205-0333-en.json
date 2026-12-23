@@ -1,0 +1,220 @@
+{
+ "published": "2026-12-05T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 35,
+ "art": 121,
+ "order": [
+  "far",
+  "now",
+  "music",
+  "tattoo",
+  "news",
+  "main",
+  "own"
+ ],
+ "id": "20261205-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261205-0333",
+  "label": "中文版"
+ },
+ "opening": "Three hundred metres down in a Mexican mine there is a room that people can only walk into once the water has been pumped out.",
+ "far": {
+  "title": "The cave you can only see once the water is gone",
+  "question": "",
+  "pre": "The giant gypsum crystals of the Naica mine in Mexico may have taken hundreds of thousands of years to grow a metre thick. By pumping out the groundwater, the mine let people into a space that had been steeped in hot water.",
+  "source": {
+   "title": "National Geographic: Giant Crystal Cave's Mystery Solved",
+   "url": "https://www.nationalgeographic.com/science/article/giant-crystal-cave-mexico-mystery-solved"
+  },
+  "tags": [
+   "Science",
+   "Time",
+   "Environment"
+  ],
+  "body": "In 2000, at the Naica mine in the Chihuahuan Desert of northern Mexico, two miners were opening a new tunnel for the mining company Peñoles, about 300 metres underground, when they broke through into a cavern. It was crammed at every angle with transparent pillars of gypsum crystal, the longest about 11 metres, the heaviest about 55 tonnes. [1]\n\nPeople could walk in because the mine never stopped pumping out groundwater. The cave is at about 58 degrees Celsius, with humidity close to a hundred per cent. Sweat can't carry the heat away, and without protection a person is in danger after about ten minutes. Researchers wore cooling vests and stayed for half an hour or so at a time. [2]\n\nIn 2007 a team led by García-Ruiz, of the University of Granada in Spain, explained in Geology how the crystals had grown. Volcanic activity had filled the mountain with anhydrite. When the groundwater cooled to below about 58 degrees, the anhydrite began to dissolve and came out of the water again as gypsum. For hundreds of thousands of years the water in the cave stayed just a little below that turning point. The paper calls it a \"self-feeding\" mechanism: crystals of this size can grow only within a very narrow range of temperature. [3]\n\nIn 2011 the same team published in PNAS the speed they had measured. In water at 55 degrees, the crystal grows by about a billionth of a metre a day. By the researchers' estimate, a crystal one metre across would need close to a million years to form at that temperature. García-Ruiz said it was the slowest crystal growth ever seen. [4]\n\nIn 2015 groundwater poured into the mine, more than the pumps could handle. The mine stopped work, and the way to the crystal cave was closed. [5] Between its discovery and its closing, people had about fifteen years in which they could go into this cave and study it.",
+  "notes": [
+   "National Geographic, Stefan Lovgren, 6 April 2007: the crystals are up to about 11 metres (36 feet) long and up to about 55 tonnes in weight, about 300 metres below Naica Mountain. The abstract of the 2007 paper by García-Ruiz and others also gives up to 11 metres. The names of the discoverers (the brothers Eloy and Javier Delgado) and the date April 2000 appear only on one Smithsonian page, and are not used in the main text. https://www.nationalgeographic.com/science/article/giant-crystal-cave-mexico-mystery-solved ; https://www.smithsonianmag.com/science-nature/crystal-moonbeams-61506257/",
+   "Live Science, Stephanie Pappas: about 58°C, humidity of 90% to 100%; researchers wore cooling vests and carried oxygen, for about 30 minutes at a time, with a recovery tent at about 38°C beside the cave. Another Live Science article says that without equipment it becomes dangerous after about 10 minutes. The sources differ on how long people stayed (6 to 30 minutes), and some give a temperature of up to about 65°C. https://www.livescience.com/58000-photos-cave-of-the-crystals.html ; https://www.livescience.com/planet-earth/geology/cave-of-crystals-the-deadly-cavern-in-mexico-dubbed-the-sistine-chapel-of-crystals",
+   "García-Ruiz, Villasuso, Ayora, Canals and Otálora, \"Formation of natural gypsum megacrystals in Naica, Mexico,\" Geology 35(4):327 (2007), DOI 10.1130/G23393A.1; fluid inclusions show a growth temperature of about 54°C. \"Volcanic activity about 26 million years ago\" is from National Geographic, 2007. García-Ruiz has called the cave the Sistine Chapel of crystals. https://www.nationalgeographic.com/science/article/giant-crystal-cave-mexico-mystery-solved",
+   "Van Driessche and others, \"Ultraslow growth rates of giant gypsum crystals,\" PNAS, 2011: about 1.4×10⁻⁵ nanometres a second at 55°C (14 femtometres a second); at 56°C, about 500,000 years to reach a diameter of one metre. García-Ruiz's words: \"This is the slowest crystal growth rate ever seen.\" The estimate in PNAS is that a crystal one metre across needs about 990,000 ± 270,000 years at 55°C. This is worked out from the growth rate in the experiment; the age of the crystals was not measured directly. https://pmc.ncbi.nlm.nih.gov/articles/PMC3179101/ ; https://phys.org/news/2011-09-slowest-crystal-growth.html ; https://www.nbcnews.com/id/wbna44505528 In addition: in 2017 Penelope Boston, of the NASA Astrobiology Institute, announced that microbes which may have been sealed in for ten to fifty thousand years had been cultured from fluid inclusions in the crystals. The announcement had not been peer reviewed. Purificación López-García, of the CNRS in France, said she was \"very skeptical\" until she saw the evidence, and was concerned about contamination from the drilling. This paper found no formal publication since. National Geographic, Victoria Jaggard: https://www.nationalgeographic.com/science/article/crystal-caves-mine-microbes-mexico-boston-aaas-aliens-science ; Science News: https://www.sciencenews.org/article/microbes-survived-inside-giant-cave-crystals-50000-years",
+   "Expansión, 7 August 2022 (in Spanish): on 1 January 2015 a fault ruptured and the mine's three main levels were flooded; Peñoles has suspended work indefinitely since October 2015. Reports differ on whether the cave is wholly under water. National Geographic wrote in 2017 that it had been flooded again. A report from the ACS in 2018 said the passage was closed in about 2015 and that it was still unclear whether the cave would flood again. The abstract of a 2021 New Mexico mineral symposium says the cave was not affected by the flood of 2015. The water level in the cave today can't be concluded from these. https://pubs.acs.org/doi/10.1021/acscentsci.8b00906 ; https://geoinfo.nmt.edu/museum/nmms/abstracts/view.cfm?aid=605 . https://expansion.mx/empresas/2022/08/07/que-paso-mina-naica-inundacion-penoles-chihuahua"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-far.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Cristales_cueva_de_Naica.JPG",
+   "alt": "Huge white gypsum pillars crossing one another in the Naica crystal cave; a researcher with a headlamp, at the lower right, is only as tall as the base of a pillar",
+   "caption": "Giant gypsum crystals in the Naica mine, Mexico; the person gives the scale. Alexander Van Driessche, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), reduced in size."
+  }
+ },
+ "now": {
+  "title": "The Earth is crossing a belt of rubble",
+  "question": "",
+  "pre": "The Geminid meteor shower of December is about to reach its peak. What left this debris wasn't an ordinary comet but an asteroid that grows a tail of sodium gas when it comes close to the Sun.",
+  "source": {
+   "title": "EarthSky: Geminid meteor shower 2026",
+   "url": "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/"
+  },
+  "tags": [
+   "Science",
+   "Physics",
+   "Time"
+  ],
+  "body": "Since Friday 4 December the Earth has been moving into a belt of debris that a body in space has strewn along its orbit. The American Meteor Society lists the shower as active until Thursday 17 December. [1]\n\nThe grains hit the atmosphere at about 35 kilometres a second and burn up at a height of about 100 kilometres. That is the Geminid meteor shower, and it is expected to be at its richest from Sunday 13 to Monday 14 December. [1][2]\n\nWhat left the debris is 3200 Phaethon, found in 1983 in images from an infrared satellite. Most meteor showers come from comets, but Phaethon is classed as an asteroid. When it comes close to the Sun it shows a tail of sodium gas. How exactly the debris was formed is still being studied. [1][2]",
+  "notes": [
+   "EarthSky on the Geminids of 2026: active from 4 to 17 December (citing the American Meteor Society), with the peak at about 14:00 on 14 December, Universal Time; the meteors burn up at a height of about 100 kilometres. Phaethon was found by Simon Green and John Davies in IRAS images of 11 October 1983 and named in 1985; it may be a dormant or extinct comet. https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/",
+   "NASA gives the typical speed of the Geminids as 35 kilometres a second. Research with NASA's solar observatories in 2023 showed that Phaethon's tail is mostly sodium gas; how it supplies the solid debris of the meteor shower is still to be explained. https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ ; https://www.nasa.gov/solar-system/asteroids/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-now.webp",
+   "href": "https://www.planetary.org/space-images/geminids-meteor-shower",
+   "alt": "Many meteors spreading out from one direction in a starry sky, with the Milky Way behind",
+   "caption": "A composite of several exposures of the Geminid meteor shower, not of this year's. NASA/JPL."
+  }
+ },
+ "music": {
+  "title": "\"The Maiden's Prayer\" in an Osaka catalogue",
+  "question": "",
+  "topic": "History and scene",
+  "pre": "The two tunes that people in Taiwan know best from their garbage trucks were already among the seven standard tunes of a Japanese manufacturer. In the decades since, the attempts to change the tune have left behind a history of sound in Taiwan.",
+  "source": {
+   "title": "Nancy Guy, Taiwan Insight",
+   "url": "https://taiwaninsight.org/2025/12/05/from-musical-garbage-trucks-to-garbage-consciousness-in-taiwan/"
+  },
+  "tags": [
+   "Taiwan",
+   "Japan",
+   "Classical music",
+   "Women"
+  ],
+  "body": "In 1967 Taipei City bought garbage trucks from Japan with a loan from the Sino-American development fund. At the beginning of the next year, 21 garbage trucks and 39 sewage trucks went on the road. The sound equipment on them was made by Noboru Electric of Osaka, and each music box could play only one tune. [1]\n\nNancy Guy, an ethnomusicologist at the University of California, San Diego, found Noboru's product catalogue for 1967. It lists seven standard tunes, among them \"Red Dragonfly\" and \"Itsuki Lullaby,\" and also \"The Maiden's Prayer\" and \"Für Elise.\" She writes that there is no evidence of officials in Taiwan choosing \"The Maiden's Prayer\" on purpose. [2] The version that is told more widely is that a health official heard his daughter practising the piano and picked it. Even the web page of the National Development Council only says that this is \"said\" to be so. [3]\n\nThe little piano piece is by the Polish composer Tekla Bądarzewska and was first published in 1856. For decades there have been people who wanted to replace it. According to old newspaper reports that Guy found, the legislator Lin Tung told the education committee in 1968 that it was not fitting to put a tune that stands for a pure young girl together with garbage. In 1983 the Taipei city councillor Chen Yi-jung estimated that a sanitation worker had to hear it ten thousand times a month. [4] In 1984 the Taiwan Provincial Government held a composition contest and installed the winning tune on more than 1,600 garbage trucks. In August of the same year a newspaper declared it a failure: people didn't recognise the new tune and missed taking out their garbage. [5]\n\nAs for when \"Für Elise\" was added, Guy supposes it was in the middle of the 1990s, but has found no direct evidence. In 2013 Ren'ai Township in Nantou changed to \"We Look Different,\" by the Indigenous duo Beiyuan Shanmao. [6]",
+  "notes": [
+   "Nancy Guy, \"From Musical Garbage Trucks to 'Garbage Consciousness' in Taiwan,\" Taiwan Insight, 5 December 2025. In her words: \"Twenty-one garbage trucks and thirty-nine sewer trucks acquired with these funds were put into service in early 1968\"; \"Each music box could only play one tune.\" https://taiwaninsight.org/2025/12/05/from-musical-garbage-trucks-to-garbage-consciousness-in-taiwan/",
+   "The seven tunes in the catalogue, all with Japanese titles: \"Akatonbo\" (Red Dragonfly), \"Itsuki no komoriuta\" (Itsuki Lullaby), \"Chinkara tōge,\" \"Kawaii sakanaya-san,\" \"Osaru no kagoya,\" \"Otome no inori\" (The Maiden's Prayer) and \"Erīze no tame ni\" (Für Elise). In Guy's words: \"There is no evidence to suggest that officials in Taiwan purposely chose the 'Maiden's Prayer' when they procured the original musical garbage trucks.\" (Same source.)",
+   "The bilingual web page of the National Development Council writes that \"The Maiden's Prayer\" is \"said\" to have been adopted because Hsu Tzu-chiu, later head of the Department of Health, heard his daughter playing it, and that \"Für Elise\" came with garbage trucks bought from Germany; it also calls the matter an unsolved mystery. https://bilingual.ndc.gov.tw/node/1561?id=10571",
+   "Lin Tung: Economic Daily News, 24 November 1968. Chen Yi-jung: United Daily News, 12 November 1983, in Guy's English translation, \"People are fed up with hearing 'The Maiden's Prayer' every day.\" This paper has not read the old newspapers itself; all are quoted through Guy's article. For the year of first publication see Guy's text and IMSLP https://imslp.org/wiki/The_Maiden%27s_Prayer_%28B%C4%85darzewska%2C_Tekla%29 ; see also the book review in the Taipei Times, 10 August 2023: https://www.taipeitimes.com/News/feat/archives/2023/08/10/2003804508",
+   "United Daily News, 9 August 1984, quoted through Guy, whose translation of the headline is \"If the Maiden Doesn't Pray, Citizens Don't Know to Dump Their Garbage.\"",
+   "Ren'ai Township: China Times, 3 August 2013, quoted through Guy; a village head said at the time that the two traditional tunes could not represent what is distinctive about Indigenous people. The English title of the song is ours. Listen: \"The Maiden's Prayer\" (MIDI made by Michael Bednarek, public domain) https://commons.wikimedia.org/wiki/File:A_Maiden%27s_Prayer.mid ; \"Für Elise\" (played by V Gao, CC0) https://commons.wikimedia.org/wiki/File:FurElise.ogg . Neither is a recording of what the trucks actually play."
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-music.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:DEPCT_Waste_Collection_Trucks_Collection_Garbage_in_Xindong_Street,_Taipei_20160829.jpg",
+   "alt": "A Taipei street corner at dusk; a yellow garbage truck stands by the road with a recycling truck behind it, and residents wait with their rubbish",
+   "caption": "A garbage truck and a recycling truck on their evening round in Xindong Street, Songshan District, Taipei, 29 August 2016; not a picture from 1967. 玄史生 (Wikimedia Commons), CC0."
+  },
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/0lQHabcgqgHbQzsvvTNOKx",
+    "title": "Added by this paper | Bądarzewska, \"The Maiden's Prayer,\" played by The Piano Foundation (Spotify)",
+    "caption": "Added by this paper | Bądarzewska, \"The Maiden's Prayer,\" played by The Piano Foundation (Spotify)"
+   },
+   {
+    "url": "https://open.spotify.com/track/1XHhQF5XaSWVDKpdXnSVdY",
+    "title": "Added by this paper | Beiyuan Shanmao, \"We Look Different\" (長得不一樣) (Spotify)",
+    "caption": "Added by this paper | Beiyuan Shanmao, \"We Look Different\" (長得不一樣) (Spotify)"
+   }
+  ]
+ },
+ "tattoo": {
+  "title": "Seventeen milliseconds later",
+  "question": "",
+  "topic": "Technique / science",
+  "pre": "If a tattoo machine runs faster, does more ink go in? A study that watched the falling needle with high-speed film found that the nature of the ink itself matters a great deal, and that gelatine doesn't respond in the same way as real skin.",
+  "source": {
+   "title": "Lawal, Rohilla & Marston 2022, Journal of Visualization (author's PDF)",
+   "url": "https://doi.org/10.1007/s12650-021-00816-5"
+  },
+  "tags": [
+   "Science",
+   "Craft",
+   "Ink and pigment"
+  ],
+  "body": "When someone is tattooed, how does the ink get into the skin?\n\nIn 2022 three researchers at Texas Tech University let a tattoo machine drive its needles again and again into transparent gelatine, and filmed the whole process at high speed. [1]\n\nAs the needles go in, the surface of the gelatine first dips; as they are pulled out, it is drawn up into a bulge. About seventeen milliseconds later the needles have left the gelatine completely, and only then does the liquid begin to flow into the small hole they have just made. [2][3]\n\nThe researchers then ran the machine faster, and found no clear increase in the amount of ink in the gelatine. Changing to another ink did make a difference. Although the two inks were about equally viscous, the amounts that went in differed by a factor of nearly three. [4]\n\nBut when the gelatine was replaced with excised human skin, speed did begin to affect the area over which the liquid was deposited. Nor is the length of needle that shows the same as the depth the liquid actually reaches in the skin. [5]\n\nFor a tattooist, the most interesting part of this study is that putting in colour isn't only the moment when the needle goes in. How the liquid moves after the needle has withdrawn is part of the process too. And running the machine faster doesn't mean that more ink is bound to go in.\n\nThe study, though, was made to explore how tattooing equipment might be used to deliver drugs. The needles kept coming down on the same spot, and the way a tattooist moves the needle along was not simulated. It can't yet tell us which speed or depth is best for actual tattooing. [6]",
+  "notes": [
+   "Lawal, Rohilla and Marston, \"Visualization of drug delivery via tattooing: effect of needle reciprocating frequency and fluid properties,\" Journal of Visualization 25:501–509, published online 14 January 2022, DOI 10.1007/s12650-021-00816-5. Equipment: a Dragonhawk Atom pen; no. 12, 5F needles (each 0.35 millimetres in diameter, with a conical tip of about 1 millimetre); about 1 millimetre of needle showing; gelatine with a modulus of about 15 kPa; high-speed film at 8,000 frames a second. https://www.pankajrohilla.com/Publications/tattoo_pdf.pdf",
+   "Figure 3 of the paper: at 1.5 ms the surface dips; at 6.9 ms the needles are at their deepest; at 13 ms the surface bulges; at 17.25 \"the needles have withdrawn completely from the substrate and fluid infusion begins.\" The original gives no unit for 17.25; from the context it is milliseconds.",
+   "The authors say of their two hypotheses that this \"is yet to be quantitatively proven,\" and call the study \"albeit preliminary in nature.\"",
+   "Section 3.2: 46–72 Hz (3–5 V); for the effect on the volume infused, frequency p > 0.05, apparent viscosity p < 0.05. The estimated viscosities of the two inks were about 0.042 and 0.049 Pa·s. By the 50th stroke the volume of black ink infused was about 2.8 times that of red, for these two inks only; the authors suppose that surface tension and the opening angle of the cavity also have an effect. They also acknowledge that the shear rate may have been overestimated.",
+   "Section 3.3: with about 1 millimetre of needle showing, the depth of deposit in excised human skin was 0.32 ± 0.04 millimetres, and the area infused grew with frequency. The liquids were deionised water and 80% glycerine, not commercial ink. The results for gelatine and for skin can't be joined into a single conclusion.",
+   "Press release from Texas Tech, 11 August 2022: Lawal said \"I didn't know people actually researched tattoos,\" and also that after tattooing the skin has \"hundreds, maybe even thousands, of micro-injuries.\" https://www.eurekalert.org/news-releases/961637"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-tattoo.webp",
+   "href": "https://doi.org/10.1007/s12650-021-00816-5",
+   "alt": "A diagram in four frames: the needle dents the surface of the gelatine, reaches its deepest point, draws the surface up as it withdraws, and liquid flows in after it has left",
+   "caption": "Four moments in the experiment with transparent gelatine: 1.5, 6.9, 13 and 17.25 milliseconds. Not to scale; neither an original frame from the high-speed film nor a guide to working on living skin. Drawn by The Hundred after figure 3 in Lawal, Rohilla and Marston (2022) (labels in Chinese)."
+  }
+ },
+ "news": {
+  "title": "Of every 100 dollars of GDP, 41 go to employees",
+  "question": "",
+  "pre": "Taiwan's economy is growing, so why does the share that goes to employees get smaller? Part of the answer lies in how factories increase their output: do they take on more people, or buy more machines?",
+  "source": {
+   "title": "CNA / Economic Daily News: Employees' compensation as a share of GDP at a new low (in Chinese)",
+   "url": "https://money.udn.com/money/story/5612/9920619"
+  },
+  "tags": [
+   "Taiwan",
+   "Labour",
+   "Economy",
+   "Inequality"
+  ],
+  "body": "Last week the Directorate-General of Budget, Accounting and Statistics (DGBAS) published its figures. In 2025, of every 100 dollars of economic output that Taiwan created, about 41 were employees' pay, together with other compensation such as the insurance that employers contribute. It is the lowest share since records began, while the share of operating surplus reached a new high. [1]\n\nImagine two businesses. One is a lunchbox shop: when trade picks up, it may have to take on a few more people to chop vegetables, cook rice and pack the boxes. The other is a highly automated factory: when orders increase, it may produce more mainly by buying more machines. Both can earn more, but the same share of the extra income doesn't necessarily become employees' wages.\n\nTsai Yu-tai, head of statistics at the DGBAS, explained to the Central News Agency that Taiwan's growth in recent years has come mainly from the electronics industry, driven by AI. When TSMC expands its plants, for example, it spends far more on equipment than on its total payroll. That is why the total compensation of employees has risen while its share of output has fallen. [2]\n\nBut the money that companies earn may also return to households through shares and dividends, and this share can't tell us how everyone's income has changed.\n\nSince the law was amended in 2024, listed companies have had to state in their articles of incorporation that a certain percentage of annual earnings will be used for raises or bonuses for entry-level employees. But each company sets the percentage for itself, and this paper has not yet found overall figures for how much companies actually set aside. [3]",
+  "notes": [
+   "Yu Kuo-chin, Commercial Times, 28 November 2026 (carried by MoneyLink, in Chinese): on the 27th the DGBAS published its statistics on the distribution of GDP for 2025. The article gives employees' compensation as 41.27% of GDP in 2025, the lowest on record, and operating surplus as 38.19%, the highest. In the same article: total compensation of employees grew by 6.15% over the year and operating surplus by 20.15%; the value-added ratio of manufacturing rose from 19.88% to 37.87% between 2011 and 2025. https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=0010&SN=6374407001",
+   "Central News Agency, 4 December 2026 (carried by Economic Daily News, in Chinese): the share was 43.03% in 2024, also a new low at the time; for most of the past 20 years it has been between 43% and 46%, and in the early 1990s it was once close to half. In 2025 employees' compensation was 32.7% in manufacturing and 47.3% in services. Compensation of employees includes wages and employers' social contributions; operating surplus isn't the net profit of listed companies. The DGBAS release page of 27 November lists tables 7-2 and 7-3, but this paper did not obtain the values in the tables directly; the main figures were checked against each other in CNA and the Commercial Times. https://www.dgbas.gov.tw/News_Content.aspx?n=3602&s=236908 ; https://money.udn.com/money/story/5612/9920619",
+   "PTS, Chang Tzu-chia, 24 April 2025 (in Chinese): the amendment to Article 14 of the Securities and Exchange Act passed its third reading in July 2024 and was completed in August. At the time 1,874 listed companies in Taiwan had to amend their articles before their 2025 shareholders' meetings; companies with accumulated losses must make those up first. Entry-level employees means full-time, non-managerial staff of small and medium-sized enterprises who earn less than NT$63,000 a month (as announced by the Ministry of Economic Affairs). Experts pointed out that the clause on raises carries no corresponding penalty, and the Financial Supervisory Commission said it would step in where companies had not amended their articles. Business Next, 26 February 2025, adds: companies may distribute employee compensation, adjust wages, or do both, and the ratio may be a fixed figure, a range or a lower limit. https://news.pts.org.tw/article/748137 ; https://www.bnext.com.tw/article/82433/salary-high-2025-cool"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-news.webp",
+   "href": "https://money.udn.com/money/story/5612/9920619",
+   "alt": "Bar chart: in Taiwan's GDP for 2025, compensation of employees 41.27%, operating surplus 38.19%, the rest 20.54%",
+   "caption": "How Taiwan's GDP was distributed in 2025: compensation of employees 41.27%, operating surplus 38.19%; the remaining 20.54% is 100 minus the first two. Chart by The Hundred from DGBAS figures cited by the Commercial Times and CNA (labels in Chinese)."
+  }
+ },
+ "main": {
+  "title": "Sixteen trees in the order of the seasons",
+  "question": "When we create meaning, is part of what we do only a slow growing used to the world?",
+  "pre": "Could the morning cup of coffee, the familiar way home or the change of the seasons also make people feel that life has meaning? Psychologists have done several interesting experiments, but the answer isn't certain yet.",
+  "target": "The position under challenge: active nihilism (the universe has no given meaning; people create meaning through will and commitment)",
+  "tags": [
+   "Nihilism",
+   "Psychology",
+   "Scientific tests"
+  ],
+  "body": "In 2013 three psychologists asked a group of people to look at photographs of trees. There were sixteen in all: trees in blossom, trees in green leaf, trees turning yellow, and bare branches.\n\nOne group saw the photographs in the order of spring, summer, autumn and winter. The other group saw exactly the same photographs, only with the order shuffled. All they had been asked to do was look at the colours. At the end they were asked a question they weren't expecting: do you feel that your life has meaning?\n\nThe people who had seen the photographs in a regular order scored higher on meaning. [1]\n\nThe researchers tried another way. They had people read words that seemed unrelated but in fact shared a common link, and got a similar result, even when the participants hadn't noticed the links. [2]\n\nFrom this the researchers put forward an interesting idea: when the world in front of us becomes easier to make sense of, we may also feel that life has more meaning. [3]\n\nUnfortunately, when another group of researchers repeated the experiments three years later with the same materials, they didn't get the same result either time. Later research did find that when people are engaged in more regular daily activities, they often also feel that life has more meaning. It just isn't certain yet whether it is the regularity that causes it. [4][5]\n\nBesides, feeling that life has meaning and life really having meaning are two different things. The philosopher Susan Wolf has pointed out this difference. [6]\n\nThe researchers also mention a very everyday example: the morning cup of coffee. The seasons have their own regularity, and we also arrange some regularity for ourselves, such as doing one thing at a fixed time every day, or meeting friends at regular intervals. [7]",
+  "notes": [
+   "Heintzelman, Trent and King, \"Encounters With Objective Coherence and the Experience of Meaning in Life,\" Psychological Science, 2013 (APS press release, 30 April 2013). The 16 photographs and the procedure of rating contrast and dominant colour follow the description of the original materials in the replication study of 2016; the questionnaire item \"I have found a really significant meaning in my life\" comes from the scale used in the replication study. https://www.psychologicalscience.org/news/releases/encountering-connections-may-make-life-feel-more-meaningful.html ; https://pmc.ncbi.nlm.nih.gov/articles/PMC5180121/",
+   "APS press release: the participants were \"not aware of any connections linking the words they read\"; an arbitrary but fixed order of seasons, such as autumn, summer, spring, winter, also scored higher than complete randomness. The researchers also state that they don't claim that this cognitive side covers the whole experience of meaning.",
+   "Heintzelman & King, \"Life Is Pretty Meaningful,\" American Psychologist, 2014: \"Where is the existential vacuum? Where is the given meaninglessness of existence? Where, indeed, are the French existentialists?\" Their closing sentence: \"When the world makes sense, life feels more meaningful.\" https://www.its.caltech.edu/~squartz/HKLifeisPrettyMeaningful.pdf",
+   "Ratner, Burrow and Thoemmes, Royal Society Open Science, 2016, a preregistered direct replication. The tree experiment had 478 people, t(476)=0.59, p=.554, d=0.06 (in the original study d=0.37, so about a sixth); the word experiment had 291 people, p=.399. The authors' words: \"All tests, however, failed to replicate.\" An exploratory analysis combining the data of the original and the replication gave an effect of about 0.21–0.25. https://pmc.ncbi.nlm.nih.gov/articles/PMC5180121/ The authors also say that one failed replication can't overturn the original study.",
+   "Heintzelman & King, \"Routines and Meaning in Life,\" Personality and Social Psychology Bulletin (published online in 2018): a questionnaire with 317 people, r=.26; seven days of experience sampling with 85 university students. The authors point out that the effects are small. Between people's averages, the association is no longer significant once average mood is controlled for, but within the same person's daily experience it still is (b=.04, p<.001). https://journals.sagepub.com/doi/full/10.1177/0146167218795133 . Two further experience-sampling studies by Mohideen and Heintzelman, published in 2023, still found an association after controlling for mood, anxiety and other factors. https://pubmed.ncbi.nlm.nih.gov/35473466/ ; https://samanthaheintzelman.com/wp-content/uploads/2018/11/heintzelman-king-2018-pspb-routines-mil.pdf",
+   "Susan Wolf, Meaning in Life and Why It Matters (2010), p. 38: \"thinking or feeling that one's life is meaningful doesn't make it so, at least not all by itself.\" The Counterpoint column in issue 12 of this paper discussed her argument. https://personal.lse.ac.uk/ROBERT49/teaching/ph103/pdf/WolfSusanne_2010_Meaning-in-Life-and-Why-It-Matters.pdf",
+   "The same 2014 review: \"Some of the meaning we experience we create\"; another part comes from interacting with the world, and people \"overlay these natural patterns with constructed routines, rituals, regular appointments, morning coffee.\" https://www.its.caltech.edu/~squartz/HKLifeisPrettyMeaningful.pdf"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261205-0333-main.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Four_seasons.jpg",
+   "alt": "Four pictures joined together: a tree in blossom in spring, a green pond in summer, yellow leaves in autumn, snow-covered ground in winter",
+   "caption": "Photographs of spring, summer, autumn and winter in four different places, joined together only to suggest the regularity of the seasons; not the photographs used in the experiment. BenHur, Nova, Jongleur100, SpaceJ; montage by Predavatel, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)."
+  }
+ },
+ "own": {
+  "title": "一千個名字的貓・雲",
+  "question": "",
+  "kind": "Prose",
+  "source": {
+   "title": "侯百千・一千個名字的貓",
+   "url": "https://houiooiooo.github.io/hundred/writing/cats-23.html"
+  },
+  "tags": [
+   "Prose",
+   "The Cat with a Thousand Names"
+  ],
+  "body": "早晨，整理翅膀，點燃香菸，打開冰箱，喝剩下的麥茶。\n\n開電視，轉到動物星球頻道，他將便條紙，貼滿茶几的周圍，然後開始練習遺忘。\n\n世界的位置，在快速與緩慢之間的相對，他想像如何思考，思考如何想像，然後在起身的同時出發。\n\n閉上眼睛，跟著音樂，深呼吸，開始一天的飛行。\n\n在無風無雨的街道，所有白雲的形狀在變化著。世界的氣味，被他遺落在，藍色的記憶裡。\n\n其中一張便條紙上寫著，注意保暖，氣溫轉涼。",
+  "notes": [],
+  "public": true,
+  "untranslated": true
+ },
+ "title": "The cave you can only see once the water is gone"
+}

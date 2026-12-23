@@ -1,0 +1,36 @@
+{
+ "published": "2026-12-04T20:55:00+08:00",
+ "edition": "night",
+ "issue_no": 34,
+ "art": 75,
+ "id": "20261204-2055-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261204-2055",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "Stay by the water for a while",
+   "body": "Monet painted a pond, with no bank and no sky.\n\nThe sky is in the water. A few pale pink water lilies are on the surface, with blue, green and purple among the flowers and leaves.\n\n* * *\n\nClaude Monet (1840–1926) was a French Impressionist painter. In his later years he went on painting the garden and pond of his home at Giverny. Gradually he gave up the horizon of traditional landscape painting, and concentrated on the surface of the water, on light and on reflections.\n\nWork | Water Lilies, 1906, oil on canvas, The Art Institute of Chicago, 1933.1157.",
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261204-2055-night.webp",
+    "href": "https://www.artic.edu/artworks/16568/water-lilies",
+    "alt": "Monet's Water Lilies: a blue and purple pond reflects the sky and clouds, with green lily pads and a few pale pink flowers scattered on the water.",
+    "caption": "Claude Monet, Water Lilies, 1906, oil on canvas. The Art Institute of Chicago, CC0 public domain."
+   },
+   "source": {
+    "title": "The Art Institute of Chicago: Water Lilies",
+    "url": "https://www.artic.edu/artworks/16568/water-lilies"
+   },
+   "tags": [
+    "Painting",
+    "Impressionism",
+    "Art history"
+   ]
+  }
+ ],
+ "title": "Stay by the water for a while"
+}

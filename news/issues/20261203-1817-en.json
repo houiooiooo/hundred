@@ -1,0 +1,36 @@
+{
+ "published": "2026-12-03T18:17:00+08:00",
+ "edition": "night",
+ "issue_no": 33,
+ "art": 54,
+ "id": "20261203-1817-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261203-1817",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "The emperor's signature",
+   "body": "This is the signature of a sultan of the Ottoman Empire in the sixteenth century.\n\nThe blue strokes are full of golden flowers and plants. The signature was written for him by court artists. It isn't easy to read, and it is also hard to forge.\n\nIt appeared on official documents and coins. People didn't have to be able to read to recognise the emperor's name.\n\n* * *\n\nTughra of Sultan Süleiman the Magnificent, c. 1555–1560, artist unknown. During Süleiman's reign, calligraphy and the decorative arts flourished at the Ottoman court. The tughra was a mark of power that belonged to the sultan alone.",
+   "figure": {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261203-1817-night.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/449533",
+    "alt": "The tughra of Süleiman the Magnificent: a large calligraphic signature in blue and gold, with golden plant and flower patterns filling the spaces between the strokes.",
+    "caption": "Tughra of Sultan Süleiman the Magnificent, c. 1555–1560, ink, opaque watercolour and gold on paper. The Metropolitan Museum of Art, New York, public domain."
+   },
+   "source": {
+    "title": "The Metropolitan Museum of Art: Tughra (Insignia) of Sultan Süleiman the Magnificent",
+    "url": "https://www.metmuseum.org/art/collection/search/449533"
+   },
+   "tags": [
+    "Calligraphy",
+    "Art history",
+    "Islamic art"
+   ]
+  }
+ ],
+ "title": "The emperor's signature"
+}

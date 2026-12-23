@@ -148,5 +148,9 @@
   "kind": "散文",
   "public": true,
   "question": ""
+ },
+ "alt": {
+  "id": "20261123-0338-en",
+  "label": "English"
  }
 }

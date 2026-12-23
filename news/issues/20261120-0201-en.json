@@ -1,0 +1,41 @@
+{
+ "published": "2026-11-20T02:01:00+08:00",
+ "edition": "night",
+ "issue_no": 19,
+ "art": 33,
+ "id": "20261120-0201-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261120-0201",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "The snow that wasn't there",
+   "figure": {
+    "src": "https://images.metmuseum.org/CRDImages/as/web-large/DP109333.jpg",
+    "href": "https://www.metmuseum.org/art/collection/search/56915",
+    "alt": "Utagawa Hiroshige's Evening Snow at Kanbara: among slopes in darker and lighter grey and a road deep in snow, three travellers are walking, with several houses and trees scattered around.",
+    "caption": "Utagawa Hiroshige, Evening Snow at Kanbara, c. 1833–1834, woodblock print. The Metropolitan Museum of Art, JP2492. Public domain (CC0)."
+   },
+   "pre": "Following on from \"The dance before dark\" in the daily edition of issue 19: does an artist have to see a moment with their own eyes before they can keep it?",
+   "body": "The brightest place in the picture isn't the sky but the ground.\n\nA road covered in snow runs along the slope, and three travellers are walking on it. The houses, the trees and the distant hills are separated by large areas of white and by darker and lighter greys. The travellers' hats and clothes, though, are dark, and their bodies lean a little, as if every step took some effort.\n\nThis is Evening Snow at Kanbara, by the Japanese ukiyo-e artist Utagawa Hiroshige, from his series The Fifty-Three Stations of the Tōkaidō. Kanbara, in the picture, was a post station on the Tōkaidō road.\n\nWhat is interesting is that this snowfall is very probably a sight that Hiroshige never saw with his own eyes.\n\nThe Metropolitan Museum of Art points out that Hiroshige had passed through Kanbara in summer, and that snow as deep as in the picture is quite rare in this place. So the museum regards it as an imagined landscape.\n\nBut the picture doesn't seem unreal because of that.\n\nNotice the three people. Hiroshige hasn't drawn their features closely, nor arranged a dramatic event. They are only walking. The snow takes up most of the picture, and the figures have shrunk to a very small size. The viewer doesn't need to see how the wind blows to feel, from the way they stand, that this road is hard to walk.\n\nThere is another arrangement in this work worth noticing. Snow isn't only something that is depicted. It is also where the large blank areas in the picture come from.\n\nThe dark trees, houses and travellers are clear because there is white around them. If all the white were filled in, the cold and the silence in the picture would probably be quite different.\n\n\"The dance before dark,\" in the daily edition of issue 19, tells how the film director Lee Chang-dong waited for a short stretch of natural light, and had an actor dance in it.\n\nWhat Hiroshige did happens to form a contrast.\n\nOne artist waits for nature to appear. The other made on paper a kind of weather that he hadn't necessarily seen.\n\nThis can't prove which is more real, but it lets us see two different methods of making art.",
+   "question": "Try not looking at the three travellers at first, only at the ground, the houses and the slope. Then put your eyes back on the figures. Of the cold that you feel, how much comes from the snow, and how much from the way the people walk?",
+   "notes": [
+    "That Hiroshige passed through Kanbara in summer, that snow this deep is rare there and that this is an imagined landscape follow the Metropolitan Museum of Art's page for the object. The blank areas, the postures of the figures and \"looking once more\" are this text's curatorial observations from the public image, not the museum's account of the work's intention."
+   ],
+   "source": {
+    "title": "The Metropolitan Museum of Art: Evening Snow at Kanbara (JP2492)",
+    "url": "https://www.metmuseum.org/art/collection/search/56915"
+   },
+   "tags": [
+    "Art history",
+    "Ukiyo-e",
+    "Japan"
+   ]
+  }
+ ],
+ "title": "The snow that wasn't there"
+}

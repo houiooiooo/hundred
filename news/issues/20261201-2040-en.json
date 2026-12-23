@@ -1,0 +1,198 @@
+{
+ "published": "2026-12-01T20:40:00+08:00",
+ "edition": "morning",
+ "issue_no": 31,
+ "art": 105,
+ "order": [
+  "music",
+  "craft",
+  "tattoo",
+  "news",
+  "main",
+  "now",
+  "own"
+ ],
+ "id": "20261201-2040-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261201-2040",
+  "label": "中文版"
+ },
+ "opening": "Halfway through a song the singing disappears, and what is left is drums, bass, and an echo drifting further and further away.",
+ "craft": {
+  "body": "Toss three coins six times, look at heads and tails, and draw six lines. That is the most common way of casting a hexagram of the I Ching today. But coins came later. The older method uses fifty yarrow stalks, with much more elaborate steps, and the two methods work out to different probabilities.\n\nThe \"Appended Statements\" (Xici) say: \"The number of the great expansion is fifty, and of these forty-nine are used.\" [1] Out of fifty stalks one is first taken and put aside unused. Zhu Xi said that this one stands for the \"supreme ultimate,\" taiji. [2] The remaining forty-nine are divided at random into two heaps. One stalk is taken from one of the heaps and held between the fingers, and then each heap is counted off in fours, and what is left over is kept. After three rounds of this, the number of stalks remaining can only be 36, 32, 28 or 24. Divided by four, that gives 9, 8, 7 or 6. Seven and eight are a stable yang line and a stable yin line. Nine and six are \"old,\" and will change into the opposite. [3] One line takes three rounds, and one hexagram takes eighteen. Zhu Xi said that anyone who reads the I Ching without understanding this way of counting stalks is talking about it with nothing to stand on. [4]\n\nIf we use the idealised calculation that is usually given, we find something. With coins, the probability of old yang and of old yin is one in eight each. With yarrow, old yang is three in sixteen, and old yin only one in sixteen. [5] Yin and yang taken together are still half each, but \"yang that will change\" is three times as likely as \"yin that will change.\" The reason is in the first round. The stalk between the fingers and those left over can only add up to five or nine, and the odds are three to one; in the next two rounds they are even. [6] Change the set of tools, and the hexagrams that the same book gives out lean in a different way.\n\nThe tools themselves didn't look like this from the beginning either. The Warring States bamboo text Shifa (Method of Divination), made public by Tsinghua University in 2014, records a way of divining from the land of Chu. Its hexagrams aren't drawn with yin and yang lines, but written with the numbers one, four, five, six, eight and nine. [7] The hexagrams seen earlier on the Chu slips from Baoshan, Tianxingguan and Geling are now also thought by researchers to be numbers left from actual divination. Some scholars think that one and six may gradually have been abstracted into the yang and yin lines of today. [8]",
+  "domain": "Divination",
+  "figure": {
+   "alt": "Botanical plate of common yarrow",
+   "caption": "Common yarrow (Achillea millefolium), plate from Köhler's Medizinal-Pflanzen, 1887, public domain. For illustration; not the plant material actually used for divination in ancient China.",
+   "href": "https://commons.wikimedia.org/wiki/File:Achillea_millefolium_(K%C3%B6hler%E2%80%99s_Medizinal-Pflanzen_Bd.1_1887,_BHL-303704,_Tafel_70)_clean.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Achillea_millefolium_(K%C3%B6hler%E2%80%99s_Medizinal-Pflanzen_Bd.1_1887,_BHL-303704,_Tafel_70)_clean.jpg?width=1200"
+  },
+  "notes": [
+   "\"Appended Statements,\" part 1. Quoted from Zhang Wenzhi's article on the theory of divination in the Zhouyi and its purport, Journal of Nantong University, 2019, no. 4 (in Chinese). The English versions of the quotations are ours. https://www.aisixiang.com/data/180005.html",
+   "Cheng Kat Hung (Dennis Cheng), on the development of ideas of number in ancient Chinese metaphysics (in Chinese). https://scholars.lib.ntu.edu.tw/bitstreams/a6a3f7ad-01a4-4b3a-97e2-69366d74f0a7/download",
+   "The procedure follows Zhang Wenzhi, as above: the forty-nine stalks are divided into two heaps to represent heaven and earth; one is held apart to represent humankind; they are counted in fours, with the remainder representing the intercalary month; three changes make one line.",
+   "Zhu Xi's words are quoted from Lin Zhongjun on Zhu Xi's study of the Changes (in Chinese). https://www.aisixiang.com/data/125555.html",
+   "Yarrow: 6 = 1/16, 7 = 5/16, 8 = 7/16, 9 = 3/16. Three coins: 6 = 1/8, 7 = 3/8, 8 = 3/8, 9 = 1/8. See Martin Gardner's column in Scientific American, January 1974 (as retold by Sabazius). This assumes that the remainders after each division are evenly distributed; dividing by hand will in practice deviate from it. https://sabazius2.oto-usa.org/?p=793",
+   "In the first round the stalks set aside come to 5 or 9, with probabilities of 3/4 and 1/4; in the second and third rounds to 4 or 8, half and half. Old yang needs the smaller number in all three rounds: 3/4×1/2×1/2 = 3/16. Old yin needs the larger number in all three: 1/4×1/2×1/2 = 1/16. A computer simulation of a hundred million casts gave 18.61% old yang and 6.39% old yin (Zheng Xinqi and Cao Yang, Preprints, 2023, not peer reviewed). https://www.preprints.org/manuscript/202308.1347",
+   "Tsinghua University news, 8 January 2014 (in Chinese): the Shifa, in volume 4 of the Tsinghua manuscripts, records a method of divination that was widespread in the state of Chu in the Warring States period and different from that of the Zhouyi. It includes a diagram of the eight trigrams by direction, the earliest I Ching diagram seen so far. https://www.tsinghua.edu.cn/info/1173/18393.htm",
+   "Wu Xiaoxin, on numerical hexagrams in the Chu divination slips and the principles of interpretation in the Tsinghua Shifa, Journal of Shenzhen University, 2016, vol. 33, no. 3 (in Chinese): the hexagrams on the Chu slips are in fact all numerical, not made of yin and yang lines. A report on the Chinese Social Sciences website in 2024 has Wang Xinchun saying that the Shifa further confirms that numerical hexagrams really existed. https://xb.szu.edu.cn/article/2016/1000-260X-33-3-58.html ; https://www.cssn.cn/zx/zx_rdkx/202412/t20241217_5824598.shtml"
+  ],
+  "pre": "Three coins and fifty yarrow stalks can both be used to cast a hexagram, but the probabilities of getting a changing line are not distributed in the same way. From the calculation in the \"Appended Statements\" to bamboo slips of the Warring States, we look at how the tool changes the result of a divination.",
+  "question": "",
+  "source": {
+   "title": "Research and Conservation Center for Unearthed Texts, Tsinghua University: publication of the Tsinghua University Warring States Bamboo Manuscripts, vol. 4 (in Chinese)",
+   "url": "https://www.ctwx.tsinghua.edu.cn/info/1012/1385.htm"
+  },
+  "tags": [
+   "China",
+   "Symbols"
+  ],
+  "title": "The arithmetic of fifty yarrow stalks"
+ },
+ "main": {
+  "body": "In September 2018 Fran Unsworth, the head of BBC News, sent her journalists a briefing on climate reporting. It said that you don't need a denier to balance a report on climate change, just as you wouldn't have someone denying that Manchester United won 2–0 last Saturday. \"The referee has spoken.\" [1]\n\nWhat this challenges is one of the most basic habits of journalism. When there is a dispute, let both sides speak, give them half the space each, and don't take sides. Many people take this to be objectivity.\n\nIn 2004 the American scholars Max Boykoff and Jules Boykoff examined reports on global warming in the New York Times, the Washington Post, the Los Angeles Times and the Wall Street Journal from 1988 to 2002. They took a random sample of 636 out of 3,543 articles, and looked at how each one dealt with the question of whether humans are the cause of the warming. About 52.7% gave roughly equal attention to two explanations, human activity and natural fluctuation. Fewer than 6% reported only the human contribution. [2]\n\nMax Boykoff said that the press had provided \"balanced\" coverage of a very unbalanced issue, and so had greatly played down what science understood. He stressed that this wasn't a matter of journalists leaning left or right. The norm of balance itself had produced the bias. [3] The scholar Sharon Dunwoody added the reader's end. A report in which each side says its piece is often read as \"no one knows what's true.\" She proposed that journalists first find out where the evidence and most of the experts stand, and then tell readers how they are distributed. [4]\n\nThose who defend balance have their reasons too. Journalists mostly don't have the time or the expertise to judge who is right, and setting out both sides, so that readers can reason for themselves, is itself a check against journalists' bias. [5] And a consensus can move. In May 2021 Facebook announced that it would no longer remove the claim that Covid-19 was man-made; the reason was that inquiries into the origin were still going on. [6] Who is qualified to blow the whistle is itself a question.\n\nThe BBC's briefing didn't close the door either. It says that deniers may still speak if they are properly challenged by a presenter who knows the subject. On how fast the warming will be, and what policies governments should adopt, sceptics should be included. [1]\n\nIn 2021 Boykoff and his colleagues followed the coverage in 17 newspapers in five countries from 2005 to 2019. In most years, reports that treated human and natural factors as equal causes made up only 1% to 10%. Three newspapers in the study that have traditionally leaned conservative were clearly less accurate. [7]",
+  "figure": {
+   "alt": "The newsroom in BBC Broadcasting House, London",
+   "caption": "The newsroom and studio in BBC Broadcasting House, London, 2013. Photograph by Michal Bělka, CC BY-SA 4.0.",
+   "href": "https://commons.wikimedia.org/wiki/File:BBC_Broadcasting_House_newsroom_and_studio_2013.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/BBC_Broadcasting_House_newsroom_and_studio_2013.jpg?width=1200"
+  },
+  "notes": [
+   "Carbon Brief, Leo Hickman, 7 September 2018: \"in the same way you would not have someone denying that Manchester United won 2-0 last Saturday. The referee has spoken\"; \"Be aware of 'false balance': As climate change is accepted as happening, you do not need a 'denier' to balance the debate.\" The briefing also writes that \"the BBC does not exclude any shade of opinion,\" and that sceptics can take part in \"debating the speed and intensity of what will happen in the future, or what policies government should adopt.\" Background: on Radio 4's Today programme in 2017 Nigel Lawson said that the average world temperature had slightly declined over ten years; in 2018 Ofcom ruled that this was incorrect and had not been sufficiently challenged. https://www.carbonbrief.org/exclusive-bbc-issues-internal-guidance-on-how-to-report-climate-change",
+   "Boykoff & Boykoff, \"Balance as bias: global warming and the US prestige press,\" Global Environmental Change 14(2):125–136, 2004. The figures are taken from a press release of the University of California, Santa Cruz, as republished, and from UPI (the paper itself is behind a paywall and was not read): 52.7% roughly balanced; 35.3% stressed human activity but presented both sides; 6.2% stressed that the human contribution was doubtful; 5.8% reported only the human contribution. https://currents.ucsc.edu/04-05/09-06/coverage.html ; https://experts.colorado.edu/display/pubid_94928",
+   "His words: \"In effect, the press has provided 'balanced' coverage of a very unbalanced issue\"; \"By giving equal time to opposing views, these newspapers significantly downplayed scientific understanding\"; \"We were not exploring ideological bias in the news media.\" In Nieman Reports in 2005 he wrote: \"their long-cherished norm of balance has become a form of informational bias.\" https://scienceblog.com/?p=3809 ; https://niemanreports.org/the-disconnect-of-news-reporting-from-scientific-evidence/",
+   "Sharon Dunwoody, Nieman Reports, 2005, where she proposes \"weight-of-evidence reporting\"; readers read balanced reports as \"no one knows what's true.\" She also points out that balance relieves journalists of having to judge who is right, because \"journalists are rarely in a position to determine what's true.\" https://niemanreports.org/?p=991",
+   "The arguments in defence are drawn from Terzian, \"The epistemic dangers of journalistic balance,\" Episteme 22(4), 2025, who cites Figdor (balance supports each citizen's ability to reason to informed conclusions), Brüggemann & Engesser (journalists lack the time or expertise) and Gelbspan (a fundamental check on biased reporting). Terzian's own reply is that balanced reporting itself suggests that fringe views are credible and that the dispute is real. https://www.cambridge.org/core/product/BE1300ED448BAE016576E07AC0C237EE/core-reader",
+   "TechCrunch, 28 May 2021: \"will no longer remove the claim that COVID-19 is man-made from our apps.\" This is content moderation by a platform, not balance in the news; there is still no settled conclusion on the origin of Covid-19. https://techcrunch.com/2021/05/28/facebook-covid-man-made-lab-theory/",
+   "McAllister, Daly, Chandler, McNatt, Benham and Boykoff, \"Balance as bias, resolute on the retreat?\", Environmental Research Letters 16:094008, 2021: 17 newspapers in the UK, Australia, New Zealand, Canada and the US; 9.63% in 2010 and 3.26% in 2019; the National Post, the Daily Telegraph and the Daily Mail among the less accurate. The authors write that \"it is time to retire blanket statements regarding the continued dominance of 'balanced' coverage.\" https://mecco.colorado.edu/pubs/mcallister_2021.pdf"
+  ],
+  "pre": "When a report lets both sides speak, could it instead make readers think that the evidence is evenly matched? From the BBC's guidance on climate reporting to a study of newspapers in several countries, this piece discusses the limits of balance in the news.",
+  "question": "If journalists aren't able to judge who is right, is letting each side say its piece honest, or is it another kind of bias?",
+  "tags": [
+   "Media",
+   "Environment"
+  ],
+  "target": "The position under challenge: a view of news and truth (setting out what each side says is what objectivity means)",
+  "title": "The referee has spoken"
+ },
+ "music": {
+  "body": "Halfway through a song, the singing disappears. Only the drums and the bass are left. Then one drumbeat is thrown into an echo, once, twice, further and further away, and pulled back again. This kind of sound is called dub.\n\nIt grew out of the sound systems of Jamaica. In Kingston in the 1960s, large mobile sound systems were the centre of street dances, and what they competed with was exclusive records and volume. The B-side of a record would often carry a \"version,\" with the voice taken out, for the deejay to talk and improvise over at the dance. [1]\n\nThe producer Bunny Lee remembered one beginning. In about 1968 someone cutting a record left out the voice, so that there was only the rhythm. When it was played at a dance, people sang along and went even wilder. [1] Dub was tried out on the dance floor.\n\nKing Tubby, whose real name was Osbourne Ruddock, was born in Kingston in 1941. He started out repairing radios and building amplifiers for sound systems, and later had a sound system of his own. [2] At the beginning of the 1970s he opened a small studio at his home in Waterhouse, too small to record a band, so that all he could do was take multitrack tapes that others had recorded and mix them again. A mixing desk is meant as a tool for balancing sound. He treated it as an instrument: pushing up and pulling down, he let instruments suddenly appear and vanish again, added echo and reverb, and with one filter knob swept the sound into a thin shriek. [2]\n\nDub wasn't invented by one person. Bunny Lee gave him a great many recordings to mix. Lee \"Scratch\" Perry, Errol Thompson and Herman Chin-Loy were experimenting in the same period too, and several records from about 1973 have been called the first dub album. [3]\n\nThe remix, in which a song is taken apart and put together again, is often traced back to here. In February 1989 King Tubby was shot dead outside his home. [3]",
+  "notes": [
+   "For the background of sound systems and version B-sides see Wikipedia, \"Dub music.\" In Bunny Lee's recollection the main character is Ruddy Redwood, who owned another sound system, and the place is Duke Reid's Treasure Isle; he also says that at the time it was called version and not yet dub. The account comes from a single person who was there, and the details don't agree completely between versions (retold in Dread Library and FACT). https://en.wikipedia.org/wiki/Dub_music ; https://www.uvm.edu/~debate/dreadlibrary/bush.html ; https://factmag.com/2015/05/19/king-tubby-beginners-guide-dub-reggae",
+   "National Library of Jamaica: born 28 January 1941, moved to Waterhouse in 1955; by 1968 he already had his own sound system, Tubby's Home Town Hi-Fi (Wikipedia gives 1958 as the year it was founded); he began to make special versions while he was a disc cutter for Duke Reid. The studio had no room for recording a band (WBSS Media). The mixing desk was bought from Byron Lee's Dynamic studio, and accounts of its specifications differ; for the high-pass filter see FACT and Wikipedia. https://www.nlj.gov.jm/REGGAE%20EXHIBITION/King%20Tubby.htm ; https://en.wikipedia.org/wiki/King_Tubby ; https://wbssmedia.com/artists/detail/3610",
+   "Among the records from about 1973 that have been called the first dub album are Herman Chin-Loy's Aquarius Dub and Lee Perry and King Tubby's Blackboard Jungle Dub (dated 1974 in some sources). Errol Thompson and Joe Gibbs pioneered delay and echo (Clash). He was killed on 6 February 1989 outside his home in Duhaney Park, Kingston, and the case has not been solved. To listen: \"King Tubby Meets Rockers Uptown,\" with Augustus Pablo on melodica, mixed by King Tubby. https://factmag.com/2014/04/16/dubbing-is-a-must-a-beginners-guide-to-jamaicas-most-influential-genre/2 ; https://www.clashmusic.com/?p=212443 Official audio (provided by Universal Music Group; embedding on other sites isn't allowed): https://www.youtube.com/watch?v=pl3EB_g1gSQ"
+  ],
+  "pre": "Take the voice away and let the drums, the bass and the echo be the main characters. How did Jamaica's sound system dances and King Tubby's mixing desk turn a way of mixing into a music of its own?",
+  "question": "",
+  "source": {
+   "title": "National Library of Jamaica: King Tubby (1941–1989)",
+   "url": "https://www.nlj.gov.jm/REGGAE%20EXHIBITION/King%20Tubby.htm"
+  },
+  "tags": [
+   "Mixing",
+   "Experimental music"
+  ],
+  "title": "The mixing desk that made \"King Tubby Meets Rockers Uptown\"",
+  "topic": "Mixing",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/0Rvtj66lo8oTWubx6GA1nR",
+    "title": "Added by this paper | Augustus Pablo, \"King Tubby Meets Rockers Uptown,\" mixed by King Tubby (Spotify)",
+    "caption": "Added by this paper | Augustus Pablo, \"King Tubby Meets Rockers Uptown,\" mixed by King Tubby (Spotify)"
+   }
+  ]
+ },
+ "news": {
+  "body": "On the afternoon of 30 November, in Temple Street in Xinzhuang District, New Taipei City, a site for new housing was being dug when a red brick wall next to it suddenly collapsed. Three workers were buried. They were brought out one after another, and none of them survived. [1]\n\nThey were digging a guide trench: a shallow trench is dug first along the planned line, so that machines can work along it, in preparation for the diaphragm walls that will hold back the soil on the four sides of the basement. The project is \"Xinzhuangzhan,\" by Yongtaihong Construction. The wall that fell was the shared wall between the site and the kitchen at the back of the Wenchang Temple, a historic site a hundred years old. [2]\n\nOld street houses stand one against the next, and the shared wall often also holds up the roof of the house next door. The city's Public Works Department pointed out that when one house has been demolished, this wall may still have to be kept for the neighbour. Chiu Ta-chang, head of the association of professional civil engineers, also gave a reminder that where a rebuilding project meets a shared wall or a particularly old neighbouring house, the work has to be done with more care. [2][3]\n\nThe city's Labor Inspection Office found, in its preliminary view, that the contractor had not taken the necessary measures to prop up or protect the neighbouring house. Under the Occupational Safety and Health Act the fine can be up to NT$3 million. The site has been ordered to stop work, prosecutors are investigating, and who is actually responsible is still to be established. [1]\n\nOn 1 December the Public Works Department inspected the site together with the civil engineers' association. They found that the outer wall of the neighbouring house was clearly leaning and that an extension was badly damaged, and the engineers advised demolishing it immediately. [4]\n\nAccording to reports, the temple had twice told the workers that morning to take care, because the vibration from the work was so noticeable. [5]",
+  "figure": {
+   "alt": "The front gate of the Wenchang Temple in Xinzhuang",
+   "caption": "The gate of the Wenchang Temple in Xinzhuang before the accident (2017; not the scene of the accident). Photograph by Outlookxp, CC BY-SA 4.0.",
+   "href": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E8%8E%8A%E6%96%87%E6%98%8C%E7%A5%A0%E5%85%A5%E5%8F%A3%E5%B1%B1%E9%96%80.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%96%B0%E8%8E%8A%E6%96%87%E6%98%8C%E7%A5%A0%E5%85%A5%E5%8F%A3%E5%B1%B1%E9%96%80.jpg?width=1200"
+  },
+  "notes": [
+   "CNA, 30 November 2026, 20:58 (updated 21:11), and TVBS, 30 November 2026, 21:40 (both in Chinese): a neighbour's brick wall collapsed during excavation and three workers died; the labour inspectors' preliminary finding is that the necessary protection was not in place; the city ordered work to stop; the fine can be up to NT$3 million. This is not a fine that has already been set. https://www.cna.com.tw/news/asoc/202611300289.aspx ; https://news.tvbs.com.tw/local/4058750",
+   "Report by Weng Yu-huang, Liberty Times (carried by Yahoo, in Chinese). Chen Chun-han, deputy chief engineer of the Public Works Department, explains that shared walls in old street houses hold up the roof and need to be kept, and gives the name and location of the project and the digging of the guide trench. https://tw.news.yahoo.com/%E6%AA%A2%E5%AF%9F%E5%AE%98%E6%9C%83%E5%8B%98%E6%96%B0%E8%8E%8A%E5%B7%A5%E5%9C%B03%E6%AD%BB%E6%84%8F%E5%A4%96-%E6%96%B0%E5%8C%97%E5%B8%82%E5%B7%A5%E5%8B%99%E5%B1%80-%E8%80%81%E8%88%8A%E5%BB%BA%E7%AF%89%E5%85%B1%E5%90%8C%E5%A3%81%E5%80%92%E5%A1%8C-043323743.html",
+   "Chiu Ta-chang on the risks of building next to shared walls and old houses (in Chinese). https://tw.news.yahoo.com/%E6%96%B0%E8%8E%8A%E5%BB%BA%E6%A1%88%E6%96%BD%E5%B7%A5%E9%84%B0%E7%89%86%E5%B4%A9%E5%A1%8C-%E5%9C%9F%E6%9C%A8%E6%8A%80%E5%B8%AB%E7%A4%BA%E8%AD%A6%E5%85%B1%E5%90%8C%E5%A3%81%E9%A2%A8%E9%9A%AA-143827646.html",
+   "FTNN, 1 December 2026, 15:28 (in Chinese): the engineers' inspection and the advice to demolish. https://www.ftnn.com.tw/news/601415",
+   "CTWANT, 1 December 2026 (in Chinese): because of the noticeable vibration, the temple told the workers twice that morning to take care. SET News reported the same day that a neighbour had also given a warning that morning. https://www.ctwant.com/article/509410/"
+  ],
+  "pre": "The shared walls between old street houses often still have to hold up the house next door. A fatal accident at work in Xinzhuang shows why the safety of neighbouring buildings can't be overlooked before a site is dug.",
+  "question": "",
+  "source": {
+   "title": "CNA | Accident at Xinzhuang building site kills 3; city may fine up to NT$3 million and refer the case as negligent homicide (30 November 2026, in Chinese)",
+   "url": "https://www.cna.com.tw/news/asoc/202611300289.aspx"
+  },
+  "tags": [
+   "Labour",
+   "Taiwan"
+  ],
+  "title": "Temple Street, Xinzhuang: the shared wall behind the Wenchang Temple"
+ },
+ "now": {
+  "body": "In this one second in which you are reading these words, about four million cells in your body die, and about as many new ones are born. Ron Sender and Ron Milo, of the Weizmann Institute of Science in Israel, estimate that the human body replaces about 330 billion cells a day. Nearly ninety per cent of them are blood cells, followed by the cells that line the intestine. The cells of the brain and the heart are replaced very slowly, and some are there for a whole lifetime. [1]\n\nAt this rate, in about 80 to 100 days the number of new cells catches up with the total of about 30 trillion cells in the whole body. By weight, about 80 grams are replaced each day, and in about a year and a half the new cells together weigh as much as a person. [2]",
+  "figure": {
+   "alt": "Scanning electron micrograph of human blood cells",
+   "caption": "Scanning electron micrograph of normal human blood: red blood cells, white blood cells and platelets. Bruce Wetzel, Harry Schaefer, US National Cancer Institute, 1982, public domain.",
+   "href": "https://commons.wikimedia.org/wiki/File:SEM_blood_cells.jpg",
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/SEM_blood_cells.jpg?width=1200"
+  },
+  "notes": [
+   "Sender & Milo, \"The distribution of cellular turnover in the human body,\" Nature Medicine 27:45–48, 11 January 2021: 0.33 ± 0.02 × 10¹² cells per day, about 4 million a second; close to 90% are blood cells. Cells of the brain and heart \"may persist for a lifetime\" (University of Virginia summary). https://pubmed.ncbi.nlm.nih.gov/33432173/ ; https://news.med.virginia.edu/mindfulness/?p=2344",
+   "Press release from the Weizmann Institute, 15 February 2021: \"Roughly every 80 days our bodies produce a number of new cells roughly equal to the total number in the body\"; \"in terms of mass, we create our weight in new cells every year and a half.\" Scientific American gives 80 to 100 days. https://wis-wander.weizmann.ac.il/life-sciences/cell-replacement-numbers ; https://www.scientificamerican.com/article/our-bodies-replace-billions-of-cells-every-day/"
+  ],
+  "pre": "Even while you read quietly, your body is renewing itself without a pause. Scientists have estimated the number and the weight of the cells it replaces every day, and found that blood cells make up a very large share.",
+  "question": "",
+  "source": {
+   "title": "Weizmann Institute | Cell Replacement by the Numbers",
+   "url": "https://wis-wander.weizmann.ac.il/life-sciences/cell-replacement-numbers"
+  },
+  "tags": [
+   "The body",
+   "Science"
+  ],
+  "title": "The cells replaced in this second"
+ },
+ "own": {
+  "body": "我在這裡，呼吸，在前進的路上。街上的人們，戴著口罩，沒人要說話。在死亡的恐懼淹沒著心之前，在沒有名字的悲傷浮出水面之前。想起十五億年前的藍綠藻，在冰冷的海洋裡，戀愛。然後，身為後代，現在也依然在，呼吸，想念，然後說，嗨。你也在這裏。在回家的路上。",
+  "kind": "Prose",
+  "notes": [],
+  "public": true,
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-20.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "title": "材料・呼吸",
+  "untranslated": true
+ },
+ "tattoo": {
+  "body": "At the beginning of the 1980s, tattoos in thick black lines began to be in fashion. Ed Hardy remembers saying to the tattooist Leo Zulueta, \"We've invented an art movement!\" [1] The source was the first issue of Tattootime, the magazine that Hardy had founded the year before with his wife, Francesca Passalacqua. Its theme was New Tribalism. It introduced the tattooing of Borneo and Samoa, and also this kind of black that had just appeared in the United States. [2]\n\nZulueta's parents were Filipino, and he grew up in Hawaii. Encouraged by Hardy, he began to draw his own tattoo designs, and from 1981 he tattooed clients. He chose the patterns of Borneo and the Marquesas as his starting point, because that was \"the heaviest and blackest of the tattooing,\" but he didn't copy them. A Samoan tattooist invited him to learn the traditional hand tools. He politely declined, and said that the modern tattoo machine was his culture. [3]\n\nIn 2017 the Grand Rapids Art Museum gave him a solo exhibition. The curator, Ron Platt, said that Zulueta doesn't treat tattoos as separate pictures but as \"pure form,\" designed to follow the shape and contours of the wearer's body, and that what matters to him is the relationship between skin tattooed black and skin left alone. [4]\n\nHow to lay in a large area of black evenly is another craft. The tattooist Guy Aitchison recommends spread magnum needles. Round needles and stacked needles, used over a large area, leave patches of darker black. A magnum moves in and out of the points of a tribal design like a calligraphy pen. He also says that on skin there really is no such thing as \"solid\" black. [5]\n\nA set of flash that Zulueta drew in 1991 later circulated widely in the trade. [6] Many years afterwards, Hardy told the anthropologist Margo DeMello that all that stuff is \"just so corny now.\" [7]",
+  "notes": [
+   "Hardy's memoir Wear Your Dreams, p. 209, quoted from Matt Lodder, \"The New Old Style,\" p. 104: \"We've invented an art movement!\" Lodder writes that Hardy remembers telling Zulueta this, and doesn't say that it was said at the convention. https://repository.essex.ac.uk/17169/1/8.%20LODDER.pdf",
+   "There were five issues in all (1982–1991). Lodder describes the style of issue 1 as \"a loose, novel fusion of anthropologically-inspired blackwork tattooing and contemporary graphic design\"; Hardy had half jokingly come up with the subtitle New Tribalism. Margot Mifflin, LARB, 25 August 2013. https://lareviewofbooks.org/article/hate-the-brand-love-the-man-why-ed-hardy-matters/",
+   "Grand Rapids Magazine, 16 August 2017 (unsigned): \"it was the heaviest and blackest of the tattooing\"; \"The modern tattoo machine is my culture and not the ancient hand tools.\" He refers clients from American Samoa to Samoan tattooists. For his life see also the Ann Arbor Observer. https://www.grmag.com/2017/08/16/tribal-tattoo-artist-visits-gram/ ; https://annarborobserver.com/leo-zulueta-and-jared-leathers/",
+   "GRAM press release (exhibition from 5 February to 27 August 2017): \"sees tattoo design not as discrete images but as pure form — which he designs in response to the shape and contours of the wearer's body\"; \"the relationship between tattooed and non-inked skin.\" https://www.artmuseumgr.org/press-releases/grand-rapids-art-museum-presents-black-waves-the-tattoo-art-of-leo-zulueta",
+   "Guy Aitchison, \"Ask Guy 20,\" answering a tattooist for whom tribal designs took twice as long: he recommends a spread magnum of 7 or 13; \"Mags are also better for maneuvering in and out of tribal points, like a calligraphy pen\"; \"there really is no such thing as 'solid' black on skin.\" This is Aitchison's general advice, not Zulueta's own technique. https://guyaitchison.com/tattoo-news/ask-guy-20~3cbbcbc6-a29f-4fa4-9bbb-70ea02e03159",
+   "The flash includes a rosette inspired by Borneo and a scorpion (New York Times, Joseph Bernstein, 19 May 2023, carried by ArtDaily). The tattoo historian Anna Felicity Friedman thinks that the problem of appropriation lies mainly in the name: \"If they just called it neo-blackwork, there wouldn't be an issue.\" https://artdaily.com/news/157587/Cool-tribal-tattoo--Is-it-from-the--90s-",
+   "DeMello, Bodies of Inscription (2000), p. 182, quoted from Lodder, 2011: \"I get so sick of hearing all that stuff, and of course I know that I started a lot of it… but it's just so corny now.\" https://core.ac.uk/download/16395629.pdf"
+  ],
+  "pre": "Leo Zulueta doesn't see tattoos as separate designs, one by one, but arranges the black and the blank to follow the outline of the body. From a modern transformation of tribal patterns, we look at the craft behind large areas of black.",
+  "question": "",
+  "source": {
+   "title": "Grand Rapids Art Museum | Black Waves: The Tattoo Art of Leo Zulueta",
+   "url": "https://www.artmuseumgr.org/press-releases/grand-rapids-art-museum-presents-black-waves-the-tattoo-art-of-leo-zulueta"
+  },
+  "tags": [
+   "Craft",
+   "Tattoo history"
+  ],
+  "title": "Skin tattooed black, and skin left alone",
+  "topic": "Aesthetics"
+ },
+ "title": "The mixing desk that made \"King Tubby Meets Rockers Uptown\""
+}

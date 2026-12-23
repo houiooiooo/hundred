@@ -1,0 +1,194 @@
+{
+ "published": "2026-11-18T10:12:00+08:00",
+ "edition": "morning",
+ "art": 18,
+ "order": [
+  "far",
+  "main",
+  "craft",
+  "news",
+  "lesson",
+  "music",
+  "lit",
+  "own"
+ ],
+ "id": "20261118-1012-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261118-1012",
+  "label": "中文版"
+ },
+ "opening": "Before a chip becomes a chip, it first has to be melted in a pot made of North Carolina quartz.",
+ "special": "The world's chips (2): From the hills to the cloud",
+ "title": "The world's chips (2): From the hills to the cloud",
+ "far": {
+  "title": "The quartz pot from the hills",
+  "body": "At the end of September 2024 Hurricane Helene swept through the hills of North Carolina, in the United States. Both quartz mines in the small town of Spruce Pine stopped work before the storm came, and a week later neither could yet say on what day it could start again [1].\n\nWhy was everyone in the world who makes chips watching this small town? Because it produces an especially pure kind of quartz, which is used to make a pot that can stand high temperatures.\n\nA chip plant first has to put high-purity silicon into this pot, heat it to more than 1,400 degrees until it melts into a liquid, and then slowly pull a whole rod of silicon crystal out of it and cut it into thin slices. These slices are called wafers, and are the boards on which chips are later made. The pot has to withstand the heat, and it mustn't let impurities get into the silicon either [2].\n\nThe writer Vince Beiser, who has written a whole book on sand, estimates that seventy to ninety per cent of these pots in the world use quartz from Spruce Pine [1]. When the mines stopped, the chip industry had to worry that its materials wouldn't keep coming. But production wouldn't stop the next day. The electronics manufacturer Jabil told its customers that companies had stocks in hand and other grades of quartz that could take its place, and that the short-term effect was limited [3].\n\nFor the people of the town the mines aren't a point on a supply chain but work. A town council member, Wayne Peight, says that mining is the underpinning of the economy here [1]. On 10 October one of the mining companies, Sibelco, resumed production, and its chief executive said that shipping again was important for rebuilding the local economy. On 23 October the other, The Quartz Corp, also began to go back to work in stages [2].",
+  "notes": [
+   "Associated Press, 4 October 2024 (carried by Insurance Journal): the two companies stopped work before the hurricane struck and at the time had no date for resuming; the year before, Sibelco had announced an investment of 200 million US dollars to double its capacity in Spruce Pine; the estimate of seventy to ninety per cent of crucibles is from Vince Beiser, author of The World in a Grain; in the words of the town council member Wayne Peight, \"It's the underpinning of our economy.\" The report also mentions that the quartz here is used in solar panels and optical fibre. https://www.insurancejournal.com/news/southeast/2024/10/04/795820.htm",
+   "Associated Press, 10 October 2024 (carried by Spectrum News): Sibelco announced that it had resumed mining and processing, in an area about 50 miles northeast of Asheville; its chief executive, Hilmar Rode, said that resuming work and shipping was important for rebuilding the local economy; The Quartz Corp had said the week before that when it could resume depended on the rebuilding of local infrastructure. https://spectrumlocalnews.com/nc/charlotte/news/2024/10/10/north-carolina-maker-of-high-purity-quartz-back-operating-post-helene . For the crucible in which polysilicon is melted and monocrystalline silicon pulled see Semiconductor Digest: https://semiconductor-digest.com/?p=28345 ; that article also says that the two companies together supply about 95% of the world's ultra-high-purity quartz, a figure seen only there and not used in the main text. The Quartz Corp announced on 23 October 2024 that it had begun to resume work in stages and expected to be back to normal within weeks; this was the company's expectation at the time, not a verified date of full operation: https://www.thequartzcorp.com/articles/the-quartz-corp-start-phased-return-to-operations .",
+   "Jabil's supply chain alert: https://stg-gpi.jabil.com/commodity/alerts/alert-update-on-quartz-supply-chain-disruptions.html"
+  ],
+  "question": "",
+  "source": {
+   "title": "Associated Press (carried by Insurance Journal): Spruce Pine quartz mines shut by Hurricane Helene (4 October 2024)",
+   "url": "https://www.insurancejournal.com/news/southeast/2024/10/04/795820.htm"
+  },
+  "tags": [
+   "Semiconductors",
+   "Materials",
+   "Technology"
+  ],
+  "pre": "Where does a chip begin? The answer isn't only in technology plants, but also in a mine in the hills of the United States. This piece gets to know the quartz pot without which chips can't be made, and why a hurricane could make the world's chip industry nervous."
+ },
+ "main": {
+  "title": "A 599-dollar games card",
+  "body": "On 8 November 2006 Nvidia brought out a graphics card for games, the GeForce 8800 GTX, at a price of 599 US dollars [1]. It was meant to make the pictures in computer games run more smoothly, and later became one of the starting points of artificial intelligence.\n\nA computer's central processor is like a few very clever people who take turns at dealing with all kinds of complicated things. A graphics card is like a great crowd of people who can only do simple arithmetic, all working on many of the same kind of problem at the same time. The picture in a game has several million pixels. The colour of each one has to be calculated, and in much the same way, so it needs exactly this ability.\n\nThe next year Nvidia brought out a set of tools called CUDA, which let engineers also call on graphics cards to calculate problems in science and mathematics, and not only pictures [1]. The investment was an expensive one. The Nvidia engineer Ian Buck says that CUDA cost the company billions, and that for ten years it didn't make money, but the company never gave up on it [2].\n\nThe turning point was in 2012. Alex Krizhevsky and Ilya Sutskever of the University of Toronto and their supervisor, Geoffrey Hinton, entered a contest in image recognition: from more than a million photographs a computer had to learn to tell apart a thousand kinds of thing. What they used was a neural network, a kind of program that by great numbers of repeated simple multiplications and additions adjusts itself little by little and slowly learns to tell images apart. This kind of calculation is much like calculating pixels. Every problem is simple, and there are more of them than can be counted, which is exactly what graphics cards are good at [3].\n\nThey used two graphics cards that had been meant for gamers, and ran them for five to six days. Their error rate turned out to be 15.3%, and that of the runner-up was 26.2% [3]. In the years that followed, the whole field turned to neural networks, and to Nvidia's graphics cards as well. This year, while he was still in office, Jensen Huang said that it had taken them 20 years for there to be hundreds of millions of chips and computing systems running CUDA around the world [2].\n\nEven the shape of this invention was limited by the hardware. A card at that time had only 3GB of memory, and the whole neural network wouldn't fit. They had to split it into two halves, put one on each card, and let them exchange data only in a few places [3].",
+  "notes": [
+   "For the release date and price of the 8800 GTX and the 128 unified stream processors of the G80 see Jon Peddie Research: https://www.jonpeddie.com/news/8800-gtx-laid-ai-computing-foundation/ . The same article writes that the CUDA SDK went into testing in February 2007 and that version 1.0 came out in June. CUDA is the work of many engineers and researchers and not the achievement of one person.",
+   "In the words of Ian Buck (Nvidia's vice president of hyperscale and high-performance computing): \"It cost the company billions\"; \"We didn't make money for 10 years, and we never gave up on it.\" In the words of Jensen Huang in his keynote at GTC 2026: \"It's taken us 20 years to build up hundreds of millions of GPUs and computing systems around the world that run CUDA.\" See Computer Weekly, \"CUDA at 20\": https://www.computerweekly.com/news/366640614/CUDA-at-20-From-billion-dollar-gamble-to-agentic-AI",
+   "Krizhevsky, Sutskever and Hinton, \"ImageNet Classification with Deep Convolutional Neural Networks,\" NIPS 2012. The error rate is the top-5 test error rate in ILSVRC-2012; training used two GTX 580 3GB cards and took about five to six days; the paper explains that a single GTX 580 has only 3GB of memory, which limits the size of the network, so the network was spread across two cards, which communicate with each other only in certain layers: https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf . The common accounts of \"training in a bedroom\" and \"500 dollars a card\" are seen only in blogs and aren't written here."
+  ],
+  "label": "Primer",
+  "question": "",
+  "target": "",
+  "tags": [
+   "AI",
+   "Semiconductors",
+   "Technology"
+  ],
+  "pre": "The technology used to train artificial intelligence today was once mainly for making computer games run more smoothly. From a graphics card for games and a contest in recognising photographs, this piece looks at how computers learned to do great numbers of calculations at the same time, and why that changed AI."
+ },
+ "craft": {
+  "title": "The coupling that mustn't drip when it is pulled apart",
+  "body": "Nvidia's GB200 NVL72 isn't a machine that stands on a desk, but an AI computer that fills a whole rack, with 72 chips in it that are responsible for calculation. The market research firm TrendForce estimates that at work it gives out about 140 kilowatts of heat [1], roughly 140 one-kilowatt hairdryers squeezed into a space the size of a wardrobe and all blowing together.\n\nSo much heat can't be blown away with fans alone. The engineers fix a metal plate to each chip, with fine channels inside it. Coolant flows in and flows out again carrying the heat. The pipes of the whole rack come together at the back, and hand the heat over to the larger cooling system of the machine room [1][2].\n\nThe trouble is in the repairs. When something breaks, a layer of equipment has to be drawn out, and the coolant pipes have to be pulled off with it. All around are electronic parts, and at the moment of pulling nothing must leak.\n\nSo the smallest and most troublesome part in the whole loop is the \"quick disconnect,\" which can be plugged and unplugged quickly without leaking. TrendForce says that it is the key to preventing leaks, and that it is often reported to be in short supply [1]. In Nvidia's design the equipment meets the pipes by itself when it is pushed into the rack, and nobody has to reach behind the cabinet to connect them [2].\n\nThere are many Taiwanese companies in this cooling supply chain. Metal cold plates, pipes and cooling equipment are all made by firms in Taiwan, while the main suppliers of quick disconnects are in Europe and America, and Taiwanese firms were still at the stage of validation at the time [1].\n\nThat the heat has been taken away doesn't mean that the environmental cost has disappeared. A report by the United Nations University in June this year estimates that by 2030 the electricity used by the world's data centres may be more than double that of 2025. Generating electricity needs water, and cooling needs water too. The report also gives an example: if electricity is changed from burning coal to bioenergy, carbon emissions can fall by seventy per cent on average, while the water used increases more than thirtyfold [3].",
+  "notes": [
+   "TrendForce, 17 October 2024 (citing Commercial Times): the TDP of a GB200 NVL72 rack is about 140 kW; cold plates are led by AVC and Cooler Master, manifolds supplied by Cooler Master and Auras, and CDUs by Vertiv and Delta Electronics; quick disconnects are the key to preventing leaks and often reported in short supply, with CPC, Parker Hannifin, Danfoss and Stäubli as the main players, and LOTES and Fositek at the stage of validation; it forecast that the penetration of liquid cooling would rise from 11% in 2024 to 24% in 2025. https://www.trendforce.com/news/2024/10/17/news-liquid-cooling-set-for-a-new-era-in-2025-with-penetration-projected-to-reach-24-favoring-taiwanese-supply-chain/ . Figures for the power of the rack differ between sources, from 120 to 140 kilowatts.",
+   "ServeTheHome on the manifolds of the MGX racks at GTC 2025: the manifold at the back of the rack is divided into a cold and a hot side, and the connection to the nodes is designed as blind-mating; the makers of manifolds listed include Delta, AVC, Auras, Cooler Master, Foxconn and Lite-On. https://www.servethehome.com/this-is-the-nvidia-mgx-44ru-manifold-for-liquid-cooling/",
+   "United Nations University Institute for Water, Environment and Health (UNU-INWEH), \"Environmental Cost of AI's Energy Use: Carbon, Water and Land Footprints,\" 3 June 2026, lead author Miriam Aczel: data centres are estimated to use 448 TWh in 2025 and forecast to use 945 TWh in 2030 (1 TWh is a billion kilowatt-hours); the water footprint in 2030 is 9.3 trillion litres, about the basic domestic water of the 1.3 billion people of sub-Saharan Africa for a year; changing from coal to bioenergy lowers the carbon footprint by 70% on average and increases the water footprint more than thirtyfold. https://unu.edu/inweh/news/environmental-cost-of-AIs-Enrgy-Use-Carbon-water-and-land-footprints . Some media miswrote 448 TWh as 4,480 TWh when carrying it; the original is followed here."
+  ],
+  "domain": "",
+  "question": "",
+  "source": {
+   "title": "TrendForce: Liquid cooling set for a new era in 2025, favoring Taiwanese supply chain (17 October 2024)",
+   "url": "https://www.trendforce.com/news/2024/10/17/news-liquid-cooling-set-for-a-new-era-in-2025-with-penetration-projected-to-reach-24-favoring-taiwanese-supply-chain/"
+  },
+  "tag": "Craft",
+  "tags": [
+   "AI",
+   "Taiwan",
+   "Craft"
+  ],
+  "pre": "AI computers need a great many chips, but the more chips there are, the harder it is to take the heat away. From a small coupling that mustn't leak, this piece gets to know how large AI computers are cooled, and the cost in electricity, water and environment behind them."
+ },
+ "news": {
+  "title": "Santa Clara: the chair that has been left empty",
+  "body": "On Tuesday 17 November, US Eastern Time (the early morning of the 18th in Taiwan), Nvidia published its latest quarterly results. Revenue was about 115.8 billion US dollars, more than double that of the same period last year [1]. These are the first results in Nvidia's 33 years without Jensen Huang.\n\nOn 11 November the board had accepted Huang's resignation as chief executive and director, and gave no reason. Colette Kress, who had been in charge of finance, took over the company for the time being, while staying on as chief financial officer [2]. The first to speak at the results meeting was the new chairman, Harvey Jones. He said that the board was acting deliberately, and that it wouldn't answer any more questions about the resignation [3].\n\nThe figures aren't the problem. Changing the person is. Huang co-founded Nvidia in 1993 and was chief executive from the first day. In the past Nvidia didn't even have a chairman, and the board was led only by an independent director [4]. The company's annual report had long listed not being able to keep its executives and key employees as a risk [4], but when he left the board could only find someone to act for the time being, and the formal successor still has to be looked for inside and outside the company [2][5].\n\nThe board's response is this: to create the post of chairman, held by Jones, who joined the board in 1993; to have Kress act as chief executive; and to look for the formal choice inside and outside at the same time [2][5]. Jones also said that there was no intention of having Huang return to the post [3].\n\nThere is also much that hasn't been explained. Neither the reason for the resignation nor the result of the investigation that the board has started separately has been made public [1], and two jobs rest on Kress alone. The share price rose by nearly 3% after hours, to about 159.6 US dollars, still far below the historical high of 239.24 dollars on 6 October [3].\n\nResults can tell investors how much was earned this quarter. They can't answer who will lead the company next quarter.",
+  "notes": [
+   "Nvidia's press release on its results, 17 November 2026 (third quarter, fiscal year 2027): revenue of 115.844 billion US dollars, up 20% from the previous quarter and 103% from the same period last year; data centre revenue of 107.6 billion, up 110% on the year; GAAP net income of 65.287 billion and GAAP diluted earnings per share of 2.70 dollars; the forecast for revenue next quarter (which has one more week) is 130 billion, plus or minus 3%, and assumes no data centre compute revenue from China. Kress says in the press release, \"Our momentum is real.\" The forward-looking statements mention the transition of leadership and the search for a new chief executive, and the investigation by an independent committee of the board. Newsroom: https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 ; the version filed with the US Securities and Exchange Commission: https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm",
+   "Nvidia's 8-K (date of report 11 November 2026): the board accepted the resignation of Jen-Hsun Huang as president, chief executive and director with immediate effect; appointed Colette M. Kress interim chief executive while she continues as chief financial officer; and appointed Harvey C. Jones chairman (a director since 1993). The document doesn't explain the reason for the resignation or disclose any payment on leaving. https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm . The press release is dated 12 November, and so some media write that he resigned on the 12th.",
+   "Fast Company, Mark Sullivan, 17 November 2026: Jones opened the earnings call by saying, \"The board is acting deliberately and in the best interest of the company's employees and investors,\" and said that there would be no more answers to questions related to the resignation; the report gives Jones as saying that the company didn't intend to have Huang return; the close of 239.24 dollars on 6 October was the historical high. https://www.fastcompany.com/91644237/nvidia-q3-earnings-first-without-jensen-huang . CBS News (Megan Cerullo, same day) reported a rise of nearly 3% after hours to 159.60 dollars, and cited a person familiar with the matter as saying that the board was against reinstating Huang: https://www.cbsnews.com/news/nvidia-earnings-jensen-huang-colette-kress/",
+   "Nvidia's proxy statement for the 2026 shareholders' meeting: \"by having an independent Lead Director, rather than a chairperson\"; the lead director was Stephen C. Neal; the same document lists Huang's holding as about 3.58% (23 March 2026). https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000036/nvda-20260512.htm . Risk summary in the annual report for fiscal year 2026: \"We may be unable to attract, retain, and motivate our executives and key employees.\" The annual report also writes that Huang had been president, chief executive and director since the company was founded. https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000038/a2026-annualxreportxwebxfi.pdf",
+   "Al Jazeera (with Reuters), 12 November 2026: Nvidia said that the choice of a new chief executive was open to both internal and external candidates; Kress has been chief financial officer since September 2013, and before that held finance posts at Texas Instruments, Microsoft and Cisco. https://www.aljazeera.com/news/2026/11/12/why-did-nvidia-ceo-jensen-huang-resign-and-who-is-colette-kress"
+  ],
+  "question": "",
+  "source": {
+   "title": "Nvidia Newsroom: NVIDIA Announces Financial Results for Third Quarter Fiscal 2027 (17 November 2026)",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  },
+  "tags": [
+   "AI",
+   "Economy",
+   "Semiconductors"
+  ],
+  "pre": "A company's revenue grows greatly, and its founder suddenly leaves. From Nvidia's latest results, this piece looks at how whether a business makes money and whether it can change its leader smoothly are two different questions, and at what a board has to do at such a time."
+ },
+ "lesson": {
+  "title": "Two thousand and forty-eight cards",
+  "body": "To make artificial intelligence, computers have to do calculations for it again and again, and this capacity is called \"computing power.\" So there is a view that whoever can buy the most and the most powerful chips and can afford to build the largest machine rooms can make the best AI, and that controlling the export of chips can therefore hold back a rival.\n\nAt the end of 2024 the Chinese company DeepSeek made public the technical report on its new model, V3. The formal training used 2,048 Nvidia H800 chips, and converted at an assumed rental price this stretch of training cost about 5.58 million US dollars [1]. The report says that in many tests it was comparable to the top models of the time.\n\nMake a comparison. For Llama 3.1 405B, which Meta had published a few months earlier, the \"chip hours\" used in training (the number of chips multiplied by hours) were about 11 times those of DeepSeek-V3 [2]. The chips and the design of the models were different, and it can't be said directly that the amount of computation differed by 11 times. But the gap is large enough to draw attention to another road: more economical design and cleverer training may cut away a large part of the computing power that is needed. If so, those who can't buy the most chips won't necessarily fall behind.\n\nThe side that believes in computing power has several responses. First, 5.58 million dollars is only an estimate of the rent for the last formal training run, and the report itself states that it doesn't include what was spent on research and experiments before [1]. Second, the analysis firm SemiAnalysis estimates that the chips available to DeepSeek through its parent company number about 60,000 [3]. Behind the run that saved money there may still be a mountain of computing power.\n\nThe third response is more fundamental: higher efficiency doesn't mean less use. After steam engines became more economical with coal, more coal was burned, and this is called the \"rebound effect.\" The report by the United Nations University in June this year uses the same concept to caution about the energy problem of AI: AI that is more efficient and cheaper means that more people will use it more often [4]. The report also estimates that answering everyday questions after a model goes online accounts for eighty to ninety per cent of the total energy used by AI [4]. What is saved in training may not make up for the whole world's questions every day.\n\nSo the point at issue isn't how much DeepSeek saved, but whether efficiency is replacing computing power, or making it better value, so that everyone wants more. Nvidia's data centre revenue this quarter was 110% more than in the same period last year [5], but looking at revenue alone can't answer this question.",
+  "notes": [
+   "DeepSeek-V3 technical report (arXiv 2412.19437): \"requires only 2.788M H800 GPU hours for its full training\"; the cost of 5.576 million US dollars is calculated on the assumption of a rent of 2 dollars per GPU hour, and the report notes, \"excluding the costs associated with prior research and ablation experiments on architectures, algorithms, or data\"; the abstract calls the performance \"comparable to leading closed-source models.\" https://arxiv.org/html/2412.19437",
+   "Meta's official model card for Llama 3.1: the 405B used 30,840,000 H100 80GB GPU hours, and is a dense model (not MoE); DeepSeek-V3 used the H800 and is MoE, with 671B parameters in all and about 37B activated per token. Their data and architectures are different, and the amounts of computation can't be compared directly by GPU hours. https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md , https://ai.meta.com/blog/meta-llama-3-1/",
+   "heise, citing the estimate of SemiAnalysis (in German); the GPUs include the A100, H100, H800 and H20. SemiAnalysis is a paid analysis, and here it is treated only as an estimate. https://heise.de/-10267795",
+   "The Jevons paradox comes from The Coal Question, 1865, by the British economist William Stanley Jevons. Press release for the report of the United Nations University Institute for Water, Environment and Health, 3 June 2026: it cites \"the rebound effect (the Jevons Paradox)\"; in Madani's words, \"More efficient and affordable AI and energy mean more consumption of AI.\"; inference accounts for \"80 to 90 per cent of total AI energy use.\" This is a general caution, not a study of DeepSeek. https://unu.edu/inweh/news/environmental-cost-of-AIs-Enrgy-Use-Carbon-water-and-land-footprints",
+   "Nvidia's results of 17 November 2026: data centre revenue of 107.6 billion US dollars, up 110% on the year. https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm"
+  ],
+  "question": "",
+  "series": "Counterpoint",
+  "target": "The position under challenge: \"the more computing power, the stronger the AI\"",
+  "tags": [
+   "AI",
+   "Technology",
+   "Economy"
+  ],
+  "pre": "Does making a powerful artificial intelligence have to mean buying the most and the most expensive chips? The appearance of DeepSeek challenged this idea. But that one training run was cheaper doesn't mean that the overall cost or the world's demand for energy will fall. This piece wants to keep these things apart."
+ },
+ "music": {
+  "title": "\"Numbers,\" from a studio without a computer",
+  "body": "In 1981 Kraftwerk, a group from Düsseldorf in Germany, released Computer World. The whole record sings of computers: numbers, data, business, people. But at that time most people didn't have a personal computer at home, and neither did Kraftwerk [1].\n\nIn their own studio, with analogue synthesisers such as the Minimoog and the ARP 2600, they made sounds that are precise and clean, like a machine counting [1]. The whole record was made entirely with analogue equipment and used no computer technology at all [2].\n\nThe singer, Ralf Hütter, told the British music weekly NME in those days that the whole of society was computerised, and that everyone was stored as a point of information by some company or organisation. The example he gave was crossing the German border: the passport is put into a machine, and the machine is connected to the Federal Criminal Police Office [3].\n\nLater critics have read this record as having two sides: one is a fascination with computers, and the other an alertness to surveillance and social control [2].\n\n\"Numbers,\" on this record, does almost only one thing: it counts, in several languages. The next year the New York hip-hop single \"Planet Rock\" took it as its foundation [2]. A record that imitated computers with analogue machines in Düsseldorf had become, within a year, the dance music of another city.\n\nWorth listening to: first \"Numbers,\" paying attention to the electronic drums underneath the counting voices; then \"Planet Rock,\" to hear what the same sounds became after going to another city.",
+  "notes": [
+   "Far Out, \"45 years of Kraftwerk's landmark Computer World\": released on 11 May 1981; \"most people didn't own a personal computer, including Kraftwerk\"; the Minimoog, Polymoog and ARP 2600 were used; the lyrics are lists of words such as business, numbers, money and people. https://faroutmagazine.co.uk/45-years-of-kraftwerk-landmark-computer-world/",
+   "Wikipedia, \"Computer World\": recorded in 1979–1981 at Kling Klang (Düsseldorf); the production was \"completely analogue and did not involve any computer technology\"; the terminal on the cover is \"apparently based on the Hazeltine 1500\"; the critics' readings have the two sides of celebrating computers and warning of surveillance; \"Planet Rock\" (1982) is based on \"Numbers.\" Far Out writes that recording took three years. https://en.wikipedia.org/wiki/Computer_World",
+   "Far Out citing an NME interview of the time: Hütter says, \"Our whole society is computerised,\" that everyone is \"stored into some point of information by some company or organisation,\" and that when crossing the border the passport is put into \"a machine connected to the Bundeskriminalamt in Wiesbaden.\" https://faroutmagazine.co.uk/computer-world-what-did-kraftwerk-predict-about-the-internet/"
+  ],
+  "question": "",
+  "source": {
+   "title": "Far Out: 45 years of Kraftwerk's landmark 'Computer World'",
+   "url": "https://faroutmagazine.co.uk/45-years-of-kraftwerk-landmark-computer-world/"
+  },
+  "tags": [
+   "Europe",
+   "Hip-hop",
+   "Technology"
+  ],
+  "topic": "Records",
+  "pre": "A record on the theme of computers turns out to have been made in a studio without one. From Computer World, by the German group Kraftwerk, this piece hears how people imagined the sound of computers, and sees how computers were beginning to change society.",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/5eLluqLzN5Yj3uOsnUuDOc",
+    "title": "Kraftwerk, \"Numbers,\" from the album Computer World (Spotify)",
+    "caption": "Kraftwerk, \"Numbers,\" from the album Computer World (Spotify)"
+   },
+   {
+    "url": "https://open.spotify.com/track/5aD3fAa1fy8XUesj3lgr19",
+    "title": "Afrika Bambaataa & the Soulsonic Force, \"Planet Rock\" (original 12-inch) (Spotify)",
+    "caption": "Afrika Bambaataa & the Soulsonic Force, \"Planet Rock\" (original 12-inch) (Spotify)"
+   }
+  ]
+ },
+ "lit": {
+  "title": "Three rooms, one number",
+  "body": "In 2013 the staff of a construction company in Germany found that the photocopies of a floor plan weren't the same as the original. On the original the areas of three rooms were 14.13, 21.11 and 17.42 square metres. On the copy all three had become 14.13 [1].\n\nThe science fiction writer Ted Chiang used this to open his essay in The New Yorker of February 2023, \"ChatGPT Is a Blurry JPEG of the Web.\"\n\nThe fault was in the photocopier's compression. The Xerox machine used a lossy compression format called JBIG2, which finds the areas of an image that look alike, stores only one copy, and uses it again and again when printing. The three numbers looked too much alike, and so were taken for the same one. He points out especially that the problem wasn't that the printing was blurry, but that the printed numbers were clear and readable, and wrong [1].\n\nThen he extends this photocopier to large language models. His analogy is this: if all the text of the web is compressed into a much smaller file, the original text can't be stored, and only its regularities can. When it is needed, the text is \"restored\" according to those regularities. The restored sentences are grammatical and look like the original, but they aren't the original. As he puts it, the \"hallucinations\" in which models make up facts are the traces that compression leaves [1].\n\nThere has also been a rebuttal: the trouble with the Xerox machine was precisely that it was too clear and not too blurry, and the title should be written the other way round [2]. This is in fact the very point that Chiang himself brought out. The hardest mistake to find is the one that doesn't look like a mistake.\n\nThe second half of the essay goes from compression to writing. Some people say that one can generate a first draft with ChatGPT and then revise it oneself. Chiang doesn't agree. He says that your first draft isn't an ordinary idea put clearly, but an original one put clumsily. Setting out from a blurred copy of other people's ideas, it is hard to write something of one's own [1].",
+  "notes": [
+   "Ted Chiang, \"ChatGPT Is a Blurry JPEG of the Web,\" The New Yorker, 9 February 2023. It writes that the staff contacted the computer scientist David Kriesel, and that Xerox released a patch in 2014. On hallucinations in his words: \"These hallucinations are compression artifacts.\" https://uvalawai.github.io/readings/chiang.pdf",
+   "Eurospider's rebuttal: https://www.eurospider.com/en/news/338-chatgpt-en . The essay was written at the beginning of 2023, and later changes in the models aren't used here to draw conclusions for Chiang."
+  ],
+  "kind": "Reading",
+  "question": "",
+  "source": {
+   "title": "Ted Chiang, ChatGPT Is a Blurry JPEG of the Web (The New Yorker, 9 February 2023)",
+   "url": "https://uvalawai.github.io/readings/chiang.pdf"
+  },
+  "tags": [
+   "AI",
+   "Media"
+  ],
+  "pre": "A photocopier printed the areas of three different rooms as the same number. What has this to do with ChatGPT's saying something wrong? Starting from an article by the writer Ted Chiang, this piece thinks about why words, even when they are clear and fluent, aren't necessarily true."
+ },
+ "own": {
+  "title": "材料・垃圾車",
+  "body": "在公園的側邊，鄰居們將累積多日的垃圾拿出來等車來，不久後，一貫的《給愛麗絲》響起，廣播提醒著回收是資源，亂丟是垃圾。等待的過程一切都井然有序，結束後阿姨們坐在鐵椅上，敲著膝蓋聊天。他戴著耳機，裡面沒有音樂。散步回家。\n\n這些例行公事，有時會讓他想起剩餘的一些些感情，和曾經與誰一起的記憶。但他的世界已經沒有垃圾會被亂丟，沒有資源可以回收，自小萍姐後，他的生活就是這樣的。",
+  "kind": "Prose",
+  "notes": [],
+  "public": true,
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-01.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "untranslated": true
+ }
+}

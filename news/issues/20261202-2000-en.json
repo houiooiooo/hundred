@@ -1,0 +1,38 @@
+{
+ "published": "2026-12-02T20:00:00+08:00",
+ "edition": "night",
+ "issue_no": 32,
+ "art": 65,
+ "id": "20261202-2000-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261202-2000",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "Late at night, with every lamp lit",
+   "body": "The small hours, a café, the clock pointing to after twelve.\n\nA few people sit along the walls. A billiard table is in the middle of the picture, and yellow lights up the room. But Van Gogh's yellow doesn't make this place warm.\n\nRed walls, a green billiard table: two complementary colours clash. The lines of the floor pull the eye toward the back of the room, and the space slopes inward.\n\nIn September 1888 Van Gogh painted this café in Arles, in the south of France. In a letter to his brother Theo he explained that he was trying, by means of red and green, to express human passions, and that such feelings are terrible.\n\nVan Gogh (1853–1890) was a Dutch painter. Early on he painted the lives of peasants and workers. Later, in Paris, he came into contact with Impressionism and Japanese ukiyo-e, and gradually found a way of his own. In Arles he went further, and let colour leave behind its function of simply describing reality and become a means of expressing emotion.\n\nThis is also what Post-Impressionism showed: perhaps a painter doesn't have to paint only what the eye sees, and can also paint how the world makes people feel.\n\nWhen we arrange the places we live in, we think about which colours will make people comfortable. In this picture Van Gogh did something different.\n\n* * *\n\nWork | Vincent van Gogh, The Night Café\nDate | 1888\nMedium | Oil on canvas\nSize | 72.4 × 92.1 cm\nCollection | Yale University Art Gallery",
+   "figure": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_caf%C3%A9_de_nuit_(The_Night_Caf%C3%A9)_by_Vincent_van_Gogh.jpeg?width=1200",
+    "href": "https://artgallery.yale.edu/collections/objects/12507",
+    "alt": "Van Gogh's The Night Café: a café interior with red walls, a green billiard table and yellow lamplight",
+    "caption": "Vincent van Gogh, The Night Café, 1888, oil on canvas, Yale University Art Gallery. Public domain."
+   },
+   "notes": [
+    "Letter: Van Gogh to his brother Theo, September 1888; see Van Gogh Letters: https://vangoghletters.org/"
+   ],
+   "source": {
+    "title": "Yale University Art Gallery: Le café de nuit (The Night Café)",
+    "url": "https://artgallery.yale.edu/collections/objects/12507"
+   },
+   "tags": [
+    "Painting",
+    "Art history"
+   ]
+  }
+ ],
+ "title": "Late at night, with every lamp lit"
+}

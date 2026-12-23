@@ -149,5 +149,9 @@
   "lesson",
   "music"
  ],
- "art": 6
+ "art": 6,
+ "alt": {
+  "id": "20261113-0333-en",
+  "label": "English"
+ }
 }

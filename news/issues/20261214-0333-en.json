@@ -1,0 +1,178 @@
+{
+ "published": "2026-12-14T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 44,
+ "art": 14,
+ "order": [
+  "far",
+  "now",
+  "tattoo",
+  "music",
+  "news",
+  "main",
+  "own"
+ ],
+ "id": "20261214-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261214-0333",
+  "label": "中文版"
+ },
+ "opening": "In a shallow bay in Western Australia, in water that is too salty, microbes are still piling up black mounds layer by layer. Of those that researchers have measured, some grow less than half a millimetre a year.",
+ "far": {
+  "title": "The black mounds in the shallows of Shark Bay",
+  "pre": "The oxygen in the Earth's atmosphere once wavered for two hundred million years above and below a very low threshold.",
+  "source": {
+   "title": "University of Leeds, press release (31 March 2021)",
+   "url": "https://www.leeds.ac.uk/news/article/4797/extra-100-million-years-before-earth-saw-permanent-oxygen-rise"
+  },
+  "tags": [
+   "Science",
+   "Evolution",
+   "The sea",
+   "Environment"
+  ],
+  "body": "At the southern end of Shark Bay in Western Australia is a stretch of shallow water called Hamelin Pool. Scattered in it are dark brown mounds that look like stones, but their surfaces are alive. Cyanobacteria and other microbes form a thin mat on the surface, catch grains of sand layer after layer, and slowly build upward. Structures like this are called stromatolites. Cyanobacteria are bacteria that photosynthesise, commonly known as blue-green algae.\n\n【圖1】\n\nThey can stay here because the water is too salty. A sandbar and banks of seagrass on the northern side hold back the exchange of seawater, and there are few creatures to compete with them for space or eat them. The stromatolites here are mostly found in shallow water down to about four metres, since the microbes need sunlight. One study estimated that of the structures it measured, some grow less than 0.1 millimetres a year and some about 0.5. The oldest among them are about 1,900 radiocarbon years old, which isn't counted in the same way as years on a calendar. [1]\n\nMicrobes that could release oxygen may have existed before there was any clear signal of oxygen in the atmosphere. Later, atmospheric oxygen began to rise markedly. This stretch of history has a name that sounds as if it had been done in one go: the Great Oxidation Event. In March 2021 Simon Poulton and colleagues published a study in Nature. They analysed rocks that had once settled on the sea floor and are now in South Africa, and read from their sulphur isotopes whether there was oxygen in the atmosphere at the time. [2]\n\nThey estimate that about 2.43 billion years ago the oxygen in the atmosphere rose above one hundred-thousandth of today's level. But then it went back and forth across this threshold for about two hundred million years, and only about 2.22 billion years ago did it stay above it for good, about a hundred million years later than had been estimated before. Poulton said that oxygen in the atmosphere was \"highly unstable\" over those two hundred million years. [2] In the same period the Earth went through four widespread ice ages, and the researchers infer that in some of them the whole planet may have been frozen over for millions of years. [3] On this study's timeline, oxygen came to stay only after the last of the great ice ages.",
+  "notes": [
+   "Western Australia's Department of Biodiversity, Conservation and Attractions (DBCA) on Hamelin Pool: \"depth of 4 metres\", \"few competitors or predators\", \"over 75% of the Earth's history\". https://www.dbca.wa.gov.au/media/6433/download . Dating: Jahnert & Collins 2012 (Marine Geology): the two oldest mounds measured are 1915 and 1680 radiocarbon years (not calendar years, and not the age of every mound), growth \"less than 0.1 mm/year to 0.5 mm/year\". https://www.sciencedirect.com/science/article/pii/S0025322712000515 . The Western Australian parks website currently marks the viewing boardwalk \"closed until further notice\", and forbids walking below the high-tide line or entering the water: https://exploreparks.dbca.wa.gov.au/park/hamelin-pool-marine-nature-reserve",
+   "Poulton, Bekker, Cumming, Zerkle, Canfield and Johnston, \"A 200-million-year delay in permanent atmospheric oxygenation,\" Nature, online 29 March 2021. The abstract says they used \"multiple sulfur isotope and iron–sulfur–carbon systematics\" to analyse marine sediments of the Transvaal Supergroup in South Africa, and estimate that oxygen became permanent about 2.22 billion years ago, against an earlier estimate of about 2.32 billion. https://www.nature.com/articles/s41586-021-03393-7 . University of Leeds press release (31 March 2021), quoting Poulton: \"oxygenation of the atmosphere was highly unstable over a period of about 200 million years\". https://www.leeds.ac.uk/news/article/4797/extra-100-million-years-before-earth-saw-permanent-oxygen-rise",
+   "Same Leeds press release, Andrey Bekker: \"the permanent rise of oxygen actually occurred after the final major glaciation of the period\". That some may have frozen the whole globe is the researchers' inference, not that all four did. On whether the sea changed too: Ostrander et al. 2024 analysed the same South African shales, and when the atmosphere briefly went back to having no oxygen, two signals of oxygen in the ocean disappeared together (\"Both signatures disappear when the sulfur isotope data indicate a brief return to an anoxic atmospheric state.\"): https://pubmed.ncbi.nlm.nih.gov/38867053/"
+  ],
+  "question": "",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261214-0333-far.webp",
+   "href": "https://commons.wikimedia.org/wiki/File:Stromatolites_at_Hamelin_Pool_in_Shark_Bay_-_Western_Australia_-_27_Aug._2014.jpg",
+   "alt": "In the shallow water of Hamelin Pool, Shark Bay, Western Australia, a wide field of dark brown mounds spreads from the shore into the distance, with a few water birds on the sea far off.",
+   "caption": "Stromatolites in the shallows of Hamelin Pool, Shark Bay, Western Australia. 27 August 2014, photograph by Bryn Pinzgauer, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)."
+  }
+ },
+ "now": {
+  "title": "Breathe in, and the heartbeats draw a little closer",
+  "pre": "The heart goes faster and slower with the breath. Does that help keep blood pressure steady? Lie down and the answer is different.",
+  "source": {
+   "title": "Draghici & Taylor 2016, Journal of Physiological Anthropology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5039876"
+  },
+  "tags": [
+   "The body",
+   "Perception",
+   "Science"
+  ],
+  "body": "Take a breath in now, and the gap between two heartbeats usually becomes slightly shorter. Breathe out and it grows longer again. The heart goes back and forth like this with the breath, a little faster, a little slower. In medicine it is called respiratory sinus arrhythmia, and it is part of heart rate variability. [1] One key to it is the vagus nerve, which is like the heart's \"brake\" and loosens and tightens with the breath. What is it for? One idea is that it cushions the rise and fall in blood pressure that breathing brings. But in an experiment where people lying flat were kept at a fixed heart rate, the rise and fall in blood pressure became smaller instead. [1]",
+  "notes": [
+   "Draghici & Taylor, \"The physiological basis and measurement of heart rate variability in humans,\" Journal of Physiological Anthropology, 28 September 2016: \"RSA is typically characterized by RRi shortening with inspiration and lengthening with expiration\" (RRi is the gap between neighbouring heartbeats); it reflects \"respiratory modulation of vagal outflow\" but may not be due entirely to the vagus nerve, since the sympathetic nerves and factors other than nerves also have an effect; the hypothesis about buffering blood pressure and the counter-example lying down are in the same paper. https://pmc.ncbi.nlm.nih.gov/articles/PMC5039876"
+  ],
+  "question": ""
+ },
+ "tattoo": {
+  "title": "An arm reaching through a hole in the wall",
+  "pre": "Nine tattooed pigskins hang on the wall. When your own turn comes, that is all the hint there is to see.",
+  "source": {
+   "title": "VICE: Trust Tattoos",
+   "url": "https://www.vice.com/en/article/trust-tattoos-heres-what-happened-when-an-artist-had-total-control/"
+  },
+  "tags": [
+   "Art",
+   "Making things",
+   "The body"
+  ],
+  "body": "In October 2016, on Henrietta Street in Covent Garden, London, nine framed pieces of tattooed pigskin hung in a white exhibition room. Beside them was a wall with a hole in it, and in front of the hole a barber's chair. Someone whose number had been drawn would sit down and put an arm through the hole. On the other side of the wall was the tattooist Scott Campbell. He couldn't see the person, and the two didn't talk. What to tattoo and where was up to him, and until the arm was drawn back the other person didn't know what would be there. [1]\n\nThe work is called Whole Glory. The organisers say the first time was in New York in November 2015, over four days. [1] A reporter from VICE who was there saw that the wall had been painted as a white picket fence about 40 feet long, and that fifty to a hundred people were waiting when the draw was held at three in the afternoon. [2]\n\nCampbell once ran the tattoo shop Saved Tattoo in Williamsburg, Brooklyn. [3] He says that probably every tattooer has at some point wondered what it would be like to tattoo if you took away the other person. [2] Usually a tattoo is talked into being. The client brings ideas, photographs, a place on the body; the tattooist changes the drawing and discusses the size. Behind the wall all of that is gone, and what is left is the arm itself. He often prepared a design first, and then, once he had held the arm and looked at it, changed to another. He compares this to palm reading and fortune telling. [2]\n\n\"No communication\" has its limits too. He still has to hold the arm and work on the skin. And the person on this side of the wall doesn't know nothing about him. The organisers write that the tattooed pigskins in the room were the only foretaste of the final result. [1] They can see his style. They just can't choose the one that goes on themselves.",
+  "notes": [
+   "The London run was from 7 to 9 October 2016, at the same time as the Frieze art fair, with six draws a day. The press release beforehand announced fifteen tattooed pigskins; an article afterwards says nine were there, in stainless steel frames with preserving fluid. From that article: \"The surrounding artworks were the only foretaste of the final result\". The organiser, Lazarides, gives the first time as \"November 2015 over a four day session\", at Milk Studios in New York; VICE writes Milk Gallery and three days, and Dazed writes 2014. The accounts differ. https://www.artsy.net/show/lazarides-whole-glory-london/info ; https://www.artsy.net/article/lazarides-thank-you-for-creating-an-event-that-has-given-myself-a-piece-of-art",
+   "VICE (The Creators Project): \"40′ picket fence painting\"; the fifty to a hundred people and the three o'clock draw are what the reporter saw that day, not a rule for every day. Campbell: \"I think every tattooer has at some point wondered what it would be like to tattoo if you removed the other person\"; \"I would hold the arm and look at it, and change course\"; he compares it to \"palm reading/ fortune telling\". https://www.vice.com/en/article/trust-tattoos-heres-what-happened-when-an-artist-had-total-control/ . An exception: in Los Angeles in 2016 Kristin Anderson, a reporter for Vogue, was specially arranged, and Campbell knew beforehand that she was a journalist. Not seeing a face through the wall doesn't mean never knowing who it is. https://www.vogue.com/article/scott-campbell-whole-glory-shinola-los-angeles-mystery-tattoo",
+   "On Saved Tattoo see a 2016 article from the US National Endowment for the Arts: https://www.arts.gov/stories/blog/2016/marking-time-audio-documentary-tattoo-artist-scott-campbell"
+  ],
+  "question": "",
+  "topic": "Tattooists and aesthetics",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/7E7w_xN32pk",
+   "href": "https://www.youtube.com/watch?v=7E7w_xN32pk",
+   "title": "Time Out London: inside Whole Glory in London",
+   "caption": "Video | Time Out London goes into the London exhibition of Whole Glory"
+  }
+ },
+ "music": {
+  "title": "The dance floor without a kick drum in \"Look How Hard I've Tried\"",
+  "pre": "Two sets of signals had been plugged in the wrong way round. The man on stage only found out at the very end, and the people below had been dancing all along.",
+  "source": {
+   "title": "CDM: interview with Barker (27 September 2019)",
+   "url": "https://cdm.link/barker-berghain-resident-utility/"
+  },
+  "tags": [
+   "Europe",
+   "Equipment",
+   "DJ"
+  ],
+  "body": "In November 2017, in the Säule at Berghain in Berlin, the producer Barker (Sam Barker) played live. Before going on he told the DJ Par Grindvik that his music had no kick drum on every beat. [1] That night his bass line was controlled by two sets of triggers. One decided how long the note lasted, and the other gave the pitch a \"punch.\" Only right at the end did he find that he had them reversed: a lot of bass line and very little punch. The journalist who interviewed him writes that the audience was dancing the whole time. [1]\n\nBarker himself also says that the main rule of dance music is, in a way, the kick drum. [1] In techno, a kick on every beat usually does several jobs at once: it marks the beat for the body, fills in the very lowest frequencies, and gives a sudden blow.\n\nOn 1 June 2018 he released Debiasing, four tracks, on Ostgut Ton, Berghain's label. The official introduction says that there is no kick, snare or clap to be heard on it, and that the tracks are made of constantly shifting synthesiser chords and pared-down rhythms. [2]\n\nThis way of working was tried out on the dance floor. In an interview with XLR8R he said that once, in Hong Kong, he was listening to Digital Justice's \"It's All Gone Pear Shaped\" with the DJ Taku Hirayama, and they talked about whether one could play a whole set that sounds like a breakdown and never \"drops.\" The drop is the moment, after a dance track has built up, when the kick comes back hard. After that he tried out new tracks when he played as a DJ at weekends, and went back to the studio during the week to change them. Of trying out \"Look How Hard I've Tried,\" the first finished track he was happy with, he said that \"it still felt like a long breakdown but people kept dancing.\" [3]",
+  "notes": [
+   "Interview by Peter Kirn, CDM, 27 September 2019. The event was one of Leisure System's. To Par Grindvik: \"I don't have a 4/4 kick\"; the two triggers were \"one gate for the sustain\" and \"a 'punch' to the pitch envelope\"; \"right at the end I realized the triggers were reversed\", \"I was getting lots of bass line and very little punch\"; \"The main rule of dance music is the kick drum in a way.\" That people danced the whole time is the interviewer's description. https://cdm.link/barker-berghain-resident-utility/",
+   "Official Bandcamp page: \"released 01 June 2018\", \"While there is no kick, snare, or clap to be heard\"; the tracks, \"Cascade Effect,\" \"When Prophecy Fails,\" \"Look How Hard I've Tried\" and \"Filter Bubbles,\" can be heard on the page. https://sambarker.bandcamp.com/album/debiasing . The three jobs of the kick drum are our own general explanation, not Barker's words.",
+   "William Ralston, XLR8R, 2019, \"Barker: Moving with Melody\": \"playing a whole set that sounds like a breakdown and never 'drops.'\", \"trying things out at the weekend, and going back to the studio in the week\", \"it still felt like a long breakdown but people kept dancing\". https://xlr8r.com/features/barker-moving-with-melody/",
+   "Listen | Barker, \"Look How Hard I've Tried\" (5 minutes 16 seconds): https://sambarker.bandcamp.com/track/look-how-hard-ive-tried"
+  ],
+  "question": "",
+  "topic": "Production",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/6GNXHie8d6aN0rxFMnj2tx",
+    "title": "Barker, \"Look How Hard I've Tried,\" from Debiasing (Spotify)",
+    "caption": "Barker, \"Look How Hard I've Tried,\" from Debiasing (Spotify)"
+   }
+  ]
+ },
+ "news": {
+  "title": "Outside Gaza, foreign journalists have waited three years",
+  "pre": "The new prime minister asked the world to look at what he does. The foreign press answered with one line: \"Let us into Gaza.\"",
+  "source": {
+   "title": "AFP (carried by The Witness)",
+   "url": "https://witness.co.za/news/2026/12/13/press-urge-new-israel-pm-to-restore-gaza-access/"
+  },
+  "tags": [
+   "Middle East",
+   "Media",
+   "War"
+  ],
+  "body": "On Sunday 13 December the Foreign Press Association in Israel issued a statement asking the new prime minister, Gadi Eisenkot, to let foreign journalists enter Gaza freely. The association represents several hundred journalists who work for foreign media. The statement says: \"you asked the world to judge your government by its actions.\" [1]\n\nThree days earlier, on Thursday 10 December, Israel's parliament had approved Eisenkot's minority government by 58 votes to 50, ending Netanyahu's time as prime minister, 19 years in all. In its statement the association welcomed the new government's words about protecting press freedom, and asked it to act on them. [2]\n\nSince the war in Gaza broke out, foreign journalists have not been able to enter Gaza on their own for more than three years. Only a few dozen have been in briefly, escorted by the Israeli army and under tight control. After the ceasefire of October 2025 the restriction was not lifted. The reason the Israeli authorities give is security. In April this year the heads of about thirty news organisations, among them the BBC, CNN, AP, Reuters and AFP, signed an open letter calling for free access to Gaza. [1]\n\nIn September 2024 the association petitioned Israel's Supreme Court to open access. The court first granted the government nine extensions. After a hearing in October 2025 the government was given more time again, and it did not file its response until 4 January this year. Early this year the court had still not ruled on whether to open access, and asked the government to report back later in the year. The state argues that letting journalists in would endanger soldiers and the journalists themselves. Part of its reasons were explained only in a closed hearing; the association's lawyer asked to see that material, and the court refused. [3]",
+  "notes": [
+   "From the statement: \"Prime Minister Eisenkot, you asked the world to judge your government by its actions.\" The association calls the ban \"unprecedented in Israeli history\" and \"a stain on Israel's stated liberal democratic values\", and writes, \"Let us into Gaza. It's long past time.\" AFP (carried by The Witness, 13 December 2026): https://witness.co.za/news/2026/12/13/press-urge-new-israel-pm-to-restore-gaza-access/ ; Times of Israel (AFP and staff, 13 December 2026): https://www.timesofisrael.com/israels-foreign-press-association-urges-eisenkot-to-restore-gaza-access/ .",
+   "Another 11 members abstained and 1 was absent; the Arab party Ra'am supports the coalition from outside, and the foreign minister is Yair Lapid. Eisenkot said a commission of inquiry would be set up in his government's first week. Al Jazeera (10 December 2026): https://www.aljazeera.com/news/liveblog/2026/12/10/israel-live-eisenkot-faces-knesset-vote-to-form-new-government ; Times of Israel: https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/",
+   "For the course of the case see the same Times of Israel article of 13 December 2026 (second link in note 1): the petition was filed in September 2024, the government first received nine extensions, was given more time again after a hearing in October 2025, and filed its response only on 4 January 2026."
+  ],
+  "question": ""
+ },
+ "main": {
+  "title": "The electrode touches a point, and she hums a song",
+  "pre": "She couldn't name the tune. As soon as she hummed it, the nurse in the operating room knew what it was.",
+  "target": "The position under challenge: everything is consciousness (matter is how consciousness appears, not where it comes from)",
+  "question": "If a song can be made to sound again in her ear, is that enough to prove that the brain produced the experience?",
+  "tags": [
+   "Consciousness",
+   "The brain",
+   "Idealism",
+   "Science"
+  ],
+  "body": "In an operating room of the Montreal Neurological Institute a woman of 26 lay with her skull open, awake. The neurosurgeon Wilder Penfield was stimulating point 23 on her right temporal lobe with an electrode. First she felt something in her chest. With the next few stimulations she said she heard music, as if from a radio. The doctor asked her which song it was. She said it was familiar, but she couldn't name it. When the same place was stimulated again she hummed it. The operating room nurse, Miss Stanley, recognised it: \"Rolling Along Together.\" [1]\n\nAnother patient, a woman of 32, said when the electrode touched a certain point that she heard singing. Touched again, she said it was \"White Christmas,\" sung by a choir. Twenty-six minutes later the same point was stimulated once more. She still recognised the same song, but this time, she said, an orchestra was playing it. [1]\n\nBoth women had epilepsy. To find the part that had to be removed, Penfield stimulated the cortex point by point under local anaesthetic. In 1963 he and Phanor Perot went through 1,132 patients whose cortex had been stimulated, most of them with epilepsy. Of the 520 in whom the temporal lobe was explored, 40 (7.7%) had this kind of \"experiential response.\" Of the 612 in whom other areas were explored, not one did. [1]\n\nThis is a very concrete challenge to \"everything is consciousness.\" If consciousness is what is fundamental, why can an electrode, touching one point of the cortex, make a patient hear the same song again and again? Stimulating one place in the brain can change what she hears at that moment. That isn't the same as saying that the song is stored at that point. The most direct explanation is that the brain is producing these experiences.\n\nAs the philosopher Bernardo Kastrup puts it, what you see when you look from outside at a person's inner experience is their living body, including the working brain. [2] Following this, the music the patient heard and the brain activity the doctor observed would be two sides of one thing. What the other side goes on to ask is this. How can a doctor, doing something from the outside, change again and again what she hears on the inside?\n\nIn his late years Penfield, who did the operations, argued in The Mystery of the Mind (1975) that will and judgment have no physiological counterpart to be found in the brain. Reviewing the book in 1990, Oliver Sacks said that the experiences called up by this electrical stimulation were \"grossly abnormal,\" fixed and lifeless fragments, and that normal memory is rebuilt while it is being imagined and isn't like a tape recording. [3]\n\nThe same point, twenty-six minutes apart, and still \"White Christmas.\" But the singers had gone, and there was an orchestra in their place.",
+  "notes": [
+   "Penfield and Phanor Perot, 1963, \"The brain's record of auditory and visual experience,\" Brain 86: of 1,288 consecutive operations, 1,132 patients had craniotomy under local anaesthetic with stimulation of the cortex; the temporal lobe was explored in 520 and other areas in 612. Case 5 (D.F.) was a secretary of 26; the first stimulation at point 23 produced a feeling behind the breastbone, and in the four that followed she heard music each time, while three points nearby brought out the same song: \"Miss Stanley, the operating room nurse, recognized the tune\"; the patient said \"I hear some music\", \"It is like the radio\". Case 4 (A. Bra.) was a woman of 32, right hemisphere; first she said \"I hear singing\", and when stimulated again \"Yes, it is White Christmas\", \"a choir\"; after 26 minutes she still said it was \"White Christmas\", but heard an orchestra. https://gwern.net/doc/psychology/neuroscience/1963-penfield.pdf",
+   "Bernardo Kastrup, \"The Universe in Consciousness,\" Journal of Consciousness Studies 25(5–6), 2018: \"a metabolizing body — which includes a functioning brain — is simply the revealed appearance\" of a dissociated alter; \"The former correlates with the latter simply because the former is what the latter looks like.\" Kastrup is writing about how body and experience are related; the inference about the operating room is this paper's. https://www.imprint.co.uk/wp-content/uploads/2019/03/Kastrup_Open_Access.pdf",
+   "Oliver Sacks, \"Neurology and the Soul,\" NYRB, 22 November 1990 (reviewing The Mystery of the Mind): the review reports Penfield's use of words such as \"transcendent\", \"psycho-physical frontier\" and \"energy\"; Sacks calls these experiences \"grossly abnormal\", \"fixed, lifeless and fragmentary traces\", and cites Bartlett on memory as \"imaginative reconstruction\". https://www.nybooks.com/articles/1990/11/22/neurology-and-the-soul/ . 7.7% is the share among epilepsy patients whose temporal lobe was explored, and can't be extended to say that ordinary brains store memories like this."
+  ]
+ },
+ "own": {
+  "title": "關於我們如何學會語言・孤獨",
+  "source": {
+   "title": "侯百千・關於我們如何學會語言",
+   "url": "https://houiooiooo.github.io/hundred/writing/lang-05.html"
+  },
+  "tags": [
+   "Poetry",
+   "On How We Learned Language"
+  ],
+  "body": "孤獨是美好的，安靜的，確實的。\n\n是在凌晨騎車回家的藍色光線，正在調和著霓虹燈的顏色，為柏油路劃出波紋。\n\n孤獨是自由的，溫暖的，被呼吸著的。\n\n是風吹過八月的夕陽，與卡通造型的雲一起，在相隔八個光分的距離之間，存在於同一片，炙熱同時無聲的天空。\n\n孤獨是完整的，柔軟的，如大地一般廣闊的。\n\n是接受了只有自己可以享受，美好故事的開端與結尾，同時演出並欣賞著，期待被點燃的煙草，暗示著死亡的必然性。\n\n孤獨是真實的，是誠實的，是可以被接受的。\n\n是在社交之後的軟性飲料，是被預期的笑話，也是理解之後的沈默，是在痛苦被接納之後的溫柔。\n\n孤獨是我，是在今天早晨，房間裡，即將入眠的我。\n\n發現自己是如此孤獨，同時被一切愛著。",
+  "notes": [],
+  "kind": "Poem",
+  "public": true,
+  "untranslated": true
+ },
+ "title": "The black mounds in the shallows of Shark Bay"
+}

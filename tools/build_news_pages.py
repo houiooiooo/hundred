@@ -23,6 +23,8 @@ esc = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 def when(x):
     try:
         t = datetime.fromisoformat(x["published"]).astimezone(TPE)
+        if EN:
+            return f"{t:%A} {t.day} {t:%B %Y}, {t:%H:%M}"
         return f"{t.year}年{t.month}月{t.day}日 {WD[t.weekday()]} {t:%H:%M}"
     except Exception:
         return x.get("date", "")
@@ -68,7 +70,7 @@ def paras(s):
             out.append(f'<p class="go"><a class="bkb" href="{esc(g[2])}" target="_blank" rel="noopener">{esc(g[1])} →</a></p>')
             continue
         p = esc(p).replace("\n", "<br>")
-        p = re.sub(r"\[(\d{1,2})\]", r'<sup class="fn">\1</sup>', p)
+        p = re.sub(r" ?\[(\d{1,2})\]" if EN else r"\[(\d{1,2})\]", r'<sup class="fn">\1</sup>', p)
         out.append(f"<p>{p}</p>")
     return "".join(out)
 
@@ -76,15 +78,21 @@ def paras(s):
 def body_html(s):
     """正文；有「背景｜標題」段落時，從那段到結尾顯示成獨立方框（與滑卡 news/index.html 的 bodyHtml 一致）。"""
     ps = [p.strip() for p in re.split(r"\n\s*\n", str(s or "")) if p.strip()]
-    i = next((k for k, p in enumerate(ps) if re.match(r"(背景|小筆記|一眼看懂)｜", p)), -1)
+    i = next((k for k, p in enumerate(ps) if re.match(r"(背景|小筆記|一眼看懂)｜|(Background|Note|At a glance) \| ", p)), -1)
     if i < 0:
         return f'<div class="body">{paras(s)}</div>'
-    head = re.sub(r"\[(\d{1,2})\]", r'<sup class="fn">\1</sup>', esc(ps[i]))
+    head = re.sub(r" ?\[(\d{1,2})\]" if EN else r"\[(\d{1,2})\]", r'<sup class="fn">\1</sup>', esc(ps[i]))
     return (f'<div class="body">{paras((chr(10)*2).join(ps[:i]))}</div>'
             f'<aside class="bg"><div class="bgt">{head}</div><div class="body">{paras((chr(10)*2).join(ps[i+1:]))}</div></aside>')
 
 
 EN = False  # 英文版（每期 JSON 的 lang 為 "en"）時切換介面文字
+
+
+COL_EN = {"新聞": "News", "反方": "Counterpoint", "入門": "Primer", "意識科學": "Science of consciousness", "刺青": "Tattoo", "音樂": "Music", "此刻": "Now",
+          "塔羅與占星": "Tarot & Astrology", "百千": "Hundred", "文學": "Literature", "興趣的藝術": "Arts", "遠方": "Far away", "夜刊": "Night edition"}
+EN_NAMES = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Music",
+             "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology"})
 
 
 CUR = None  # 正在產生的那一期 id；section() 用它組出單篇網址
@@ -107,6 +115,8 @@ def series(sp):
 def column(key, o):
     """欄位標籤：讀者在頁面上看到的欄名。特輯裡不是固定欄的卡（如「1933」「水盤」）歸到那個特輯。"""
     c = _column(key, o)
+    if EN:
+        return COL_EN.get(c, c)
     if SPECIAL and c not in COLUMNS:
         return series(SPECIAL)
     return c
@@ -138,6 +148,8 @@ def article_tags(o, key):
 
 
 def tag_href(t, prefix="../"):
+    if EN:  # 英文版的標籤連到英文目錄頁，用 # 帶進搜尋
+        return f"{prefix}en/index.html#{quote(t)}"
     return f"{prefix}t/{quote(t)}.html"
 
 
@@ -254,7 +266,7 @@ def spotify_html(sp):
 def _listen_fig(src, title, hgt, cap, href=""):
     cap = esc(cap or "")
     if re.match(r"^https?://", href or ""):
-        cap += f'　<a href="{esc(href)}" rel="noopener">官方頁面</a>'
+        cap += f'　<a href="{esc(href)}" rel="noopener">{"Official page" if EN else "官方頁面"}</a>'
     return (f'<figure class="work snd"><iframe src="{esc(src)}" title="{esc(title)}" width="100%" height="{hgt}" '
             f'loading="lazy" allow="autoplay; encrypted-media" style="border:0;display:block;border-radius:6px"></iframe>'
             + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
@@ -279,8 +291,18 @@ def soundcloud_html(it):
     return _listen_fig(src, it.get("title") or "SoundCloud", 166, it.get("caption"), u)
 
 
+UNTRANSLATED = ('<aside class="pre"><p>Hou Bai-Cian\'s own work is not translated. Please copy the Chinese and come to your own understanding of it.</p>'
+                '<p><button type="button" class="sh cp" style="padding:0 16px" onclick="var b=this,t=b.closest(\'.zhwrap\').querySelector(\'.zhtext\').innerText;'
+                'navigator.clipboard.writeText(t).then(function(){b.textContent=\'Copied\';},function(){b.textContent=\'Select the text below to copy it\';})">Copy the Chinese text</button></p></aside>')
+
+
 def inner(o):
     """一篇的內文（副標、正文、提問、附註、來源）；每期頁和單篇頁共用。"""
+    if EN and o.get("untranslated"):  # 侯百千的作品不翻譯（2026-12-23 主編定）：英文版放中文原文，加一句請讀者複製去自己理解
+        o = {k: v for k, v in o.items() if k != "untranslated"}
+        t = f'<p>{esc(o.get("title"))}</p>'
+        return (f'<div class="zhwrap">{UNTRANSLATED}<div lang="zh-Hant"><div class="zhtext"><div style="position:absolute;left:-9999px" aria-hidden="true">{t}</div>{inner({**o, "source": None})}</div></div>'
+                + inner({"source": o.get("source")}).replace('<div class="body"></div>', "") + "</div>")
     h = []
     if o.get("target"):
         h.append(f'<div class="target">{esc(o["target"])}</div>')
@@ -295,7 +317,7 @@ def inner(o):
     if re.match(r"^https://(www\.nfb\.ca|www\.youtube-nocookie\.com|player\.vimeo\.com)/", vid.get("embed") or ""):  # 影片作品（2026-11-26 夜刊起：只嵌官方播放器）
         cap = esc(vid.get("caption") or "")
         if re.match(r"^https?://", vid.get("href") or ""):
-            cap += f'　<a href="{esc(vid["href"])}" rel="noopener">官方頁面</a>'
+            cap += f'　<a href="{esc(vid["href"])}" rel="noopener">{"Official page" if EN else "官方頁面"}</a>'
         h.append(f'<figure class="work vid"><div class="vf"><iframe src="{esc(vid["embed"])}" title="{esc(vid.get("title") or "影片")}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{cap}</figcaption></figure>')
     for sp in spotify_list(o):  # Spotify 官方播放器（2026-12-19 主編定：音樂欄要有聲音，Spotify 常駐；欄位 spotify 放歌曲網址即可）
         h.append(spotify_html(sp))
@@ -304,7 +326,7 @@ def inner(o):
         for it in (v if isinstance(v, list) else [v]):
             h.append(fn(it))
     if o.get("pre"):  # 讀前小卡：正文前的獨立導讀（2026-11-18《世界的晶片》兩集試行）
-        h.append(f'<aside class="pre"><div class="pret">讀前｜這篇在說什麼</div>{paras(o["pre"])}</aside>')
+        h.append(f'<aside class="pre"><div class="pret">{"Before you read" if EN else "讀前｜這篇在說什麼"}</div>{paras(o["pre"])}</aside>')
     snds = o.get("sounds") or []
     if inline or re.search(r"(?m)^【(播放器|音\d{1,2})】$", str(o.get("body") or "")):
         chunk = []
@@ -351,25 +373,24 @@ def sections(x):
     if x.get("edition") == "night":
         s = "".join(section(it.get("tag", ""), it.get("sub", ""), it, f"n{i + 1}") for i, it in enumerate(x.get("items") or []))
         if x.get("sleep"):
-            s += f'<section><div class="tag"><b>帶進睡眠</b></div><div class="body">{paras(x["sleep"])}</div></section>'
+            s += f'<section><div class="tag"><b>{"To take into sleep" if EN else "帶進睡眠"}</b></div><div class="body">{paras(x["sleep"])}</div></section>'
         return s
     les = x.get("lesson") or {}
-    sub = (les.get("series") or "") + (f"・第 {les['no']} 課" if les.get("no") else "")
+    sub = (les.get("series") or "") + ((f", lesson {les['no']}" if EN else f"・第 {les['no']} 課") if les.get("no") else "")
     g = lambda k, f, d="": (x.get(k) or {}).get(f) or d
-    T = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Electronic music",
-          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology"} if EN else
+    T = (EN_NAMES if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
           "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星"})
     parts = [
         ("news", section(T["news"], "Worth knowing" if EN else "值得知道", x.get("news"), "news")),
-        ("main", section(T["main"], g("main", "label", "反方"), x.get("main"), "main")),  # 特輯的主食可另標（如「入門」）
+        ("main", section(T["main"], g("main", "label", "Counterpoint" if EN else "反方"), x.get("main"), "main")),  # 特輯的主食可另標（如「入門」）
         ("lesson", section(T["lesson"], sub, x.get("lesson"), "lesson")),
         ("tattoo", section(T["tattoo"], g("tattoo", "topic"), x.get("tattoo"), "tattoo")),
         ("music", section(T["music"], g("music", "topic"), x.get("music"), "music")),
-        ("own", section(T["own"], g("own", "kind", "自己寫的"), x.get("own"), "own")),
+        ("own", section(T["own"], g("own", "kind", "" if EN else "自己寫的"), x.get("own"), "own")),
         ("craft", section(T["craft"], g("craft", "domain"), x.get("craft"), "craft")),
-        ("lit", section(T["lit"], g("lit", "kind", "讀"), x.get("lit"), "lit")),
-        ("far", section(T["far"], "遠方", x.get("far"), "far")),
+        ("lit", section(T["lit"], g("lit", "kind", "" if EN else "讀"), x.get("lit"), "lit")),
+        ("far", section(T["far"], "" if EN else "遠方", x.get("far"), "far")),
         ("now", section(T["now"], "", x.get("now"), "now")),
         ("astro", section(T["astro"], g("astro", "domain"), x.get("astro"), "astro")),  # 2026-12-16 起每期固定欄
     ]
@@ -381,11 +402,29 @@ def sections(x):
     return "".join(h for _, h in parts)
 
 
+def lang_btn(href):
+    """右上角中英切換（2026-12-23 主編要跟首頁同一顆）：字、位置照 lang.js，選擇記在同一個 localStorage「hundred-lang」。中英文各有網址，所以是連結，不是同頁換字。"""
+    if not href:
+        return ""
+    to, txt, lab_ = ("zh", "中", "切換成中文") if EN else ("en", "EN", "Switch to English")
+    return f'<a class="lg" href="{esc(href)}" data-to="{to}" title="{lab_}" aria-label="{lab_}">{txt}</a>'
+
+
+# 在首頁或報上按過 EN／中的人，打開另一種語言的頁時直接換過去；沒按過的照連結給的語言。切換後停在差不多的位置
+LANG_JS = """<script>(function(){var K='hundred-lang',P=K+'-pos',me='%s',to='%s',l=null;try{l=localStorage.getItem(K);}catch(e){}
+if(%d&&(l==='zh'||l==='en')&&l!==me){location.replace(to+location.hash);return;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lg');if(!a)return;var d=document.documentElement;
+try{localStorage.setItem(K,a.dataset.to);sessionStorage.setItem(P,String(scrollY/Math.max(1,d.scrollHeight-innerHeight)));}catch(x){}});
+addEventListener('load',function(){var r=null;try{r=sessionStorage.getItem(P);sessionStorage.removeItem(P);}catch(x){}
+if(r&&!location.hash){var d=document.documentElement;scrollTo(0,r*(d.scrollHeight-innerHeight));}});})();</script>
+"""
+
 CSS = """
 :root{--paper:#f4f0e8;--ink:#1b1a18;--ink2:#55514a;--ink3:#8d877c;--line:#d9d2c4;--seal:#b0342a;--card:#fbf8f2}
 html.dark{--paper:#121110;--ink:#ebe6dc;--ink2:#b3ac9f;--ink3:#7a7469;--line:#2c2a26;--seal:#d0574a;--card:#1a1917}
 .mode{position:fixed;top:10px;right:14px;display:flex;align-items:center;gap:0;font-size:11px;color:var(--ink3);letter-spacing:.06em;background:var(--paper);padding:2px 4px;border-radius:6px}
 .mode a.ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;margin:-13px 0;color:var(--ink2)}
+.mode a.lg{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:44px;margin:-13px 0;color:var(--ink2);text-decoration:none;font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:14px;letter-spacing:.12em}
 .mode a.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .mode button{font:inherit;font-family:"Noto Serif TC",serif;font-size:11px;line-height:1;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink3);cursor:pointer}
 .mode button{width:16px;height:16px;padding:0;border:1.5px solid var(--ink2);border-radius:50%;color:transparent;font-size:0;background:transparent}.mode button{position:relative;margin:0 2px 0 12px}.mode button::after{content:"";position:absolute;inset:-14px -13px}@media(max-width:360px){.mode a.ic{width:32px}.mode button{margin-left:8px}.mode button::after{inset:-14px -8px}}
@@ -424,7 +463,7 @@ ul.list li .tg{font-size:12px;color:var(--ink3)}
 button.sh{font:inherit;font-size:14px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
 button.sh{display:inline-flex;align-items:center;gap:4px;height:36px;line-height:1}button.sh{padding:0 12px;color:var(--seal)}.shm{font-size:13px;color:var(--ink3)}
 nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:14px}
-.toc{margin:8px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.toc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 14px;cursor:pointer;list-style:none;color:var(--ink)}.toc summary::-webkit-details-marker{display:none}.toc summary i{flex:none;font-style:normal;color:var(--seal)}.toc summary i::after{content:"展開目錄"}.toc[open] summary i::after{content:"收起"}.toc ol{list-style:none;margin:0;padding:0 14px 6px}.toc li{border-top:1px solid var(--line)}.toc li>*{display:block;padding:9px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.55}.toc small{display:block;font-size:12px;color:var(--ink3)}.toc li>span{color:var(--ink3)}.toc em{font-style:normal;font-size:12px;color:var(--seal);margin-left:8px;white-space:nowrap}
+.toc{margin:8px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.toc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 14px;cursor:pointer;list-style:none;color:var(--ink)}.toc summary::-webkit-details-marker{display:none}.toc summary i{flex:none;font-style:normal;color:var(--seal)}.toc summary i::after{content:"展開目錄"}.toc[open] summary i::after{content:"收起"}.toc.en summary i::after{content:"Contents"}.toc.en[open] summary i::after{content:"Close"}.toc ol{list-style:none;margin:0;padding:0 14px 6px}.toc li{border-top:1px solid var(--line)}.toc li>*{display:block;padding:9px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.55}.toc small{display:block;font-size:12px;color:var(--ink3)}.toc li>span{color:var(--ink3)}.toc em{font-style:normal;font-size:12px;color:var(--seal);margin-left:8px;white-space:nowrap}
 footer{margin-top:30px;font-size:13px;color:var(--ink3)}
 .intro .body ul{padding-left:20px;margin:0 0 14px}.intro .body li{margin-bottom:6px}
 .letter h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;margin:0 0 12px}
@@ -542,7 +581,34 @@ def world_link(anchor, text):
             f'<path d="M14 21c1-4 6-5 6-10S15 7 15 3"/></svg>{text}</a>')
 
 
-def page(title, desc, canonical, body, og=None, ld=None, tags_btn=False):
+FOOT = f'<a href="../../">侯百千</a>主編、發行。・<a href="{SITE}news/about.html">關於本報</a>・<a href="../../world/">百千世界</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a>'
+FOOT_EN = ('Edited and published by <a href="../../">Hou Bai-Cian</a>.<br>© Hou Bai-Cian. You are welcome to share and quote with a link to the original; '
+           'please write first before reprinting in full or using commercially.')
+
+
+def en_text(h):
+    """英文頁：把共用按鈕與程式裡給人看的中文換成英文（只在 EN 時用）。"""
+    for a, b in (("送出中⋯", "Sending…"), ("收到了，謝謝你。", "Received. Thank you."), ("沒送出，稍後再試，或寄信到 ", "Not sent. Try again later, or write to "),
+                 ("已複製連結", "Link copied"), ("複製這個連結", "Copy this link"),
+                 ('title="搜尋" aria-label="搜尋"', 'title="Search" aria-label="Search"'), ('title="欄位與標籤" aria-label="欄位與標籤"', 'title="Issues and tags" aria-label="Issues and tags"'),
+                 ('aria-label="切換日夜">日<', 'aria-label="Switch day and night">日<'), ("目前日間，按一下切換到夜間", "Day. Press for night"), ("目前夜間，按一下切換到日間", "Night. Press for day"),
+                 ('href="../../search.html"', 'href="../en/index.html"'), ('href="../tags.html"', 'href="../en/index.html"'), ('class="brand" href="../"', 'class="brand" href="../#en"'),
+                 ('aria-label="侯百千的畫"', 'aria-label="Painting by Hou Bai-Cian"')):
+        h = h.replace(a, b)
+    return h
+
+
+def page(title, desc, canonical, body, og=None, ld=None, tags_btn=False, pair=None, sw=None, auto=True):
+    """pair＝(中文網址, 英文網址)：同一篇有兩種語言時，兩頁都標 hreflang。sw＝另一種語言那頁的相對網址，右上角放 EN／中；auto＝照讀者選過的語言自動換頁。"""
+    alt_tags = "".join(f'<link rel="alternate" hreflang="{k}" href="{esc(u)}">\n' for k, u in (("zh-Hant", pair[0]), ("en", pair[1]), ("x-default", pair[0]))) if pair else ""
+    if EN:
+        return en_text(_page(title, desc, canonical, body, og, ld, False, alt_tags, sw, auto)).replace('<html lang="zh-Hant">', '<html lang="en">', 1)
+    return _page(title, desc, canonical, body, og, ld, tags_btn, alt_tags, sw, auto)
+
+
+def _page(title, desc, canonical, body, og=None, ld=None, tags_btn=False, alt_tags="", sw=None, auto=True):
+    bar = (MODE_HTML_TAGS if tags_btn else MODE_HTML).replace("<button", lang_btn(sw) + "<button", 1)
+    lang_js = LANG_JS % ("en" if EN else "zh", sw, auto) if sw else ""
     if og:
         img = (f'<meta property="og:image" content="{esc(og["url"])}">\n'
                f'<meta property="og:image:width" content="1200">\n'
@@ -557,11 +623,11 @@ def page(title, desc, canonical, body, og=None, ld=None, tags_btn=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+{lang_js}<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="author" content="侯百千">
 <link rel="canonical" href="{esc(canonical)}">
-<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../icon-192.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+{alt_tags}<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../icon-192.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="article">
@@ -572,9 +638,9 @@ def page(title, desc, canonical, body, og=None, ld=None, tags_btn=False):
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
 {MODE_JS}
 </head>
-<body>{MODE_HTML_TAGS if tags_btn else MODE_HTML}<main>
+<body>{bar}<main>
 {body}
-<footer><a href="../../">侯百千</a>主編、發行。・<a href="{SITE}news/about.html">關於本報</a>・<a href="../../world/">百千世界</a><br>© 侯百千。歡迎附上原文連結分享、引用；轉載全文或商業使用請先來信。・<a href="{SITE}news/feed.xml">RSS 訂閱</a></footer>
+<footer>{FOOT_EN if EN else FOOT}</footer>
 </main></body>
 </html>
 """
@@ -582,6 +648,8 @@ def page(title, desc, canonical, body, og=None, ld=None, tags_btn=False):
 
 def lab(i):
     """特輯（index.json 有 special）不佔期數，標「特輯・名稱」。"""
+    if i.get("lang") == "en":
+        return (i["special"] if "special" in i["special"].lower() else f'Special: {i["special"]}') if i.get("special") else f'Issue {i.get("issue_no")}' + (", night edition" if i.get("edition") == "night" else "")
     return f'特輯・{i["special"]}' if i.get("special") else f'第 {i.get("issue_no")} 期'
 
 
@@ -595,14 +663,13 @@ def labels(x, key, o):
     """卡片上的欄名與小標，跟 sections() 一致。"""
     if re.fullmatch(r"n\d+", key):
         return o.get("tag", ""), o.get("sub", "")
-    T = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Electronic music",
-          "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology"} if EN else
+    T = (EN_NAMES if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
           "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星"})
-    sub = {"news": "Worth knowing" if EN else "值得知道", "main": o.get("label") or "反方",
-           "lesson": (o.get("series") or "") + (f"・第 {o['no']} 課" if o.get("no") else ""),
-           "tattoo": o.get("topic") or "", "music": o.get("topic") or "", "own": o.get("kind") or "自己寫的",
-           "craft": o.get("domain") or "", "lit": o.get("kind") or "讀", "far": "遠方", "now": "", "astro": o.get("domain") or ""}[key]
+    sub = {"news": "Worth knowing" if EN else "值得知道", "main": o.get("label") or ("Counterpoint" if EN else "反方"),
+           "lesson": (o.get("series") or "") + ((f", lesson {o['no']}" if EN else f"・第 {o['no']} 課") if o.get("no") else ""),
+           "tattoo": o.get("topic") or "", "music": o.get("topic") or "", "own": o.get("kind") or ("" if EN else "自己寫的"),
+           "craft": o.get("domain") or "", "lit": o.get("kind") or ("" if EN else "讀"), "far": "" if EN else "遠方", "now": "", "astro": o.get("domain") or ""}[key]
     label = o.get("tag") or T[key]
     sub = o.get("sub") if o.get("sub") is not None else sub
     return label, sub
@@ -633,9 +700,11 @@ def toc(a, arts):
     L = [b for b in arts if b["iid"] == a["iid"] and b["en"] == a["en"]]
     if len(L) < 2:
         return ""
-    row = lambda b: (f'<span aria-current="page"><small>{esc(b["label"])}</small>{esc(b["o"]["title"])}<em>這篇</em></span>' if b is a else
+    EN = a["en"]
+    row = lambda b: (f'<span aria-current="page"><small>{esc(b["label"])}</small>{esc(b["o"]["title"])}<em>{"This piece" if EN else "這篇"}</em></span>' if b is a else
                      f'<a href="{esc(b["slug"])}.html"><small>{esc(b["label"])}</small>{esc(b["o"]["title"])}</a>')
-    return (f'<details class="toc"><summary>{esc(a["L"])}共 {len(L)} 篇，這是第 {L.index(a) + 1} 篇<i></i></summary>'
+    head = f'{esc(a["L"])}: {L.index(a) + 1} of {len(L)}' if EN else f'{esc(a["L"])}共 {len(L)} 篇，這是第 {L.index(a) + 1} 篇'
+    return (f'<details class="toc{" en" if EN else ""}"><summary>{head}<i></i></summary>'
             f'<ol>{"".join(f"<li>{row(b)}</li>" for b in L)}</ol></details>')
 
 
@@ -656,7 +725,7 @@ def share_btn(title, url, end=False, story=None):
 
 # 手機叫出系統分享選單（Threads、IG、LINE…）；不支援時複製連結
 SHARE_JS = """<script>
-document.querySelectorAll('button.sh:not(.ig)').forEach(function(b){b.onclick=async function(){
+document.querySelectorAll('button.sh:not(.ig):not(.cp)').forEach(function(b){b.onclick=async function(){
   var t=b.dataset.t,u=b.dataset.u,m=b.nextElementSibling;
   if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return;}catch(e){if(e&&e.name==='AbortError')return;}}
   try{await navigator.clipboard.writeText(t+' '+u);m.textContent='已複製連結';}
@@ -723,6 +792,44 @@ def build_sound_list(arts, n=5):
         SOUND.write_text(new, "utf-8")
 
 
+def build_en_index(en, urls):
+    """英文目錄 news/en/index.html：期別、欄位、搜尋（標題、標籤、期數、開頭一段）。# 後面的字會帶進搜尋框。"""
+    global EN
+    if not en:
+        return
+    EN = True
+    (NEWS / "en").mkdir(exist_ok=True)
+    by = {}
+    for a in en:
+        by.setdefault(a["iid"], []).append(a)
+    cols = [COL_EN[c] for c in COLUMNS if any(a["col"] == COL_EN[c] for a in en)]
+    cloud = "".join(f'<a href="#{quote(c)}">{esc(c)}<small>{sum(a["col"] == c for a in en)}</small></a>' for c in cols)
+    rows = ""
+    for iid, xs in sorted(by.items(), key=lambda kv: str(kv[1][0]["published"]), reverse=True):
+        rows += (f'<section class="iss"><h3 class="sub"><a href="../p/{esc(iid)}.html">{esc(xs[0]["L"])}</a>　{esc(xs[0]["when"].split(",")[0])}</h3><ul class="list">'
+                 + "".join(f'<li data-s="{esc((a["o"]["title"] + " " + " ".join(a["tags"]) + " " + a["L"] + " " + first_para(a["o"].get("body"), 400)).lower())}">'
+                           f'<a href="../a/{esc(a["slug"])}.html">{esc(a["o"]["title"])}</a><small>{esc(" · ".join(a["tags"] + (["in Chinese"] if a["o"].get("untranslated") else [])))}</small></li>' for a in xs) + "</ul></section>")
+    js = """<script>
+(function(){var q=document.getElementById('q'),ls=document.querySelectorAll('ul.list li'),n=document.getElementById('n');
+function f(){var w=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean),c=0;
+ls.forEach(function(l){var s=l.getAttribute('data-s'),ok=w.every(function(x){return s.indexOf(x)>=0;});l.style.display=ok?'':'none';if(ok)c++;});
+document.querySelectorAll('.iss').forEach(function(s){s.style.display=[].some.call(s.querySelectorAll('li'),function(l){return l.style.display!=='none';})?'':'none';});
+n.textContent=c+(c===1?' piece':' pieces')+(w.length?' found':'');}
+function h(){var v=decodeURIComponent(location.hash.slice(1));if(v){q.value=v;}f();}
+q.addEventListener('input',f);addEventListener('hashchange',h);h();})();
+</script>"""
+    url = f"{SITE}news/en/index.html"
+    body = ('<a class="brand" href="../">百千報<span class="en">The Hundred</span></a><h1>The Hundred, in English</h1>'
+            '<p class="open">A private paper, edited and published by Hou Bai-Cian in Taipei.</p>'
+            '<input class="find" id="q" type="search" placeholder="Search titles, tags or issue numbers" aria-label="Search">'
+            '<div class="tg" id="n" style="font-size:13px;color:var(--ink3)"></div>'
+            f'<div class="cloud cols" style="margin-top:14px">{cloud}</div>{rows}{js}')
+    (NEWS / "en" / "index.html").write_text(page("The Hundred (百千報), English edition", "The Hundred (百千報) in English: a private paper edited and published by Hou Bai-Cian in Taipei.",
+                                                url, body, pair=(f"{SITE}news/archive.html", url), sw="../archive.html", auto=False), "utf-8")
+    urls.append(url)
+    EN = False
+
+
 def build_articles(arts):
     global EN, CUR, SPECIAL
     CUR = SPECIAL = None
@@ -730,13 +837,14 @@ def build_articles(arts):
     TAGS.mkdir(exist_ok=True)
     arts.sort(key=lambda a: (str(a["published"]), a["n"]))
     zh = [a for a in arts if not a["en"]]
+    en = [a for a in arts if a["en"]]
     by_slug = {a["slug"]: a for a in arts}
     urls, keep_a, keep_t = [], set(), set()
 
     for a in arts:
         EN = a["en"]
         o = a["o"]
-        chain = [b for b in zh if b["col"] == a["col"]] if not EN else []
+        chain = [b for b in (en if EN else zh) if b["col"] == a["col"]]
         i = chain.index(a) if a in chain else None
         prev_ = chain[i - 1] if i else None
         next_ = chain[i + 1] if i is not None and i + 1 < len(chain) else None
@@ -744,14 +852,12 @@ def build_articles(arts):
         url = f"{SITE}news/a/{a['slug']}.html"
         story = f"../og/s/{a['slug']}.jpg" if (NEWS / "og" / "s" / f"{a['slug']}.jpg").exists() else None
         if EN:
-            zh_slug = f"{a['alt']}-{a['key']}" if a.get("alt") else None
-            alt = (f'<div class="swipe"><a href="{esc(zh_slug)}.html">中文版 →</a></div>' if zh_slug in by_slug else "")
-            nav = (f'<nav class="pn"><span></span><a href="../p/{esc(a["iid"])}.html">Read the whole issue</a>'
-                   f'<a href="../tags.html">Tags (in Chinese)</a></nav>')
+            pn = lambda b, arrow: (f'<a href="{esc(b["slug"])}.html">{arrow}{esc(b["L"])}: {esc(b["o"]["title"])}</a>' if b else "")
+            nav = (f'<nav class="pn" style="flex-direction:column;gap:8px">'
+                   + (f'<div class="tg" style="color:var(--ink3);font-size:13px">More in {esc(a["col"])}</div><div>{pn(prev_, "← ")}</div><div>{pn(next_, "→ ")}</div>' if prev_ or next_ else "")
+                   + toc(a, en) + f'<div style="margin-top:6px"><a href="../p/{esc(a["iid"])}.html">Read the whole issue ({esc(a["L"])})</a> · <a href="../en/index.html">All English issues</a></div></nav>')
             form = letter_form_en(f'{a["L"]}・{o["title"]}', a["slug"])
         else:
-            en_slug = next((s for s in (f"{a['alt']}-{a['key']}",) if a.get("alt")), None)
-            alt = (f'<div class="swipe"><a href="{esc(en_slug)}.html">English →</a></div>' if en_slug in by_slug else "")
             pn = lambda b, arrow: (f'<a href="{esc(b["slug"])}.html">{arrow}{esc(b["L"])}・{esc(b["o"]["title"])}</a>' if b else "")
             nav = (f'<nav class="pn" style="flex-direction:column;gap:8px">'
                    f'<div class="tg" style="color:var(--ink3);font-size:13px">同一欄的{"上一篇、下一篇" if prev_ or next_ else "文章"}（{esc(a["col"])}）</div>'
@@ -761,14 +867,18 @@ def build_articles(arts):
         body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>'
                 f'<div class="crumb"><a href="../p/{esc(a["iid"])}.html">{esc(a["L"])}</a>　{esc(a["when"])}</div>'
                 f'<div class="tag"><b>{esc(a["label"])}</b><span>{esc(a["sub"])}</span></div>'
-                f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story)}{alt}{inner(o)}{svc(o, a["key"])}<div class="meta">{chips}</div>'
+                f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story)}{inner(o)}{svc(o, a["key"])}<div class="meta">{chips}</div>'
                 f'{share_btn(o["title"], url, end=True, story=story)}{"" if EN else world_link(a["slug"], "在百千世界裡讀這篇")}{SHARE_JS}'
                 f'{nav}{form}{FORM_JS}')
+        other = f"{a['alt']}-{a['key']}" if a.get("alt") else None
+        au = lambda q: f"{SITE}news/a/{q}.html"
+        pair = ((au(other), url) if EN else (url, au(other))) if other in by_slug and a["key"] != "own" else None
+        canon = au(other) if EN and o.get("untranslated") and other in by_slug else url  # 沒翻譯的原文，正本是中文頁
         title = (f'{o["title"]}｜百千報 The Hundred {a["L"]}' if not EN else f'{o["title"]} | The Hundred (百千報)')
         desc = first_para(o.get("body"))
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": o["title"], "url": url,
               "datePublished": a["published"], "inLanguage": "en" if EN else "zh-Hant", "keywords": a["tags"],
-              "articleSection": a["col"], "author": {"@type": "Person", "name": "侯百千", "url": SITE},
+              "articleSection": a["col"], "author": {"@type": "Person", "name": "Hou Bai-Cian" if EN else "侯百千", "url": SITE},
               "publisher": {"@type": "Person", "name": "侯百千", "url": SITE},
               "isPartOf": {"@type": "Periodical", "name": "百千報", "alternateName": "The Hundred", "url": SITE + "news/"}}
         og = a["og"]
@@ -776,10 +886,11 @@ def build_articles(arts):
             og = {"url": f"{SITE}news/og/a/{a['slug']}.jpg", "alt": f"百千報 The Hundred {a['L']}：{o['title']}"}
         if og:
             ld["image"] = og["url"]
-        (ARTS / f"{a['slug']}.html").write_text(page(title, desc, url, body, og, ld, tags_btn=True), "utf-8")
+        (ARTS / f"{a['slug']}.html").write_text(page(title, desc, canon, body, og, ld, tags_btn=True, pair=pair, sw=f"{other}.html" if other in by_slug else None), "utf-8")
         keep_a.add(f"{a['slug']}.html")
         urls.append(url)
     EN = False
+    build_en_index(en, urls)
 
     # 合併掉的單篇：舊網址留一頁轉到新位置，不留死連結（issue JSON 的 "moved": {"舊欄": "新欄"}；2026-12-12 起）
     for f in sorted(ISSUES.glob("*.json")):
@@ -841,7 +952,7 @@ q.addEventListener('input',f);var h=decodeURIComponent(location.hash.slice(1));i
             f'<h3 class="sub">所有文章</h3><ul class="list" id="all">{rows}</ul>'
             '<nav class="pn"><a href="./">最新一期</a><a href="archive.html">所有期數</a><a href="feed.xml">RSS 訂閱</a></nav>' + find_js)
     html_ = page("標籤索引｜百千報 The Hundred", "百千報所有文章的標籤索引與搜尋：新聞、反方、意識科學、刺青、音樂、文學與侯百千的作品。",
-                 f"{SITE}news/tags.html", body)
+                 f"{SITE}news/tags.html", body, sw="en/index.html" if en else None, auto=False)
     (NEWS / "tags.html").write_text(html_.replace('href="../../', 'href="../'), "utf-8")
     urls.append(f"{SITE}news/tags.html")
 
@@ -896,7 +1007,8 @@ def sync_night_art(issues):
 def main():
     issues = json.loads((ISSUES / "index.json").read_text("utf-8"))["issues"]
     issues.sort(key=lambda i: str(i.get("published")))
-    regular = [i for i in issues if not i.get("special")]
+    regular = [i for i in issues if not i.get("special") and i.get("lang") != "en"]
+    ids = {i["id"] for i in issues}
     OUT.mkdir(exist_ok=True)
     keep = set()
     INTRO = intro_html()
@@ -910,8 +1022,6 @@ def main():
         CUR = iid
         SPECIAL = None if EN else meta.get("special")
         alt = x.get("alt") or {}
-        alt_link = (f'<div class="swipe"><a href="{esc(alt["id"])}.html">{esc(alt.get("label") or alt["id"])} →</a></div>'
-                    if alt.get("id") else "")
         # 標題跟滑卡一致：有 order 就用第一張卡的標題（2026-11-15 主編定），沒有 order 的舊期照 index.json
         # 第 12 期起開場白跟著第一張卡走；特輯與第 11 期以前照原本標題
         first = None if meta.get("special") or not isinstance(x.get("issue_no"), int) or x["issue_no"] < 12 else \
@@ -924,8 +1034,7 @@ def main():
         desc = x.get("opening") or headline
         url = f"{SITE}news/p/{iid}.html"
         if EN:
-            t = datetime.fromisoformat(x["published"]).astimezone(TPE)
-            en_when = f"{t:%A} {t.day} {t:%B %Y}"
+            en_when = when(x)
         # 上一期／下一期只在常規期之間跳；特輯頁沒有上下期，只連回所有期數
         r = regular.index(meta) if meta in regular else None
         prev_ = regular[r - 1] if r else None
@@ -942,30 +1051,35 @@ def main():
             art = f'<img class="artp" src="{esc(x["cover"])}" alt="{esc(x.get("cover_alt") or "")}">'
         if EN:
             body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>{art}'
-                    f'<div class="date">{esc(meta.get("special") or "")}　{esc(en_when)}</div>'
+                    f'<div class="date">{esc(L)}　{esc(en_when)}</div>'
                     f"<h1>{esc(headline)}</h1>"
-                    f'<p class="open">{esc(x.get("opening"))}</p>{alt_link}'
+                    f'<p class="open">{esc(x.get("opening"))}</p><div class="swipe"><a href="../#{esc(iid)}">Read this issue as cards, or write to Hou Bai-Cian →</a></div>'
                     f"{sections(x)}"
-                    f'{letter_form_en(L, iid)}<nav class="pn"><span></span><a href="../archive.html">All issues (in Chinese)</a><span></span></nav>{FORM_JS}')
+                    f'{letter_form_en(L, iid)}<nav class="pn"><span></span><a href="../en/index.html">All English issues</a><span></span></nav>{FORM_JS}')
         else:
           body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>{art}'
                 f'<div class="date">{esc(L)}　{esc(when(x))}{"　夜刊" if x.get("edition") == "night" else ""}</div>'
                 f"<h1>{esc(headline)}</h1>"
                 f'<p class="open">{esc(x.get("opening"))}</p>'
-                f'{alt_link}<div class="swipe"><a href="../#{esc(iid)}">用滑卡讀這一期，也可以寫信給侯百千 →</a></div>{world_link(iid, "在百千世界裡讀這一期")}'
+                f'<div class="swipe"><a href="../#{esc(iid)}">用滑卡讀這一期，也可以寫信給侯百千 →</a></div>{world_link(iid, "在百千世界裡讀這一期")}'
                 f"{sections(x)}"
                 f'<section class="intro">{INTRO}</section>'
                 f"{letter_form(L, iid)}{pn}{FORM_JS}")
         og = None
         if (NEWS / "og" / f"{iid}.png").exists():
             og = {"url": f"{SITE}news/og/{iid}.png", "alt": f"百千報 The Hundred {L}：{headline}"}
-        (OUT / f"{iid}.html").write_text(page(title, desc, url, body, og), "utf-8")
+        other = alt.get("id") if alt.get("id") in ids else None
+        pu = lambda i: f"{SITE}news/p/{i}.html"
+        pair = ((pu(other), pu(iid)) if EN else (pu(iid), pu(other))) if other else None
+        (OUT / f"{iid}.html").write_text(page(title, desc, url, body, og, pair=pair, sw=f"{other}.html" if other else None), "utf-8")
         keep.add(f"{iid}.html")
         arts += collect(x, meta, headline, L, og)
+    EN = False
     for f in OUT.glob("*.html"):
         if f.name not in keep:
             f.unlink()
 
+    en_home = "en/index.html" if any(i.get("lang") == "en" for i in issues) else None
     items = "".join(
         f'<li><a class="sw" href="./#{i["id"]}" title="滑卡" aria-label="用滑卡讀"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="2.5" width="8" height="11" rx="1.5"/><path d="M1.5 4.5v7M14.5 4.5v7"/></svg></a><a href="p/{i["id"]}.html">{esc(lab(i))}{"　" + esc(i.get("_headline") or i.get("title")) if not i.get("special") or i.get("title") != i["special"] else ""}</a>'
         f'<small>{esc(when(i))}{"・夜刊" if i.get("edition") == "night" else ""}</small></li>'
@@ -974,7 +1088,7 @@ def main():
                    f"{SITE}news/archive.html",
                    '<a class="brand" href="./">百千報<span class="en">The Hundred</span></a><h1>所有期數</h1>'
                    '<p class="open">一期一期出的白話小報。最新一期用滑卡讀：<a href="./">百千報</a>。每一篇都有自己的網址，可以從<a href="tags.html">標籤索引</a>找。</p>'
-                   f'<ul class="list">{items}</ul>')
+                   f'<ul class="list">{items}</ul>', sw=en_home, auto=False)
     (NEWS / "archive.html").write_text(archive.replace('href="../../', 'href="../'), "utf-8")
 
     # 關於本報：侯百千原文，一字不動（2026-12-01 起「關於本報」內文獨立寫在這裡，不再沿用楔子）

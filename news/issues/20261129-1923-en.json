@@ -1,0 +1,33 @@
+{
+ "published": "2026-11-29T19:23:00+08:00",
+ "edition": "night",
+ "issue_no": 29,
+ "art": 80,
+ "id": "20261129-1923-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261129-1923",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "Sixteen words after rain",
+   "body": "William Carlos Williams, \"The Red Wheelbarrow\" | First published in 1923 in Spring and All, where it was headed \"XXII\"\n\nso much depends\nupon\n\na red wheel\nbarrow\n\nglazed with rain\nwater\n\nbeside the white\nchickens\n\n* * *\n\nThis poem has only sixteen English words, in eight lines. Every two lines make a group: three words in the first line, and only one in the second.\n\nThe poem begins by saying\n\nthat so many things depend on something.\n\nTwo lines later\nwe learn that it is\n\nred, a wheelbarrow.\n\nThe next line:\n\nthe barrow is wet with rainwater.\n\nAnother line:\n\nthere are white chickens beside it.\n\nThe poem ends here. It doesn't say what things they are that depend so much on that wheelbarrow.\n\nA detail: the poet splits \"wheelbarrow\" across two lines, and writes \"rainwater\" as two words as well. Something that we usually read at a glance takes a little more time here.\n\nThe red comes first and the white arrives only at the end, with a layer between them: rainwater.",
+   "notes": [
+    "The text is transcribed from the first edition of Spring and All, 1923 (headed \"XXII\"), with the line breaks of the first printing: University of Virginia https://anthology.lib.virginia.edu/work/Williams/williams-wheelbarrow.pdf ; it can also be read at the Poetry Foundation https://www.poetryfoundation.org/poems/45502/the-red-wheelbarrow",
+    "On the poet: Academy of American Poets https://poets.org/poet/william-carlos-williams . The poet died in 1963. Published in 1923, the poem is in the public domain; the Chinese edition of this piece didn't use anyone else's translation."
+   ],
+   "source": {
+    "title": "University of Virginia: William Carlos Williams, The Red Wheelbarrow (first edition, 1923)",
+    "url": "https://anthology.lib.virginia.edu/work/Williams/williams-wheelbarrow.pdf"
+   },
+   "tags": [
+    "Poetry",
+    "United States"
+   ]
+  }
+ ],
+ "title": "Sixteen words after rain"
+}

@@ -1,0 +1,149 @@
+{
+ "published": "2026-11-07T08:24:00+08:00",
+ "edition": "morning",
+ "issue_no": 7,
+ "id": "20261107-0824-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261107-0824",
+  "label": "中文版"
+ },
+ "opening": "When a sentence makes you feel that you have been seen through, it may only be because it is true of everyone.",
+ "news": {
+  "title": "Taiwan's stock market falls below forty thousand, and the regulator limits short selling from next Monday",
+  "body": "On Friday 6 November Taiwan's stock index closed at 39,701, having lost 1,873 points in a day and fallen below forty thousand. At one time during trading it was down by more than 3,700, the largest intraday fall in its history [1]. Over the week it fell by 5,510 points.\n\nThat afternoon the National Stabilization Fund held an extraordinary meeting and authorised itself to enter the market in support as the situation required. In the evening the Financial Supervisory Commission announced five measures, to take effect together on Monday 9 November.\n\nWhat drew the most attention were two of them, which the market calls \"the short-selling curbs.\" Selling short means borrowing shares and selling them first, buying them back after they have fallen to return them, and earning the difference [2]. In the first, the number of borrowed shares that can be sold during each day's trading was cut from 30% of the average volume of the past 30 trading days to 3%. In the second, the margin that has to be paid for selling short through a broker was raised from ninety per cent of the share price to a hundred and thirty. Simply put, selling short has become harder and also more expensive. The other three are milder: to widen the collateral that can be used to meet margin calls, to encourage companies to buy back their own shares, and to encourage companies to hold investor conferences.\n\nThis fall isn't only Taiwan's own affair. After the midterm elections in the United States the market worried that investment in AI would slow, and the market value wiped off the world's stock markets in one day is estimated at about 115 trillion Taiwan dollars [3]. Taiwan's market is highly concentrated in AI and semiconductors, and so it fell especially far.\n\nWhat the curbs can stop is the force that makes the fall faster, not the cause of the fall. How the market went after the curbs of the past hasn't been consistent [4]. What really decides the direction is still how long the world's enthusiasm for AI will stay cold.",
+  "notes": [
+   "The fall at the close was the fourth largest in history. This was the 10th time in history that the National Stabilization Fund had announced that it would enter the market.",
+   "\"Selling borrowed shares\" is mostly used by foreign investors and institutions, and ordinary investors sell short through brokers on margin. Both are short selling, only by different channels.",
+   "This estimate is from the Central News Agency's report of 6 November, and refers to the total market value of the world's stock markets that day.",
+   "In April 2025, when the reciprocal tariffs of the United States struck, the FSC used the same 3% and 130%, and withdrew them after about a month and a half. In the financial crisis of 2008 a ban on short selling was brought in, and the market still fell heavily in the month after it."
+  ],
+  "question": "",
+  "source": {
+   "title": "Central News Agency (Taiwan, in Chinese): FSC brings out five measures, including limits on short selling, after stocks plunge; in force on 9 November",
+   "url": "https://www.cna.com.tw/news/afe/202611060293.aspx"
+  },
+  "tags": [
+   "Economy",
+   "Taiwan",
+   "AI"
+  ]
+ },
+ "main": {
+  "target": "The position under challenge: tarot can read a person's situation",
+  "title": "He told the meaning backward, and the client still thought it was accurate",
+  "body": "The most powerful evidence against tarot comes from someone who once sincerely believed.\n\nWhen he was young the American psychologist Ray Hyman earned his tuition by reading palms. Clients praised his accuracy again and again, and he himself believed more and more as he read. One day a mind-reading performer whom he respected suggested an experiment: to say everything the opposite of what the book said [1]. If the palm showed a bad heart, he said that the heart was strong. The client marvelled all the same, and said that it was the most accurate reading she had ever had. He tried it with several more clients, and the reaction was the same.\n\nHis conclusion was that whether it is accurate has nothing to do with the lines on the hand. It is the client who does the work, remembering what was right, forgetting what was wrong, and fitting vague words into their own life [2].\n\nThere is an experiment that backs this up. In 1948 the psychologist Bertram Forer gave 39 students a personality test, and a week later handed each of them a \"personal\" analysis and asked for a score from 0 to 5. The average was 4.3. In fact everyone had received the same one, copied from an astrology book sold at a news-stand [3]. Take a remark such as that you are sometimes quite confident and at other times not so sure of yourself: whoever reads it feels that it is about them.\n\nTarot is even more prone to this effect than palmistry. There are 78 cards, each with two meanings, upright and reversed, and the pictures themselves are very open. The reader adjusts what is said while watching the other person's face. If they nod, the reader goes on, and if they frown, changes direction [4]. This is called \"cold reading,\" and a practised person needs no supernatural ability at all.\n\nThe strongest response on the side of tarot is simply to admit that the cards don't know the future. Their value is in giving a person a mirror to project onto. Psychology has always had similar tools: show someone a picture with an ambiguous meaning, ask them to tell a story, and see from the story what they care about [5]. By this account the \"accuracy\" of tarot isn't accuracy of prediction, but that it lets people say what they usually can't bring themselves to say.\n\nBut there is a price for this response. If the meanings work just as well turned round, then the meanings themselves aren't important, and what is important is how the reader listens and how the reader asks. In that case, is tarot still a body of knowledge, or is it really a technique of conversation?",
+  "notes": [
+   "The performer was called Stanley Jaks. Hyman later became a professor of psychology at the University of Oregon, and studied why people believe interpretations that have no basis.",
+   "Psychology calls this \"subjective validation\": people actively find in a passage the places that fit themselves. In 1977 Hyman wrote an article on cold reading and how to convince strangers that you know all about them.",
+   "This phenomenon was later called the \"Barnum effect.\" Later research found that the more people trust the person giving the feedback, and the more positive the content is, the higher the scores they give.",
+   "What Hyman's experiment used was palmistry and not tarot, and applying it to tarot is an inference. But the techniques of cold reading are common to all kinds of divination.",
+   "It is called the \"Thematic Apperception Test,\" designed in the 1930s by the American psychologist Henry Murray and others. The Jungian school also often sees the major arcana of the tarot as images of archetypes."
+  ],
+  "question": "If all the meanings in a deck of cards were swapped round and the effect of a reading stayed the same, what exactly are those memorised meanings doing?",
+  "tags": [
+   "Tarot",
+   "Psychology",
+   "Scientific tests"
+  ]
+ },
+ "lesson": {
+  "series": "Science of consciousness",
+  "no": 6,
+  "title": "Physicalism: is pain just a certain firing in the brain?",
+  "body": "In the last five lessons we have gone on looking at arguments that consciousness doesn't seem to be explainable in physical terms. This lesson crosses to the other side and looks at where most scientists and philosophers actually stand: physicalism.\n\nIts claim is direct. Everything in the world is in the end physical. There is no other kind of \"mental stuff.\" Feelings, thoughts and pain are all things that the brain does, or at least are completely determined by the physical state of the brain [1].\n\nIn the 1950s two philosophers teaching in Australia put forward the hardest version, called \"mind-brain identity theory\" [2]. They said that pain is a certain firing of neurons, just as lightning is an electric discharge and water is H₂O. It isn't that one \"accompanies\" or \"causes\" the other, but that the same thing has two names. People in ancient times didn't know that lightning was an electric discharge, but it always had been.\n\nThis account soon ran into trouble. The American philosopher Hilary Putnam asked: can an octopus feel pain? Its nervous system is very different from a human being's. If pain \"is\" a certain particular firing of human neurons, an octopus can't possibly feel pain, and this doesn't sound right. Pain seems able to be realised in different bodies, which in philosophy is called \"multiple realisability\" [3].\n\nSo physicalism took a step back and turned into \"functionalism\": pain isn't a certain particular material but a role. Whatever state is triggered by an injury to the body, makes one want to get away, and makes one shout \"ouch\" is pain. In the same way a key doesn't care whether it is made of copper or of plastic. If it can open that door it is a key. This version is very influential today, because it makes \"could a machine have a mind\" into a question that can be discussed seriously.\n\nBut the arguments of the earlier lessons come back here. Functionalism has explained clearly what pain does, but what the philosophical zombies and Mary's room ask is what pain feels like. In a system that plays the role of pain perfectly, is there really any feeling inside?\n\nThe physicalists' answers divide into two schools. One believes that science will fill in this gap in the end, and only can't do it yet. The other says outright that the \"what it feels like\" is itself an illusion made by the brain. This latter school is the protagonist of the next lesson.",
+  "notes": [
+   "Philosophy uses \"supervenience\" for the latter: if the physical facts of two worlds are exactly the same, the mental facts must be the same too. This is a little weaker than \"mind is matter,\" but most physicalists accept at least this much.",
+   "U. T. Place in 1956 and J. J. C. Smart in 1959 published the papers concerned; both were then at the University of Adelaide in Australia. Smart used just such examples as lightning and electric discharge.",
+   "Putnam put forward this rebuttal in 1967, and was also one of the early promoters of functionalism. Later he turned round and criticised functionalism."
+  ],
+  "question": "",
+  "tags": [
+   "Consciousness",
+   "Theories of consciousness",
+   "AI"
+  ]
+ },
+ "tattoo": {
+  "topic": "The body",
+  "title": "Why tattoos don't disappear: a crowd of cells holding the ink in relay",
+  "body": "The skin renews itself every few weeks, and yet a tattoo can stay for decades. People used to think that they understood this, but in fact they didn't.\n\nThe needle sends the ink into the dermis, beneath the epidermis. The body treats the ink as an intruder and sends immune cells whose job is to clear up rubbish, called macrophages, to swallow the particles [1]. But they can't digest ink, and can only go on holding it.\n\nThe old account was that these macrophages are especially long-lived, or that the ink is stuck in the connective tissue and doesn't move. In 2018 a research team in Marseille, in France, did an experiment with mice [2]. They tattooed green rings on the tails of mice, and then used a drug to kill all the macrophages that were holding ink.\n\nThe tattoos didn't fade. The dead cells let go of the ink, and newly arrived macrophages swallowed it again. The researchers call this \"capture, release and recapture.\" They also transplanted tattooed skin onto another mouse, and six weeks later most of the cells holding ink had been replaced by the new owner's own.\n\nSo a tattoo isn't a picture that is finished once and then fixed, but a relay that never stops. The design stays where it is because every generation of cells, in about the same place, catches the ink that the last generation has put down.\n\nThis also explains why it is so hard to remove a tattoo with a laser. The laser breaks the ink into pieces and kills the cells, but the macrophages nearby pick up most of the broken ink again [3].\n\nIt should be noted that this is a study in mice. Human macrophages may live longer, and the rhythm of the relay may be different. On this there is no settled conclusion yet.",
+  "notes": [
+   "The work of macrophages is to swallow bacteria, dead cells and foreign particles of all kinds. This study found that in the dermis it is only macrophages, and not ordinary skin cells, that hold tattoo ink.",
+   "The paper was published in the Journal of Experimental Medicine in 2018; the first author is Anna Baranska, and the team is from the immunology centre of Marseille-Luminy.",
+   "The researchers therefore put forward an idea: if macrophages could be kept for a time from taking the ink back during removal, the broken ink might be carried to the lymph nodes and drained away more easily. At present it is still only an idea."
+  ],
+  "question": "",
+  "source": {
+   "title": "Baranska et al. 2018, Journal of Experimental Medicine (full text at PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/5881467"
+  },
+  "tags": [
+   "Science"
+  ]
+ },
+ "music": {
+  "topic": "Sampling",
+  "title": "Seven seconds of drums in \"Amen, Brother\"",
+  "body": "If only one stretch of sound could be used to explain where drum & bass comes from, it would probably be these seven seconds.\n\nIn 1969 the American soul group The Winstons recorded an instrumental, \"Amen, Brother,\" and put it on the B-side of a single [1]. The piece was too short, and so they added a drum solo in the middle. At about one minute and twenty-six seconds all the other instruments stop, and the drummer, Gregory Coleman, plays four bars alone. The first two are the original rhythm, and in the third he delays one stroke of the snare.\n\nThese four bars were later called the \"Amen break.\" In the 1980s hip-hop began to use samplers, producers cut clean stretches of drums out of old records and looped them, and this one was popular. In Britain at the beginning of the 1990s the producers of jungle and drum & bass did something new. They didn't only loop it, but cut the seven seconds into single drum sounds, bass drum, snare, cymbal, and arranged them anew, speeding them up to a hundred and sixty or seventy beats a minute. Out of the same stretch of drums thousands upon thousands of rhythms were put together [2]. It happens to be very suitable for cutting. Each drum sound is distinct, the snare drags a little, and even after being cut apart it still has the feel of a human hand.\n\nWhat is worth listening to is the original, \"Amen, Brother.\" Listen to the whole piece first and wait for those four bars to come. Then listen to a jungle track of the 1990s, and you will hear the same drummer drumming in two ages.\n\nColeman never received any royalties for this stretch of drums. He died in Atlanta in 2006, and is said to have been homeless at the time [3].",
+  "notes": [
+   "The A-side was \"Color Him Father,\" which got into the top ten of the R&B chart that year and also won a Grammy. Almost nobody noticed the B-side.",
+   "The Amen break has been used in thousands of works and is one of the most sampled recordings in history. Besides jungle, it also appears in hip-hop songs such as N.W.A's \"Straight Outta Compton.\"",
+   "The copyright of the piece belonged to the leader of the group, Richard Spencer, who didn't receive royalties for this sample either, and learned only in 1996 that it was being used by so many people."
+  ],
+  "question": "",
+  "source": {
+   "title": "Wikipedia: Amen break",
+   "url": "https://en.wikipedia.org/wiki/Amen_break"
+  },
+  "tags": [
+   "Sampling"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/32Rf95ZT8gxisQMK6xAhba",
+    "title": "The Winstons, \"Amen, Brother\" (Spotify)",
+    "caption": "The Winstons, \"Amen, Brother\" (Spotify)"
+   }
+  ]
+ },
+ "craft": {
+  "domain": "Film / cinema",
+  "title": "Filming by candlelight alone: Kubrick's borrowed space lens",
+  "body": "In Barry Lyndon, a film of 1975, there are several night scenes in which the whole room is lit only by candles. Before that nobody had filmed in colour in this way [1].\n\nThe director, Stanley Kubrick, wanted to film aristocratic life in the eighteenth century. In that age there was no electric light, and at night there was candlelight. The usual practice in films is to put up lamps secretly outside the picture and pretend that the light comes from the candles. He didn't want that. He wanted the way real candlelight falls on a face: warm, dim, lighting only a small circle, with the edges slowly sinking into black.\n\nThe trouble was that the film stock wasn't sensitive enough, and the lenses weren't fast enough either. Later he found a very rare lens, a 50mm with an aperture of f/0.7, made by Zeiss in Germany for NASA and meant for taking photographs in the Apollo programme [2]. It let in twice as much light as the fastest cine lens of the time.\n\nBut it was a lens for a still camera, and couldn't be fitted to a film camera. A technician took a camera apart and rebuilt it, and the last piece of glass of the lens was left only about four millimetres from the film [3].\n\nThe price was an extremely shallow depth of field. Only a tiny range was sharp, and if an actor moved one step forward the face was blurred. The person in charge of focus couldn't rely on his eyes. He set up a video camera, drew a grid on the screen to measure the distance, and turned the focus ring while they were filming. The actors' movements had to be designed very conservatively because of this.\n\nThere were only two kinds of light: the candles on the chandeliers, and the candlesticks on the tables. Metal reflectors were added above the chandeliers, on the one hand to keep off the heat and protect the ceilings of the old houses, and on the other to send the light downward. Kubrick refused any fill light, and the film stock of the whole picture was pushed one stop in development [4].\n\nWhen watching these scenes, one can notice that behind the figures it is almost completely black, and that the light on the faces comes from the very candles that can be seen in the picture, like a moving oil painting of the eighteenth century. The cinematographer, John Alcott, won the Academy Award for best cinematography for this film.",
+  "notes": [
+   "The film is adapted from a novel by Thackeray, the English novelist of the nineteenth century.",
+   "Zeiss made ten of them for NASA in all, and by the account of the cinematographer, Alcott, the crew obtained three.",
+   "What was converted was a Mitchell BNC camera, by the technician Ed DiGiulio. He also added an adapter in front of the lens to make a wide-angle version equal to 36.5mm, for filming wider pictures.",
+   "To \"push one stop\" is to develop the film a little more, which amounts to making it twice as sensitive to light, at the price of coarser grain. Alcott says that the brightness in these scenes was only about three foot-candles."
+  ],
+  "question": "",
+  "source": {
+   "title": "American Society of Cinematographers: Flashback — Barry Lyndon (interview with Alcott, 1976)",
+   "url": "https://theasc.com/articles/flashback-barry-lyndon"
+  },
+  "tags": [
+   "Film"
+  ]
+ },
+ "lit": {
+  "kind": "Writing",
+  "title": "Hemingway wrote the ending of a novel 39 times",
+  "body": "In 1958 an interviewer from The Paris Review asked Hemingway whether he rewrote much. He said that he had rewritten the ending of A Farewell to Arms, the last page of it, 39 times before he was satisfied [1]. The interviewer asked what it was that had held him up, and his answer was to the effect of getting the words right.\n\nThis exchange has since been quoted in many writing classes, and most people take it as a story about diligence. In 2012 the publisher brought out a new edition that included all the different endings in Hemingway's manuscripts, and 47 were found altogether [2]. For the first time readers could see what exactly had been changed those 39 times.\n\nIt wasn't slips of the pen. Some versions are long, with several paragraphs, and some are only one sentence. In one version the baby lives, and the closing sentence is to the effect that there is no end except death, and that birth is the only beginning. There is also a version written as his friend Fitzgerald had suggested [3].\n\nWhat Hemingway chose in the end was almost the one with the least in it: the protagonist walks out of the hospital and back to the hotel in the rain. There is no summing up, no moral, and no consolation either. What was spoken in the earlier versions has all been taken away in the last, and only a movement and a rain are left.\n\nThis gives \"revision\" a rather different look. It isn't necessarily to change more and more, and more and more beautifully. It may also be to go on writing until one knows which words don't in fact need to be said. Hemingway himself had a saying about an iceberg: an iceberg moves with such dignity because only one-eighth of it is above the water [4]. Those 47 endings are probably the part below.",
+  "notes": [
+   "A Farewell to Arms was published in 1929 and is set on the Italian front in the First World War. The interviewer was George Plimpton.",
+   "This edition was put together by Hemingway's grandson Seán Hemingway, and the manuscripts are kept in the John F. Kennedy Presidential Library in Boston. Some of the \"endings\" are only fragments, and the number varies with the way of counting.",
+   "It is number 34 in the new edition, and is called the \"Fitzgerald ending.\"",
+   "From his Death in the Afternoon, 1932."
+  ],
+  "question": "",
+  "source": {
+   "title": "NPR: New Edition Includes 39 Different Farewells To 'Arms'",
+   "url": "https://www.npr.org/2012/07/22/156991302/new-edition-includes-39-different-farewells-to-arms"
+  },
+  "tags": [
+   "Fiction"
+  ]
+ },
+ "title": "Taiwan's stock market falls below forty thousand, and the regulator limits short selling from next Monday"
+}

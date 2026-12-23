@@ -165,5 +165,9 @@
   "title": "岐阜寄來的圖稿",
   "topic": "刺青師"
  },
- "weekday": "星期三"
+ "weekday": "星期三",
+ "alt": {
+  "id": "20261125-0340-en",
+  "label": "English"
+ }
 }

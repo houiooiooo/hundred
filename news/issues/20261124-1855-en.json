@@ -1,0 +1,40 @@
+{
+ "published": "2026-11-24T18:55:00+08:00",
+ "edition": "night",
+ "issue_no": 24,
+ "art": 40,
+ "id": "20261124-1855-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261124-1855",
+  "label": "中文版"
+ },
+ "items": [
+  {
+   "tag": "Night edition",
+   "sub": "Curated",
+   "title": "The blue isn't the sea",
+   "figure": {
+    "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/291505/1897722/main-image",
+    "href": "https://www.metmuseum.org/art/collection/search/291505",
+    "alt": "Anna Atkins's cyanotype Cystoseira granulata: on a deep blue ground, fine white branches of seaweed gather from below, divide upward into several bunches and put out dense, delicate forks.",
+    "caption": "Anna Atkins, Cystoseira granulata, c. 1853, cyanotype, 25.3 × 20 cm. The Metropolitan Museum of Art, New York (Gilman Collection, 2005.100.557 (8)), Public Domain / Met Open Access (CC0). Image: metmuseum.org."
+   },
+   "body": "It is easy to take this blue for sea water. White branches gather at the bottom of the picture, divide upward into several bunches, and fork densely at the ends. From a distance they are like two small trees blown apart by the wind; close up there are also many lines so fine that they almost disappear. The picture has no horizon, no beach and no floating bubbles. It isn't even a picture of a sea.\n\nIt is the shadow left by a piece of seaweed.\n\nAnna Atkins laid specimens of algae that she had collected or been given on light-sensitive paper treated with chemicals, and let the sun shine on it. After exposure and washing, the parts that received light turned blue, and the parts covered by the specimen left a pale shape. Cyanotypes of this kind are photographic images that don't need a camera lens. The seaweed wasn't a subject seen at a distance. It once lay directly against this paper.\n\nLook back at the place at the bottom where the branches meet, and you will find what is unusual about this picture. Of the lines that reach up from it, some are thick and some are thin, and where they overlap it is impossible to tell which came first. It is a record of the form of a seaweed, and it is also a decision by its maker, who chose the specimen and placed it. What is called a scientific image doesn't rule out composition here. It lets us see at the same time the structure of a living thing and how a person arranged for us to look at it.\n\nIt was in the 1840s that Atkins began to make Photographs of British Algae in this way. The Metropolitan Museum of Art points out that she labelled the pictures with names written by hand, following the classification of algae of her time. These cyanotypes served for identifying algae, and they also show her choice of shapes. Botanical books of the time usually needed a draughtsman or an engraver. Here the specimen itself blocked the light, and left an outline that is more direct than a drawing, but still arranged by a human hand.\n\nThe blue isn't the sea, and yet we can't help seeing the branches as something drifting in water. The colour comes from the technique, and not from the place where that seaweed once lived. Look for a little longer, and the photograph begins to swing between \"evidence\" and \"picture\": it keeps the outline of a specimen, and it also leaves room for the imagination.",
+   "notes": [
+    "The title, maker, date (c. 1853), medium, size and accession number follow the Metropolitan Museum of Art's page for the object. The process and the background of Photographs of British Algae (1843–53) follow the Met's description https://www.metmuseum.org/art/collection/search/286656 and the Natural History Museum, London, \"Anna Atkins's cyanotypes: the first book of photographs\" https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs.html . The description of the blue ground, the white branches and the composition comes from the museum's digital image, not from seeing the object itself; the text doesn't infer creative intentions of which Atkins left no evidence."
+   ],
+   "source": {
+    "title": "The Metropolitan Museum of Art: Anna Atkins, Cystoseira granulata (2005.100.557 (8))",
+    "url": "https://www.metmuseum.org/art/collection/search/291505"
+   },
+   "tags": [
+    "Art history",
+    "Photography",
+    "Women",
+    "Science"
+   ]
+  }
+ ],
+ "title": "The blue isn't the sea"
+}

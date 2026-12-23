@@ -1,0 +1,61 @@
+{
+ "published": "2026-12-06T07:30:00+08:00",
+ "edition": "morning",
+ "art": 26,
+ "order": [
+  "news"
+ ],
+ "id": "20261206-0730-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261206-0730",
+  "label": "中文版"
+ },
+ "opening": "The price of a bowl of braised pork rice depends on more than rice and pork. It is also shaped by land, the cost of transport and the way local people live.",
+ "special": "A breakfast in Chiayi for 120 dollars",
+ "title": "A breakfast in Chiayi for 120 dollars",
+ "news": {
+  "tag": "Feature",
+  "sub": "Chiayi",
+  "title": "A breakfast in Chiayi for NT$120",
+  "body": "Seven in the morning at Yushan Breakfast in Chiayi, in southern Taiwan. A yellow sign with big red letters, wooden tables and benches inside, posters for local events on the walls.\n\nBraised pork rice, 35 dollars. A fried egg, 15. An egg crêpe, 30. Coffee, 15. Add a savoury rice cake for 25, and it comes to NT$120 in all.\n\nTravelling in central and southern Taiwan, one often feels that the food isn't only cheap but also especially good. Why?\n\nFirst, the ingredients.\n\nCentral and southern Taiwan have many areas that produce crops, livestock and fish. Being close to where things are produced makes it possible to save on transport and storage, and easier to get what is in season. But the distribution of farm produce in Taiwan is now well developed, and shops in Taipei can buy ingredients from the south as well. So this alone isn't enough to explain the difference in price between north and south. [1]\n\nAnother big difference is rent.\n\nAccording to figures compiled by the property data site House+, the median monthly rent for a shop in 2025 was NT$68,000 in Taipei and NT$22,500 in Tainan, a difference of about three times.\n\nSuppose two shops each sell three thousand meals a month. From rent alone, the one in Taipei has to carry about 15 dollars more on every meal. [2]\n\nEven with the same rice and the same pork, and food that comes out exactly the same, it may have to be sold for more in Taipei.\n\nIt also has to do with the local culture of eating.\n\nIn her book on the good food of Tainan, Chang Yun-shu mentions that farmers, fishermen and dock workers in earlier days worked long hours and used up a great deal of strength, and often ate something between meals to get it back. Local snacks grew out of a life like that. [3]\n\nA study of Tainan's snacks in 2003 found that many of them in fact use the same ingredients that residents eat every day. [4]\n\nThese dishes were made for local people in the first place. They don't exist for tourists.\n\nBraising the same pot of pork every day, steaming the same rice cakes, building up decades of experience: that a meal is sold cheaply doesn't mean that the cooking is any less skilled.\n\nAs for whether food in the south really tastes better, there isn't enough research at present to prove it. But at least this much can be said. When a bowl of rice is sold for more, it isn't necessarily only because the ingredients are better. Sometimes it is also because the place where the rice is sold costs more.",
+  "notes": [
+   "Lee Huang-chao, on changes and new conditions in the distribution of Taiwan's farm produce, 2019 (in Chinese). https://agritech-foresight.atri.org.tw/article/contents/1722",
+   "House+, analysis of registered shop rents in the six special municipalities, 2012 to 2025 (in Chinese). The rent figures don't control for the size or location of the shops, and the 15 dollars a meal is a calculation from an assumption. https://news.housefun.com.tw/news/article/961276489934.html Original publisher of the figures: https://www.houseplus.com.tw/news/%E5%BA%97%E9%9D%A2%E7%A7%9F%E9%87%91-%E5%BA%97%E9%9D%A2%E5%B0%8F%E5%9E%8B%E5%8C%96-%E5%85%AD%E9%83%BD%E5%95%86%E5%9C%88",
+   "Chang Yun-shu, on the good food of Tainan, published by the Cultural Affairs Bureau, Tainan City Government, 2024 (in Chinese). https://publications.culture.tainan.gov.tw/index.php?did=1395&inter=publication&page=2",
+   "Wu Kuo-tai, a study of the snack culture of Tainan, 2003 (in Chinese). https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id%3D%22091NTNTC642043%22.&searchmode=basic Abstract and index: https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?extralimit=asc%3D%22%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8D%97%E5%A4%A7%E5%AD%B8%22&extralimitunit=%E5%AD%B8%E6%A0%A1&o=dnclcdr&s=id%3D%22091NTNTC642043%22.&searchmode=basic"
+  ],
+  "tags": [
+   "Taiwan",
+   "Economy"
+  ],
+  "question": "",
+  "pre": "The price of a bowl of braised pork rice depends on more than rice and pork. It is also shaped by land, the cost of transport and the way local people live.",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news.webp",
+    "alt": "The table at Yushan Breakfast, Chiayi: a bowl of braised pork rice, a plate with a fried egg, a plate of egg crêpe and a cup of coffee, with all sorts of business cards and flyers under the glass",
+    "caption": "Part of the 120-dollar breakfast (the rice cake is in the picture below). Photograph by Hou Bai-Cian.",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news.webp"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-2.webp",
+    "alt": "The sign of Yushan Breakfast, red letters on yellow, wooden tables and benches inside, and walls covered with posters for local events",
+    "caption": "Inside Yushan Breakfast, Chiayi. Customers' faces have been blurred. Photograph by Hou Bai-Cian.",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-2.webp"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-3.webp",
+    "alt": "The price board of Yushan Breakfast, with braised pork rice, rice cake, egg crêpe, fried egg and other items and prices",
+    "caption": "The price board (in Chinese). Photograph by Hou Bai-Cian.",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-3.webp"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-4.webp",
+    "alt": "A savoury rice cake turned out onto a plate, with gravy and sweet chilli sauce",
+    "caption": "The 25-dollar rice cake. Photograph by Hou Bai-Cian.",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261206-0730-news-4.webp"
+   }
+  ]
+ }
+}

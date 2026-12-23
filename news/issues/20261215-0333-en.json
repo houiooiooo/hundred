@@ -1,0 +1,203 @@
+{
+ "published": "2026-12-15T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 45,
+ "art": 32,
+ "order": [
+  "now",
+  "tattoo",
+  "music",
+  "news",
+  "main",
+  "lit",
+  "own"
+ ],
+ "id": "20261215-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261215-0333",
+  "label": "中文版"
+ },
+ "opening": "Magnetic north, the north a compass knows, is moving toward Siberia.",
+ "now": {
+  "title": "The point a compass points to",
+  "pre": "A phone's compass has to turn magnetic north into true north. But the magnetic north it relies on keeps moving.",
+  "source": {
+   "title": "BGS: Update to essential scientific reference maps reveals new movement of the Earth's magnetic field",
+   "url": "https://www.bgs.ac.uk/news/update-to-essential-scientific-reference-maps-reveals-new-movement-of-the-earths-magnetic-field/"
+  },
+  "tags": [
+   "Science",
+   "Physics",
+   "Technology"
+  ],
+  "body": "The magnetometer in a phone measures the magnetic field where you are. To turn magnetic north into geographic true north, some compass functions use a mathematical model that describes the Earth's magnetic field, called the World Magnetic Model. The US National Oceanic and Atmospheric Administration (NOAA) says it is in virtually every smartphone. [1]\n\nThe north pole of the magnetic field isn't in the same place as the North Pole on a map, and it keeps moving. The British Geological Survey (BGS) says that from 1600 to 1990 it moved about 10 kilometres a year. In the 2000s it sped up, to as much as 55 kilometres a year. From the 2025 edition of the International Geomagnetic Reference Field (IGRF), the BGS estimates that over the previous five years it slowed to about 35 kilometres a year, still moving toward Russia. [2]\n\nNOAA's annual report for 2025 estimates that over the past year the north magnetic pole drifted about 36 kilometres on average, toward Siberia, and the south magnetic pole about 9 kilometres. [1]",
+  "notes": [
+   "NOAA National Centers for Environmental Information (NCEI), \"2025 WMM Annual Report Released\": the World Magnetic Model WMM2025 was released at the end of 2024; \"the model can be found in virtually every smartphone\"; it describes the north magnetic pole \"slow drifting ... towards Siberia\", with an average drift of about 36 km a year for the north magnetic pole and about 9 km for the south. https://www.ncei.noaa.gov/news/2025-wmm-annual-report-released",
+   "British Geological Survey (BGS), press release of 1 January 2025: the north magnetic pole moved about 10 km a year from 1600 to 1990 and sped up to as much as 55 km a year in the 2000s. This report uses the International Geomagnetic Reference Field (IGRF), not the WMM. The new edition estimates that it slowed to about 35 km a year over the previous five years, and records that it is moving toward Russia. https://www.bgs.ac.uk/news/update-to-essential-scientific-reference-maps-reveals-new-movement-of-the-earths-magnetic-field/"
+  ],
+  "question": "",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261215-0333-now.webp",
+   "alt": "A map seen from above the North Pole. Blue, red and green ellipses mark the blackout zones around the north magnetic pole for 2025, 2026 and 2030, and three symbols in the middle mark the position of the pole, shifting slightly toward Siberia.",
+   "caption": "Positions and blackout zones of the north magnetic pole for 2025, 2026 and 2030; 2030 is a model prediction. NOAA NCEI / BGS, State of the Geomagnetic Field 2025, fig. 5 (CC0).",
+   "href": "https://repository.library.noaa.gov/view/noaa/72269"
+  }
+ },
+ "tattoo": {
+  "title": "Four small curves on the right shoulder",
+  "pre": "Infrared light showed four small curves on the right shoulder. Looking further down, the researchers found another line on the arm, bent almost to a right angle.",
+  "source": {
+   "title": "Friedman et al. 2018, Journal of Archaeological Science",
+   "url": "https://doi.org/10.1016/j.jas.2018.02.002"
+  },
+  "tags": [
+   "Tattoo history",
+   "The body",
+   "Africa",
+   "Art history"
+  ],
+  "body": "The British Museum has the remains of an Egyptian woman from more than five thousand years ago. Her number is EA32752, and researchers call her Gebelein Woman. She was not embalmed. Dry sand preserved her naturally. Radiocarbon dating of her hair puts her at about 3351 to 3092 BCE. That is a date for when she was alive, not for the day the needle went in. [1]\n\nTo the naked eye the marks are very hard to make out. In 2018 a team led by Renée Friedman examined seven natural mummies of the Predynastic period in the museum with infrared light and found tattoos on two of them. She was one. [1]\n\nThe infrared showed four small S shapes in a row on the shoulder, crossing the joint. Further down, on the outside of the upper arm, there is another line, which bends toward the front of the body almost at a right angle and has a short bar at each end. [1][2]\n\nThe researchers compared it with pottery of the same period. A jar in the collection, EA49570, is also painted with groups of S shapes, next to a person holding a curved object. As for what the bent line on the arm shows, the paper lists several possibilities, a crooked staff, a throwing stick, a baton or clapper used in ritual, and doesn't settle on one. [1]\n\nThen they suggest a way of reading it. A jar has to paint the whole person holding the object. A tattoo doesn't. The image is on her right arm, and she herself may be seen as the one performing the action. The word the paper uses here is \"may.\" It is a conjecture. [3]\n\nThe researchers also looked at her left side and found no other tattoos that could be identified. That only tells us what was seen this time. [2]\n\n【圖1】",
+  "notes": [
+   "Renée Friedman et al., \"Natural mummies from Predynastic Egypt reveal the world's earliest figural tattoos,\" Journal of Archaeological Science 92 (2018): 116–125. §2.1: seven examined, two with tattoos, the woman being EA32752; calibrated date from hair 3351–3092 cal BC; §3.2: on the right shoulder \"four small 'S' shaped motifs\", and on the upper arm a line that \"bends nearly 90 degrees toward the anterior\"; fig. 4: jar EA49570; §4.1 lists a crooked staff, throwing stick, baton or clapper as possibilities. https://pureadmin.qub.ac.uk/ws/portalfiles/portal/147324792/Mum.pdf https://doi.org/10.1016/j.jas.2018.02.002",
+   "The British Museum's Egypt & Sudan Newsletter, no. 6 (2019), p. 7, on this find: on the woman's right shoulder \"a series of four small 'S' shaped motifs\", and below them \"a curving linear motif, perhaps a staff or musical clapper\". The man from the same group, Gebelein Man A (EA32751), has two horned animals on his right upper arm, \"probably a Barbary sheep and a wild bull\". §3.2 of the paper: the researchers also examined her left side and identified no other tattoos; there is a dark line of unknown origin on the abdomen. https://www.britishmuseum.org/sites/default/files/2020-06/British-Museum_Egypt_Sudan_Newsletter6_2019_0.pdf#page=7",
+   "In the paper's words: \"the woman herself may be considered to be the actor\". https://pureadmin.qub.ac.uk/ws/portalfiles/portal/147324792/Mum.pdf"
+  ],
+  "question": "",
+  "topic": "Composition",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261215-0333-tattoo.webp",
+   "alt": "A line drawing of the right shoulder and upper arm: four red S shapes in a row cross the joint at the shoulder; on the outside of the upper arm a bent red line turns forward almost at a right angle, with a short bar at each end; they are marked 1 and 2.",
+   "caption": "Positions of the tattoos on the right shoulder and upper arm of Gebelein Woman. ① Four S shapes crossing the right shoulder joint; ② a line on the outside of the upper arm that bends almost at a right angle toward the front, with a short bar at each end. Drawn by The Hundred after Friedman et al. (2018), §3.2; not a photograph, not to scale."
+  }
+ },
+ "music": {
+  "title": "The slash between two songs, \"Rez / Cowgirl\"",
+  "pre": "In a live recording from Brussels, one song doesn't finish before the next begins.",
+  "source": {
+   "title": "The Quietus: Underworld on twenty years of dubnobasswithmyheadman",
+   "url": "https://thequietus.com/interviews/underworld-dubnobasswithmyheadman-anniversary-review"
+  },
+  "tags": [
+   "Mixing",
+   "Europe",
+   "DJ"
+  ],
+  "body": "Everything, Everything, Underworld's live album of 2000, has a track called \"Rez / Cowgirl,\" marked as recorded in Brussels, Belgium, in 1999. [1] Two song titles with a slash between them, counted as one.\n\nIn the studio each is a finished work of its own. \"Rez\" had been released on Junior Boy's Own by 1993, and \"Cowgirl\" is on the band's 1994 album dubnobasswithmyheadman. [2]\n\nIn 2014, twenty years after that album, two members of the band, Rick Smith and Karl Hyde, talked to the British music site The Quietus about how they played on stage in the early days. Smith said they had very little equipment then, and would take \"a bit of bass from that, a drum beat from that,\" and put it together again. Hyde went on to say that the live \"Cowgirl\" had elements of \"Rez\" woven into it, and that in those days they didn't go on stage with a set list. [3]\n\nThis is more than finding a place where two whole songs can overlap and crossing over. Underworld would also take apart the voices inside a song and let the drums of one sound together with the bass of another. By their account, a song on stage is more like a set of materials that can be taken to pieces.\n\nWhat they describe is how they played early on, not a record of that night. How the two songs were put together that night in Brussels, the release doesn't say. All that is written on the track list is the slash. [1]",
+  "notes": [
+   "Apple Music lists \"Rez / Cowgirl (Live / Brussels, Belgium / 1999)\" on the 2000 album Everything, Everything. The official audio provided by Universal Music Group can be heard on YouTube. https://music.apple.com/us/song/1440812036 https://www.youtube.com/watch?v=hRo4U_VHsYo",
+   "\"Rez\": the British magazine Music Week already reviewed \"'Rez' (Junior Boy's Own)\" in its issue of 26 June 1993. \"Cowgirl\": track list of dubnobasswithmyheadman (1994) in the band's official shop. https://www.worldradiohistory.com/UK/Music-Week/1993/Music-Week-1993-06-26.pdf#page=29 https://www.underworldlive.com/products/dubnobasswithmyheadman-cd",
+   "The Quietus, Joe Clay, 29 September 2014. Smith: \"a bit of bass from that, a drum beat from that\"; Hyde: \"We weren't rehearsing and we weren't going in with a set list\". Both are recalling their early way of working. https://thequietus.com/interviews/underworld-dubnobasswithmyheadman-anniversary-review"
+  ],
+  "question": "",
+  "topic": "Live",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261215-0333-music.webp",
+   "alt": "Two wavy lines, a red one marked REZ and a black one marked COWGIRL, overlap in the middle inside a pale box, with the words \"the voices of the two songs overlap\" below it.",
+   "caption": "The voices of two songs can be present at the same time. A sketch of the idea by The Hundred (labels in Chinese), not a waveform or separated tracks from the recording."
+  },
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/hRo4U_VHsYo",
+   "href": "https://www.youtube.com/watch?v=hRo4U_VHsYo",
+   "title": "Rez / Cowgirl (Live / Brussels, Belgium / 1999)",
+   "caption": "Underworld, \"Rez / Cowgirl\" (Live / Brussels, Belgium / 1999), audio on Underworld's official channel"
+  }
+ },
+ "news": {
+  "title": "Outside Taoyuan City Hall, 168 hours waiting for a union certificate",
+  "pre": "It is the same Micron. Can the employees of the Taoyuan plant and the Taichung plant sit down at the same table to negotiate?",
+  "source": {
+   "title": "CNA: Micron Taoyuan union ends hunger strike, labour mediation on 18 December (in Chinese)",
+   "url": "https://www.cna.com.tw/news/afe/202612140081.aspx"
+  },
+  "tags": [
+   "Labour",
+   "Taiwan",
+   "Semiconductors",
+   "Law"
+  ],
+  "body": "On 14 December Lin Che-jui, the chairman of the Micron union in Taoyuan, and its secretary, Chen Yen-kai, ended their hunger strike. Since the 7th they had waited 168 hours in front of Taoyuan City Hall, in northern Taiwan. What they were waiting for was a certificate that would let the employees in Taoyuan and in Taichung form one union. The hunger strike is over, and the certificate has still not come. [1]\n\nTo put it in a picture: two plants look up at the same sign, but when it comes to talking about bonuses they can't necessarily bring the same proposal to the table. Micron's Taoyuan and Taichung plants belong to two different companies, and the shares pass through subsidiaries in Singapore and the Netherlands. The union argues that under the Labor Union Act and the Company Act the two companies meet the conditions for a joint union. [2][3]\n\nTaoyuan's Department of Labor said it first had to ask the Ministry of Economic Affairs to confirm the relationship between the two companies. The city had sent a letter and was waiting for a reply. The Liberty Times reported on 8 December that 41 days had passed since the union applied. [2]\n\nWhether there is a certificate decides whether the employees of the two plants can negotiate together. [2] If you too have worked a rotating night shift, you probably know that how the allowance is worked out, and who gets it, is closer to the skin than a notice that says there will be a raise. In mediation on 4 December Micron offered a quarterly bonus and higher shift allowances, and would raise its pension contribution to 10%. The company estimated that for more than eighty per cent of employees total pay could come close to 2.7 times what it had been. The agreement would run for eight years. The union also wanted to discuss terms that would affect people who are not members. The company thought that was outside this negotiation, and nothing was agreed that day. [4]\n\nOn 18 December there is another round of mediation. The Taoyuan union says it wants Micron to put whatever terms are agreed into writing, signed by both sides. [1]",
+  "notes": [
+   "Central News Agency, Chang Chien-chung, 14 December 2026 (in Chinese): at a press conference with the Micron union in Taiwan and the Taoyuan confederation of trade unions, the Micron Taoyuan union announced the end of the hunger strike begun outside Taoyuan City Hall on 7 December, after 168 hours; the joint union of affiliated companies still had no certificate of establishment; the union listed what it called four major disputes in the negotiation, including going around mediation and negotiation, and not letting employees see the agreement signed with the union on grounds of confidentiality (the union's account); mediation would be held on 18 December, where the union hoped to have Micron agree to and sign a written agreement. https://www.cna.com.tw/news/afe/202612140081.aspx",
+   "Liberty Times, Cheng Shu-ting, 8 December 2026 (in Chinese): 41 days after applying, no certificate had been issued, and Lin Che-jui and Chen Yen-kai had begun their hunger strike in the square in front of City Hall at 10 the previous morning; the two unions had agreed to form a joint union of Micron's affiliated companies in Taiwan so that ordinary employees could go on negotiating; the Department of Labor said the controlling company is based in the United States and has several subsidiaries in Taiwan, that the Ministry of Economic Affairs is the authority for the Company Act, that a letter had been sent to confirm the relationship of control but had not been answered, and that the Department of Public Health had been asked to look in on them. https://news.ltn.com.tw/news/life/paper/1781470 In the same paper, Chou Min-hung reported the shareholdings on 11 December: the Taichung plant is held 32.28% by Micron's Dutch company and 67.72% by its Singapore company; the Taoyuan plant is held 100% by the Dutch company, which is held 100% by the Singapore company; the city said it had to wait for the ministry's reply. https://ec.ltn.com.tw/article/breakingnews/5670139",
+   "Labor Union Act, Article 6, paragraph 1, subparagraph 1: an enterprise union may be formed by workers in enterprises that have a relationship of control and subordination as defined by the Company Act. https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020001 Company Act, Article 369-3, subparagraph 2: where a majority of the voting shares of two companies are held by the same shareholders, a relationship of control and subordination is presumed. https://laws.gov.taipei/law/LawSearch/LawChapterArticle/FL011292?chapterno=28",
+   "Economic Daily News, Lee Meng-shan, and TechNews, 4 December 2026 (in Chinese): Micron's offer included a new quarterly profit bonus, a larger Max-out production bonus, much higher shift allowances, an employer pension contribution of 10% and three more days off; the company estimated that total pay for more than eighty per cent of employees could come close to 2.7 times the original, reaching more than NT$2 million for people on the production line; the agreement would last 8 years and could be extended by 2; the union was asked to reply by 7 December. The union left before the mediation ended, and the record could not be signed. These figures are the company's. https://udn.com/news/story/7240/9920870 https://technews.tw/2026/12/04/micron-and-taoyuan-union-fail-to-reach-consensus-in-latest-negotiations/"
+  ],
+  "question": "",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261215-0333-news.webp",
+   "alt": "A diagram of relationships: two boxes, one for the company of the Taoyuan plant and one for the company of the Taichung plant, are joined by red dotted lines to a box below that reads \"the two plants want to form one union; certificate not yet issued.\"",
+   "caption": "The two plants have applied to form one union. As of 14 December no certificate had been issued. Diagram by The Hundred from material of the union and CNA that day (labels in Chinese)."
+  }
+ },
+ "main": {
+  "title": "The singer who lived 337 years",
+  "pre": "In front of the singer is a formula that could let her live another few hundred years. She decides not to drink it.",
+  "target": "The inference under challenge: if people can create their own meaning, does living longer mean that they will certainly create more?",
+  "question": "If time never ran out, how long would the things that make someone want to live now keep going?",
+  "tags": [
+   "Nihilism",
+   "Thought experiments",
+   "Time",
+   "Europe"
+  ],
+  "body": "In The Makropulos Affair, an opera by the Czech composer Janáček, the celebrated singer Emilia Marty knows too much about an inheritance case that has dragged on for decades. In the third act everyone discovers that her signature is exactly the same as the one on a document a hundred years old. She admits that her real name is Elina Makropulos, that her father tried an elixir of long life on her, and that she has lived for more than three hundred years. The elixir works for only three hundred. The formula is right there in front of her, and she decides not to drink again. [1]\n\nThe opera is based on Čapek's play of the same name. In 1973 the British philosopher Bernard Williams took the character in the play and wrote an essay with the subtitle \"Reflections on the Tedium of Immortality.\" His conclusion was that immortality, as far as it can be imagined at all, would be intolerable. [2]\n\nHe first divides what people want into two kinds. One kind assumes that you are alive: since you're still here, you want a good meal and a good sleep. The other works the opposite way and gives you a reason to go on living. These he calls \"categorical desires.\" [3]\n\nThen comes a dilemma. If the you of three hundred years from now is still the same person, with the same character and the same interests, then one day those interests will have been used up and gone stale, and all that is left of the days is tedium. If, so as not to be bored, you change completely, then the present you doesn't necessarily have any reason to look forward to the person who is alive three hundred years from now. [3]\n\nActive nihilism says that the world has no given meaning, and that people can make their own. Put this idea beside Williams's argument and the question becomes: time can go on being added, but will a person's interests and desires go on growing along with it?\n\nThe most direct reply comes from the American philosopher John Martin Fischer. He divides pleasures into two kinds. For some, once is enough. Others can be gone back to again and again, like a good meal or a song one knows well. These he calls \"repeatable pleasures.\" That some experiences go stale doesn't imply that the whole of an endless life must. [4]\n\nWilliams himself didn't require that interests never change. He accepted that new desires may grow in the future, on the condition that the present me can understand how they would come to be \"my\" desires. [3] The dispute comes down here. Is a song that you have heard a hundred times and still want to hear a reason to go on living? And when someone has changed very deeply, can they still recognise the change as their own?",
+  "notes": [
+   "Synopsis from the National Theatre Brno: in the third act Marty admits that she is Elina Makropulos, has lived for more than 330 years and has used many identities; the elixir works for only three hundred years; \"She wants to die, and decides not to drink the new elixir.\" The formula is burned in the end by Kristina. This is the ending of the opera; the programme of the Janáček festival says that in Čapek's play Elina does not die on the spot. What Williams discusses is the play. https://www.ndbrno.cz/en/opera/vec-makropulos/ https://janacek-brno.cz/wp-content/uploads/2026/11/JanacekBrno2026_opera_Vec_Makropulos.pdf#page=7",
+   "Bernard Williams, \"The Makropulos Case: Reflections on the Tedium of Immortality,\" in Problems of the Self (1973), pp. 82–100. In the words of the abstract, immortality would be, where conceivable at all, intolerable; he also holds that, other things being equal, death can still be a bad thing. https://www.cambridge.org/core/books/abs/problems-of-the-self/makropulos-case-reflections-on-the-tedium-of-immortality/9180185912980E017EE675254B2F4169",
+   "Williams draws the line by whether a desire is \"conditional on being alive\", and calls those that can give a person a reason to go on living categorical desires. On p. 91 he sets out two conditions, that it is still the same person, and that such a future is one the present me could look forward to, and says that one can look forward to new desires arising, as long as the present me understands how they come to be my desires. https://ifac.univ-nantes.fr/IMG/pdf/williams-the-makropoulos-case.pdf",
+   "John Martin Fischer, \"Why Immortality Is Not So Bad\": distinguishes self-exhausting from repeatable pleasures and argues against the idea that immortality must be wearisome; he doesn't say that it must be happy. https://wmit-pages-prod.s3.amazonaws.com/wp-content/uploads/sites/283/2022/06/12152936/fischer.pdf"
+  ],
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261215-0333-main.webp",
+   "alt": "On a table stand a flask of red liquid and a sheet with a formula, with a red arc on either side like brackets around them.",
+   "caption": "The flask and the formula on the table. Drawn by The Hundred after the National Theatre Brno's synopsis of the opera, not a photograph of the stage."
+  }
+ },
+ "lit": {
+  "title": "Two people in Mong Kok who never meet",
+  "pre": "Two people walk through Mong Kok by nearly the same route. Only once do they sit with nothing but an armrest between them.",
+  "source": {
+   "title": "Hong Kong Public Libraries: librarian's recommendation, Intersection (in Chinese)",
+   "url": "https://readingisjoyful.gov.hk/new-initiative-article/librarian-choice-intro/2021q2-l24.html"
+  },
+  "ednote": "A note on the author | The last character of Liu Yichang's name is a rare one, pronounced chàng, and even readers of Chinese may have to look it up. You may well have seen the film first. He was born in Shanghai, came to Hong Kong in 1948, worked on newspaper literary pages and later founded the magazine Hong Kong Literature. His connection with Taiwan is older than In the Mood for Love: Youth Cultural Enterprise in Taiwan published his Inside the Temple in 1977, and in 2015 Flaneur Culture Lab in Taipei brought out Intersection, the same year that the documentary 1918 was shown in Taiwan. One can find the way back from Wong Kar-wai's end credits, or from an old bookshelf in Taiwan. Federation of Hong Kong Writers (in Chinese): https://hkwriters.org/post/1117 | Chinese University of Hong Kong Library: https://hklit.lib.cuhk.edu.hk/writers_lyc_works_bks/ | Ministry of Education dictionary (in Chinese): https://dict.revised.moe.edu.tw/dictView.jsp?ID=8494&la=0&powerMode=0",
+  "tags": [
+   "Fiction",
+   "Film",
+   "Time"
+  ],
+  "body": "In 1972 Liu Yichang bought an old tête-bêche pair of stamps at an auction of Chinese stamps in London. The Chinese word, duidao, translates the French tête-bêche: two stamps joined together, one the right way up and one upside down. They are worth money because they are rare, but once torn apart they turn back into two ordinary stamps. [1]\n\nIn the same year he serialised a novel called Duidao (known in English as Intersection) in the Hong Kong newspaper Sing Tao Evening News. Before he began to write, he rode the tram from Shau Kei Wan to the Western District, and then from the Western District back to Shau Kei Wan, leaning at the window, looking at the streets and slowly thinking out the characters and the dialogue. [2]\n\nThe novel is about one day of two people. One section follows Chunyu Bai, who moved from Shanghai to Hong Kong many years ago and walks the streets with nothing in his mind but the past. The next follows a girl, Ah Xing, who thinks of nothing but what is to come, of being a film star, or a singer. The two walk nearly the same route through Mong Kok and see the same street scenes, and always one has just left when the other arrives. [2]\n\nThere is almost no plot. It reads like two cameras, each following one person, that now and then catch the same crossing. The reader can see how the two lines brush past each other. The people in the book can't. What pushes the novel along is one thought after another in the minds of the two.\n\nIn the short version the two lines overlap only once. In a cinema the two sit side by side watching the same film, with a single armrest between them. [2]\n\nNearly thirty years later, when Wong Kar-wai made In the Mood for Love, the titles in the film were taken from this book, and Liu Yichang is thanked at the end. At the close of the film, the years that have gone are said to be something that can be seen but not grasped. In the book the line is about Chunyu Bai remembering old Shanghai. The characters and plots of the two works are different, and a scholar says it doesn't count as an adaptation in the traditional sense. [3] An essay for Criterion mentions that the film was first meant to be set in two periods, the 1960s and the 1990s, and that the idea came partly from Intersection. [3]",
+  "notes": [
+   "Global Views Monthly, 31 October 2015 (Chen Hung-chin, in Chinese): at a Stanley Gibbons sale of Chinese stamps in London in 1972, Liu Yichang won an old tête-bêche pair of the nine-candareen stamp for the Empress Dowager's birthday. https://www.gvm.com.tw/article/30349",
+   "Hong Kong Public Libraries, \"Reading Is Joyful,\" librarian's recommendation (in Chinese): serialised in Sing Tao Evening News in 1972; thought out while riding the tram between Shau Kei Wan and the Western District; there is a long and a short version; the short one has 42 sections, alternating between the two people, who overlap only in the cinema in sections 17 and 18. The heroine's name is written in two slightly different ways in different places. https://readingisjoyful.gov.hk/new-initiative-article/librarian-choice-intro/2021q2-l24.html",
+   "Abstract of a Lingnan University paper on Intersection and In the Mood for Love (in Chinese): the end credits thank Liu Yichang, and sentences from the book became titles in the film; in plot and character it can't be seen as an adaptation in the traditional sense. The line about what can be seen but not grasped is in a passage of the long version where Chunyu Bai misses old Shanghai (our translation). The Criterion essay says that Wong Kar-wai first wanted the film to span the 1960s and the 1990s, inspired in part by this book. https://scholars.ln.edu.hk/en/publications/19721973-2000-a-subtle-encounter-t%C3%AAte-b%C3%AAche-and-in-the-mood-for-l/ https://book.douban.com/subject/1370264/ https://www.criterion.com/current/posts/197-in-the-mood-for-love"
+  ],
+  "question": "",
+  "kind": "Reading",
+  "figure": {
+   "src": "https://houiooiooo.github.io/hundred/news/fig/20261215-0333-lit.webp",
+   "alt": "Two dark blue old stamps joined together, the upper one upside down and the lower one upright, each showing a sailing ship, with BUENOS AIRES, CORREOS and FRANCO printed around the edges.",
+   "caption": "A tête-bêche pair from Buenos Aires, 1859. You can see that of the two joined stamps one is upright and one upside down. Not the pair Liu Yichang bought. Author unknown, public domain, from Wikimedia Commons",
+   "href": "https://commons.wikimedia.org/wiki/File:Stamp_Buenos_Aires_1859_%22In_Ps%22_Blue_Tete-Beche_pair.jpg"
+  }
+ },
+ "own": {
+  "title": "一千個名字的貓・八個月的夏天",
+  "source": {
+   "title": "侯百千・一千個名字的貓",
+   "url": "https://houiooiooo.github.io/hundred/writing/cats-15.html"
+  },
+  "tags": [
+   "Prose",
+   "The Cat with a Thousand Names"
+  ],
+  "body": "山與海有一段時間沒有見面了，他們都在做自己的事，過各自的生活。連續八個月的夏天，為他們帶來了許多新朋友和保特瓶蓋，在每個收拾殘局的早上，他們都默默地想念彼此。\n\n他們想念彼此的幻想，和那些美化過的回憶。\n\n山每次洗冷水澡的時候都會想到海，海每次抽寶亨涼菸的時候都會想到山。\n\n他們沒有整理手機相簿，也沒有更換撥放清單。\n\n因為沒有真正擁有過，也就不能真的失去。一切永遠都在前進著。",
+  "notes": [],
+  "question": "",
+  "kind": "Prose",
+  "public": true,
+  "untranslated": true
+ },
+ "title": "The point a compass points to"
+}

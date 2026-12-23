@@ -10,6 +10,7 @@ ORDER = ['main', 'news', 'now', 'lesson', 'craft', 'music', 'tattoo', 'lit', 'fa
 page = lambda i, k: os.path.exists(f'{R}/news/a/{i}-{k}.html')
 out = []
 for m in json.load(open(f'{R}/news/issues/index.json'))['issues']:
+    if m.get('lang') == 'en': continue  # 英文版不進百千世界的路邊
     i = m['id']; d = json.load(open(f'{R}/news/issues/{i}.json')); o = {'id': i, 'at': f'{i[9:11]}:{i[11:13]}', 'ed': 'night' if d.get('edition') == 'night' and 'items' in d else 'sp' if d.get('special') else 'day', 'no': int(d.get('issue_no') or m.get('issue_no') or 0) or None, 'art': d.get('art'), 'o': d.get('opening') or '', 'it': []}
     if d.get('special'): o['t'] = d['special']
     for n, x in enumerate(d.get('items') or [], 1):
