@@ -31,6 +31,9 @@ def when(x):
 URL_RE = re.compile(r"https?://[^\s<>\"'，。；：、（）「」『』【】《》〈〉！？\u3000]+")
 
 
+GO_RE = re.compile(r"([^\n｜]{1,20})｜(https://houiooiooo\.github\.io/hundred/[\w/#.?=&-]*)")
+
+
 def linkify(s):
     """附註裡的網址：照樣顯示完整網址原文，網址本身變成另開分頁的連結（2026-12-12 主編定；與滑卡 news/index.html 的 linkify 一致）。"""
     s = str(s if s is not None else "")
@@ -59,6 +62,10 @@ def paras(s):
             continue
         if p.startswith("## "):  # 正文裡的章節標題（2026-12-08《囝仔人，有耳無嘴》起）
             out.append(f'<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">{esc(p[3:].strip())}</h3>')
+            continue
+        g = GO_RE.fullmatch(p)
+        if g:  # 正文裡單獨一段「文字｜本站網址」＝一顆按鈕（2026-12-23《百千世界如何玩？》起，與滑卡 news/index.html 的 paras 一致）
+            out.append(f'<p class="go"><a class="bkb" href="{esc(g[2])}" target="_blank" rel="noopener">{esc(g[1])} →</a></p>')
             continue
         p = esc(p).replace("\n", "<br>")
         p = re.sub(r"\[(\d{1,2})\]", r'<sup class="fn">\1</sup>', p)
@@ -404,7 +411,7 @@ h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:22px;line-height:
 .q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:"Noto Serif TC",serif}.q::before{content:"問　";color:var(--seal);font-weight:900}.q.en::before{content:"Q  "}
 .notes{font-size:14px;color:var(--ink2);margin-top:14px}.nt{color:var(--ink3);font-size:13px}.notes ol{padding-left:20px;margin:6px 0}.notes p.ednote{margin:6px 0}.notes a{color:inherit;text-decoration:none}.notes a:hover,.notes a:active{text-decoration:underline}
 .src{font-size:13px;color:var(--ink3);margin-top:10px}
-.bk{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px 18px;margin:22px 0 0}.bk .bkt{font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;color:var(--seal);letter-spacing:.18em}.bk a.bkb{display:inline-block;margin-top:12px;height:36px;line-height:34px;padding:0 18px;border:1px solid var(--seal);border-radius:999px;color:var(--seal);text-decoration:none;font-size:14px;letter-spacing:.06em}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px 18px;margin:22px 0 0}.bk .bkt{font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;color:var(--seal);letter-spacing:.18em}.go a.bkb{display:inline-block;height:42px;line-height:40px;padding:0 22px;border:1px solid var(--seal);border-radius:999px;color:var(--seal);text-decoration:none;font-size:15px;letter-spacing:.06em}.bk a.bkb{display:inline-block;margin-top:12px;height:36px;line-height:34px;padding:0 18px;border:1px solid var(--seal);border-radius:999px;color:var(--seal);text-decoration:none;font-size:14px;letter-spacing:.06em}
 .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:14px;color:var(--ink3)}.meta a{color:var(--ink3);text-decoration:none}.meta a:first-child{color:var(--seal)}
 .chip{white-space:nowrap}a.chip:hover,.meta a:hover{text-decoration:underline}
 .crumb{font-size:14px;color:var(--ink2);margin:6px 0 18px}.crumb a{color:var(--ink2)}
