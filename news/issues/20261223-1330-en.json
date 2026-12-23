@@ -1,0 +1,53 @@
+{
+ "published": "2026-12-23T13:30:00+08:00",
+ "edition": "morning",
+ "art": 89,
+ "order": [
+  "astro"
+ ],
+ "id": "20261223-1330-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261223-1330",
+  "label": "中文版"
+ },
+ "cover": "https://houiooiooo.github.io/hundred/news/fig/20261223-1330-cover.webp",
+ "cover_alt": "The birth chart: on a deep blue ground, a round chart marked with the twelve signs, the houses and the planets",
+ "opening": "First look at the sky, and then at the chart.",
+ "special": "How to play Hundred's World (3): The birth chart",
+ "title": "How to play Hundred's World (3): The birth chart",
+ "astro": {
+  "tag": "Special",
+  "sub": "Hundred's World",
+  "title": "How to play Hundred's World (3): The birth chart",
+  "target": "First look at the sky, and then at the chart.",
+  "body": "There is also a telescope in the house. What you see through it is the sky over Taipei as it is now, day when it is day and night when it is night. Whichever side the moon is missing today, it is missing the same side in there.\n\nOpen the star chart｜https://houiooiooo.github.io/hundred/stars/\n\nDragging with a finger turns your head. Spreading two fingers brings it nearer.\n\n【圖1】\n\n## The circuit board\n\nThere is a button on it that says \"星盤\" (chart). Press it, and the sky of a moment ago is spread out into a circle, like a chip or a circuit board.\n\nEverything on the circuit board can be pressed. Press the sun of 23 December, and there are three lines.\n\nSun: self, will, vitality\nCapricorn: responsibility, structure, endurance, reality\nNinth house: long journeys, belief, learning\n\n【圖2】\n\nThe sun is what it is about, Capricorn is how it is done, and the ninth house is where. Pick one word from each of the three lines and join them into a sentence. For example, wanting to throw oneself somewhere very far away, and having planned it first.\n\nReading a chart is more or less like this. Only there are ten, from the sun to Pluto, and ten sentences to join, and then the ten sentences have to live together.\n\n## Birth\n\nPress \"看你自己的星盤\" (see your own chart), and fill in your birthday, the time and the place. The sky turns, and stops at the moment when you were born. You were there at the time, but you probably didn't see it.\n\nAfter a few seconds it spreads out into your chart. The time has to be accurate, since a few hours' difference makes another chart. In Tainan on 21 June 1998, a person born at twenty past seven in the morning has the sun in Gemini. A person born at eleven at night has the sun in Cancer. They have the same birthday.\n\nIf you don't know the hour you can tick \"不知道時間\" (time unknown). You can still look, only without the houses.\n\nFamily and friends can all be saved in it, and birthdays stay only in your phone. When you save it as a picture, the birthday and the time are printed at the very bottom, so have a look before you post it. If you want to hear how Bai-Cian reads it, press \"約星盤解析\" (book a chart reading).\n\n## Next door\n\nOn 23 December the chart says that the sun is in Capricorn. Press back to the sky, and the sun is beside Sagittarius.\n\n【圖3】\n\nBoth are right. The boxes of the chart are cut starting from the spring equinox, thirty degrees to a box, and go with the seasons. The constellations in the sky go a little more slowly, and over more than two thousand years they have come to differ by about a month [1].\n\nMore than two thousand years ago they were more or less aligned.",
+  "notes": [
+   "The axis of the Earth slowly draws a circle, which is called precession. Space.com has an article about it, with the dates when the sun actually passes through each constellation: https://www.space.com/4477-astrological-sign.html . This paper has also written \"The sun on the first of December\": https://houiooiooo.github.io/hundred/news/a/20261117-0334-main.html"
+  ],
+  "tags": [
+   "Astrology"
+  ],
+  "question": "",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261223-1330-astro.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261223-1330-astro.webp",
+    "alt": "A phone screen: stars, the moon and Uranus in the night sky, with the lines of Gemini",
+    "caption": "The sky to the east of Taipei at half past eight in the evening on 23 December 2026."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261223-1330-astro-2.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261223-1330-astro-2.webp",
+    "alt": "Two phone screens: on the left the round chart and a list of planets, and on the right the explanation that appears when the sun is tapped",
+    "caption": "On the left the chart, and on the right after pressing the sun."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261223-1330-astro-3.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261223-1330-astro-3.webp",
+    "alt": "Two screens of the same moment: on the left the sun beside Sagittarius in a blue sky, and on the right the sun in Capricorn on the chart",
+    "caption": "The same moment, in the sky and on the chart."
+   }
+  ]
+ }
+}

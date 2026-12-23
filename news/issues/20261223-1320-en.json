@@ -1,0 +1,47 @@
+{
+ "published": "2026-12-23T13:20:00+08:00",
+ "edition": "morning",
+ "art": 59,
+ "order": [
+  "astro"
+ ],
+ "id": "20261223-1320-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261223-1320",
+  "label": "中文版"
+ },
+ "cover": "https://houiooiooo.github.io/hundred/news/fig/20261223-1320-cover.webp",
+ "cover_alt": "The tarot table: three cards on a wine-red cloth, The Star, The Moon upside down, and The Sun",
+ "opening": "There is a deck of cards on the table at my place. You can pick it up and shuffle it.",
+ "special": "How to play Hundred's World (2): The tarot table",
+ "title": "How to play Hundred's World (2): The tarot table",
+ "astro": {
+  "tag": "Special",
+  "sub": "Hundred's World",
+  "title": "How to play Hundred's World (2): The tarot table",
+  "target": "There is a deck of cards on the table at my place. You can pick it up and shuffle it.",
+  "body": "Keep driving along the road in Hundred's World, and in the end you get to the house. There is a tarot deck on the table. Bai-Cian also reads cards for people, so it is quite reasonable that there should be cards at home.\n\nOpen tarot table｜https://houiooiooo.github.io/hundred/draw/\n\nThe cards are already shuffled and lined up at the bottom. Slide a finger over them and they make a little room, to see which one you will stop at. Push upward, and it is drawn. Tap once and it turns over. Tap again and it gets bigger. It can get bigger still, until you can see the dots of the printing, 1909 [1]. By this point you may have forgotten what you were going to ask. You can think about it a little more.\n\n【圖1】\n\n## The lobster\n\nOn the Moon card there is a dog, or a wolf, and also a lobster climbing out of the water.\n\nThe dog or wolf is howling at the moon. The lobster isn't howling. It only exists. What this card speaks of is the unknown: you don't know whether it is a dog or a wolf, or why it is a lobster.\n\nBeside the card there is a small round button, and pressing it shows the meaning. For the Moon it says unease, dreams, illusion, the subconscious. The lobster is written a long way down.\n\nIn the first lesson of tarot we don't memorise meanings. We look at the picture first, and say what we see and what it brings to mind. Only then do we press that small round button. You see a lobster, and the meaning says unease. These are two things. They may also be one.\n\n## Will he write back to me?\n\nThe cards don't know.\n\nI don't know either, and so when I read cards I don't give answers. I give a way of looking. \"Will he write back to me\" can first be changed into \"while I am waiting for him to write back, what can I do?\" In a question like this, at least the attention has come back to oneself.\n\n## The table is big\n\nYou can lay out spreads, and the background is a picture of mine. I have tried the ten cards of the Celtic Cross, and they fit. The one in the middle has to lie sideways. Drag the card and don't let go, put another finger on it, and turn.\n\n【圖2】\n\nTo start again press \"洗牌\" (shuffle), and the seventy-eight cards are spread out on the table. Push them about with your hand until you feel that it is enough, and press \"收牌\" (gather). Beside it is a button that says \"有逆位\" (with reversals), and when you press it, it changes to \"只用正位\" (upright only).\n\nA card drawn by mistake can be put back. Though in tarot there is no such thing as drawing the wrong card. It can be put back.\n\nThe cards stay on the table, and are still there if you close it and open it again. Unless you use Safari and don't come back for seven days, in which case it tidies them away for you. If you want to keep them, you can save them as a picture at the top right.\n\nWhatever you draw, Bai-Cian won't see it.\n\nIf you want Bai-Cian to read it, there is a button at the very bottom of the meaning. Press it, and the names of the cards fill themselves in on the booking form, and all you have to do is send it.",
+  "notes": [
+   "The cards are the Waite deck of 1909, drawn by Pamela Colman Smith. This paper has written about her: \"The woman who drew the whole Waite deck received only one fee\" https://houiooiooo.github.io/hundred/news/a/20261106-1245-craft.html"
+  ],
+  "tags": [
+   "Tarot"
+  ],
+  "question": "",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261223-1320-astro.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261223-1320-astro.webp",
+    "alt": "Three phone screens of the tarot table: a card sliding out of the row at the bottom, three cards turned over, and the meaning of The Moon reversed",
+    "caption": "Slide one out, turn it over, and press the small round button for the meaning."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261223-1320-astro-2.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261223-1320-astro-2.webp",
+    "alt": "Ten tarot cards laid out as a Celtic Cross on a wine-red cloth, with one lying sideways in the middle",
+    "caption": "A Celtic Cross of ten cards."
+   }
+  ]
+ }
+}
