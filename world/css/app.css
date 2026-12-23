@@ -101,6 +101,9 @@ img.big{display:block;width:100%;border-radius:10px;margin-bottom:14px;-webkit-t
 /* 聲音台：位置照 Pioneer 的盤，尺寸全用 em，字級由 sound.js 依檯面大小決定 */
 #app.booth{--hw:'Barlow Condensed','Arial Narrow','Helvetica Neue',sans-serif}
 #app.booth #gl{display:none}#app.small #nav{display:none}
+/* 「聲音」那張桌子：上面是蛋、下面是盤，橫的時候左右 */
+#p-hear{bottom:var(--nav)}#p-hear button{position:absolute;inset:0 0 auto;height:var(--m,50%);-webkit-tap-highlight-color:transparent}#p-hear button+button{inset:var(--m,50%) 0 0;height:auto}#p-hear button:focus-visible{outline:2px solid var(--ink);outline-offset:-8px;border-radius:18px}
+#p-hear.w button{inset:0 50% 0 0;height:auto}#p-hear.w button+button{inset:0 0 0 50%}
 #app.side{inset:auto;top:0;left:100vw;width:var(--bh);width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 #p-sound,#p-sound *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #p-sound{background:#1a1715;color:#f5f2ed;bottom:var(--nav)}#app.small #p-sound{bottom:0}
