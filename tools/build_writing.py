@@ -28,6 +28,7 @@ EXTRA = [
     ("writing-chu.html", "chu", "初", "劇場作品", "2020.09.05–06"),
     ("writing-chu-1203.html", "chu-1203", "關於一齣叫做《初》的戲再次演出", "劇場作品", "2020.12.05"),
     ("writing-naonei.html", "naonei", "腦內的聲音01", "作品集", "2016.05.19"),
+    ("writing-suanwu.html", "suanwu", "酸屋記", "作品集", "2019"),
 ]
 
 SHARE_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg>'
