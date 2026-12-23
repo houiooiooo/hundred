@@ -366,6 +366,25 @@ def render_default(fonts, ImageFont, Image, ImageDraw):
     return img
 
 
+def soft_patch(path):
+    """封面畫有沒有轉檔弄出來的模糊反白（2026-12-23 第 53 期）：整塊平滑的中間調，沒有筆觸。
+    成因是估紙色時把大片墨黑當成紙；重轉時估紙色的範圍要比最大的黑塊大，或直接用整張的紙色。"""
+    try:
+        import numpy as np
+        from PIL import Image, ImageFilter as F
+    except ImportError:
+        return False
+    im = Image.open(path).convert("RGBA").getchannel("A")
+    arr = lambda i: np.asarray(i, dtype=np.float32)
+    a, g = arr(im), arr(im.filter(F.GaussianBlur(2.2)))
+    gy, gx = np.gradient(g)
+    m = np.hypot(gx, gy)
+    hf = arr(Image.fromarray(np.clip(np.abs(a - arr(im.filter(F.GaussianBlur(1.5)))) * 8, 0, 255).astype("uint8")).filter(F.BoxBlur(4))) / 8
+    ok = (g > 45) & (g < 235) & (hf < 2.2) & (m > 1) & (m < 16)
+    h, w = (ok.shape[0] // 8) * 8, (ok.shape[1] // 8) * 8
+    return int((ok[:h, :w].reshape(h // 8, 8, w // 8, 8).mean((1, 3)) > .9).sum()) >= 3
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", action="append", default=[])
@@ -403,6 +422,9 @@ def main():
         if out.exists() and not a.force:
             continue
         x = json.loads((ISSUES / f"{iid}.json").read_text("utf-8"))
+        art = ROOT / "news" / "art" / f"{x.get('art') or 0:02d}.webp" if isinstance(x.get("art"), int) else None
+        if art and art.exists() and soft_patch(art):
+            print(f"警告：封面畫 {art.name} 裡有一塊模糊的反白，多半是轉檔弄出來的，先對原作再上線")
         render(meta, x, fonts, ImageFont, Image, ImageDraw).save(out, optimize=True)
         made += 1
         print(f"縮圖：news/og/{iid}.png")
