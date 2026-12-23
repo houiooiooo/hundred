@@ -1,7 +1,7 @@
 #app.den{--nav:0px}#app.den #nav,#app.den #gl{display:none}
 .zo{position:absolute;inset:0;overflow:hidden;background:#ece4d7;touch-action:none;--zf:#1a1a1a;color:var(--zf)}.dark .zo{background:#15131f;--zf:#f3eee6}
 .zo>canvas{opacity:0;transition:opacity .4s;position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.zo>canvas.lit{opacity:1}.zo>canvas.zo-o{opacity:1;pointer-events:none}
+.zo>canvas.lit{opacity:1}
 .zo header{position:absolute;inset:0 0 auto;padding:10px 8px 0;display:flex;align-items:center;pointer-events:none}.zo header>span{flex:1}.zo header>button{pointer-events:auto}.zo header [disabled]{opacity:.28}
 .zo-h{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 10px;font:500 21px/1 var(--num);font-variant-numeric:lining-nums tabular-nums}.zo-h svg{color:var(--red)}.zo-h.on svg{fill:var(--red)}.dark .zo-h svg{color:#ff6a55}.dark .zo-h.on svg{fill:#ff6a55}
 .zo-r{height:44px;min-width:44px;padding:0 11px;display:flex;align-items:center;gap:8px;font:500 19px/1 var(--num);font-variant-numeric:lining-nums tabular-nums}.zo-r i{width:20px;height:20px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--zbg,#ece4d7),0 0 0 4.5px var(--red);transition:border-radius .2s,transform .2s}.dark .zo-r i{--zbg:#15131f;background:#ff6a55;box-shadow:0 0 0 3px #15131f,0 0 0 4.5px #ff6a55}.zo-r.on i{border-radius:5px;transform:scale(.8)}
