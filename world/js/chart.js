@@ -17,7 +17,7 @@ export function houses(ramc, e, lat) { // 普拉西度；高緯度算不出來�
 export const inHouse = (c, l) => { for (let i = 1; i <= 12; i++) { const a = c[i], w = mod(c[i % 12 + 1] - a); if (mod(l - a) < w) return i; } return 1; };
 export const AS = [['合相', 0, 8, '融合'], ['六分相', 60, 5, '機會'], ['四分相', 90, 7, '張力'], ['三分相', 120, 7, '順流'], ['對分相', 180, 8, '拉扯']];
 export function cast({ date, time, tz, lat, lon }) {
-  const utc = toUTC(date, time, tz), t = A.MakeTime(utc), P = BD.map((b, i) => { const B = A.Body[b], l = lonOf(B, t), v = A.GeoVector(B, t, true), r = Math.hypot(v.x, v.y, v.z), m = diff(lonOf(B, t.AddDays(.25)), lonOf(B, t.AddDays(-.25))) * 2; return { k: PL[i], l, m, back: m < 0, eq: [v.x / r, v.y / r, v.z / r] }; });
+  const utc = toUTC(date, time, tz), t = A.MakeTime(utc), P = BD.map((b, i) => { const B = A.Body[b], l = lonOf(B, t), v = A.GeoVector(B, t, true), r = Math.hypot(v.x, v.y, v.z), m = diff(lonOf(B, t.AddDays(.25)), lonOf(B, t.AddDays(-.25))) * 2; return { k: PL[i], l, m, back: m < 0, r, eq: [v.x / r, v.y / r, v.z / r] }; });
   { const s = A.RotateState(A.Rotation_EQJ_ECT(t), A.GeoMoonState(t)), hx = s.y * s.vz - s.z * s.vy, hy = s.z * s.vx - s.x * s.vz; P.push({ k: '北交點', l: atan(hx, -hy), node: true }); }
   const gst = A.SiderealTime(t) * 15, e = eps(t), H = time ? houses(mod(gst + lon), e, lat) : null; for (const p of P) { p.s = Math.floor(p.l / 30); p.d = p.l % 30; p.h = H ? inHouse(H.c, p.l) : null; }
   const pts = H ? [{ k: '上升', l: H.asc, ax: 1 }, { k: '天頂', l: H.mc, ax: 1 }] : []; for (const p of pts) { p.s = Math.floor(p.l / 30); p.d = p.l % 30; }
