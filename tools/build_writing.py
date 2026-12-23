@@ -170,7 +170,7 @@ def piece_page(col, i, p):
             f"<title>{esc(page_title)}</title>\n<meta name=\"description\" content=\"{esc(desc)}\">\n"
             f"<link rel=\"canonical\" href=\"{url}\">\n"
             + og_meta(page_title, desc, url, f"{SITE}writing/og/{slug}.jpg", f"{title}｜侯百千")
-            + HEAD_COMMON + f"<style>\n{PIECE_CSS}</style>\n" + ICONS.format(p="../") + GTAG +
+            + HEAD_COMMON + f"<style>\n{PIECE_CSS}{col.get('css', '')}</style>\n" + ICONS.format(p="../") + GTAG +
             "</head>\n<body>\n"
             f"<a href=\"../{col['page']}\" class=\"back\">← {col['name']}</a>\n"
             "<main class=\"page\">\n<header class=\"head\">\n"
@@ -346,7 +346,7 @@ def render(kind, title, where, date, pic, F, ImageFont, Image, ImageDraw):
     for size in (84, 76, 68, 60, 52):
         f = load(ImageFont, F["regular"], size)
         lines = wrap(d, title, f, R - L)
-        if len(lines) <= 5 and len(lines[-1].strip()) > 1:
+        if len(lines) <= 5 and (len(lines) == 1 or len(lines[-1].strip()) > 1):
             break
     lh = int(size * 1.5)
     ty = y0 + 230
