@@ -7,9 +7,19 @@ export const eng = {
   async start() {
     if (this.ctx) { if (this.ctx.state !== 'running') await this.ctx.resume(); return this; }
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
-    const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); c.resume(); await c.audioWorklet.addModule(new URL('./deck-worklet.js', import.meta.url));
+    const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); c.resume(); await this.mods(c); return this.wire(c);
+  },
+  mods: c => c.audioWorklet.addModule(new URL('./deck-worklet.js', import.meta.url)),
+  wire(c) { // 把盤、效果、總輸出接到引擎上
     this.master = c.createGain(); this.master.gain.value = .9; const lim = c.createDynamicsCompressor(); Object.assign(lim, {}); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .12; this.master.connect(lim); lim.connect(c.destination); this.rec = new AudioWorkletNode(c, 'rec', { numberOfInputs: 1, numberOfOutputs: 0 }); lim.connect(this.rec); this.out = lim; this.level = 0; this.rec.port.onmessage = ({ data }) => { if (typeof data === 'number') this.level = data; else if (data === 'done') this.recDone?.(); else this.chunks.push(data); };
     this.decks = [0, 1].map(i => new Deck(c, i, this.master)); this.decks.forEach(d => { d.efx = new DeckFX(c); d.fade.disconnect(); d.fade.connect(d.efx.in); d.efx.out.connect(this.master); d.tail = d.efx.out; }); this.cross(this.x); this.lim = lim; this.fx = new BeatFX(c); this.fx.at = () => { const d = this.fxDeck(); if (!d?.beat()) return c.currentTime; const B = d.B(), r = B - ((d.now() - d.first * d.sr) % B + B) % B; return c.currentTime + r / d.sr / Math.max(.1, d.tempo); }; this.fxTo(this.fxc); return this;
+  },
+  // 引擎整個停掉、叫不醒的時候才用（合成獸按播放時的保險，creature.js 的 rebuild）：另開一個，取樣率照舊，接好了才把舊的關掉。兩個盤是新的，下次碰 DJ 台會自己把原本那首放回去，停在第一拍
+  fresh() { const C = window.AudioContext || window.webkitAudioContext, o = { latencyHint: 'interactive' }; let c; try { c = new C({ ...o, sampleRate: this.ctx.sampleRate }); } catch { c = new C(o); } c.resume().catch(() => { }); return c; },
+  renew(c) {
+    const { ctx, lim, fx } = this; this.ctx = c; this.wire(c); if (this.mv != null) this.vol(this.mv); if (this.recording) this.rec.port.postMessage('on');
+    if (fx) { const f = this.fx; Object.assign(f, { bi: { ...fx.bi }, bpm: fx.bpm, type: fx.type, depth: fx.depth, w: fx.w }); f.time(true); if (fx.on) f.set(true); }
+    try { lim?.disconnect(); } catch { } ctx?.close?.().catch(() => { });
   },
   // BEAT FX 接在哪裡：1、2 接在推桿後面，MST 接在總輸出前面
   fxc: 'M', fxDeck() { if (this.fxc !== 'M') return this.decks[this.fxc]; const w = d => (d.it ? 1 : 0) + (d.playing ? 10 : 0) + d.fade.gain.value; return w(this.decks[1]) > w(this.decks[0]) ? this.decks[1] : this.decks[0]; },

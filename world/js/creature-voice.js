@@ -116,6 +116,7 @@ class Creature extends AudioWorkletProcessor {
     this.port.onmessage = ({ data: m }) => this.msg(m);
   }
   msg(m) {
+    if (m.t === 'bye') { this.bye = true; return; } // 換了一副新的，舊的就不再算
     if (m.t === 'bar') { const k = Math.floor(this.pos / 4); if (m.now || !this.on || (k % 16 + 16) % 16 === m.k) m.L.forEach(q => this.msg(q)); else { this.bq = m.L; this.bb = k; } return; } // 換場：等到小節頭才一起換
     if (m.t === 'rec') { if (m.v) { this.rc = { p: null, i: 0, L: new Int16Array(16384), R: new Int16Array(16384) }; } else if (this.rc) { this.flush(); this.rc = null; this.port.postMessage({ t: 'recend' }); } return; }
     if (m.t === 'bake') { const n = m.A.length, C = m.src.map(s => { const c = new Cell(0); c.L = s.L.map(o => { const l = new Layer(o); if (o.f) l.feed(this.fd.get(o.f) || null); return l; }); return { c, ev: s.ev, i: 0 }; }); this.jobs.push({ m, n, C, t: 0, end: n + Math.min(n, SR * 2.4 | 0), A: m.A, B: m.B, w: { rg: 0, run: false, bpm: m.bpm, U: new Float32Array(N), H: new Float32Array(N) }, a: new Float32Array(N), b: new Float32Array(N), v: new Float32Array(N) }); return; }
@@ -131,11 +132,12 @@ class Creature extends AudioWorkletProcessor {
     if (j.t >= j.end) { this.jobs.shift(); this.port.postMessage({ t: 'baked', key: j.m.key, A: j.A, B: j.B }, [j.A.buffer, j.B.buffer]); }
   }
   process(_, [[L, R]]) {
+    if (this.bye) return false;
     if (this.bq) { const k = Math.floor(this.pos / 4); if (k !== this.bb || !this.on) { const q = this.bq; this.bq = null; q.forEach(m => this.msg(m)); } } if (this.rc && this.rc.p == null) { this.rc.p = this.pos; this.port.postMessage({ t: 'rec0', pos: this.pos, on: this.on, bpm: this.bpm }); } if (this.jobs.length) this.bake(); this.xd = Math.exp(-N / SR * this.bpm / 60 / 8);
     const { A, B, V } = this; V.fill(0); this.H.fill(0); L.fill(0); R.fill(0); this.run = this.on; for (const f of this.fd.values()) f.fit(this.bpm); for (let i = 0; i < N; i++) { this.rg += ((this.on ? 1 : 0) - this.rg) * .0011; this.RG[i] = this.rg; }
     for (const c of this.c.values()) { if (c.fq && (!this.on || Math.floor(this.pos) !== c.fb0)) this.msg({ ...c.fq, land: 0 }); if (c.gone) c.zz = 1; c.run(this, A, B, V); if (c.gone && c.a < .001 && c.zg < .01 && c.dq < .0006 && !c.pk.some(p => p.on)) this.c.delete(c.id); const p = (c.pan + 1) * Math.PI / 4, l = Math.cos(p) * 1.35, r = Math.sin(p) * 1.35; for (let i = 0; i < N; i++) { L[i] += A[i] * Math.min(1, l); R[i] += B[i] * Math.min(1, r); } }
     this.room.run(V, L, R); this.hall.run(this.H, L, R); for (let i = 0; i < N; i++) { this.og += (this.out - this.og) * .001; L[i] = Math.tanh(L[i] * .8 * this.og); R[i] = Math.tanh(R[i] * .8 * this.og); } if (this.rc) { const r = this.rc; for (let i = 0; i < N; i++) { r.L[r.i] = L[i] * 32767; r.R[r.i] = R[i] * 32767; if (++r.i >= 16384) this.flush(); } } if (this.on) this.pos += this.bpm / 60 * N / SR;
-    if (++this.n >= 7) { this.n = 0; const o = new Float32Array(this.c.size * 3 + 1); let i = 0; o[i++] = this.pos % 64; for (const c of this.c.values()) { o[i++] = c.id; o[i++] = c.lv; o[i++] = c.lb; } this.port.postMessage(o, [o.buffer]); } return true;
+    if (++this.n >= 7) { this.n = 0; const o = new Float32Array(this.c.size * 3 + 1); let i = 0; o[i++] = this.pos % 64 + (L[N - 1] - L[N - 1]) + (R[N - 1] - R[N - 1]); /* 正常就是加零；聲音算壞了，這一格會變成 NaN，畫面那邊就知道 */ for (const c of this.c.values()) { o[i++] = c.id; o[i++] = c.lv; o[i++] = c.lb; } this.port.postMessage(o, [o.buffer]); } return true;
   }
 }
 registerProcessor('creature', Creature);
