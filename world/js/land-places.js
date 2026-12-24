@@ -3,12 +3,50 @@ import * as T from '../vendor/three.js';
 import { Kit, M, mesh, make, joint, word, sign, glow, pool, mine, hazy, tinted, rnd, pick, span, chance, clamp, lerp, damp, smooth, TAU } from './land-kit.js';
 import { air, HAZE } from './land-sky.js';
 
-// 2026-12-23 改成很淺的水面上一塊一塊分開的地。場景裡面寫的還是原本的座標，搬家只改這張表：[原本的範圍 x0,x1,z0,z1, 往 x 移, 往 z 移]
-const MOVE = [[4.8, 16.4, 4.2, 18, 13.6, 10], [-6.3, -4.4, 10.4, 12.4, -13.4, 10.8], [-11.4, -6, 8, 13.1, -13.4, 10.8], [-16.9, -11.4, 2.6, 8.3, -18.8, -2.4], [-5.8, -2, 2.8, 7.8, 3.9, 8.4], [-13.2, -9.8, 13.2, 15.2, 4.6, 14.8], [-4.8, 13.8, -14.8, -.8, 5, -5], [-13.8, -6.15, -22, -13.4, -20.4, -24.6], [-6.15, -2.9, -22.6, -18.8, -4.4, -16.6], [10.9, 17.6, -22.1, -15.9, 16.6, -13.8], [6.4, 10.9, -22.8, -18.6, 10.8, -19.4], [2.4, 12.4, -29.2, -25.9, -3.3, -27.5], [-20.2, 2.4, -25.2, -22.4, -2, -36], [-17.8, -13.4, -29.8, -25.1, -14.4, -39], [-14.8, -4.6, 22.6, 29.4, -10.4, 18], [5.2, 14.2, 22.4, 28.9, 12.4, 19.4], [9.9, 19.4, -54, -23.4, 9, -26]];
+// 很淺的水面上，一塊一塊分開的地。場景裡面寫的還是原本的座標；這次抽到誰、站在哪塊地，由 land-draw.js 決定，lay() 照著搬。
+// 每個場景：plot 自己原本的地、w/d 佔多大（半寬、半長）、g 地面、mv [原本的範圍 x0,x1,z0,z1, 站在自己的地上時往 x 移, 往 z 移]、
+// lamp 自己的燈 [x, y, z, 多遠, 顏色]（原本的座標）、skin 要用到哪些烤好的身體（檔案還是舊的就先不抽它）、tree 旁邊的大樹 [離中心 x, z, 哪一種]、only 只能待在自己的地
+export const SETS = {
+  store: { plot: 'store', w: 8.8, d: 5.8, g: 'stone', mv: [[-14.8, -4.6, 22.6, 29.4, -10.4, 18]], lamp: [[-10.6, 2.3, 28.6, 8.5, [2.5, 2.45, 2]]], tree: [[-7.4, 2.6, 'bamboo']] },
+  temple: { plot: 'temple', w: 8, d: 5.8, g: 'stone', mv: [[5.2, 14.2, 22.4, 28.9, 12.4, 19.4]], lamp: [[9.6, 2.7, 25.9, 7, [2.1, 1.05, .42]]], tree: [[-6.4, 2.2, 'bamboo'], [6.6, -2.6, 'banyan']] },
+  bench: { plot: 'bench', w: 3.7, d: 2.9, g: 'grass', mv: [[-13.2, -9.8, 13.2, 15.2, 4.6, 14.8]], tree: [[2, 1.4, 'frangi']] },
+  shop: { plot: 'shop', w: 9.4, d: 9.2, g: 'stone', mv: [[4.8, 16.4, 4.2, 18, 13.6, 10]], lamp: [[10.4, 2.1, 6.9, 7.5, [.5, 1.75, 1.95]], [7.2, 3.3, 17.6, 6.5, [2.3, 1.85, 1.15]], [10.4, 3.4, 12.4, 8, [1.0, .82, .55]]], tree: [[8, 6.4, 'camphor'], [7.6, -6, 'banana'], [-7.4, 6.2, 'datura']] },
+  meadow: { plot: 'meadow', w: 9.6, d: 7.4, g: 'grass', mv: [[-6.3, -4.4, 10.4, 12.4, -13.4, 10.8], [-11.4, -6, 8, 13.1, -13.4, 10.8]], lamp: [[-6.6, 4.6, 11.6, 10, [2.9, 1.75, .72]]], tree: [[-6.6, 3.6, 'banyan'], [-7.4, -3.4, 'banana'], [7.4, -3.8, 'camphor']] },
+  bird: { plot: 'bird', w: 4.9, d: 4.4, g: 'grass', mv: [[-5.8, -2, 2.8, 7.8, 3.9, 8.4]], lamp: [[-4, 3.4, 7.4, 5.5, [1.2, .7, .32]]], tree: [[3.2, -2.4, 'banyan']] },
+  hut: { plot: 'hut', w: 5.6, d: 5, g: 'grass', mv: [[-16.9, -11.4, 2.6, 8.3, -18.8, -2.4]], tree: [[-3.6, -2.6, 'camphor']] },
+  school: { plot: 'school', w: 13.4, d: 8.8, g: 'track', mv: [[-4.8, 13.8, -14.8, -.8, 5, -5]], lamp: [[1.6, 5.2, -12, 11, [.75, .7, 1.05]]], tree: [[11.8, 4, 'frangi'], [-11.8, -.6, 'camphor'], [9.4, -6, 'pandan']] },
+  hill: { plot: 'hill', w: 8.6, d: 8.4, g: 'grass', mv: [], hill: 1, lamp: [[1.6, 4.4, .55, 5.5, [2.6, 1.05, .32]]], tree: [[-6.4, 4.6, 'bamboo'], [5.4, -5.4, 'bamboo'], [5.6, 5, 'datura']] },
+  ufo: { plot: 'ufo', w: 6.8, d: 5.6, g: 'stone', mv: [[-13.8, -6.15, -22, -13.4, -20.4, -24.6]], lamp: [[-9.6, 1.9, -18.4, 6.5, [.75, 1.5, 1.95]]], tree: [[-5.2, 2.6, 'pandan'], [5.4, -3, 'pandan']] },
+  tv: { plot: 'tv', w: 2.5, d: 2.1, g: 'sand', mv: [[-6.15, -2.9, -22.6, -18.8, -4.4, -16.6]], lamp: [[-4.6, 1.5, -20.2, 4, [.35, 1.05, .75]]] },
+  brulee: { plot: 'brulee', w: 6, d: 5, g: 'sand', mv: [[10.9, 17.6, -22.1, -15.9, 16.6, -13.8]], tree: [[4.6, 2.6, 'pandan'], [-4.4, 2, 'datura']] },
+  shell: { plot: 'shell', w: 4.2, d: 3, g: 'sand', mv: [[6.4, 10.9, -22.8, -18.6, 10.8, -19.4]] },
+  market: { plot: 'pier', only: 'pier', w: 3.4, d: 3, g: 'sand', mv: [[9.9, 19.4, -54, -23.4, 9, -26]], lamp: [[14.6, 3.2, -46, 12, [2.9, 1.75, .8]]] },
+  flags: { plot: 'flags', w: 11.5, d: 2.1, g: 'sand', mv: [[-20.2, 2.4, -25.2, -22.4, -2, -36]] },
+  tetra: { plot: 'tetra', w: 4.8, d: 1.6, g: '', mv: [[2.4, 12.4, -29.2, -25.9, -3.3, -27.5]] },
+  piano: { plot: 'piano', w: 2.3, d: 2.3, g: '', mv: [[-17.8, -13.4, -29.8, -25.1, -14.4, -39]] },
+  // 以下在 land-more.js：自己的座標，(0, 0) 就是地的中心，燈和樹也是
+  suan: { w: 5.6, d: 5.4, g: 'stone', lamp: [[0, 2.4, .2, 7.5, [2.3, 1.05, .7]]], tree: [[-4.7, -.6, 'banyan']] },
+  aqua: { w: 4.9, d: 4.1, g: 'stone', skin: ['gold', 'seal'], lamp: [[-.4, 2.0, -.2, 7, [.55, 1.7, 1.75]]] },
+  lake: { w: 4.6, d: 4.6, g: '', lamp: [[0, 2.2, .3, 6.5, [.5, 1.35, 1.45]]] },
+  graff: { w: 4, d: 3.1, g: 'stone', lamp: [[.2, 2.5, .6, 5.5, [2.0, 1.45, .8]]], tree: [[-3, 1.6, 'frangi']] },
+  studio: { w: 4.1, d: 3, g: 'stone', skin: ['hen'], lamp: [[1.1, 1.9, .5, 4.5, [2.3, 1.7, .9]]], tree: [[-3.1, -1.3, 'camphor']] },
+  brick: { w: 2.9, d: 2.6, g: 'stone' },
+  valley: { w: 6.6, d: 5.2, g: 'grass' },
+  view: { w: 7, d: 2.4, g: '', lamp: [[3.9, 2.2, .8, 6, [1.9, 1.4, .7]]] },
+  blank: { w: 4.2, d: 3, g: 'sand' },
+  carn: { w: 2.4, d: 2.1, g: 'sand', lamp: [[.4, 1.9, .5, 4, [1.0, .95, 1.3]]] },
+};
+// 地的位置，從來不動：[x, z, 名字]。最後兩個在水裡
+export const PLOTS = [[-21, 43, 'store'], [22, 45, 'temple'], [-6.8, 29, 'bench'], [24, 20, 'shop'], [-22, 19.8, 'meadow'], [0, 13, 'bird'], [-33, 3, 'hut'], [8.2, -13.4, 'school'], [-25, -18, 'hill'], [-30, -43, 'ufo'], [-9, -37, 'tv'], [30, -33, 'brulee'], [20, -40, 'shell'], [23.6, -48.4, 'pier'], [-11, -60, 'flags'], [4.2, -55, 'tetra'], [-30, -66, 'piano']];
+// 一直都在的：下橋的那塊、和水中間只有一棵樹的小島 [x, z, 半寬, 半長, 地面, 名字]
+export const FIXED = [[0, 54.5, 6.6, 4.6, 'sand', 'land'], [14, 35.4, 1.9, 1.7, 'grass'], [-38.5, -55, 2, 1.8, 'grass'], [39, 5, 2.1, 1.9, 'grass'], [-1.4, -2.2, 1.7, 1.5, 'grass'], [-37, 30, 1.8, 1.6, 'grass'], [35.5, 34, 1.7, 1.5, 'grass'], [8, -45, 1.6, 1.5, 'sand']];
+export const SEA = -.16, HILL = [0, 900, 5.6, 0], DEEP = -.6, SIZE = [90, 158, -9], ISLES = []; // ISLES：這次有的地 [x, z, 半寬, 半長, 地面, 名字]
+let MOVE = []; const home = k => PLOTS.find(p => p[2] === SETS[k].plot);
+export const at = {}; // 這次每個場景的中心在哪
+export function lay(on) { // 照抽到的擺好：on = { 場景: 第幾塊地 }
+  H = null; for (const k in at) delete at[k]; MOVE = []; ISLES.length = 0; HILL.splice(0, 4, 0, 900, 5.6, 0); for (const k in on) { const s = SETS[k], [hx, hz] = home(k) || [], [x, z] = PLOTS[on[k]]; at[k] = [x, z]; for (const [a, b, c, d, u, v] of s.mv || []) MOVE.push([a, b, c, d, u + x - hx, v + z - hz]); if (s.g) ISLES.push([x, z, s.w, s.d, s.g, k]); if (s.hill) HILL.splice(0, 4, x, z, 5.6, 3.3); } ISLES.push(...FIXED);
+}
 export function MV(x, z) { for (const [a, b, c, d, u, v] of MOVE) if (x >= a && x <= b && z >= c && z <= d) return [x + u, z + v]; return [x, z]; }
-export const SEA = -.16, HILL = [-25, -18, 5.6, 3.3], DEEP = -.6, SIZE = [90, 158, -9];
-// 一塊一塊的地：[x, z, 半寬, 半長, 地面]
-export const ISLES = [[0, 54.5, 6.6, 4.6, 'sand', 'land'], [-21, 43, 8.8, 5.8, 'stone', 'store'], [22, 45, 8, 5.8, 'stone', 'temple'], [-6.8, 29, 3.7, 2.9, 'grass', 'bench'], [24, 20, 9.4, 9.2, 'stone', 'shop'], [-22, 19.8, 9.6, 7.4, 'grass', 'meadow'], [0, 13, 4.9, 4.4, 'grass', 'bird'], [-33, 3, 5.6, 5, 'grass', 'hut'], [8.2, -13.4, 13.4, 8.8, 'track', 'school'], [HILL[0], HILL[1], 8.6, 8.4, 'grass', 'hill'], [-30, -43, 6.8, 5.6, 'stone', 'ufo'], [-9, -37, 2.5, 2.1, 'sand', 'tv'], [30, -33, 6, 5, 'sand', 'brulee'], [20, -40, 4.2, 3, 'sand', 'shell'], [23.6, -48.4, 3.4, 3, 'sand', 'pier'], [-11, -60, 11.5, 2.1, 'sand', 'flags'], [14, 35.4, 1.9, 1.7, 'grass'], [-38.5, -55, 2, 1.8, 'grass'], [39, 5, 2.1, 1.9, 'grass'], [-1.4, -2.2, 1.7, 1.5, 'grass'], [-37, 30, 1.8, 1.6, 'grass'], [35.5, 34, 1.7, 1.5, 'grass'], [8, -45, 1.6, 1.5, 'sand']];
 const ROAD = [[3, 49], [7, 39], [9.4, 29], [10.6, 19], [13, 8.6], [21, 3.4], [31, .6], [36, -9], [34, -20], [25, -26], [12, -27.4], [-2, -28.6], [-12, -29], [-21, -31.4], [-32, -31], [-38, -21], [-36.6, -9], [-28, -5.4], [-19, -3.6], [-11, 2], [-8.4, 10], [-8.8, 19], [-13, 29], [-9.6, 38], [-3, 46.4]];
 export const road = new T.CatmullRomCurve3(ROAD.map(([x, z]) => new T.Vector3(x, 0, z)), true, 'catmullrom', .5);
 const CELL = .5, GX = Math.round(SIZE[0] / CELL) + 1, GZ = Math.round(SIZE[1] / CELL) + 1, X0 = -SIZE[0] / 2, Z0 = SIZE[2] - SIZE[1] / 2; let H = null;
@@ -27,7 +65,7 @@ export function* terrain(W) {
   const COL = { sand: ['#9d9079', '#aa9d86', '#92856e', '#a3978a'], grass: ['#5d6845', '#6a7450', '#525d3c', '#737a56'], stone: ['#7d786f', '#89847a', '#716c64'], track: ['#8d8069', '#998c75', '#837660'] }, SW = MV(4.4, -7.2);
   const map = word((c, CW, CH) => {
     c.fillStyle = '#8d8370'; c.fillRect(0, 0, CW, CH); blob(c, 0, cz, w * .75, d * .75, ['#948a77', '#857b69', '#9a907d', '#7d7463'], 3000, .4, .6, 2.4); for (const q of ISLES) { const n = q[2] * q[3], cs = COL[q[4]]; blob(c, q[0], q[1], q[2] * 1.06, q[3] * 1.06, COL.sand, n * 9, .6); blob(c, q[0], q[1], q[2] * (q[4] === 'grass' ? .93 : .9), q[3] * (q[4] === 'grass' ? .93 : .9), cs, n * 22, .75); }
-    blob(c, SW[0], SW[1], 9.2, 5.9, ['#7c4838', '#865040', '#76432f', '#8a5545'], 5200, .5, .12, .5); c.strokeStyle = '#cfc7b6'; for (let i = 0; i < 4; i++) for (let k = 0; k < 90; k++) { c.globalAlpha = .25 + .5 * Math.random(); c.lineWidth = span(.05, .1) * px; const a = k / 90 * TAU; c.beginPath(); c.ellipse(X(SW[0]), Y(SW[1]), (7.9 - i * .75) * px, (4.9 - i * .75) * px, 0, a, a + TAU / 90 * .94); c.stroke(); } c.globalAlpha = 1; { const [a, b] = MV(-8.6, 9.2); for (const q of [-.95, .95]) blob(c, a + q, b, .5, 1.2, ['#7a6b52', '#86765c'], 60, .7, .1, .4); }
+    if (W.has.school) { blob(c, SW[0], SW[1], 9.2, 5.9, ['#7c4838', '#865040', '#76432f', '#8a5545'], 5200, .5, .12, .5); c.strokeStyle = '#cfc7b6'; for (let i = 0; i < 4; i++) for (let k = 0; k < 90; k++) { c.globalAlpha = .25 + .5 * Math.random(); c.lineWidth = span(.05, .1) * px; const a = k / 90 * TAU; c.beginPath(); c.ellipse(X(SW[0]), Y(SW[1]), (7.9 - i * .75) * px, (4.9 - i * .75) * px, 0, a, a + TAU / 90 * .94); c.stroke(); } c.globalAlpha = 1; } if (W.has.meadow) { const [a, b] = MV(-8.6, 9.2); for (const q of [-.95, .95]) blob(c, a + q, b, .5, 1.2, ['#7a6b52', '#86765c'], 60, .7, .1, .4); }
     c.lineJoin = c.lineCap = 'round'; path(c); c.globalAlpha = .55; c.strokeStyle = '#8f887c'; c.lineWidth = 3.9 * px; c.stroke(); c.globalAlpha = 1; path(c); c.strokeStyle = '#85807a'; c.lineWidth = 3.3 * px; c.stroke(); path(c); c.strokeStyle = '#4c4c50'; c.lineWidth = 3 * px; c.stroke(); for (let i = 0; i < 6400; i++) { const q = pick(P); c.globalAlpha = .16; c.fillStyle = pick(['#3a3a3e', '#5f5f63', '#47474b']); const r = span(.05, .5) * px; c.beginPath(); c.ellipse(X(q.x + span(-1.2, 1.2)), Y(q.z + span(-1.2, 1.2)), r, r * .6, Math.random() * 3, 0, TAU); c.fill(); } c.globalAlpha = 1; path(c); c.strokeStyle = '#c4bdac'; c.lineWidth = .1 * px; c.setLineDash([1.6 * px, 2.2 * px]); c.globalAlpha = .7; c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
   }, w * px, d * px); map.anisotropy = 8;
   yield; const mk = word((c, CW, CH) => { const k = CW / (w * px); c.scale(k, k); c.fillStyle = '#000'; c.fillRect(0, 0, w * px, d * px); for (const q of ISLES) if (q[4] !== 'sand') blob(c, q[0], q[1], q[2] * .9, q[3] * .9, [q[4] === 'grass' ? '#0f0' : '#00f'], q[2] * q[3] * 8, 9); c.globalAlpha = 1; path(c); c.strokeStyle = '#f00'; c.lineWidth = 3.2 * px; c.lineJoin = 'round'; c.stroke(); }, 540, 948); mk.colorSpace = T.NoColorSpace;
