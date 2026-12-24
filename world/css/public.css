@@ -83,5 +83,6 @@
 [data-lang=en] .tr .en{display:none}[data-lang=en] .sr li{grid-template-columns:96px 1fr auto 44px}[data-lang=en] .b-row .seg2 button{width:auto;padding:0 8px;font-size:14px}
 [data-lang=en] .bk-s b{text-orientation:mixed;letter-spacing:.02em}[data-lang=en] .bk-s u{text-combine-upright:none;-webkit-text-combine:none}[data-lang=en] .b-row{flex-wrap:wrap}[data-lang=en] .h-cta .pill{font-size:14px;padding:0 6px}[data-lang=en] .t-h.up{top:70px}[data-lang=en] #t-lay .none p{max-width:252px}
 @media(max-width:899px){[data-lang=en] .z-t{grid-template-columns:1fr;max-width:340px}}
-/* 查理：外觀、透視旁邊的 DJ IOO（混音） */
-#xray{left:calc(50% - 50px)}#xray #b-mix{position:absolute;left:calc(100% + 8px);top:0;height:100%;padding:0 18px;border-radius:23px;background:var(--card);color:var(--ink);box-shadow:0 2px 14px rgba(30,20,10,.16)}
+/* DJ IOO（混音）：查理的外觀、透視旁邊，和家裡的牌子。只放三角形，不放字（主編 2026-12-24：「覺得越少字越好」） */
+.play svg{fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}#b-mix svg{width:20px;height:20px}.h-lb .play{align-items:center;padding:0 12px}.h-lb .play svg{position:static;width:16px;height:16px}.h-lb .play::after{inset:-8px -3px}
+#xray{left:calc(50% - 27px)}#xray #b-mix{position:absolute;left:calc(100% + 8px);top:0;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 2px 14px rgba(30,20,10,.16)}
