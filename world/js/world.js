@@ -3,6 +3,7 @@ import * as T from '../vendor/three.js';
 import { stage, damp, lerp, clamp, back } from './stage.js';
 import { Charlie } from './charlie.js';
 import { parts } from './things.js';
+import { dance } from './plants.js';
 import { meshOf, Kit, mats } from './kit.js';
 import { paper } from './press.js';
 import { framed } from './photos.js';
@@ -102,11 +103,11 @@ class DayRoad { // 一天的路
     this.roadM = new T.MeshStandardMaterial({ color: '#8f8b86', roughness: 1 }); const m = new T.Mesh(g, this.roadM); m.receiveShadow = true; m.frustumCulled = dash.frustumCulled = false; this.rg = new T.Group(); this.rg.add(m, dash); this.root.add(this.rg); this.dashM = dash.material;
   }
   home() { // 一天的盡頭：丸之屋，查理的車位在旁邊
-    const g = new T.Group(), h = meshOf(parts('house')), t = meshOf(parts('tree')); const man = this.look_.gate === 'torso', w = meshOf(parts(man ? 'torso' : 'dumbbell')); w.position.set(man ? -.62 : -.5, 0, 1.95); w.scale.setScalar(man ? .82 : .8); w.rotation.y = man ? .25 : -.35; g.add(w); h.scale.setScalar(1.75); t.position.set(-1.5, 0, -.9); t.scale.setScalar(1.25); g.add(h, t);
+    const g = new T.Group(), h = meshOf(parts('house')), t = dance(); const man = this.look_.gate === 'torso', w = meshOf(parts(man ? 'torso' : 'dumbbell')); w.position.set(man ? -.62 : -.5, 0, 1.95); w.scale.setScalar(man ? .82 : .8); w.rotation.y = man ? .25 : -.35; g.add(w); h.scale.setScalar(1.75); t.position.set(-1.72, 0, 1.2); t.rotation.y = .2; g.add(h, t); // 門口的蝴蝶之舞（主編 2026-12-24，原本這裡是一棵樹）
     const z = this.end + 3.4; g.position.set(this.cx(this.end + 1.5) - 2.8, 0, z + .5); this.root.add(g); this.homeG = g;
     const hit = new T.Mesh(new T.BoxGeometry(3, 2.3, 2.3), new T.MeshBasicMaterial({ visible: false })); hit.position.y = 1.15; hit.userData.home = true; g.add(hit); this.homeHit = hit;
     const gy = new T.Mesh(man ? new T.BoxGeometry(1.1, 1.7, 1.1) : new T.BoxGeometry(1.5, 1, 1.2), new T.MeshBasicMaterial({ visible: false })); gy.position.set(-.5, man ? .8 : .4, 1.95); gy.userData.gym = true; g.add(gy); this.gymHit = gy; // 門口那對啞鈴，公開版是人台
-    const [x, y] = [g.position.x, g.position.z], O = (a, b, r, o) => this.obs.push({ x: x + a, z: y + b, r, box: true, ...o }); O(-.62, .1, .82); O(.5, .1, .92); O(0, -.35, .9); O(-1.5, -.9, .3); this.obs.push({ x: x - .5, z: y + 1.95, r: .42, m: w, up: g }); this.park = [x + 2.42, y + .75, Math.atan2(this.cx(y + 1.6) - this.cx(y), 1.6)]; this.door = [x + .62, y + 1.7]; this.tile(g, this.obs.slice(-5), (a, b) => { this.park[0] += a; this.park[1] += b; this.door[0] += a; this.door[1] += b; }); // 查理停這裡，車上的從這裡跳下來
+    const [x, y] = [g.position.x, g.position.z], O = (a, b, r, o) => this.obs.push({ x: x + a, z: y + b, r, box: true, ...o }); O(-.62, .1, .82); O(.5, .1, .92); O(0, -.35, .9); this.obs.push({ x: x - 1.72, z: y + 1.2, r: .5, m: t, up: g }, { x: x - .5, z: y + 1.95, r: .42, m: w, up: g }); this.yard = { x: x - 1.5, z: y - .9, r: .3 }; this.park = [x + 2.42, y + .75, Math.atan2(this.cx(y + 1.6) - this.cx(y), 1.6)]; this.door = [x + .62, y + 1.7]; this.tile(g, this.obs.slice(-5), (a, b) => { this.park[0] += a; this.park[1] += b; this.door[0] += a; this.door[1] += b; }); // 查理停這裡，車上的從這裡跳下來
   }
   scenery(seed) {
     this.lamps = []; this.pools = []; const nL = 2 * Math.round(this.PZ / 16.8);
@@ -117,7 +118,7 @@ class DayRoad { // 一天的路
     this.field();
   }
   field() { // 路外面的地：樹、草、石頭。同一種一次畫完，碰到的那一棵才單獨晃
-    const K = ['tree', 'bush', 'grass', 'tree2', 'stone', 'grass', 'bush', 'grass'], L = {}, H = (t, i) => hash(this.date + t + i), P = this.PZ, far = (o, x, z) => Math.hypot(gap(o.x, x, PX), gap(o.z, z, P)), K0 = this.lake, put = (k, x, z, sc, ry) => { if (Math.abs(gap(x, K0.x, PX)) < K0.hx + 1.4 && z > K0.z0 - 1.5 && z < K0.z1 + 5 || this.slots.some(q => far(q, x, z) < q.r + .6)) return; if (this.obs.some(o => far(o, x, z) < o.r + (k.startsWith('tree') ? 1.5 : .9))) return; (L[k] ??= []).push({ k, x, z, sc, ry }); };
+    const K = ['tree', 'bush', 'grass', 'tree2', 'stone', 'grass', 'bush', 'grass'], L = {}, H = (t, i) => hash(this.date + t + i), P = this.PZ, far = (o, x, z) => Math.hypot(gap(o.x, x, PX), gap(o.z, z, P)), K0 = this.lake, put = (k, x, z, sc, ry) => { if (Math.abs(gap(x, K0.x, PX)) < K0.hx + 1.4 && z > K0.z0 - 1.5 && z < K0.z1 + 5 || this.slots.some(q => far(q, x, z) < q.r + .6)) return; if ([...this.obs, this.yard].some(o => far(o, x, z) < o.r + (k.startsWith('tree') ? 1.5 : .9))) return; (L[k] ??= []).push({ k, x, z, sc, ry }); };
     for (let z = LO, i = 0; z < LO + P - .8; z += 1.7, i++) { const a = H('t', i), b = H('u', i); if (a < .3) continue; const s = b > .5 ? 1 : -1, k = K[Math.floor(H('k', i) * 7)], x = this.cx(z) + s * (k.startsWith('tree') ? 5.6 + a : 4.7 + a * 1.4); if (this.spots.some(q => Math.hypot(q.pos.x - x, q.pos.z - z) < q.r + .6)) continue; put(k, x, z, .8 + b * .5, a * 6); }
     for (let i = 0, n = Math.round(P * .95); i < n; i++) { const a = H('fa', i), b = H('fb', i), c = H('fc', i), x = (a > .5 ? 1 : -1) * (7 + b * 14), z = LO + c * P, k = K[Math.floor(H('fk', i) * 8)]; put(k, x + this.cx(z) * .5, z, .75 + H('fs', i) * .75, a * 40); }
     const R = { tree: .34, tree2: .4, bush: .42, stone: .3, grass: .3 }, o = new T.Object3D(); for (const id in L) { const q = L[id], k = q[0].k, m = new T.InstancedMesh(parts(k).solid, mats.solid, q.length); m.castShadow = m.receiveShadow = true; q.forEach((e, i) => { o.position.set(e.x, 0, e.z); o.rotation.set(0, e.ry, 0); o.scale.setScalar(e.sc); o.updateMatrix(); m.setMatrixAt(i, o.matrix); const ob = { x: e.x, z: e.z, r: R[k] * e.sc, soft: k === 'grass', in: { m, i, e } }; this.obs.push(ob); this.tiles.push({ x: e.x, z: e.z, f: (a, b) => { e.x = ob.x += a; e.z = ob.z += b; m.instanceMatrix.array[i * 16 + 12] += a; m.instanceMatrix.array[i * 16 + 14] += b; m.instanceMatrix.needsUpdate = true; } }); }); m.frustumCulled = false; this.props.add(m); }

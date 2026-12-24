@@ -10,6 +10,7 @@ import { front, label } from './press.js';
 import { openSheet, closeSheet, esc, openArt, pressHtml, bindPress } from './app.js';
 import { store, taipei, J, BASE } from './store.js';
 import { Relics } from './relic.js';
+import { midori } from './plants.js';
 import { pick, renew, hung } from './shuffle.js';
 import { wall as hangings, small, load } from './photos.js';
 import { book as reserve, calendar, free as days, soon, md } from './book.js';
@@ -25,7 +26,7 @@ export class HomeView {
     this.camera = new T.PerspectiveCamera(22, 1, 1, 200); this.hemi = new T.HemisphereLight('#fff6e8', '#b98f6d', 1.25); this.sun = new T.DirectionalLight('#ffe9c8', 2.1); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); Object.assign(this.sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 40 }); this.sun.shadow.radius = 5; this.sun.shadow.bias = -.0004; this.sun.shadow.normalBias = .02;
     this.bulbs = [0, 1, 2, 3].map(i => new T.PointLight(i === 3 ? '#7f9dff' : '#ffb765', 0, i === 3 ? 3 : 5.2, 1.5)); this.scene.add(this.hemi, this.sun, this.sun.target, ...this.bulbs); this.ray = new T.Raycaster(); this.az = this.azW = 0; this.el = this.elW = EL; this.zoom = this.zoomW = 1; this.tg = new T.Vector3(); this.tgW = new T.Vector3(); this.lid = 0; this.t = 0; this.panel = 330; this.props = new T.Group(); this.scene.add(this.props);
   }
-  make(L) { if (this.H) return; this.H = build(L); this.scene.add(this.H.g); this.walls(); this.rail(L); this.egg(); this.roof = roof(this.H.W, this.H.D); this.scene.add(this.roof); this.roof.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; } });
+  make(L) { if (this.H) return; this.H = build(L); this.scene.add(this.H.g); this.walls(); this.sill(); this.rail(L); this.egg(); this.roof = roof(this.H.W, this.H.D); this.scene.add(this.roof); this.roof.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; } });
     const sh = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: .16 })); sh.rotation.x = -Math.PI / 2; sh.position.y = -.23; sh.receiveShadow = true; this.scene.add(sh); this.dog = pup(Kit, mats); const b = this.H.at.dogbed; if (b) { this.dog.group.position.set(b.x, .17, b.z); this.dog.group.scale.setScalar(.62); this.dog.group.rotation.y = 1.1; } this.scene.add(this.dog.group); const A = this.H.at; if (A.table) A.letter = { x: A.table.x + A.table.w * .3, z: A.table.z + .02, w: .3 }; const put = (i, k, x, y, z) => { if (A[k]) this.bulbs[i].position.set(A[k].x + x, y, A[k].z + z); }; put(0, 'lamp', -.18, .95, 0); put(1, 'night', 0, .62, .05); put(2, 'desk', .1, .85, -.15); put(3, 'dj', 0, .95, .35); if (!stage.soft) this.relics = new Relics(this); } // 沒有 3D 加速的電腦沒有詩神留下的東西
   resize(w, h) { this.camera.aspect = w / h; this.fit(); }
   fit() { // 上面留一排牌子、下面留兩排，中間放房子
@@ -58,14 +59,18 @@ export class HomeView {
     B(w + .12, h + .12, .03, .015, '#3a241a'); B(w + .08, h + .08, .006, .031, '#fffaf0'); f.position.z = .036; f.receiveShadow = true; this.pg.add(f);
     load(small(p)).then(i => { const a = w / h, H = 560 / Math.max(1, a), c = document.createElement('canvas'); c.height = Math.round(H); c.width = Math.round(H * a); const k = Math.max(c.width / i.naturalWidth, c.height / i.naturalHeight), W = i.naturalWidth * k, Q = i.naturalHeight * k, n = c.getContext('2d'); n.imageSmoothingQuality = 'high'; n.drawImage(i, (c.width - W) / 2, (c.height - Q) * .4, W, Q); const x = new T.CanvasTexture(c); x.colorSpace = T.SRGBColorSpace; x.anisotropy = 8; m.map = x; m.color.set('#fff'); m.needsUpdate = true; stage.draw(); }).catch(() => { });
   }
+  sill() { // 廚房窗台上的 Midori，點一下幫她換水（主編 2026-12-24）
+    const a = this.H.at.counter; if (!a) return; const m = this.mid = midori(); m.g.position.set(a.x + a.w * .05, .575, a.z - a.d / 2 - .015); this.scene.add(m.g); m.g.updateMatrixWorld(true); this.H.at.midori = { x: m.g.position.x + m.x, z: m.g.position.z + .08, w: .4, d: .3 };
+  }
   egg() { // 盤旁邊的蛋：合成獸
     const a = this.H.at.dj; if (!a) return; const x = a.x - a.w * .22, z = a.z + a.d / 2 + .52, g = new T.Group(), m = new T.MeshStandardMaterial({ color: '#5b74b8', roughness: .32 }), e = this.eg = new T.Mesh(new T.SphereGeometry(.19, 40, 30), m), c = new T.Mesh(new T.CylinderGeometry(.25, .27, .1, 36), new T.MeshStandardMaterial({ color: '#2a2623', roughness: .9 })); c.position.y = .06; const p = e.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / .19, k = 1 - .13 * y; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); p.setY(i, y * .235); } e.geometry.computeVertexNormals(); e.position.y = .33; e.rotation.y = 1.2; g.add(c, e); g.position.set(x, 0, z); g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); this.scene.add(g); const h = new T.Mesh(new T.BoxGeometry(.56, .62, .56), new T.MeshBasicMaterial({ visible: false })); h.position.set(x, .3, z); h.userData.k = 'creature'; this.scene.add(h); h.updateMatrixWorld(); this.H.hits.push(h); this.H.at.creature = { x, z, w: .5, d: .5 };
     const i = new Image(); i.onload = () => { const t = new T.Texture(i); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.MirroredRepeatWrapping; t.repeat.x = 2; t.needsUpdate = true; m.map = t; m.color.set('#fff'); m.needsUpdate = true; stage.draw(); }; i.src = 'skin/blue.webp';
   }
-  pick(px, py) { this.ray.setFromCamera(new T.Vector2(px / stage.w * 2 - 1, -(py / stage.h) * 2 + 1), this.camera); if (this.ray.intersectObject(this.dog.mesh, false).length) return 'dogbed'; if (this.H.at.photos && this.ray.intersectObject(this.hp, false).length) return 'photos'; const h = this.ray.intersectObjects(this.H.hits, false)[0], k = h?.object.userData.k; if (k === 'table' && h.point.x > this.H.at.table.x + .12) return 'letter'; return k || null; }
-  look(k) { const a = k && this.H.at[k]; const dog = k === 'dogbed'; this.zoomW = a ? dog ? 3.5 : 2 : 1; this.tgW.set(a ? clamp(a.x, -2.6, 2.6) : 0, a ? .35 : 0, a ? a.z - (dog ? 0 : .1) : 0); if (dog) this.tgW.x = a.x; this.elW = a ? dog ? .6 : .78 : EL; if (a && k === 'photos') { this.low = true; this.zoomW = 2.8; this.elW = .6; this.tgW.set(a.x, .6, a.z); this.azW = -1.05; } stage.draw(); }
+  pick(px, py) { this.ray.setFromCamera(new T.Vector2(px / stage.w * 2 - 1, -(py / stage.h) * 2 + 1), this.camera); if (this.ray.intersectObject(this.dog.mesh, false).length) return 'dogbed'; if (this.H.at.photos && this.ray.intersectObject(this.hp, false).length) return 'photos'; if (this.mid && this.ray.intersectObject(this.mid.hit, false).length) return 'midori'; const h = this.ray.intersectObjects(this.H.hits, false)[0], k = h?.object.userData.k; if (k === 'table' && h.point.x > this.H.at.table.x + .12) return 'letter'; return k || null; }
+  look(k) { const a = k && this.H.at[k]; const dog = k === 'dogbed'; this.zoomW = a ? dog ? 3.5 : 2 : 1; this.tgW.set(a ? clamp(a.x, -2.6, 2.6) : 0, a ? .35 : 0, a ? a.z - (dog ? 0 : .1) : 0); if (dog) this.tgW.x = a.x; this.elW = a ? dog ? .6 : .78 : EL; if (a && k === 'photos') { this.low = true; this.zoomW = 2.8; this.elW = .6; this.tgW.set(a.x, .6, a.z); this.azW = -1.05; } if (a && k === 'midori') { this.zoomW = 6.6; this.elW = .5; this.tgW.set(a.x + .04, .82, a.z); } stage.draw(); }
   tick(dt) {
     if (!this.H) return false; this.t += dt; let more = false; const s = (o, k, w, r = 6) => { const v = damp(o[k], w, r, dt); if (Math.abs(v - w) > .001) more = true; o[k] = v; }; s(this, 'az', this.azW, this.spin ? 22 : 7); s(this, 'el', this.elW, 7); s(this, 'zoom', this.zoomW, 5); s(this.tg, 'x', this.tgW.x, 5); s(this.tg, 'y', this.tgW.y, 5); s(this.tg, 'z', this.tgW.z, 5);
+    if (this.mid?.tick(dt)) more = true;
     if (this.lid < 1) { this.lid = Math.min(1, this.lid + dt / 1.15); this.top(); more = true; this.cb.lid?.(this.lid); }
     if (this.eg && !stage.soft) { const q = Math.sin(this.t * 1.5) * .018; this.eg.scale.set(1 + q, 1 - q, 1 + q); }
     if (this.relics) { if (this.relics.tick(dt)) more = true; if (this.relics.pose(this)) more = true; else this.relics.note(this, dt); }
@@ -113,6 +118,7 @@ export function tap(k) {
   const back = () => { V.look(null); V.lift = 0; V.dog.rest(); };
   if (GO[k]) { V.look(k); return void setTimeout(() => on && hooks.page(GO[k], k === 'desk' && V.work ? { work: V.work } : undefined), still() ? 0 : 620); }
   if (k === 'table') { if (!D.press) return; const b = openSheet(pressHtml(D.press), back); bindPress(b); V.look('table'); V.lift = 26; return; }
+  if (k === 'midori') { V.look('midori'); return void setTimeout(() => { V.mid.change(); stage.draw(); }, V.zoom > 2.6 ? 0 : 520); }
   if (k === 'letter') { V.look('letter'); V.lift = 26; return void import('./letter.js').then(m => m.open(back)); }
   if (k === 'door') { V.look('door'); V.lift = 26; return void calendar(back); }
   if (k === 'speaker') { V.look('speaker'); V.lift = 26; return void import('./mix.js').then(m => m.open(back)); }
