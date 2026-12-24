@@ -116,9 +116,6 @@ def render_cover(photo, title, x, fonts, ImageFont, Image, ImageDraw, word=""):
     small = load(ImageFont, fonts["regular"], 26)
     d.text((L, 134), "特刊" if x.get("special") else when(x), font=small, fill=CREAM2)
     sub = load(ImageFont, fonts["regular"], 28)
-    if word and word == title:  # 標題就是本期詞：上面標明「本期詞：」，字只印一次
-        d.text((L, 196), "本期詞：", font=sub, fill=CREAM2)
-        word = ""
     for size in (56, 50, 44, 38):
         f = load(ImageFont, fonts["semibold"], size)
         lines = wrap(d, title, f, R - L)
@@ -128,15 +125,15 @@ def render_cover(photo, title, x, fonts, ImageFont, Image, ImageDraw, word=""):
     for ln in lines:
         d.text((L, y), ln, font=f, fill=CREAM)
         y += int(size * 1.45)
-    if word:
-        d.text((L, y + 38), f"本期詞：{word}", font=sub, fill=CREAM2)
+    if word and word != title:  # 標題就是本期詞時只印一次
+        d.text((L, y + 38), word, font=sub, fill=CREAM2)
     d.text((L, 540), "侯百千 主編", font=small, fill=CREAM3)
     return img
 
 
 def render(meta, x, fonts, ImageFont, Image, ImageDraw):
     """2026-11-12 主編定：分享縮圖用侯百千的畫，不放新聞標題，與滑卡封面同一張。
-    2026-12-24 主編改：開場白換成「本期詞：〇〇」（JSON 的 opening）；沒有本期詞的（夜刊）印標題。"""
+    2026-12-24 主編改：開場白換成本期詞（JSON 的 opening，只印那個詞，不加標籤）；沒有本期詞的（夜刊）印標題。"""
     photo = cover_photo(x, Image)
     if photo:
         return render_cover(photo, meta.get("title") or meta.get("special") or "", x, fonts, ImageFont, Image, ImageDraw, x.get("opening") or "")
@@ -175,9 +172,6 @@ def render(meta, x, fonts, ImageFont, Image, ImageDraw):
             break
     lh = int(size * 1.55)
     top = 200 + (470 - 200 - lh * len(lines)) // 2 + 20
-    if word:
-        d.text((L, top - 34), "本期詞：", font=load(ImageFont, fonts["regular"], 28), fill=CREAM2)
-        top += 10
     for i, ln in enumerate(lines):
         d.text((L, top + i * lh), ln, font=f, fill=CREAM)
     credit = "侯百千 主編"
@@ -362,7 +356,7 @@ def story_spec(meta, x, key, o, root="../../"):
 
 def issue_story_spec(meta, x, root=""):
     """整期限動圖（滑卡封面的「整期限動」鍵）：上半當期的畫，下半特輯名或期數、標題。
-    大字印本期詞（JSON 的 opening，主編 2026-12-24 定），前面標明「本期詞：」；沒有本期詞的（夜刊）印標題：特輯用整期標題，日刊用第一篇的標題，夜刊用該篇標題，
+    大字印本期詞（JSON 的 opening，主編 2026-12-24 定），只印那個詞；沒有本期詞的（夜刊）印標題：特輯用整期標題，日刊用第一篇的標題，夜刊用該篇標題，
     都是 news/issues/index.json 那一期的 title（最早十期是頭條那篇的標題）。沒有標題就回 None。"""
     word = x.get("opening") or ""
     title = word or meta.get("title") or ""
@@ -374,7 +368,7 @@ def issue_story_spec(meta, x, root=""):
         tag = meta["special"]
     spec = story_spec(meta, x, "issue", {"title": title, "tag": tag}, root)
     if word:
-        spec["head"] = "本期詞："
+        spec["head"] = ""  # tag 已經寫了期數或特輯名
     return spec
 
 
