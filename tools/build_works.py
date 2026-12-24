@@ -9,7 +9,7 @@
   python3 tools/build_works.py --force  # 分享圖全部重畫
 新增作品：在 works.html 的 gallery-grid 裡照舊加一行 <div class="gallery-item" data-cat="paint"><img src="img/gallery/paint-N.jpg" ...></div>，
 再跑這支程式：格子會改成連到單獨頁的格式，並產生 w/<編號>.html、分享縮圖 w/og/<編號>.jpg（1200×630）、
-IG 限動直式圖 w/s/<編號>.jpg（1080×1920），首頁作品輪播清單與 sitemap 一併更新。從 works.html 拿掉的作品，單獨頁與圖也會刪掉。
+IG 限動直式圖不存檔，限動鍵按下去由手機上的 story.js 照 render_story 的版面現做（主編 2026-12-24「照這樣改」），首頁作品輪播清單與 sitemap 一併更新。從 works.html 拿掉的作品，單獨頁與圖也會刪掉。
 新產生的圖都不帶任何中繼資料。需要中文字型 fonts-noto-cjk（Debian/Ubuntu 套件）。
 """
 import json, argparse, glob, html, re
@@ -330,21 +330,27 @@ def main():
         cat, files = pieces[pid]
         low = pid.lower()
         (OUT / f"{low}.html").write_text(piece_page(pid, cat, files), encoding="utf-8")
-        og, st = OUT / "og" / f"{low}.jpg", OUT / "s" / f"{low}.jpg"
-        if args.force or not og.exists() or not st.exists():
+        og = OUT / "og" / f"{low}.jpg"
+        if args.force or not og.exists():
             ims = [open_rgb(ROOT / "img" / "gallery" / f) for f in files]
             save(render_og(ims, pid), og)
-            save(render_story(ims, pid), st)
             made += 1
     cover = [ROOT / "img" / "gallery" / pieces[p][1][0] for p in order[:: max(1, len(order) // 9)]][:9]
     if args.force or not (OUT / "og" / "works.jpg").exists():
         save(render_works_cover(cover, (1200, 630)), OUT / "og" / "works.jpg")
-        save(render_works_cover(cover, (1080, 1920)), OUT / "s" / "works.jpg")
+    # works.html 本身的限動鍵：九宮格，跟分享圖同一組九張，由手機現做
+    grid = esc(json.dumps({"k": "grid", "imgs": [f"img/gallery/{c.name}" for c in cover]}, ensure_ascii=False, separators=(",", ":")))
+    ws = WORKS.read_text(encoding="utf-8")
+    wn, n = re.subn(r'(<button type="button" class="sh ig" data-u="' + re.escape(SITE) + r'works\.html") (?:data-img|data-story)="[^"]*"', lambda m: f'{m.group(1)} data-story="{grid}"', ws)
+    if n != 1:
+        raise SystemExit("works.html 裡找不到作品頁本身的限動鍵")
+    if wn != ws:
+        WORKS.write_text(wn, encoding="utf-8")
 
     # 從 works.html 拿掉的作品：刪掉它的單獨頁與圖
     keep = {p.lower() for p in order} | {"works"}
     removed = []
-    for p in list(OUT.glob("*.html")) + list(OUT.glob("og/*.jpg")) + list(OUT.glob("s/*.jpg")):
+    for p in list(OUT.glob("*.html")) + list(OUT.glob("og/*.jpg")):
         if p.stem not in keep:
             p.unlink()
             removed.append(p.relative_to(ROOT).as_posix())

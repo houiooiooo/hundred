@@ -73,9 +73,10 @@ body{background:var(--paper);color:var(--text);font-family:'Noto Serif TC',serif
 <p>期待出去玩，在山谷間的停車場停下，在車上吃漢堡。</p>
 對面是一片山壁。海問山說，你覺得上面有多少樹，應該有很多顆吧，大樹下面有小樹，小樹下面還有小小樹。</p>那是有多少樹？可能是數不完噢。</p>樹不完。</p>山又在說冷笑話。海沒有理他。</p>他想著，一顆樹倒下了，另一顆又冒出來了？那麼漢堡也是樹長出來的嗎？</p>我也不知道。山回答海內心的疑問。</p>漢堡吃完了，海盯著包裝紙沉思。他說，因為有著太多期待，所以有了預設，預設帶來恐懼，或是更多期待，期待也意味著失望，若是一開始就沒有期待，也就不會不滿足了。海這樣說。</p>灰暗系漢堡美食家，山露出很佩服的表情。</p>灰暗很好，我最喜歡颶風過境之後的平靜了。</p>那個時候，海邊一個人都沒有。海這樣說。</p>山上倒是很熱鬧。</p>是嗎？動物的家都沒了吧。</p>不會啊，小小樹、小樹，大樹都倒光了，家也還是在啊。</p>那被鋪上水泥，蓋上高壓電塔呢？</p>無論事情變怎樣，都會在啊，就像我現在不在你身邊，也一樣在啊。</p>海沒有回應他，只是望向想像中，彼岸的地平線，穿越山壁、高速公路與休息站，那裏有著被霧氣壟罩的高樓群，以及一座又一座的高壓電塔。</p>
 </article>
-<div class="share"><button type="button" class="sh" data-t="期待出去玩 — 百 Hundred" data-u="https://houiooiooo.github.io/hundred/writing/cats-13.html" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="https://houiooiooo.github.io/hundred/writing/cats-13.html" data-img="s/cats-13.jpg" data-name="hundred-cats-13.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
+<div class="share"><button type="button" class="sh" data-t="期待出去玩 — 百 Hundred" data-u="https://houiooiooo.github.io/hundred/writing/cats-13.html" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button><button type="button" class="sh ig" data-u="https://houiooiooo.github.io/hundred/writing/cats-13.html" data-story="{&quot;k&quot;:&quot;writing&quot;,&quot;title&quot;:&quot;期待出去玩&quot;,&quot;where&quot;:&quot;一千個名字的貓&quot;,&quot;date&quot;:&quot;4月16日&quot;}" data-name="hundred-cats-13.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button><span class="shm"></span></div>
 <nav class="page-nav"><a href="cats-12.html">← 烤布蕾</a><a class="nx" href="cats-14.html">金魚 →</a></nav>
 </main>
+<script src="../story.js"></script>
 <script>
 document.addEventListener('click', async function(e){
   var b = e.target.closest && e.target.closest('button.sh:not(.ig)'); if(!b) return;
@@ -87,16 +88,18 @@ document.addEventListener('click', async function(e){
 });
 (function(){
   var cache = {};
-  function load(src){ if(!cache[src]) cache[src] = fetch(src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ cache[src+'#b'] = b; return b; }); return cache[src]; }
-  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(b.dataset.img) load(b.dataset.img).catch(function(){}); }); };
+  /* 限動圖在手機上現做（story.js），畫什麼寫在按鈕的 data-story */
+  function key(b){ return b.dataset.story || b.dataset.img; }
+  function load(b){ var k = key(b); if(!cache[k]) cache[k] = (b.dataset.story && window.hundredStoryBlob ? window.hundredStoryBlob(JSON.parse(b.dataset.story)) : fetch(b.dataset.img).then(function(r){ if(!r.ok) throw 0; return r.blob(); })).then(function(bl){ cache[k+'#b'] = bl; return bl; }).catch(function(e){ delete cache[k]; throw e; }); return cache[k]; }
+  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(key(b)) load(b).catch(function(){}); }); };
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('button.ig'); if(!b) return;
-    var u = b.dataset.u, src = b.dataset.img, name = b.dataset.name || 'hundred-story.jpg';
+    var u = b.dataset.u, src = key(b), name = b.dataset.name || 'hundred-story.jpg';
     var m = b.parentNode.querySelector('.shm');
     var say = function(t){ if(m){ m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function(){ m.textContent=''; }, 6000); } };
     try{ navigator.clipboard.writeText(u); }catch(err){}
     var blob = cache[src+'#b'];
-    if(!blob){ say('圖片準備中，請再按一次'); load(src).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
+    if(!blob){ say('圖片準備中，請再按一次'); load(b).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
     var file = new File([blob], name, {type:'image/jpeg'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
       say('網址已複製：選 Instagram →「限時動態」，再加「連結」貼紙貼上');

@@ -1,8 +1,10 @@
-/* 限動直式圖（1080×1920）改成在手機上現做（2026-12-24 預覽，主編要先在 iPhone 上試）。
+/* 限動直式圖（1080×1920）在手機上現做，網站不再存限動圖檔（主編 2026-12-24 看過預覽後說「照這樣改」）。
    按鈕上的 data-story 寫著要畫什麼；打開頁面時先畫好放在記憶體，按限動鍵時直接交給分享選單。
    iPhone 要求分享選單在按下的當下叫出，所以不能等按了才開始畫。
-   畫法照 tools/build_og.py 的 render_story（百千報）與 tools/build_works.py 的 render_story（作品），位置、字級、顏色相同。
-   百千報的中文字向 Google 字型只拿這張圖用到的字（約 10 KB）；拿不到時改用手機自己的字，圖照樣做得出來。 */
+   畫法跟原本 Python 產圖一樣（位置、字級、顏色相同）：百千報照 tools/build_og.py 的 render_story，
+   作品照 tools/build_works.py 的 render_story 與 render_works_cover，文字作品照 tools/build_writing.py 的 render。
+   字向 Google 字型只拿這張圖用到的字（約 10 KB），改名成 HundredStory 不影響頁面本身；拿不到時改用手機自己的字，圖照樣做得出來。
+   data-story 裡的圖片路徑都是相對於那一頁。 */
 (function () {
   var SW = 1080, SH = 1920;
   var FAMILY = 'HundredStory';
@@ -55,7 +57,7 @@
 
   // 跟 build_og.py wrap_words 一樣：逐字換行，英文單字與數字不拆，行尾標點可以超出一點
   var PUNCT = '，。、：；！？」』）》〉…—,.';
-  function wrapWords(ctx, s, maxw) {
+  function wrapWords(ctx, s, maxw, simple) {
     var toks = s.match(/[A-Za-z0-9'’&.\-]+|\s+|[\s\S]/gu) || [];
     var lines = [], cur = '';
     var w = function (t) { return ctx.measureText(t).width; };
@@ -65,7 +67,7 @@
       else if (!t.trim()) { lines.push(cur.replace(/\s+$/, '')); cur = ''; }
       else if (t.length === 1 && PUNCT.indexOf(t) >= 0) cur += t;
       else { lines.push(cur.replace(/\s+$/, '')); cur = t; }
-      while (w(rstripP(cur)) > maxw && cur.length > 1) {
+      while (!simple && w(rstripP(cur)) > maxw && cur.length > 1) {
         var k = cur.length;
         while (k > 1 && w(cur.slice(0, k)) > maxw) k--;
         lines.push(cur.slice(0, k)); cur = cur.slice(k);
@@ -126,13 +128,71 @@
     });
   }
 
+  // 跟 build_works.py 的 spaced(anchor_center=True) 一樣：一個字一個字排、字距拉開、整行置中
+  function spaced(ctx, s, cx, yy, font, color, track) {
+    ctx.font = font;
+    var chars = Array.from(s), tw = chars.reduce(function (a, ch) { return a + ctx.measureText(ch).width; }, 0) + track * (chars.length - 1);
+    var xx = cx - tw / 2;
+    chars.forEach(function (ch) { text(ctx, ch, xx, yy, font, color); ctx.font = font; xx += ctx.measureText(ch).width + track; });
+  }
+
+  // 等比放大到蓋滿 box 再置中裁切（build_works.py 的 square、build_writing.py 的 paste_cover）
+  function cover(ctx, im, x0, y0, bw, bh) {
+    var r = Math.max(bw / im.naturalWidth, bh / im.naturalHeight);
+    var w = im.naturalWidth * r, h = im.naturalHeight * r;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, bw, bh); ctx.clip();
+    ctx.drawImage(im, x0 - (w - bw) / 2, y0 - (h - bh) / 2, w, h); ctx.restore();
+  }
+
+  // 作品頁本身的限動圖：上面九宮格，下面「作品」（build_works.py render_works_cover 直式）
+  function grid(o) {
+    var PAPER = 'rgb(245,242,237)', INK = 'rgb(26,26,26)', GREY = 'rgb(122,117,111)';
+    return Promise.all([webfont('作品Works · 百 Hundred', [400]), Promise.all(o.imgs.map(img))]).then(function (r) {
+      var F = r[0], ims = r[1];
+      var c = document.createElement('canvas'); c.width = SW; c.height = SH;
+      var ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, SW, SH);
+      var sz = 296, g = 6, x0 = 90, y0 = 240;
+      ims.slice(0, 9).forEach(function (im, i) { cover(ctx, im, x0 + (i % 3) * (sz + g), y0 + Math.floor(i / 3) * (sz + g), sz, sz); });
+      spaced(ctx, '作品', SW / 2, 1290, '400 86px ' + F, INK, 24);
+      spaced(ctx, 'Works · 百 Hundred', SW / 2, 1430, '400 36px ' + F, GREY, 5);
+      return c;
+    });
+  }
+
+  // 文字作品（build_writing.py render 直式）：米白底，有圖就放上半，下面「百 Hundred」、合集名、篇名、作者與日期
+  function writing(o) {
+    var PAPER = 'rgb(245,242,237)', INK = 'rgb(26,26,26)', GREY = 'rgb(122,117,111)', LIGHT = 'rgb(212,208,203)';
+    var line = '侯百千　' + o.date;
+    return Promise.all([webfont('百 Hundred' + o.where + o.title + line, [400]), o.pic ? img(o.pic).catch(function () { return null; }) : null]).then(function (r) {
+      var F = r[0], pic = r[1];
+      var c = document.createElement('canvas'); c.width = SW; c.height = SH;
+      var ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, SW, SH);
+      var L = 110, R = SW - 110, y0 = 560;
+      if (pic) { cover(ctx, pic, 110, 200, SW - 220, 780); y0 = 1060; }
+      text(ctx, '百 Hundred', L, y0, '400 44px ' + F, INK);
+      text(ctx, o.where, L, y0 + 90, '400 38px ' + F, GREY);
+      var size, lines, sizes = [84, 76, 68, 60, 52];
+      for (var i = 0; i < sizes.length; i++) {
+        size = sizes[i]; ctx.font = '400 ' + size + 'px ' + F;
+        lines = wrapWords(ctx, o.title || '', R - L, true);
+        if (lines.length <= 5 && (lines.length === 1 || lines[lines.length - 1].trim().length > 1)) break;
+      }
+      var lh = Math.floor(size * 1.5), ty = y0 + 230;
+      lines.forEach(function (ln, k) { text(ctx, ln, L, ty + k * lh, '400 ' + size + 'px ' + F, INK); });
+      var yy = ty + lines.length * lh + 50;
+      ctx.strokeStyle = LIGHT; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(L + 80, yy); ctx.stroke();
+      text(ctx, line, L, yy + 40, '400 38px ' + F, GREY);
+      return c;
+    });
+  }
+
   // 作品：米白底，畫（或並排幾張）置中，下面編號與「百 Hundred」，字距拉開
   function work(o) {
     var PAPER = 'rgb(245,242,237)', INK = 'rgb(26,26,26)', GREY = 'rgb(122,117,111)';
-    var F = '"Noto Serif TC",' + FALLBACK;
-    var fonts = Promise.all(['400 70px ' + F, '400 34px ' + F].map(function (f) { return document.fonts.load(f, o.label + '百 Hundred'); })).catch(function () {});
-    return Promise.all([timeout(fonts, 5000).catch(function () {}), Promise.all(o.imgs.map(img))]).then(function (r) {
-      var ims = r[1];
+    return Promise.all([webfont(o.label + '百 Hundred', [400]), Promise.all(o.imgs.map(img))]).then(function (r) {
+      var F = r[0], ims = r[1];
       var c = document.createElement('canvas'); c.width = SW; c.height = SH;
       var ctx = c.getContext('2d');
       ctx.fillStyle = PAPER; ctx.fillRect(0, 0, SW, SH);
@@ -144,14 +204,8 @@
       h = Math.round(h);
       var x = x0 + Math.floor((bw - ws.reduce(function (a, b) { return a + b; }, 0) - gap * (ims.length - 1)) / 2), y = y0 + Math.floor((bh - h) / 2);
       ims.forEach(function (im, i) { ctx.drawImage(im, x, y, ws[i], h); x += ws[i] + gap; });
-      function spaced(s, cx, yy, font, color, track) {
-        ctx.font = font;
-        var chars = Array.from(s), tw = chars.reduce(function (a, ch) { return a + ctx.measureText(ch).width; }, 0) + track * (chars.length - 1);
-        var xx = cx - tw / 2;
-        chars.forEach(function (ch) { text(ctx, ch, xx, yy, font, color); ctx.font = font; xx += ctx.measureText(ch).width + track; });
-      }
-      spaced(o.label, 540, 1450, '400 70px ' + F, INK, 8);
-      spaced('百 Hundred', 540, 1560, '400 34px ' + F, GREY, 5);
+      spaced(ctx, o.label, 540, 1450, '400 70px ' + F, INK, 8);
+      spaced(ctx, '百 Hundred', 540, 1560, '400 34px ' + F, GREY, 5);
       return c;
     });
   }
@@ -159,7 +213,7 @@
   window.hundredStoryBlob = function (spec) {
     var key = JSON.stringify(spec);
     if (!made[key]) {
-      made[key] = (spec.k === 'work' ? work(spec) : news(spec)).then(function (c) {
+      made[key] = ({ work: work, grid: grid, writing: writing }[spec.k] || news)(spec).then(function (c) {
         return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error('toBlob')); }, 'image/jpeg', 0.84); });
       });
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""百千報：替每期產生社群分享縮圖 news/og/<id>.png（1200×630）。
+"""百千報：替每期產生社群分享縮圖 news/og/<id>.jpg（1200×630；2026-12-24 以前的期數是 .png，保留不轉）。
 
 用法（在 repo 根目錄）：
   python3 tools/build_og.py            # 只替第 11 期起、還沒有縮圖的期數產生（舊期不補）
@@ -7,6 +7,8 @@
   python3 tools/build_og.py --force    # 已有縮圖也重畫
 每一篇（單篇頁 news/a/<id>-<欄>.html）另有自己的縮圖 news/og/a/<id>-<欄>.jpg：當期的畫＋那一篇的標題
 （2026-11-16 主編定，所有中文篇都做，包括舊期；英文版沿用預設圖）。
+IG 限動直式圖不再存檔（主編 2026-12-24「照這樣改」）：限動鍵按下去由手機上的 story.js 照 render_story 的版面現做，
+這裡只提供 story_spec()／issue_story_spec() 給 build_news_pages.py 寫進頁面與 news/story.json。
 找不到中文明體字型時不產生任何圖片、印出警告並正常結束；
 沒有縮圖的期數，文字頁會自動沿用網站預設分享圖。
 """
@@ -332,9 +334,9 @@ def render_story(meta, x, key, o, fonts, ImageFont, Image, ImageDraw):
     return img
 
 
-def story_spec(meta, x, key, o, up="../"):
-    """手機現做限動圖要的資料（2026-12-24 預覽）：跟 render_story 畫同一張圖，但交給網頁上的 story.js 在手機上畫。
-    up 是從那一頁回到 news/ 的相對路徑。"""
+def story_spec(meta, x, key, o, root="../../"):
+    """手機現做限動圖要的資料：跟 render_story 畫同一張圖，交給網頁上的 story.js 在手機上畫。
+    root 是從那一頁回到網站根目錄的相對路徑（單篇頁是 ../../；news/story.json 用空字串，由讀的那頁補）。"""
     art_n, no_i = art_of(meta, x)
     c = x.get("cover")
     cover = c.split("/hundred/", 1)[1] if c and "/hundred/" in c else None
@@ -346,10 +348,23 @@ def story_spec(meta, x, key, o, up="../"):
         head = ""
     spec = {"k": "news", "col": col, "head": head, "title": o.get("title") or ""}
     if cover:
-        spec["cover"] = up + "../" + cover
+        spec["cover"] = root + cover
     elif art_n:
-        spec["art"] = up + f"art/{art_n:02d}.webp"
+        spec["art"] = root + f"news/art/{art_n:02d}.webp"
     return spec
+
+
+def issue_story_spec(meta, x, root=""):
+    """整期限動圖（滑卡封面的「整期限動」鍵）：上半當期的畫，下半特輯名或期數、開場句。沒有開場句也沒有標題就回 None。"""
+    title = x.get("opening") or meta.get("title") or ""
+    if not title:
+        return None
+    _, no_i = art_of(meta, x)
+    tag = "特輯" if meta.get("special") else ("夜刊" if x.get("edition") == "night" else f"第 {no_i} 期")
+    return story_spec(meta, x, "issue", {"title": title, "tag": tag}, root)
+
+
+ABOUT_STORY = {"k": "news", "col": "關於本報", "head": "", "title": "百千報＝100%私人報", "art": "news/art/03.webp"}  # 跟 render_about_story 同一張
 
 
 def render_about_story(fonts, ImageFont, Image, ImageDraw):
@@ -423,10 +438,6 @@ def main():
         OUT.mkdir(exist_ok=True)
         render_default(fonts, ImageFont, Image, ImageDraw).save(OUT / "default.png", optimize=True)
         print("預設分享圖：news/og/default.png")
-    if a.force or not (OUT / "s" / "about.jpg").exists():
-        (OUT / "s").mkdir(parents=True, exist_ok=True)
-        render_about_story(fonts, ImageFont, Image, ImageDraw).save(OUT / "s" / "about.jpg", "JPEG", quality=84, optimize=True, progressive=True)
-        print("關於本報限動圖：news/og/s/about.jpg")
     issues = json.loads((ISSUES / "index.json").read_text("utf-8"))["issues"]
     OUT.mkdir(exist_ok=True)
     made = 0
@@ -438,16 +449,22 @@ def main():
             continue  # 英文版沿用預設分享圖
         if not a.only and not meta.get("special") and int(meta.get("issue_no") or 0) < 11:
             continue  # 2026-11-11 他定：從第 11 期開始，舊期不補
-        out = OUT / f"{iid}.png"
-        if out.exists() and not a.force:
+        png, out = OUT / f"{iid}.png", OUT / f"{iid}.jpg"  # 新的存 JPEG（2026-12-24）；舊期的 PNG 留著，重畫時也照原格式
+        if (png.exists() or out.exists()) and not a.force:
             continue
+        if png.exists():
+            out = png
         x = json.loads((ISSUES / f"{iid}.json").read_text("utf-8"))
         art = ROOT / "news" / "art" / f"{x.get('art') or 0:02d}.webp" if isinstance(x.get("art"), int) else None
         if art and art.exists() and soft_patch(art):
             print(f"警告：封面畫 {art.name} 裡有一塊模糊的反白，多半是轉檔弄出來的，先對原作再上線")
-        render(meta, x, fonts, ImageFont, Image, ImageDraw).save(out, optimize=True)
+        im = render(meta, x, fonts, ImageFont, Image, ImageDraw)
+        if out.suffix == ".png":
+            im.save(out, optimize=True)
+        else:
+            im.convert("RGB").save(out, "JPEG", quality=86, optimize=True, progressive=True)
         made += 1
-        print(f"縮圖：news/og/{iid}.png")
+        print(f"縮圖：news/og/{out.name}")
     print(f"產生 {made} 張縮圖")
     # 單篇縮圖：所有中文篇，缺的才畫（--force 全部重畫；--only 只畫那幾期）
     (OUT / "a").mkdir(exist_ok=True)
@@ -464,40 +481,7 @@ def main():
             render_article(meta, x, key, o, fonts, ImageFont, Image, ImageDraw).save(out, "JPEG", quality=86, optimize=True, progressive=True)
             made_a += 1
     print(f"產生 {made_a} 張單篇縮圖")
-    # 限動直式圖：news/og/s/<id>-<欄>.jpg（2026-11-16 主編同意，單篇頁與滑卡的「限動」鍵用）
-    (OUT / "s").mkdir(exist_ok=True)
-    made_s = 0
-    for meta in issues:
-        iid = meta["id"]
-        if meta.get("lang") == "en" or (a.only and iid not in a.only):
-            continue
-        x = json.loads((ISSUES / f"{iid}.json").read_text("utf-8"))
-        for key, o in articles(x):
-            out = OUT / "s" / f"{iid}-{key}.jpg"
-            if out.exists() and not a.force:
-                continue
-            render_story(meta, x, key, o, fonts, ImageFont, Image, ImageDraw).save(out, "JPEG", quality=84, optimize=True, progressive=True)
-            made_s += 1
-    print(f"產生 {made_s} 張限動圖")
-    # 整期限動圖：news/og/s/<id>.jpg（2026-11-21 主編同意，滑卡封面的「整期限動」鍵用）：上半當期的畫，下半特輯名或期數、開場句
-    made_i = 0
-    for meta in issues:
-        iid = meta["id"]
-        if meta.get("lang") == "en" or (a.only and iid not in a.only):
-            continue
-        out = OUT / "s" / f"{iid}.jpg"
-        if out.exists() and not a.force:
-            continue
-        x = json.loads((ISSUES / f"{iid}.json").read_text("utf-8"))
-        title = x.get("opening") or meta.get("title") or ""
-        if not title:
-            continue
-        _, no_i = art_of(meta, x)
-        tag = "特輯" if meta.get("special") else ("夜刊" if x.get("edition") == "night" else f"第 {no_i} 期")
-        render_story(meta, x, "issue", {"title": title, "tag": tag}, fonts, ImageFont, Image, ImageDraw).save(out, "JPEG", quality=84, optimize=True, progressive=True)
-        made_i += 1
-    print(f"產生 {made_i} 張整期限動圖")
-
+    # 限動直式圖不再產生（2026-12-24）：改由手機現做，見 story.js 與 story_spec()
 
 if __name__ == "__main__":
     main()

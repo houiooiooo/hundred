@@ -5,7 +5,7 @@
 產出：
   writing/<代號>.html           單篇頁（全文＋分享鍵＋限動鍵＋同合集上一篇／下一篇）
   writing/og/<代號>.jpg         分享縮圖 1200×630
-  writing/s/<代號>.jpg          IG 限動直式圖 1080×1920
+  （IG 限動直式圖不存檔：限動鍵按下去由手機上的 story.js 照 render("s") 的版面現做，主編 2026-12-24「照這樣改」）
   合集頁（archive-*.html 等）    <!-- pieces:start --> 與 <!-- pieces:end --> 之間改寫成連到單篇頁的清單
 另外替已經是單頁的《初》兩版與〈腦內的聲音01〉補上分享鍵、限動鍵與縮圖（EXTRA）。
 
@@ -49,16 +49,18 @@ document.addEventListener('click', async function(e){
 });
 (function(){
   var cache = {};
-  function load(src){ if(!cache[src]) cache[src] = fetch(src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ cache[src+'#b'] = b; return b; }); return cache[src]; }
-  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(b.dataset.img) load(b.dataset.img).catch(function(){}); }); };
+  /* 限動圖在手機上現做（story.js），畫什麼寫在按鈕的 data-story */
+  function key(b){ return b.dataset.story || b.dataset.img; }
+  function load(b){ var k = key(b); if(!cache[k]) cache[k] = (b.dataset.story && window.hundredStoryBlob ? window.hundredStoryBlob(JSON.parse(b.dataset.story)) : fetch(b.dataset.img).then(function(r){ if(!r.ok) throw 0; return r.blob(); })).then(function(bl){ cache[k+'#b'] = bl; return bl; }).catch(function(e){ delete cache[k]; throw e; }); return cache[k]; }
+  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(key(b)) load(b).catch(function(){}); }); };
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('button.ig'); if(!b) return;
-    var u = b.dataset.u, src = b.dataset.img, name = b.dataset.name || 'hundred-story.jpg';
+    var u = b.dataset.u, src = key(b), name = b.dataset.name || 'hundred-story.jpg';
     var m = b.parentNode.querySelector('.shm');
     var say = function(t){ if(m){ m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function(){ m.textContent=''; }, 6000); } };
     try{ navigator.clipboard.writeText(u); }catch(err){}
     var blob = cache[src+'#b'];
-    if(!blob){ say('圖片準備中，請再按一次'); load(src).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
+    if(!blob){ say('圖片準備中，請再按一次'); load(b).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
     var file = new File([blob], name, {type:'image/jpeg'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
       say('網址已複製：選 Instagram →「限時動態」，再加「連結」貼紙貼上');
@@ -133,10 +135,19 @@ def rel_up(h):
     return re.sub(r'(\s(?:src|href)=")(?!https?:|#|mailto:|data:|/|\.\./)', r"\1../", h)
 
 
-def share_block(title, url, img, name):
+def share_block(title, url, spec, name):
+    """spec：交給 story.js 在手機上畫限動圖的資料（篇名、合集、日期、圖），圖片路徑相對於那一頁。"""
+    st = esc(json.dumps(spec, ensure_ascii=False, separators=(",", ":")))
     return (f'<div class="share"><button type="button" class="sh" data-t="{esc(title)} — 百 Hundred" data-u="{url}" aria-label="分享" title="分享">{SHARE_SVG}</button>'
-            f'<button type="button" class="sh ig" data-u="{url}" data-img="{img}" data-name="hundred-{name}.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動">{STORY_SVG}</button>'
+            f'<button type="button" class="sh ig" data-u="{url}" data-story="{st}" data-name="hundred-{name}.jpg" aria-label="分享到 IG 限動" title="分享到 IG 限動">{STORY_SVG}</button>'
             '<span class="shm"></span></div>')
+
+
+def story(title, where, date, pic=None):
+    d = {"k": "writing", "title": title, "where": where, "date": date}
+    if pic:
+        d["pic"] = pic
+    return d
 
 
 def og_meta(title, desc, url, img_url, alt):
@@ -178,7 +189,8 @@ def piece_page(col, i, p):
             f"<h1 class=\"title\">{p.get('title_html', p['title'])}</h1>\n"
             f"<span class=\"date\">{p['date']}</span>\n</header>\n<div class=\"divider\"></div>\n"
             f"<article class=\"body\">\n{rel_up(p['body'])}\n</article>\n"
-            + share_block(title, url, f"s/{slug}.jpg", slug) + "\n" + nav + "\n</main>\n" + SHARE_JS + "\n</body>\n</html>\n")
+            + share_block(title, url, story(title, col["name"], p["date"], ("../" + first_img(p["body"]).relative_to(ROOT).as_posix()) if first_img(p["body"]) else None), slug)
+            + "\n" + nav + "\n</main>\n" + '<script src="../story.js"></script>\n' + SHARE_JS + "\n</body>\n</html>\n")
 
 
 LIST_CSS = """.piece-list{opacity:0;animation:fadeUp .8s ease forwards .5s;}
@@ -245,10 +257,14 @@ def update_extra(fname, slug, title, where, date):
         d = re.search(r'<meta name="description" content="(.*?)">', s)
         desc = html.unescape(d.group(1)) if d else ""
         s = s.replace("<link rel=\"preconnect\"", og_meta(html.unescape(t), desc, url, f"{SITE}writing/og/{slug}.jpg", f"{title}｜侯百千") + "<link rel=\"preconnect\"", 1)
+    block = share_block(title, url, story(title, where, date), slug)
     if 'class="share"' not in s:
         s = s.replace("</style>", SHARE_CSS + "\n</style>", 1)
-        s = s.replace("  <nav class=\"page-nav\">", "  " + share_block(title, url, f"writing/s/{slug}.jpg", slug) + "\n\n  <nav class=\"page-nav\">", 1)
-        s = s.replace("</body>", SHARE_JS + "\n</body>", 1)
+        s = s.replace("  <nav class=\"page-nav\">", "  " + block + "\n\n  <nav class=\"page-nav\">", 1)
+        s = s.replace("</body>", '<script src="story.js"></script>\n' + SHARE_JS + "\n</body>", 1)
+    else:  # 已有分享鍵：換成手機現做的限動鍵與新的分享程式（2026-12-24）
+        s = re.sub(r'<div class="share">.*?<span class="shm"></span></div>', lambda m: block, s, count=1, flags=re.S)
+        s = re.sub(r'(?:<script src="story\.js"></script>\n)?<script>\ndocument\.addEventListener\(\'click\', async function\(e\)\{.*?</script>(?:\n<script>hundredStoryPreload\(\);</script>)?', lambda m: '<script src="story.js"></script>\n' + SHARE_JS, s, count=1, flags=re.S)
     p.write_text(s, "utf-8")
 
 
@@ -361,7 +377,6 @@ def render(kind, title, where, date, pic, F, ImageFont, Image, ImageDraw):
 def main():
     cols = [json.loads(p.read_text("utf-8")) for p in sorted(DATA.glob("*.json"))]
     (OUT / "og").mkdir(parents=True, exist_ok=True)
-    (OUT / "s").mkdir(parents=True, exist_ok=True)
     jobs, keep = [], set()
     for col in cols:
         for i, p in enumerate(col["pieces"]):
@@ -374,7 +389,7 @@ def main():
         keep.add(slug)
         jobs.append((slug, title, where, date, None))
     removed = 0
-    for q in list(OUT.glob("*.html")) + list(OUT.glob("og/*.jpg")) + list(OUT.glob("s/*.jpg")):
+    for q in list(OUT.glob("*.html")) + list(OUT.glob("og/*.jpg")):
         if q.stem not in keep:
             q.unlink(); removed += 1
     F = {"bold": font("bold"), "regular": font("regular")}
@@ -384,8 +399,7 @@ def main():
     else:
         from PIL import Image, ImageDraw, ImageFont
         for slug, title, where, date, pic in jobs:
-            for kind, folder in (("og", "og"), ("s", "s")):
-                render(kind, title, where, date, pic, F, ImageFont, Image, ImageDraw).save(OUT / folder / f"{slug}.jpg", quality=88)
+            render("og", title, where, date, pic, F, ImageFont, Image, ImageDraw).save(OUT / "og" / f"{slug}.jpg", quality=88)
             made += 1
     # sitemap
     sm = ROOT / "sitemap.xml"

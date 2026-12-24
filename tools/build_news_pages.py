@@ -10,7 +10,8 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_og import story_spec  # 限動圖改手機現做（2026-12-24 預覽）
+from build_og import story_spec, issue_story_spec, ABOUT_STORY  # 限動圖改手機現做（主編 2026-12-24「照這樣改」）
+STORY = {}  # news/story.json：滑卡（news/index.html）的限動鍵用，代號 → 畫圖資料，圖片路徑相對於網站根目錄
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "news"
@@ -696,6 +697,8 @@ def collect(x, meta, headline, L, og):
                     "col": column(k, o), "tags": article_tags(o, k), "sp": series(SPECIAL) if SPECIAL else None, "published": x.get("published") or meta.get("published"),
                     "when": when(x), "L": L, "en": EN, "og": og, "n": n, "alt": (x.get("alt") or {}).get("id"),
                     "spec": None if EN else story_spec(meta, x, k, o)})
+        if not EN:
+            STORY[f"{meta['id']}-{k}"] = story_spec(meta, x, k, o, "")
     return out
 
 
@@ -857,7 +860,7 @@ def build_articles(arts):
         next_ = chain[i + 1] if i is not None and i + 1 < len(chain) else None
         chips = "".join(f'<a class="chip" href="{tag_href(t)}">#{esc(t)}</a>' for t in a["tags"])
         url = f"{SITE}news/a/{a['slug']}.html"
-        story = f"../og/s/{a['slug']}.jpg" if (NEWS / "og" / "s" / f"{a['slug']}.jpg").exists() else None
+        story = f"{a['slug']}.jpg" if a.get("spec") else None  # 限動圖由手機現做（story.js），這裡只是存檔時的檔名
         if EN:
             pn = lambda b, arrow: (f'<a href="{esc(b["slug"])}.html">{arrow}{esc(b["L"])}: {esc(b["o"]["title"])}</a>' if b else "")
             nav = (f'<nav class="pn" style="flex-direction:column;gap:8px">'
@@ -875,7 +878,7 @@ def build_articles(arts):
                 f'<div class="crumb"><a href="../p/{esc(a["iid"])}.html">{esc(a["L"])}</a>　{esc(a["when"])}</div>'
                 f'<div class="tag"><b>{esc(a["label"])}</b><span>{esc(a["sub"])}</span></div>'
                 f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story, spec=a.get("spec"))}{inner(o)}{svc(o, a["key"])}<div class="meta">{chips}</div>'
-                f'{share_btn(o["title"], url, end=True, story=story, spec=a.get("spec"))}{"" if EN else world_link(a["slug"], "在百千世界裡讀這篇")}{'<script src="../../story.js"></script>' if a.get("spec") and story else ""}{SHARE_JS}'
+                f'{share_btn(o["title"], url, end=True, story=story, spec=a.get("spec"))}{"" if EN else world_link(a["slug"], "在百千世界裡讀這篇")}{'<script src="../../story.js"></script>' if story else ""}{SHARE_JS}'
                 f'{nav}{form}{FORM_JS}')
         other = f"{a['alt']}-{a['key']}" if a.get("alt") else None
         au = lambda q: f"{SITE}news/a/{q}.html"
@@ -1073,15 +1076,19 @@ def main():
                 f'<section class="intro">{INTRO}</section>'
                 f"{letter_form(L, iid)}{pn}{FORM_JS}")
         og = None
-        if (NEWS / "og" / f"{iid}.png").exists():
-            og = {"url": f"{SITE}news/og/{iid}.png", "alt": f"百千報 The Hundred {L}：{headline}"}
+        ogf = next((f"{iid}.{e}" for e in ("png", "jpg") if (NEWS / "og" / f"{iid}.{e}").exists()), None)  # 2026-12-24 起新的存 JPEG，舊期是 PNG
+        if ogf:
+            og = {"url": f"{SITE}news/og/{ogf}", "alt": f"百千報 The Hundred {L}：{headline}"}
         other = alt.get("id") if alt.get("id") in ids else None
         pu = lambda i: f"{SITE}news/p/{i}.html"
         pair = ((pu(other), pu(iid)) if EN else (pu(iid), pu(other))) if other else None
         (OUT / f"{iid}.html").write_text(page(title, desc, url, body, og, pair=pair, sw=f"{other}.html" if other else None), "utf-8")
         keep.add(f"{iid}.html")
         arts += collect(x, meta, headline, L, og)
+        if not EN and issue_story_spec(meta, x):
+            STORY[iid] = issue_story_spec(meta, x)
     EN = False
+    (NEWS / "story.json").write_text(json.dumps(STORY, ensure_ascii=False, separators=(",", ":"), sort_keys=True), "utf-8")
     for f in OUT.glob("*.html"):
         if f.name not in keep:
             f.unlink()
@@ -1102,14 +1109,14 @@ def main():
     about = page("關於本報｜百千報 The Hundred", '立意100%私人報。不是以公眾服務出發，但若服務到了，那也很好。自由捐款、自由閱讀、自由略過。',
                  f"{SITE}news/about.html",
                  '<a class="brand" href="./">百千報<span class="en">The Hundred</span></a><h1>關於本報</h1>'
-                 + share_btn("關於本報", f"{SITE}news/about.html", story="og/s/about.jpg") +
+                 + share_btn("關於本報", f"{SITE}news/about.html", story="about.jpg", spec=dict(ABOUT_STORY, art="../" + ABOUT_STORY["art"])) +
                  '<div class="about">'
                  '<p><b>立意100%私人報</b></p><div class="intro"><p>本報起源自侯百千每天早上醒來之後，<br>希望醒來的意識，可以自由選擇自己決定好的內容，<br>而非讓演算法任意決定侯百千的意識資訊飲食健康。</p><p>於是每天早上編輯此報，<br>以照顧侯百千本人的意識健康。</p><p>就是那麼個人的理由，<br>所以是100%私人報。</p><p>公開的原因是因為</p><p>可以。</p><p>內容包含但不限：</p><ul><li><b>新聞</b>：一件值得知道的事。問題照實寫，也寫誰在回應、有沒有用。</li><li><b>反方</b>：挑一個常見的信念，整理反對它的理由，也講支持的一方怎麼回應。</li><li><b>意識科學</b>：一堂連載的課，問意識是什麼。</li><li><b>刺青</b>：技法、美學、工具與身體，每期一個具體的細節。</li><li><b>音樂</b>：以電子音樂為主，每期一個具體的細節。</li><li><b>此刻</b>：讀這段文字的當下，正在發生卻沒察覺的一件事。</li><li><b>塔羅與占星</b>：一張牌、一顆行星、一個星座或一個宮位。先詳細介紹，再看它在音樂、文學、電影裡的身影與美學。</li><li><b>百千</b>：侯百千自己寫的一篇作品。</li></ul><p>另外三欄輪流，每期一篇：<b>文學</b>、<b>興趣的藝術</b>（畫、電影）、<b>遠方</b>（很遠的地方發生的真事）。</p></div><h3 class="sub">核心與募款</h3><p>不是以公眾服務出發<br>但若服務到了<br>那也很好</p><p>收受資金<br>以本報編者的客家節儉精神<br>節省行政成本<br>依法律最低限度公開</p><p>不保證任何有形或無形的對價關係</p><p>唯一保障的就是本報本身<br>自由捐款（請來信）<br>自由閱讀<br>自由略過<br>自由提供你的看法</p><p>百千報內容<br>觀者自由詮釋<br>自由考證<br>自由負責</p><p>本報觀自在</p>'
                  '</div>'
-                 + share_btn("關於本報", f"{SITE}news/about.html", end=True, story="og/s/about.jpg")
+                 + share_btn("關於本報", f"{SITE}news/about.html", end=True, story="about.jpg", spec=dict(ABOUT_STORY, art="../" + ABOUT_STORY["art"]))
                  + letter_form("關於本報", "about", head="來信給侯百千")
                  + '<nav class="pn"><a href="./">讀最新一期</a><a href="archive.html">所有期數</a><a href="tags.html">標籤索引</a></nav>'
-                 + FORM_JS + SHARE_JS)
+                 + FORM_JS + '<script src="../story.js"></script>' + SHARE_JS)
     (NEWS / "about.html").write_text(about.replace('href="../../', 'href="../'), "utf-8")
 
     urls = [SITE] + [SITE + p.name for p in sorted(ROOT.glob("*.html")) if p.name not in ("index.html", "writing.html") and not p.name.startswith("google")]
