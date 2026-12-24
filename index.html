@@ -35,6 +35,11 @@ nav a:hover{opacity:.5}
 .nav-search{margin-left:auto;margin-right:2rem;display:inline-flex;align-items:center}.nav-search svg{width:18px;height:18px;fill:none;stroke:var(--white);stroke-width:1.6;stroke-linecap:round}
 .nav-search,.hamburger{position:relative}.nav-search::after{content:'';position:absolute;inset:-13px -12px}.hamburger::after{content:'';position:absolute;inset:-9px -6px}
 .hamburger span{display:block;width:20px;height:1px;background:var(--white);margin:5px 0;transition:all .3s}
+/* 滑過開頭後導覽列加米色底，不再疊到下面的字（主編 2026-12-24） */
+nav.solid{mix-blend-mode:normal;background:var(--paper);color:var(--ink)}
+nav.solid a{color:var(--ink)}
+nav.solid .nav-search svg{stroke:var(--ink)}
+nav.solid .hamburger span{background:var(--ink)}
 
 .hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
 .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:30vh;background:linear-gradient(transparent,var(--paper));pointer-events:none}
@@ -605,6 +610,12 @@ shuffleQuote();
 const reveals=document.querySelectorAll('.reveal');
 const observer=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.12});
 reveals.forEach(el=>observer.observe(el));
+</script>
+<!-- 導覽列：滑過開頭就加底色 -->
+<script>
+(function(){ var n=document.querySelector('nav'), h=document.querySelector('.hero');
+  function f(){ n.classList.toggle('solid', window.scrollY > h.offsetHeight - n.offsetHeight); }
+  window.addEventListener('scroll', f, {passive:true}); window.addEventListener('resize', f); f(); })();
 </script>
 <!-- Hamburger menu -->
 <script>
