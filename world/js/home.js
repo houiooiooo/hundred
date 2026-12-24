@@ -1,6 +1,7 @@
 // 家：屋頂打開，每件家具是一個入口；下面是預約和今天的文章。
 import * as T from '../vendor/three.js';
 import { stage, damp, clamp, lerp } from './stage.js';
+import { arrange, lines } from './tags.js';
 import { Kit, meshOf, mats } from './kit.js';
 import { build, roof } from './house.js';
 import { pup } from './marumaru.js';
@@ -77,18 +78,16 @@ export class HomeView {
 let V, el, hooks, D, on = false; const $ = s => el.querySelector(s);
 async function gather(date) { const pr = store.by[date] || [], F = await soon(); return { date, press: pr.find(p => p.ed === 'day') || pr[0], L: hooks.arts(), next: F.days[0] }; }
 const fresh = () => days().then(F => { if (on && D && F.days[0] !== D.next) { D.next = F.days[0]; chips(); size(); } }); // 行事曆比較慢回來的話，門口的牌子再換
-function chips() { // 牌子放在屋外，拉一條線到那件家具；上排、下排
-  const L = [], add = (k, side, b, s = '') => { if (V.H.at[k]) L.push({ k, side, b: String(b), s }); };
-  add('art', 't', '畫作'); add('ink', 't', '刺青'); if (D.next) add('door', 't', md(D.next), '有空'); add('tarot', 't', '塔羅'); add('scope', 't', '星盤'); add('photos', 't', '照片');
-  add('dj', 'b', '聲音台'); add('creature', 'b', '合成獸'); add('tyre', 'b', '查理'); add('desk', 'b', '試貼'); add('shelf', 'b', '文字'); if (D.press) add('table', 'b', D.press.no || label(D.press), D.press.no ? '期' : ''); add('lounge', 'b', '部位'); add('letter', 'b', '寄信'); add('speaker', 'b', '混音'); add('dogbed', 'b', '丸丸');
-  const box = $('.h-lb'); box.innerHTML = '<svg></svg>' + L.map((q, i) => `<button data-i="${i}"${/^[\d,.:/]+$/.test(q.b) ? '' : ' class="zh"'}><b>${esc(q.b)}</b>${q.s ? `<span>${esc(q.s)}</span>` : ''}</button>`).join(''); [...box.querySelectorAll('button')].forEach((b, i) => { b.onclick = () => tap(L[i].k); }); D.chips = L;
+function chips() { // 牌子放在屋外，拉一條線到那件家具；上排、下排。丸丸、部位、照片、查理不放牌子（主編 2026-12-24：「可不可以不要顯示文字」），東西照樣點，按鈕留給報讀用
+  const L = [], add = (k, side, b, s = '') => { if (V.H.at[k]) L.push({ k, side, b: String(b), s, q: side === 'q' }); };
+  add('art', 't', '畫作'); add('ink', 't', '刺青'); if (D.next) add('door', 't', md(D.next), '有空'); add('tarot', 't', '塔羅'); add('scope', 't', '星盤'); add('photos', 'q', '照片');
+  add('dj', 'b', '聲音台'); add('creature', 'b', '合成獸'); add('tyre', 'q', '查理'); add('desk', 'b', '試貼'); add('shelf', 'b', '文字'); if (D.press) add('table', 'b', D.press.no || label(D.press), D.press.no ? '期' : ''); add('lounge', 'q', '部位'); add('letter', 'b', '寄信'); add('speaker', 'b', '混音'); add('dogbed', 'q', '丸丸');
+  const box = $('.h-lb'); box.innerHTML = '<svg></svg>' + L.map((q, i) => q.q ? `<button data-i="${i}" class="q q-${q.k}" aria-label="${esc(q.b)}"></button>` : `<button data-i="${i}"${/^[\d,.:/]+$/.test(q.b) ? '' : ' class="zh"'}><b>${esc(q.b)}</b>${q.s ? `<span>${esc(q.s)}</span>` : ''}</button>`).join(''); [...box.querySelectorAll('button')].forEach((b, i) => { b.onclick = () => tap(L[i].k); }); D.chips = L;
 }
-const spread = (R, a, b) => { R.sort((p, q) => p.x - q.x); for (let n = 0; n < 40; n++) { for (let i = 0; i < R.length - 1; i++) { const p = R[i], q = R[i + 1], o = (p.w + q.w) / 2 + 6 - (q.x - p.x); if (o > 0) { p.x -= o / 2; q.x += o / 2; } } if (R[0]) R[0].x = Math.max(R[0].x, a + R[0].w / 2); const z = R[R.length - 1]; if (z) z.x = Math.min(z.x, b - z.w / 2); } };
 function place() { // 牌子跟著房子走
   if (!D?.chips || !V.H) return; const box = $('.h-lb'), A = V.H.at, el_ = box.querySelectorAll('button'), svg = box.firstChild, hid = V.lid < .8 || V.zoomW > 1.1; box.style.opacity = hid ? 0 : 1; box.classList.toggle('off', hid); if (hid || !svg) return; const P = (x, y, z) => { V3.set(x, y, z).project(V.camera); return [(V3.x + 1) / 2 * stage.w, (1 - V3.y) / 2 * stage.h]; }, W = V.H.W / 2, H = V.H.D / 2, wide = stage.w > 900, x1 = wide ? 24 : 6, x2 = wide ? stage.w - 440 : stage.w - 6;
-  const c4 = [[-W, -H], [W, -H], [-W, H], [W, H]].flatMap(([x, z]) => [P(x, .95, z), P(x, -.22, z)]), top = Math.min(...c4.map(p => p[1])), bot = Math.max(...c4.map(p => p[1])), O = D.chips.map((q, i) => { const a = A[q.k], b = el_[i]; q.w ||= b.offsetWidth; const [x, y] = P(a.x, { door: .7, photos: .84, art: .7, ink: .7, tarot: .5, scope: .7, speaker: .6, shelf: .9, desk: .5, dj: .6 }[q.k] ?? .3, a.z); return { b, x, w: q.w, side: q.side, ax: x, ay: y }; });
-  const t = O.filter(o => o.side === 't'), b = O.filter(o => o.side === 'b').sort((p, q) => p.x - q.x), fits = b.reduce((s, o) => s + o.w + 6, 0) <= x2 - x1, rows = fits ? [b] : [b.filter((_, i) => i % 2 === 0), b.filter((_, i) => i % 2)]; spread(t, x1, x2); t.forEach(o => { o.y = top - 17; }); rows.forEach((r, i) => { spread(r, x1, x2); r.forEach(o => { o.y = bot + 17 + i * 28; }); });
-  svg.innerHTML = O.map(o => `<path d="M${o.x.toFixed(1)} ${(o.y + (o.side === 't' ? 12 : -12)).toFixed(1)}L${o.ax.toFixed(1)} ${o.ay.toFixed(1)}"/><circle cx="${o.ax.toFixed(1)}" cy="${o.ay.toFixed(1)}" r="2.5"/>`).join(''); O.forEach(o => { o.b.style.transform = `translate(${(o.x - o.w / 2).toFixed(1)}px,${(o.y - 12).toFixed(1)}px)`; });
+  const c4 = [[-W, -H], [W, -H], [-W, H], [W, H]].flatMap(([x, z]) => [P(x, .95, z), P(x, -.22, z)]), top = Math.min(...c4.map(p => p[1])), bot = Math.max(...c4.map(p => p[1])), O = D.chips.map((q, i) => { const a = A[q.k], b = el_[i]; q.w ||= b.offsetWidth; const [x, y] = P(a.x, { door: .7, photos: .84, art: .7, ink: .7, tarot: .5, scope: .7, speaker: .6, shelf: .9, desk: .5, dj: .6 }[q.k] ?? .3, a.z); return { i, b, q: q.q, x, w: q.w, side: q.side, ax: x, ay: y }; });
+  const T_ = O.filter(o => !o.q); arrange(D.memo ||= {}, T_, x1, x2, top, bot); svg.innerHTML = lines(T_); O.forEach(o => { if (o.q) { o.b.style.transform = `translate(${o.ax.toFixed(1)}px,${o.ay.toFixed(1)}px)`; return; } o.b.style.transform = `translate(${(o.x - o.w / 2).toFixed(1)}px,${(o.y - 12).toFixed(1)}px)`; });
 }
 const AR = d => `<svg viewBox="0 0 24 24"><path d="${d < 0 ? 'm15 5-7 7 7 7' : 'm9 5 7 7-7 7'}"/></svg>`;
 function panel() {
