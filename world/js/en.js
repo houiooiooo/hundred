@@ -180,6 +180,7 @@ const D = {
   '存起來': 'Save',
   '公分': 'cm',
   '＋ 自己的圖': '+ Your own picture',
+  '沒有載到，再按一次': 'It didn’t load. Tap again.',
   '圖沒有載到，再按一次': 'The picture didn’t load. Tap again.',
   '大小': 'Size',
   '角度': 'Angle',

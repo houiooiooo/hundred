@@ -1,4 +1,4 @@
-// 客廳的喇叭：他的混音。播放器用聲音頁那兩個。
+// 客廳的喇叭、查理的車上音響：他的混音，兩邊是同一個播放器。播放器用聲音頁那兩個。
 // 按了播放再去別的地方，音樂繼續放（主編 2026-12-24：「按播放鍵放音樂之後，按別的地方能背景播放」）。
 // 做法：播放器一搬動位置就會重載、斷掉，所以從頭到尾放在面板裡同一格（#mixbox），離開只是收起來。沒按過播放就離開，什麼都不留。
 import { openSheet } from './app.js';
@@ -38,6 +38,7 @@ function make() {
   box = Object.assign(document.createElement('div'), { id: 'mixbox', className: 'away', innerHTML: '<h2>DJ IOO</h2><div class="seg2" style="margin:12px 0"><button data-m="mc">Mixcloud</button><button data-m="sc">SoundCloud</button></div><div class="mixp"></div>' });
   const S = document.querySelector('#sheet'), B = S.querySelector('.body'); B.before(box); box.querySelectorAll('[data-m]').forEach(q => { q.onclick = () => set(q.dataset.m); });
   new MutationObserver(() => { if (open_ && !B.querySelector('.mix-l')) leave(0); }).observe(B, { childList: true }); // 面板換成別的東西
+  new MutationObserver(() => { if (open_ && !S.classList.contains('on')) leave(360); }).observe(S, { attributes: true, attributeFilter: ['class'] }); // 面板被收掉（關掉查理時不會另外通知）
   stop = Object.assign(document.createElement('button'), { id: 'mix-stop', hidden: true, innerHTML: '<i></i>', onclick: halt }); stop.setAttribute('aria-label', '停止混音'); document.querySelector('#app').append(stop);
 }
 function set(k) {

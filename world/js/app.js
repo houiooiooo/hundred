@@ -125,8 +125,10 @@ function openCar() {
   $('#date').innerHTML = '<b class="zt">查理</b>';
 }
 function closeCar() { if (!S.car) return; S.car = false; closeSheet(false); world.car.highlight(null); world.focusOn(null); $('#odo').hidden = $('#xray').hidden = $('#dots').hidden = true; chrome(true); dateBack(); }
-function setX(x) { document.querySelectorAll('#xray button').forEach(b => b.setAttribute('aria-pressed', b.dataset.x === String(x))); if (world.focus) world.focus.xray = !!x; $('#dots').hidden = false; $('#dots').innerHTML = (x ? XRAY : ['headlight', 'taillight', 'windshield', 'tire', 'body']).map(k => `<button data-p="${k}" aria-label="${PARTS[k][0]}" aria-pressed="false"></button>`).join(''); $('#dots').querySelectorAll('button').forEach(b => { b.onclick = () => openPart(b.dataset.p); }); closeSheet(); world.car.highlight(null); stage.draw(); }
-document.querySelectorAll('#xray button').forEach(b => { b.onclick = () => setX(+b.dataset.x); });
+function setX(x) { document.querySelectorAll('#xray [data-x]').forEach(b => b.setAttribute('aria-pressed', b.dataset.x === String(x))); if (world.focus) world.focus.xray = !!x; $('#dots').hidden = false; $('#dots').innerHTML = (x ? XRAY : ['headlight', 'taillight', 'windshield', 'tire', 'body']).map(k => `<button data-p="${k}" aria-label="${PARTS[k][0]}" aria-pressed="false"></button>`).join(''); $('#dots').querySelectorAll('button').forEach(b => { b.onclick = () => openPart(b.dataset.p); }); closeSheet(); world.car.highlight(null); stage.draw(); }
+document.querySelectorAll('#xray [data-x]').forEach(b => { b.onclick = () => setX(+b.dataset.x); });
+// 車上的音響：跟家裡喇叭同一個播放器（主編 2026-12-24：「點開查理時也有播放器可按嗎」）
+$('#xray')?.insertAdjacentHTML('beforeend', '<button id="b-mix">混音</button>'); if ($('#b-mix')) $('#b-mix').onclick = () => { closeSheet(); import('./mix.js').then(m => S.car && m.open(() => { if (S.car) world.sheet = innerWidth < 900 ? 40 : 0; stage.draw(); })).catch(e => { console.error(e); toast('沒有載到，再按一次'); }); };
 const OUT = { headlight: [.45, .5, 1.5], taillight: [-.42, .6, -1.55], windshield: [0, .88, .6], tire: [.62, .24, 1.02], body: [0, .69, 1.05] }, v3 = new T.Vector3(), box = new T.Box3();
 function placeDots() {
   const c = world.car, L = []; $('#dots').querySelectorAll('button').forEach(b => {
