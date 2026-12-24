@@ -28,7 +28,7 @@ function seat() {
   for (const y of [14, 6]) for (let x = 6; x < A.width - 50; x += 4) if (free(x, y)) return; for (let y = 62; y < A.height * .7; y += 8) if (free(8, y)) return; free(8, 62);
 }
 function look() { // 只在換地方、打開或關掉一層的時候找，不跟著捲動跑
-  clearTimeout(tick); if (stop.hidden) return; const S = window.__bw?.S || {}, app = document.querySelector('#app'), k = [S.page, !!S.home, !!S.gym, !!S.car, S.mode, !!S.isle, innerWidth, innerHeight, app.className, [...app.children].filter(e => e !== stop && e.id !== 'toast' && !e.hidden).length].join(); if (k !== seen) { seen = k; seat(); setTimeout(() => stop.hidden || seat(), 1200); } tick = setTimeout(look, 300);
+  clearTimeout(tick); if (stop.hidden) return; const S = window.__bw?.S || {}, app = document.querySelector('#app'), k = [S.page, !!S.home, !!S.gym, !!S.car, S.mode, !!S.isle, innerWidth, innerHeight, app.className, [...app.children].filter(e => e !== stop && e.id !== 'toast' && !e.hidden).length].join(); if (k !== seen) { seen = k; seat(); for (const t of [1200, 3200]) setTimeout(() => stop.hidden || seat(), t); } tick = setTimeout(look, 300);
 }
 function halt() { for (const k of ['mc', 'sc']) if (on[k]) { hush(k); setTimeout(() => { if (on[k]) drop(k); }, 1500); } stop.hidden = true; } // 播放器沒回應，就整個拿掉，一定要停得下來
 function drop(k) { F[k]?.parentNode.remove(); delete F[k]; on[k] = heard[k] = false; key(); }
@@ -42,7 +42,7 @@ function make() {
 }
 function set(k) {
   tab = k; const [t, h, u] = P[k]; if (!F[k]) { const d = document.createElement('div'), f = F[k] = Object.assign(document.createElement('iframe'), { title: t, height: h, allow: 'autoplay; encrypted-media; fullscreen', src: u }); d.append(f); box.querySelector('.mixp').append(d); }
-  for (const q in F) F[q].parentNode.classList.toggle('off', q !== k); box.querySelectorAll('[data-m]').forEach(q => q.setAttribute('aria-pressed', q.dataset.m === k));
+  for (const q in F) F[q].parentNode.classList.toggle('off', F[q].parentNode.inert = q !== k); box.querySelectorAll('[data-m]').forEach(q => q.setAttribute('aria-pressed', q.dataset.m === k));
 }
 function leave(ms) { // 收起來；放過的留著，沒放過的拿掉
   if (!open_) return; open_ = false; key(); if (box.contains(document.activeElement)) document.activeElement.blur(); late = [setTimeout(() => { box.classList.add('away'); box.inert = true; }, ms), setTimeout(() => { for (const k in F) if (!heard[k]) drop(k); }, ms + 1500)];
