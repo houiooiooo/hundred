@@ -40,7 +40,7 @@ export const store = {
     const L = this.by[date] || [], out = []; for (const p of L) { out.push({ id: 'press-' + p.id, kind: ['press'], g: 'read', n: p.t || p.it[0]?.[2] || '百千報', press: p }); p.it.forEach(([k, s, t]) => { const S = p.ed === 'night' ? [s, 'lantern', 'music'] : SEC[k] || [s, 'book', 'read']; out.push({ id: `${p.id}-${k}`, kind: [S[1]], g: S[2], n: t, sec: s || S[0], art: { p, k } }); }); }
     if (!out.length) return out; const put = (f, e) => out.splice(Math.max(1, Math.round(out.length * f)), 0, e), P = this.gallery.p, h = hash(date + 'p');
     if (P.length) { const q = P[Math.floor(h * P.length)]; put(.38, { id: 'pic-' + date, kind: ['frame'], g: 'food', n: '', sec: '畫作', pic: q }); }
-    const w = this.dog.log.filter(q => q.d === date), D = this.dog.pics; if (w.length) put(.72, { id: 'dog-' + date, kind: [w.some(q => q.t === 'bath') ? 'dogbath' : 'dog'], g: 'dog', n: w.map(q => q.x).join('；'), sec: '丸丸', dog: true }); else if (D.length) put(.72, { id: 'dogp-' + date, kind: ['frame'], g: 'dog', n: '', sec: '丸丸', pic: D[Math.floor(h * 97) % D.length], dog: true });
+    const w = this.dog.log.filter(q => q.d === date), D = this.dog.pics; if (w.length) put(.72, { id: 'dog-' + date, kind: ['dog'], g: 'dog', n: w.map(q => q.x).join('；'), sec: '丸丸', dog: true }); else if (D.length) put(.72, { id: 'dogp-' + date, kind: ['frame'], g: 'dog', n: '', sec: '丸丸', pic: D[Math.floor(h * 97) % D.length], dog: true });
     for (const e of this.events) if (e.d === date) put(.9, { id: 'ev-' + date, kind: [e.k || 'speaker'], g: 'music', n: e.t, sec: e.s || '活動', url: e.u });
     out.forEach((e, i) => { e.h = 7.4 + (out.length > 1 ? i / (out.length - 1) : 0) * 13.2; }); return out;
   },

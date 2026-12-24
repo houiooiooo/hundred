@@ -80,13 +80,10 @@ function openSpot(p) {
   if (e.pic) { const b = openSheet(`<img class="big" alt="侯百千的畫" src="${BASE}img/gallery/${e.pic[1]}"><div class="lib-top" style="margin-top:14px;padding:0"><button class="pill dark" data-try>試貼這張</button><button class="pill" data-all>看所有畫作</button></div>`, off); b.querySelector('[data-try]').onclick = () => openPage('tattoo', { work: e.pic[0] }); b.querySelector('[data-all]').onclick = () => openPage('art'); return; }
   openSheet(`<h2>${esc(e.n)}</h2><p>${esc(e.sec)}　${md(S.date)}</p>${e.url ? `<div class="lib-top" style="margin-top:14px"><a class="pill dark" href="${BASE + e.url}" target="_blank" rel="noopener">打開來聽</a></div>` : ''}`, off);
 }
-const DOG = [['bath', '洗澡'], ['walk', '散步'], ['feed', '買飼料']];
-async function dogSheet(ok, close, day) { // 丸丸：照片，和跟他有關的句子
-  await new Promise(r => setTimeout(r, quick() || day ? 0 : 1250)); if (!ok()) return; const D = store.dog, G = D.log; let by = null; const last = k => G.find(q => q[k])?.d;
-  const top = DOG.filter(([k]) => last(k)).map(([k, t]) => `<button data-k="${k}" aria-pressed="false"><b>${md(last(k))}</b><span>${t}</span></button>`).join('');
-  const list = () => { let m = ''; return G.filter(q => !by || q[by]).map(q => { const h = q.d.slice(0, 7) !== m ? `<h3>${+q.d.slice(5, 7)} 月</h3>` : ''; m = q.d.slice(0, 7); return `${h}<div class="ln"><time>${md(q.d)}</time><span>${esc(q.x)}</span><b></b></div>`; }).join(''); };
-  const b = openSheet(`<h2>丸丸</h2><div class="nums pick dog3">${top}</div>${album(D.pics).replace('class="album"', 'class="album row"')}<div class="dlog">${list()}</div>`, close); fill(b, D.pics);
-  b.querySelectorAll('.dog3 button').forEach(q => { q.onclick = () => { by = by === q.dataset.k ? null : q.dataset.k; b.querySelectorAll('.dog3 button').forEach(z => z.setAttribute('aria-pressed', z.dataset.k === by)); b.querySelector('.dlog').innerHTML = list(); }; });
+async function dogSheet(ok, close, day) { // 丸丸：照片，和幾件特別的事。日常的散步、洗澡、吃飯不放（主編 2026-12-24）
+  await new Promise(r => setTimeout(r, quick() || day ? 0 : 1250)); if (!ok()) return; const D = store.dog; let m = '';
+  const list = D.log.map(q => { const h = q.d.slice(0, 7) !== m ? `<h3>${+q.d.slice(5, 7)} 月</h3>` : ''; m = q.d.slice(0, 7); return `${h}<div class="ln"><time>${md(q.d)}</time><span>${esc(q.x)}</span><b></b></div>`; }).join('');
+  const b = openSheet(`<h2>丸丸</h2>${album(D.pics).replace('class="album"', 'class="album row"')}<div class="dlog">${list}</div>`, close); fill(b, D.pics);
 }
 function openDog() { if (!world.maru) return; world.focusOn({ dog: true }); dogSheet(() => world.focus?.dog, () => world.focusOn(null)); }
 $('#date').onclick = () => { if (S.gym) return shut(); if (S.mode === 'month') return closeMonth(); if (S.car) return; if (S.home) return closeHome(); openHome(); };

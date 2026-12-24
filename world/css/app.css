@@ -249,7 +249,7 @@ img.big{display:block;width:100%;border-radius:10px;margin-bottom:14px;-webkit-t
 #app:has(#sheet.on) .odo{opacity:0}.odo{transition:opacity .25s}
 /* 照片 */
 .album.row{display:flex;overflow-x:auto;gap:6px;margin:12px -20px 4px;padding:0 20px;scrollbar-width:none}.album.row::-webkit-scrollbar{display:none}.album.row button{flex:0 0 84px;height:108px;aspect-ratio:auto}
-.sheet .nums.dog3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px;margin:4px -6px 0}.dog3 button{display:block!important;text-align:left;padding:6px 6px 9px!important}.dog3 b{font-size:32px!important;line-height:1.15;display:block}.dog3 span{display:block;font-size:13px;line-height:1.4;margin:2px 0 0!important}.dog3 br{display:none}.dlog h3{font-size:14px;font-weight:600;color:var(--red);margin:16px 0 2px}.dlog .ln{line-height:1.5}
+.dlog h3{font-size:14px;font-weight:600;color:var(--red);margin:16px 0 2px}.dlog .ln{line-height:1.5}
 .album{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}.album button{aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#e7dfd1}
 .pv{position:absolute;inset:0;z-index:60;background:#171412}.pv-s{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.pv-s::-webkit-scrollbar{display:none}
 .pv figure{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:0 0 74px}.pv figure img{max-width:100%;max-height:100%;object-fit:contain;min-height:0}
