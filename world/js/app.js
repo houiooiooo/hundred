@@ -53,7 +53,7 @@ function hud(h, p, sky) {
 }
 function caption() { // 開到哪裡，下面就寫那裡是什麼
   const D = world.day, d = world.d; if (!D) return; let e = null, bd = 3.5; if (!S.isle && !world.trip.busy && !world.focus) for (const q of D.spots) { if (!q.born) continue; const r = Math.hypot(q.pos.x - d.x, q.pos.z - d.z); if (r < bd) { bd = r; e = q; } } const end = !world.trip.busy && !world.focus && Math.hypot(D.park[0] - d.x, D.park[1] - d.z) < 2.6, k = end ? 'home' : e ? S.date + e.e.id : null; if (k === capAt) return; capAt = k; const c = $('#cap'); c.classList.toggle('on', !!k); if (!k) return;
-  c.innerHTML = end ? '<b>丸之屋</b><span>進來坐</span>' : `<b>${esc(e.e.press ? prHead(e.e.press) : e.e.sec || '')}</b><span>${esc(e.e.press ? e.e.press.o || e.e.n : e.e.n)}</span>`; c.onclick = () => end ? openHome() : openSpot(e);
+  c.innerHTML = end ? '<b>丸之屋</b><span>進來坐</span>' : `<b>${esc(e.e.press ? prHead(e.e.press) : e.e.sec || '')}</b><span>${esc(e.e.press ? e.e.n : e.e.n)}</span>`; c.onclick = () => end ? openHome() : openSpot(e);
 }
 function paintScrub() { const D = world.day, st = []; for (let i = 0; i <= 14; i++) { const z = world.max() * i / 14; st.push('#' + skyAt(shade(D.date, D.hourAt(z)).q).bg.clone().lerp(new T.Color('#8a7a66'), .18).getHexString() + ' ' + (i / 14 * 100).toFixed(0) + '%'); } $('#scrub').style.setProperty('--g', `linear-gradient(${st})`); }
 
@@ -65,10 +65,10 @@ const quick = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const arts = () => S.events.filter(e => e.art).map(e => ({ ...e.art, t: e.n, z: e.id }));
 const back = a => { const q = world.day?.spots.find(s => s.e.id === a?.z); world.focusOn(null); if (q && !S.home && Math.hypot(q.pos.x - world.d.x, q.pos.z - world.d.z) > 5) world.goto(q.z); };
 export function openArt(id) { const L = arts(), i = L.findIndex(a => a.z === id); if (i >= 0) read(L, i, back); }
-const prHead = q => q.o && q.o === q.t ? (self.bwLang?.get() === 'en' ? 'Special' : '特輯') : label(q); // q.o 是本期詞，每期一個詞；特輯名就是本期詞時不重複（主編 2026-12-24）
-export const pressHtml = q => `<h2>百千報　${esc(prHead(q))}</h2>${q.o ? `<p>${esc(q.o)}</p>` : ''}<div class="p-list">${q.it.map(([k, s, t]) => `<a href="${SITE}a/${q.id}-${k}.html" data-a="${q.id}-${k}"><span>${esc(s)}</span>${esc(t)}</a>`).join('')}${q.it.length > 1 ? `<a class="all" href="${SITE}p/${q.id}.html" data-all="${q.id}">整期一起讀</a>` : ''}</div>`;
+const prHead = q => q.o && q.o === q.t ? (self.bwLang?.get() === 'en' ? 'Special' : '特輯') : label(q); // q.o 是標語，每期一個詞、整期的大標；特輯名就是標語時不重複（主編 2026-12-24）
+export const pressHtml = q => `<h2>${q.o ? esc(q.o) : `百千報　${esc(prHead(q))}`}</h2>${q.o ? `<p>百千報　${esc(prHead(q))}</p>` : ''}<div class="p-list">${q.it.map(([k, s, t]) => `<a href="${SITE}a/${q.id}-${k}.html" data-a="${q.id}-${k}"><span>${esc(s)}</span>${esc(t)}</a>`).join('')}${q.it.length > 1 ? `<a class="all" href="${SITE}p/${q.id}.html" data-all="${q.id}">整期一起讀</a>` : ''}</div>`;
 export const bindPress = b => (b.querySelectorAll('[data-a]').forEach(a => { a.onclick = e => { e.preventDefault(); openArt(a.dataset.a); }; }), b.querySelectorAll('[data-all]').forEach(a => { a.onclick = e => { e.preventDefault(); openIssue(a.dataset.all); }; }));
-export const issues = () => store.issues.map(p => ({ p, all: 1, t: p.ed === 'sp' ? p.t : `${label(p)}　${p.it[0][2]}` })); // 所有期數，舊的在前
+export const issues = () => store.issues.map(p => ({ p, all: 1, t: p.ed === 'sp' ? p.t : `${label(p)}　${p.o || p.it[0][2]}` })); // 所有期數，舊的在前
 export function openIssue(id) { // 整期：翻到別期再收起來，就停在那一天
   const L = issues(), i = L.findIndex(a => a.p.id === id); if (i < 0) return; read(L, i, a => { const d = dayOf(a.p.id); if (d === S.date) return; if (S.home) homeDay(d); else { closeSheet(); go(d); } });
 }

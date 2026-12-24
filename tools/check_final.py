@@ -24,9 +24,9 @@
         只有 Apple Music 等外部連結不算。
   夜刊不查這一項。判斷方式跟網站產生器 tools/build_news_pages.py 一樣：網址格式不對、網站不會畫出來的，也算沒有。
 
-四、本期詞（2026-12-24 主編定：每期最前面只給一個詞，JSON 的 opening）：
-  【擋】定稿有「本期詞：」那一行，跟網站的 opening 不一樣。
-  【提醒】網站有本期詞、定稿沒有那一行（2026-12-24 以前的定稿都沒有）。
+四、標語（2026-12-24 主編定：每期一個詞，整期的大標，JSON 的 opening）：
+  【擋】定稿有「標語：」那一行，跟網站的 opening 不一樣。
+  【提醒】網站有標語、定稿沒有那一行（2026-12-24 以前的定稿都沒有）。
 
 有【擋】時結束碼是 1，否則 0。只讀檔案，不改任何東西，不上網。
 """
@@ -212,15 +212,15 @@ def check_media(doc):
 
 
 def check_word(doc, text):
-    """本期詞：定稿最上面「本期詞：〇〇」要跟網站的 opening 一樣。"""
+    """標語：定稿最上面「標語：〇〇」要跟網站的 opening 一樣。"""
     if isinstance(doc.get("data"), dict):
         doc = doc["data"]
     site = (doc.get("opening") or "").strip()
-    m = re.search(r"^[ \t>*-]*本期詞[ \t*]*[：:][ \t*]*([^\n]*)$", text, re.M)
+    m = re.search(r"^[ \t>*-]*標語[ \t*]*[：:][ \t*]*([^\n]*)$", text, re.M)
     if not m:
-        return [], [f"定稿沒有「本期詞：」那一行，網站是「{site}」"] if site else []
+        return [], [f"定稿沒有「標語：」那一行，網站是「{site}」"] if site else []
     want = m[1].strip().strip("*").strip()
-    return ([] if site == want else [f"本期詞：網站「{site}」，定稿「{want}」"]), []
+    return ([] if site == want else [f"標語：網站「{site}」，定稿「{want}」"]), []
 
 
 def main():

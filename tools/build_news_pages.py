@@ -1016,6 +1016,7 @@ def sync_night_art(issues):
 
 def main():
     issues = json.loads((ISSUES / "index.json").read_text("utf-8"))["issues"]
+    raw = list(issues)  # 寫回 index.json 時維持原來的順序
     issues.sort(key=lambda i: str(i.get("published")))
     regular = [i for i in issues if not i.get("special") and i.get("lang") != "en"]
     ids = {i["id"] for i in issues}
@@ -1036,14 +1037,14 @@ def main():
         # 第 12 期起開場白跟著第一張卡走；特輯與第 11 期以前照原本標題
         first = None if meta.get("special") or not isinstance(x.get("issue_no"), int) or x["issue_no"] < 12 else \
             next((x.get(k) for k in (x.get("order") or []) if isinstance(x.get(k), dict) and x[k].get("title")), None)
-        headline = (first or {}).get("title") or meta.get("title") or (x.get("main") or {}).get("title") or ""
+        word = (x.get("opening") or "").strip()  # 標語：一個詞，整期的大標（主編 2026-12-24 定；以前借第一篇的標題，下面另有一句開場）。沒有標語的（夜刊）照舊
+        if word:
+            meta["title"] = word  # index.json 的整期標題自動跟著標語走，上線時不用手動寫
+        headline = word or (first or {}).get("title") or meta.get("title") or (x.get("main") or {}).get("title") or ""
         meta["_headline"] = headline
         no = x.get("issue_no", meta.get("issue_no"))
         L = lab(meta)
-        word = (x.get("opening") or "").strip()  # 本期詞：每期最前面只給一個詞，印出來不加標籤（主編 2026-12-24 定，以前是一句開場）
-        same = bool(word) and word == headline  # 標題就是本期詞（聖誕夜特輯）：頁首只出現一次，不重複
-        L_ = ("Special" if EN else "特輯") if same and meta.get("special") else L
-        open_ = f'<p class="open">{esc(word)}</p>' if word and not same else ""
+        L_ = ("Special" if EN else "特輯") if headline == x.get("opening") == meta.get("special") else L  # 特輯名就是標語（聖誕夜）：頁首只出現一次
         title = f"{headline}｜百千報 The Hundred {L_}" if not EN else f"{headline} | The Hundred (百千報)"
         url = f"{SITE}news/p/{iid}.html"
         if EN:
@@ -1066,14 +1067,13 @@ def main():
             body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>{art}'
                     f'<div class="date">{esc(L_)}　{esc(en_when)}</div>'
                     f"<h1>{esc(headline)}</h1>"
-                    f'{open_}<div class="swipe"><a href="../#{esc(iid)}">Read this issue as cards, or write to Hou Bai-Cian →</a></div>'
+                    f'<div class="swipe"><a href="../#{esc(iid)}">Read this issue as cards, or write to Hou Bai-Cian →</a></div>'
                     f"{sections(x)}"
                     f'{letter_form_en(L, iid)}<nav class="pn"><span></span><a href="../en/index.html">All English issues</a><span></span></nav>{FORM_JS}')
         else:
           body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>{art}'
                 f'<div class="date">{esc(L_)}　{esc(when(x))}{"　夜刊" if x.get("edition") == "night" else ""}</div>'
                 f"<h1>{esc(headline)}</h1>"
-                f'{open_}'
                 f'<div class="swipe"><a href="../#{esc(iid)}">用滑卡讀這一期，也可以寫信給侯百千 →</a></div>{world_link(iid, "在百千世界裡讀這一期")}'
                 f"{sections(x)}"
                 f'<section class="intro">{INTRO}</section>'
@@ -1083,8 +1083,8 @@ def main():
         if ogf:
             og = {"url": f"{SITE}news/og/{ogf}", "alt": f"百千報 The Hundred {L_}：{headline}"}
         mine = collect(x, meta, headline, L, og)
-        titles = ("; " if EN else "、").join(a["o"]["title"] for a in mine) or headline
-        desc = (word + (". " if EN else "。") if word and not same else "") + titles  # 網頁摘要：本期詞，後面接各篇標題
+        meta["_titles"] = [a["o"]["title"] for a in mine]
+        desc = ("; " if EN else "、").join(meta["_titles"]) or headline  # 網頁摘要：各篇標題（標語已經在網頁標題裡）
         other = alt.get("id") if alt.get("id") in ids else None
         pu = lambda i: f"{SITE}news/p/{i}.html"
         pair = ((pu(other), pu(iid)) if EN else (pu(iid), pu(other))) if other else None
@@ -1094,6 +1094,7 @@ def main():
         if not EN and issue_story_spec(meta, x):
             STORY[iid] = issue_story_spec(meta, x)
     EN = False
+    (ISSUES / "index.json").write_text(json.dumps({"issues": [{k: v for k, v in i.items() if k[0] != "_"} for i in raw]}, ensure_ascii=False, sort_keys=True, separators=(",", ":")), "utf-8")
     (NEWS / "story.json").write_text(json.dumps(STORY, ensure_ascii=False, separators=(",", ":"), sort_keys=True), "utf-8")
     for f in OUT.glob("*.html"):
         if f.name not in keep:
@@ -1102,7 +1103,7 @@ def main():
     en_home = "en/index.html" if any(i.get("lang") == "en" for i in issues) else None
     items = "".join(
         f'<li><a class="sw" href="./#{i["id"]}" title="滑卡" aria-label="用滑卡讀"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="2.5" width="8" height="11" rx="1.5"/><path d="M1.5 4.5v7M14.5 4.5v7"/></svg></a><a href="p/{i["id"]}.html">{esc(lab(i))}{"　" + esc(i.get("_headline") or i.get("title")) if not i.get("special") or i.get("title") != i["special"] else ""}</a>'
-        f'<small>{esc(when(i))}{"・夜刊" if i.get("edition") == "night" else ""}</small></li>'
+        f'<small>{esc(when(i))}{"・夜刊" if i.get("edition") == "night" else ""}{"<br>" + esc("、".join(i["_titles"])) if len(i.get("_titles") or []) > 1 else ""}</small></li>'
         for i in reversed(issues) if i.get("lang") != "en")  # 英文版不另列，從中文頁的連結進入
     archive = page("所有期數｜百千報 The Hundred", "百千報往期目錄：侯百千主編、發行。一期一期出的白話小報，新聞、反方、意識科學、刺青、音樂與侯百千的作品。",
                    f"{SITE}news/archive.html",

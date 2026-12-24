@@ -179,9 +179,9 @@ def check(doc):
                     warn.append(f"少了固定欄：{NAME[k]}")
         opening = re.sub(r"\s", "", doc.get("opening") or "")
         if not opening:
-            warn.append("沒有本期詞（opening）")
+            warn.append("沒有標語（opening）")
         elif not 2 <= len(opening) <= 5 or re.search(r"[，。、：；！？]", opening):
-            warn.append(f"本期詞（opening）要一個詞，2–5 字，不寫成句子：現在是「{opening}」")
+            warn.append(f"標語（opening）要一個詞，2–5 字，不寫成句子：現在是「{opening}」")
 
     return block, warn, sizes
 

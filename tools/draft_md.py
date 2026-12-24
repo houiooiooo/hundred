@@ -56,7 +56,7 @@ def render(doc, doc_id="", version="v1（03:33 排程初稿）"):
     except ValueError:
         pass
 
-    out = [f"# 百千報 {title}｜初稿", "", f"本期詞：{doc.get('opening') or ''}", ""]
+    out = [f"# 百千報 {title}｜初稿", "", f"標語：{doc.get('opening') or ''}", ""]
     out.append(f"- 期數：{no if no is not None else '特輯，不算期數'}")
     out.append(f"- 出刊時間（台北）：{when or '未記'}")
     out.append(f"- 版本：{version}")
