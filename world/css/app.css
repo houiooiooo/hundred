@@ -341,3 +341,5 @@ img.big{display:block;width:100%;border-radius:10px;margin-bottom:14px;-webkit-t
 .sr .z-i{width:118px;height:118px;object-fit:cover}
 @media(min-width:900px){.z-gb{inset:auto 24px 24px auto;width:380px}.z-k{border-radius:18px}.z-k.open .z-kb{max-height:46vh}.z-cr{position:absolute;left:40px;bottom:0;width:auto}}
 @media(max-height:560px) and (min-width:600px) and (max-width:899px){.z-k.open .z-kb{max-height:34vh}}
+/* 錄一段：錄音的時候蓋住整個畫面，按哪裡都是停 */
+.mic{position:absolute;inset:0;z-index:60;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(18,15,20,.86);color:#f3eee6;touch-action:none}.mic i{display:block;width:104px;height:104px;margin-bottom:58px;border-radius:50%;background:var(--red);will-change:transform}.mic b{font:500 54px/1 var(--num);font-variant-numeric:lining-nums tabular-nums}.mic span{font-size:16px;line-height:1.5}
