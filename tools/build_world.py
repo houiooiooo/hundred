@@ -8,9 +8,9 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = os.path.joi
 SEC = {'main': '反方', 'news': '新聞', 'now': '此刻', 'lesson': '意識科學', 'craft': '興趣的藝術', 'music': '音樂', 'tattoo': '刺青', 'lit': '文學', 'far': '遠方', 'astro': '塔羅與占星', 'own': '百千', 'alt': '反方'}
 ORDER = ['main', 'news', 'now', 'lesson', 'craft', 'music', 'tattoo', 'lit', 'far', 'astro', 'own']
 page = lambda i, k: os.path.exists(f'{R}/news/a/{i}-{k}.html')
-out = []
-for m in json.load(open(f'{R}/news/issues/index.json'))['issues']:
-    if m.get('lang') == 'en': continue  # 英文版不進百千世界的路邊
+out, outen, IX = [], [], json.load(open(f'{R}/news/issues/index.json'))['issues']; HAS = {m['id'] for m in IX}
+for m in IX:  # 中文的進 press.json，英文版進 press-en.json（選英文的時候讀）；還沒有英文版的那一期，英文清單先放中文標題，標 Chinese only
+    en = m.get('lang') == 'en'
     i = m['id']; d = json.load(open(f'{R}/news/issues/{i}.json')); o = {'id': i, 'at': f'{i[9:11]}:{i[11:13]}', 'ed': 'night' if d.get('edition') == 'night' and 'items' in d else 'sp' if d.get('special') else 'day', 'no': int(d.get('issue_no') or m.get('issue_no') or 0) or None, 'art': d.get('art'), 'o': d.get('opening') or '', 'it': []}
     if d.get('special'): o['t'] = d['special']
     for n, x in enumerate(d.get('items') or [], 1):
@@ -18,8 +18,9 @@ for m in json.load(open(f'{R}/news/issues/index.json'))['issues']:
     for k in dict.fromkeys(list(d.get('order') or []) + ORDER + ['alt']):
         x = d.get(k)
         if isinstance(x, dict) and x.get('title') and page(i, k): o['it'].append([k, x['tag'] if d.get('special') and x.get('tag') else SEC.get(k, ''), x['title']])
-    if o['it']: out.append(o)
-json.dump({'issues': out}, open(f'{W}/press.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    if o['it']: (outen if en else out).append(o)
+    if o['it'] and not en and f'{i}-en' not in HAS: outen.append({**o, 'it': [[k, 'Chinese only', t] for k, _, t in o['it']]})
+json.dump({'issues': out}, open(f'{W}/press.json', 'w'), ensure_ascii=False, separators=(',', ':')); json.dump({'issues': outen}, open(f'{W}/press-en.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 g = {'p': [], 't': []}
 for cat, pid, f in re.findall(r'data-cat="(paint|tattoo)" data-id="([PT]\d+)" href="[^"]*"><img src="img/gallery/([^"]+)"', open(f'{R}/works.html').read()):
     w, h = ImageOps.exif_transpose(Image.open(f'{R}/img/gallery/{f}')).size; g['p' if cat == 'paint' else 't'].append([pid, f, round(w / h, 3)])
@@ -35,6 +36,7 @@ print(len(out), '期', sum(len(o['it']) for o in out), '篇；畫', len(g['p']),
 
 # 單獨的工具頁：同一個程式，打開直接是那個工具。網址後面加 ?embed 就是嵌在網站其他頁裡用的樣子
 SITE = 'https://houiooiooo.github.io/hundred/'
+EN = {'try': 'Try a tattoo on', 'dj': 'DJ decks', 'beast': 'Synthbeast', 'draw': 'Draw tarot', 'stars': 'Birth chart'}  # 裝到主畫面時的英文名（manifest-en.json）；頁面裡的字在 world/js/en.js
 TOOLS = {
     'try': ('tattoo', '刺青試貼', '把圖貼在 3D 的身體上，看大小、角度和位置，存成圖片帶走。免費，不用註冊，圖只留在你的手機。刺青師也可以拿去跟客人討論。'),
     'dj': ('sound', 'DJ 台', '在手機上放歌的 DJ 台：兩軌、EQ、LOOP、效果、錄音。可以放自己的歌、語音備忘錄和螢幕錄影的聲音。免費，不用註冊，聲音只留在你的手機。'),
@@ -63,5 +65,7 @@ for d, (page_, name, desc) in TOOLS.items():
     if d == 'beast': sub(r'</body>', '<script defer src="../beast/off.js"></script>\n</body>')  # 離線版，只有從主畫面打開才動
     os.makedirs(f'{R}/{d}', exist_ok=True); open(f'{R}/{d}/index.html', 'w').write(s)
     json.dump({'name': name, 'short_name': name, 'start_url': './', 'scope': '../', 'display': 'standalone', 'background_color': '#f5f2ed', 'theme_color': '#f5f2ed', 'lang': 'zh-Hant', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, open(f'{R}/{d}/manifest.json', 'w'), ensure_ascii=False)
+    m = json.load(open(f'{R}/{d}/manifest.json')); json.dump({**m, 'name': EN[d], 'short_name': EN[d], 'lang': 'en'}, open(f'{R}/{d}/manifest-en.json', 'w'), ensure_ascii=False)
+m = json.load(open(f'{R}/world/manifest.json')); json.dump({**m, 'name': 'Hundred World', 'short_name': 'Hundred World', 'lang': 'en'}, open(f'{R}/world/manifest-en.json', 'w'), ensure_ascii=False)
 print('工具頁', ' '.join(TOOLS))
 import runpy; runpy.run_path(f'{R}/tools/beast_offline.py')  # 合成獸離線版的清單，每次都要重算

@@ -81,7 +81,7 @@ const fresh = () => days().then(F => { if (on && D && F.days[0] !== D.next) { D.
 function chips() { // 牌子放在屋外，拉一條線到那件家具；上排、下排。丸丸、部位、照片、查理不放牌子（主編 2026-12-24：「可不可以不要顯示文字」），東西照樣點，按鈕留給報讀用
   const L = [], add = (k, side, b, s = '') => { if (V.H.at[k]) L.push({ k, side, b: String(b), s, q: side === 'q' }); };
   add('art', 't', '畫作'); add('ink', 't', '刺青'); if (D.next) add('door', 't', md(D.next), '有空'); add('tarot', 't', '塔羅'); add('scope', 't', '星盤'); add('photos', 'q', '照片');
-  add('dj', 'b', '聲音台'); add('creature', 'b', '合成獸'); add('tyre', 'q', '查理'); add('desk', 'b', '試貼'); add('shelf', 'b', '文字'); if (D.press) add('table', 'b', D.press.no || label(D.press), D.press.no ? '期' : ''); add('lounge', 'q', '部位'); add('letter', 'b', '寄信'); add('speaker', 'b', '混音'); add('dogbed', 'q', '丸丸');
+  add('dj', 'b', '聲音台'); add('creature', 'b', '合成獸'); add('tyre', 'q', '查理'); add('desk', 'b', '試貼'); add('shelf', 'b', '文字'); if (D.press) add('table', 'b', D.press.no ? self.bwLang?.t(D.press.no, 'No. ' + D.press.no) || D.press.no : label(D.press), D.press.no && self.bwLang?.get() !== 'en' ? '期' : ''); add('lounge', 'q', '部位'); add('letter', 'b', '寄信'); add('speaker', 'b', '混音'); add('dogbed', 'q', '丸丸');
   const box = $('.h-lb'); box.innerHTML = '<svg></svg>' + L.map((q, i) => q.q ? `<button data-i="${i}" class="q q-${q.k}" aria-label="${esc(q.b)}"></button>` : `<button data-i="${i}"${/^[\d,.:/]+$/.test(q.b) ? '' : ' class="zh"'}><b>${esc(q.b)}</b>${q.s ? `<span>${esc(q.s)}</span>` : ''}</button>`).join(''); [...box.querySelectorAll('button')].forEach((b, i) => { b.onclick = () => tap(L[i].k); }); D.chips = L;
 }
 function place() { // 牌子跟著房子走

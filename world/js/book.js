@@ -1,11 +1,11 @@
 // 預約：把訪客剛才選的部位、尺寸、圖、日期、生日帶到預約表單。資料放在他自己的瀏覽器裡，不寫在網址上。
 import { BASE, J, today, addDays, pad } from './store.js';
 import { openSheet, esc } from './app.js';
-export const WK = '日一二三四五六', wd = d => WK[new Date(d + 'T00:00:00').getDay()], md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`, long = d => `${+d.slice(5, 7)}月${+d.slice(8, 10)}日（${wd(d)}）`;
+export const WK = '日一二三四五六', wd = d => WK[new Date(d + 'T00:00:00').getDay()], md = d => self.bwLang?.get() === 'en' ? `${+d.slice(8, 10)} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.slice(5, 7) - 1]}` : `${+d.slice(5, 7)}/${+d.slice(8, 10)}`, long = d => `${+d.slice(5, 7)}月${+d.slice(8, 10)}日（${wd(d)}）`;
 export const track = (n, p = {}) => { try { window.gtag?.('event', n, p); } catch { } };
 let day = null; export const picked = () => day;
 export function book(kind, o = {}) { // kind：tattoo、tarot、astro
-  const d = { ...o }; if (day && !d.time) d.time = long(day); try { localStorage.setItem('hundred-book', JSON.stringify({ t: Date.now(), kind, ...d })); } catch { } track('world_book', { kind });
+  const d = { ...o }; if (day && !d.time) d.time = long(day); if (self.bwLang?.get() === 'en') for (const k of ['time', 'place', 'btime', 'bplace', 'bdate']) if (d[k]) { const e = self.bwLang.tr(d[k]); if (e !== d[k]) d[k] = `${e}（${d[k]}）`; } /* 英文的人看得懂，主編收到的還是有中文 */ try { localStorage.setItem('hundred-book', JSON.stringify({ t: Date.now(), kind, ...d })); } catch { } track('world_book', { kind });
   const u = BASE + (kind === 'tattoo' ? 'tattoo-booking.html' + (o.ref ? '?ref=' + o.ref : '') : 'tarot-booking.html'); const w = window.open(u, '_blank', 'noopener'); return w;
 }
 // 有空的日子：只有日期。live 是主編 Google 帳號裡的小程式，照行事曆算；連不上就用檔案裡的

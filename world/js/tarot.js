@@ -149,7 +149,7 @@ async function shot() { // 桌面存成圖
   const c = W.camera, o = { x: W.tx, z: W.tz, m: W.zoom, a: c.aspect, d: W.d0 }; let a = 9, b = -9, e = 9, d = -9; for (const k of W.cards) { a = Math.min(a, k.x - 1); b = Math.max(b, k.x + 1); e = Math.min(e, k.z - 1.25); d = Math.max(d, k.z + 1.25); } const r = clamp((b - a) / ((d - e) * Math.sin(EL)), .62, 1.7), w = Math.round(r > 1 ? 1800 : 1800 * r), h = Math.round(w / r); W.d0 = Math.max((b - a) / 2 / (TAN * r), (d - e) * Math.sin(EL) / 2 / TAN) * 1.02; W.tx = (a + b) / 2; W.tz = (e + d) / 2; W.zoom = 1; c.clearViewOffset(); c.aspect = r; c.updateProjectionMatrix(); W.cam(); const im = stage.snap(W.scene, c, w, h); W.tx = o.x; W.tz = o.z; W.zoom = o.m; W.resize(stage.w, stage.h); stage.draw();
   const blob = await new Promise(q => im.toBlob(q, 'image/jpeg', .92)), url = URL.createObjectURL(blob), el = openSheet(`<img class="big" style="max-height:38vh;width:auto;max-width:100%;margin:0 auto;display:block" alt="這次抽的牌" src="${url}"><div class="lib-top"><button class="pill dark" data-dl>存成圖片</button></div>`, () => URL.revokeObjectURL(url)); el.querySelector('[data-dl]').onclick = async () => { if (await saveTo({ filename: `塔羅_${today()}.jpg`, data: blob })) toast('存好了'); };
 }
-const ask = () => { const L = W.cards.filter(k => k.up).sort((a, b) => a.z - b.z || a.x - b.x).map(k => k.d.zh + (k.rev ? '（逆位）' : '')); book('tarot', { q: L.length ? `我在百千世界抽到：${L.join('、')}。` : '' }); };
+const ask = () => { const L = W.cards.filter(k => k.up).sort((a, b) => a.z - b.z || a.x - b.x).map(k => k.d.zh + (k.rev ? '（逆位）' : '')); book('tarot', { q: L.length ? (z => self.bwLang?.tr(z) || z)(`我在百千世界抽到：${L.join('、')}。`) : '' }); };
 
 // ── 手指 ──
 const top_ = () => stage.h - HT - 14;

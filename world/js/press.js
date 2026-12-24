@@ -9,7 +9,7 @@ export const label = p => p.ed === 'night' ? '夜刊' : p.ed === 'sp' ? p.t : `�
 let covers = null; const cover = () => covers ||= Promise.all([fetch('data/covers.json').then(r => r.json()), new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data/covers.webp'; })]).catch(e => { covers = null; throw e; });
 const fonts = () => Promise.race([Promise.all([document.fonts?.load('900 60px "Noto Serif TC"', '百千報夜刊'), document.fonts?.load('600 22px "Noto Serif TC"', '第期')]).catch(() => { }), new Promise(r => setTimeout(r, 2500))]);
 const W = 512, H = 700;
-function wrap(x, t, w, n) { const L = []; let c = ''; for (const ch of t) { if (x.measureText(c + ch).width > w && !/[，。、：；！？」』）》〉…]/.test(ch)) { L.push(c); c = ch; if (L.length === n) break; } else c += ch; } if (L.length < n && c) L.push(c); else if (L.length === n) L[n - 1] = L[n - 1].slice(0, -1) + '…'; return L; }
+function wrap(x, t, w, n) { const L = []; let c = ''; for (const ch of self.bwLang?.get() === 'en' && !/[\u3400-\u9fff]/.test(t) ? t.match(/\S+\s*/g) || [] : t) { if (x.measureText(c + ch).width > w && !/[，。、：；！？」』）》〉…]/.test(ch)) { L.push(c); c = ch; if (L.length === n) break; } else c += ch; } if (L.length < n && c) L.push(c); else if (L.length === n) L[n - 1] = L[n - 1].slice(0, -1) + '…'; return L; }
 async function paint(c, p) {
   const x = c.getContext('2d'), night = p.ed === 'night', bg = night ? '#1b1f2a' : '#f7f2e6', ink = night ? '#ece6d8' : '#1a1a1a', soft = night ? 'rgba(236,230,216,.55)' : 'rgba(26,26,26,.55)', zh = '"Noto Serif TC","Noto Serif CJK TC",serif';
   const draw = (C) => {

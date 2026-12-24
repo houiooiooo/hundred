@@ -11,12 +11,12 @@ import { book, calendar, free, track, md } from './book.js';
 import { tick as buzz } from './feel.js';
 import { shade } from './taipei.js';
 
-const $ = s => document.querySelector(s), app = $('#app');
+const $ = s => document.querySelector(s), app = $('#app'), en = self.bwLang?.get() === 'en'; // en：打開的時候是英文
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mem = { get(k) { try { return localStorage.getItem('bwp.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('bwp.' + k, v); } catch { } } };
 const nf = n => Math.round(n).toLocaleString('en-US');
 let toastT; export const toast = (m, ms = 2200) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); };
-export async function share(title, url) { track('world_share', { url }); if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e?.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(url); toast('連結複製好了'); } catch { prompt('複製這個連結', url); } }
+export async function share(title, url) { track('world_share', { url }); if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e?.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(url); toast('連結複製好了'); } catch { prompt(en ? 'Copy this link' : '複製這個連結', url); } }
 
 stage.init($('#gl'));
 if (!$('#b-home')) $('.tools').insertAdjacentHTML('beforeend', '<button id="b-home" class="ic" aria-label="回家"><svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg></button>'); // 瀏覽器還留著舊頁面的那幾分鐘
@@ -35,9 +35,12 @@ const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'tors
 
 // ── 底部面板 ──
 const sheet = $('#sheet'), sbody = sheet.querySelector('.body'); let onClose = null;
-export function openSheet(html, close) { sbody.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add('on'); onClose = close || null; sbody.querySelectorAll('[data-book]').forEach(b => { b.onclick = () => book(b.dataset.book); }); const h = Math.min(sheet.offsetHeight, app.clientHeight * .56); world.sheet = innerWidth < 900 ? h * .5 + 8 : 0; stage.draw(); return sbody; }
+export function openSheet(html, close) { sbody.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add('on'); onClose = close || null; sbody.querySelectorAll('[data-book]').forEach(b => { b.onclick = () => book(b.dataset.book); }); swap(); const h = Math.min(sheet.offsetHeight, app.clientHeight * .56); world.sheet = innerWidth < 900 ? h * .5 + 8 : 0; stage.draw(); return sbody; }
 export function closeSheet(run = true) { if (!sheet.classList.contains('on')) return; sheet.classList.remove('on'); const f = onClose; onClose = null; if (run) f?.(); }
 sheet.querySelector('.x').onclick = () => closeSheet();
+// 中英切換：放在有「分享」的面板右上角（選單、每個工具的分享、合成獸的怎麼玩）。記在網站同一個地方，兩邊一起換
+function swap() { const L = self.bwLang; const g = sbody.querySelector('button[data-tl]'); if (!L || !g && !sbody.querySelector('.sh-r')) return; const z = L.get() === 'zh'; (g ? g.parentNode : sbody).insertAdjacentHTML(g ? 'beforeend' : 'afterbegin', `<button class="lt-sw bw-sw" aria-label="${z ? 'Switch to English' : '切換成中文'}">${z ? 'EN' : '中'}</button>`); sbody.querySelector('.bw-sw').onclick = () => L.set(z ? 'en' : 'zh').catch(() => toast(z ? 'It didn’t load. Tap again.' : '沒有載到，再按一次')); }
+document.addEventListener('hundredlang', () => { track('world_lang', { lang: self.bwLang.get() }); const re = () => { const h = S.gym ? '#spots' : S.home ? '#home' : ''; history.replaceState(null, '', location.pathname + location.search + h); location.reload(); }; if (S.page === 'today') { if (!sbody.querySelector('.lt') || !sheet.classList.contains('on')) return re(); const f = onClose; onClose = () => { f?.(); re(); }; return; } sbody.querySelector('.bw-sw')?.remove(); swap(); if (S.seen) S.dirty = true; else store.lang(); }); // 工具頁當場換，手上的東西不動；路上的牌子是畫上去的，回到路上才重開
 
 // ── 抬頭 ──
 const MZ = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
@@ -217,6 +220,7 @@ const KEY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDow
 // ── 換頁 ──
 const mods = {};
 export async function openPage(p, opt) {
+  if (p === 'today' && S.dirty) { history.replaceState(null, '', location.pathname + location.search); return self.START ? location.assign(BASE + 'world/') : location.reload(); } if (p === 'today') S.seen = true;
   if (p === 'today' && S.deck) { S.deck = false; await openPage('today'); return openHome(true); } S.deck = false; if (p === 'today' && S.hear) { S.hear = false; return openPage('hear'); } S.hear = false; // 從家裡進去的，離開就回家裡
   if (p === 'today') { if (S.page === 'today') { S.from = null; if (S.home) closeHome(); else if (S.gym) closeGym(); else if (S.car) closeCar(); else if (S.mode === 'month') closeMonth(store.last()); else if (S.date !== store.last()) go(store.last(), 1); else if (world.trip.busy) world.trip.leave(false); else world.toNow(); closeSheet(); return; } }
   else if (!mods[p]) { const tm = setTimeout(() => toast('載入中', 8000), 500); try { const m = p === 'art' || p === 'ink' ? (await import('./gallery.js')).page(p === 'art' ? 'p' : 't') : await import({ tattoo: './tattoo.js', hear: './hear.js', sound: './sound.js', creature: './creature.js', tarot: './tarot.js', stars: './stars.js', books: './books.js', wall: './wall.js' }[p]); await m.init?.($('#p-' + p)); mods[p] = m; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); } }
@@ -231,11 +235,11 @@ const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () 
 store.on(async w => {
   if (w === 'ready') {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
-    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
+    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); if (a) { const id = a[1].replace('-en', ''); a[1] = store.issues.find(p => p.id.replace('-en', '') === id)?.id || a[1]; } S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
     const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/beast/、/draw/、/stars/），或網址指定某一頁、某一張圖
     if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : st === 'tattoo' && /(^|-)lay$/.test(h) ? { lay: 1 } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
-    boot(); free(); stage.show(world); const at = a ? store.day(S.date).findIndex(e => e.id === 'press-' + a[1]) : -1; await go(S.date, 0, { intro: true, nowIndex: at >= 0 ? at : null }); world.wake(); setTimeout(people, 1500);
-    if (a?.[2]) openArt(h); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
+    boot(); free(); S.seen = true; stage.show(world); const at = a ? store.day(S.date).findIndex(e => e.id === 'press-' + a[1]) : -1; await go(S.date, 0, { intro: true, nowIndex: at >= 0 ? at : null }); world.wake(); setTimeout(people, 1500);
+    if (a?.[2]) openArt(`${a[1]}-${a[2]}`); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
       const q = world.day.spots.find(s => s.e.id === 'press-' + a[1]); if (q) { setTimeout(() => { if (S.page === 'today' && !S.home && !S.car && S.date === dayOf(a[1]) && !sheet.classList.contains('on')) openSpot(q); }, quick() ? 0 : 1500); }
     } else if (HASH[h]) HASH[h](); else if (!mem.get('drive')) hint();
   }
