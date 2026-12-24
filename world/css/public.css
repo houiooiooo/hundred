@@ -83,5 +83,5 @@
 [data-lang=en] .tr .en{display:none}[data-lang=en] .sr li{grid-template-columns:96px 1fr auto 44px}[data-lang=en] .b-row .seg2 button{width:auto;padding:0 8px;font-size:14px}
 [data-lang=en] .bk-s b{text-orientation:mixed;letter-spacing:.02em}[data-lang=en] .bk-s u{text-combine-upright:none;-webkit-text-combine:none}[data-lang=en] .b-row{flex-wrap:wrap}[data-lang=en] .h-cta .pill{font-size:14px;padding:0 6px}[data-lang=en] .t-h.up{top:70px}[data-lang=en] #t-lay .none p{max-width:252px}
 @media(max-width:899px){[data-lang=en] .z-t{grid-template-columns:1fr;max-width:340px}}
-/* 查理：外觀、透視旁邊的混音 */
-#xray{left:calc(50% - 40px)}#xray #b-mix{position:absolute;left:calc(100% + 8px);top:0;height:100%;padding:0 18px;border-radius:23px;background:var(--card);color:var(--ink);box-shadow:0 2px 14px rgba(30,20,10,.16)}
+/* 查理：外觀、透視旁邊的 DJ IOO（混音） */
+#xray{left:calc(50% - 50px)}#xray #b-mix{position:absolute;left:calc(100% + 8px);top:0;height:100%;padding:0 18px;border-radius:23px;background:var(--card);color:var(--ink);box-shadow:0 2px 14px rgba(30,20,10,.16)}
