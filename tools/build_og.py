@@ -332,6 +332,26 @@ def render_story(meta, x, key, o, fonts, ImageFont, Image, ImageDraw):
     return img
 
 
+def story_spec(meta, x, key, o, up="../"):
+    """手機現做限動圖要的資料（2026-12-24 預覽）：跟 render_story 畫同一張圖，但交給網頁上的 story.js 在手機上畫。
+    up 是從那一頁回到 news/ 的相對路徑。"""
+    art_n, no_i = art_of(meta, x)
+    c = x.get("cover")
+    cover = c.split("/hundred/", 1)[1] if c and "/hundred/" in c else None
+    if cover and not (ROOT / cover).exists():
+        cover = None
+    col = column(key, o)
+    head = meta["special"] if meta.get("special") else f"第 {no_i} 期"
+    if col == head:  # 欄名就是特輯名時不重複，跟 render_story 一致
+        head = ""
+    spec = {"k": "news", "col": col, "head": head, "title": o.get("title") or ""}
+    if cover:
+        spec["cover"] = up + "../" + cover
+    elif art_n:
+        spec["art"] = up + f"art/{art_n:02d}.webp"
+    return spec
+
+
 def render_about_story(fonts, ImageFont, Image, ImageDraw):
     """「關於本報」頁的限動直式圖 news/og/s/about.jpg：一張畫＋報頭＋「百千報＝100%私人報」。"""
     img = Image.new("RGB", (SW, SH), DARK)

@@ -126,16 +126,18 @@ document.querySelectorAll('button.sh:not(.ig):not(.cp)').forEach(function(b){b.o
    手機不支援分享圖片時，改成下載圖片＋複製網址。圖先預載，點下去才不會因為等下載而被瀏覽器擋掉。 */
 (function(){
   var cache = {};
-  function load(src){ if(!cache[src]) cache[src] = fetch(src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ cache[src+'#b'] = b; return b; }); return cache[src]; }
-  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ load(b.dataset.img).catch(function(){}); }); };
+  /* data-story：手機現做（story.js）；data-img：網站上現成的圖 */
+  function key(b){ return b.dataset.story || b.dataset.img; }
+  function load(b){ var k = key(b); if(!cache[k]) cache[k] = (b.dataset.story && window.hundredStoryBlob ? window.hundredStoryBlob(JSON.parse(b.dataset.story)) : fetch(b.dataset.img).then(function(r){ if(!r.ok) throw 0; return r.blob(); })).then(function(bl){ cache[k+'#b'] = bl; return bl; }); return cache[k]; }
+  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(key(b)) load(b).catch(function(){}); }); };
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('button.ig'); if(!b) return;
-    var u = b.dataset.u, src = b.dataset.img, name = b.dataset.name || 'hundred-story.jpg';
+    var u = b.dataset.u, src = key(b), name = b.dataset.name || 'hundred-story.jpg';
     var m = b.parentNode.querySelector('.shm');
     var say = function(t){ if(m){ m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function(){ m.textContent=''; }, 6000); } };
     try{ navigator.clipboard.writeText(u); }catch(err){}
     var blob = cache[src+'#b'];
-    if(!blob){ say('圖片準備中，請再按一次'); load(src).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
+    if(!blob){ say('圖片準備中，請再按一次'); load(b).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
     var file = new File([blob], name, {type:'image/jpeg'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
       say('網址已複製：選 Instagram →「限時動態」，再加「連結」貼紙貼上');

@@ -8,6 +8,9 @@ import html, json, re
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_og import story_spec  # 限動圖改手機現做（2026-12-24 預覽）
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "news"
@@ -691,7 +694,8 @@ def collect(x, meta, headline, L, og):
         lab_, sub = labels(x, k, o)
         out.append({"slug": f"{meta['id']}-{k}", "iid": meta["id"], "key": k, "o": o, "label": lab_, "sub": sub,
                     "col": column(k, o), "tags": article_tags(o, k), "sp": series(SPECIAL) if SPECIAL else None, "published": x.get("published") or meta.get("published"),
-                    "when": when(x), "L": L, "en": EN, "og": og, "n": n, "alt": (x.get("alt") or {}).get("id")})
+                    "when": when(x), "L": L, "en": EN, "og": og, "n": n, "alt": (x.get("alt") or {}).get("id"),
+                    "spec": None if EN else story_spec(meta, x, k, o)})
     return out
 
 
@@ -714,10 +718,11 @@ def first_para(s, n=110):
     return p if len(p) <= n else p[:n].rstrip() + "⋯"
 
 
-def share_btn(title, url, end=False, story=None):
+def share_btn(title, url, end=False, story=None, spec=None):
     t = f"{title}｜百千報"
     label = "Share" if EN else "分享"
-    ig = (f'<button type="button" class="sh ig" data-u="{esc(url)}" data-img="{esc(story)}" data-name="{esc(story.rsplit("/", 1)[-1])}" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button>'
+    src = (f'data-story="{esc(json.dumps(spec, ensure_ascii=False, separators=(",", ":")))}"' if spec else f'data-img="{esc(story)}"')
+    ig = (f'<button type="button" class="sh ig" data-u="{esc(url)}" {src} data-name="{esc(story.rsplit("/", 1)[-1])}" aria-label="分享到 IG 限動" title="分享到 IG 限動"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg></button>'
           if story else "")
     return (f'<div class="share{" end" if end else ""}"><button type="button" class="sh" data-t="{esc(t)}" data-u="{esc(url)}" aria-label="{label}" title="{label}">'
             f'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></button>{ig}<span class="shm"></span></div>')
@@ -738,16 +743,18 @@ document.querySelectorAll('button.sh:not(.ig):not(.cp)').forEach(function(b){b.o
    手機不支援分享圖片時，改成下載圖片＋複製網址。圖先預載，點下去才不會因為等下載而被瀏覽器擋掉。 */
 (function(){
   var cache = {};
-  function load(src){ if(!cache[src]) cache[src] = fetch(src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ cache[src+'#b'] = b; return b; }); return cache[src]; }
-  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ load(b.dataset.img).catch(function(){}); }); };
+  /* data-story：手機現做（story.js）；data-img：網站上現成的圖 */
+  function key(b){ return b.dataset.story || b.dataset.img; }
+  function load(b){ var k = key(b); if(!cache[k]) cache[k] = (b.dataset.story && window.hundredStoryBlob ? window.hundredStoryBlob(JSON.parse(b.dataset.story)) : fetch(b.dataset.img).then(function(r){ if(!r.ok) throw 0; return r.blob(); })).then(function(bl){ cache[k+'#b'] = bl; return bl; }); return cache[k]; }
+  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(key(b)) load(b).catch(function(){}); }); };
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('button.ig'); if(!b) return;
-    var u = b.dataset.u, src = b.dataset.img, name = b.dataset.name || 'hundred-story.jpg';
+    var u = b.dataset.u, src = key(b), name = b.dataset.name || 'hundred-story.jpg';
     var m = b.parentNode.querySelector('.shm');
     var say = function(t){ if(m){ m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function(){ m.textContent=''; }, 6000); } };
     try{ navigator.clipboard.writeText(u); }catch(err){}
     var blob = cache[src+'#b'];
-    if(!blob){ say('圖片準備中，請再按一次'); load(src).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
+    if(!blob){ say('圖片準備中，請再按一次'); load(b).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
     var file = new File([blob], name, {type:'image/jpeg'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
       say('網址已複製：選 Instagram →「限時動態」，再加「連結」貼紙貼上');
@@ -867,8 +874,8 @@ def build_articles(arts):
         body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>'
                 f'<div class="crumb"><a href="../p/{esc(a["iid"])}.html">{esc(a["L"])}</a>　{esc(a["when"])}</div>'
                 f'<div class="tag"><b>{esc(a["label"])}</b><span>{esc(a["sub"])}</span></div>'
-                f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story)}{inner(o)}{svc(o, a["key"])}<div class="meta">{chips}</div>'
-                f'{share_btn(o["title"], url, end=True, story=story)}{"" if EN else world_link(a["slug"], "在百千世界裡讀這篇")}{SHARE_JS}'
+                f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story, spec=a.get("spec"))}{inner(o)}{svc(o, a["key"])}<div class="meta">{chips}</div>'
+                f'{share_btn(o["title"], url, end=True, story=story, spec=a.get("spec"))}{"" if EN else world_link(a["slug"], "在百千世界裡讀這篇")}{'<script src="../../story.js"></script>' if a.get("spec") and story else ""}{SHARE_JS}'
                 f'{nav}{form}{FORM_JS}')
         other = f"{a['alt']}-{a['key']}" if a.get("alt") else None
         au = lambda q: f"{SITE}news/a/{q}.html"

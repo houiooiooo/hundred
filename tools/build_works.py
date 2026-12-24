@@ -12,7 +12,7 @@
 IG 限動直式圖 w/s/<編號>.jpg（1080×1920），首頁作品輪播清單與 sitemap 一併更新。從 works.html 拿掉的作品，單獨頁與圖也會刪掉。
 新產生的圖都不帶任何中繼資料。需要中文字型 fonts-noto-cjk（Debian/Ubuntu 套件）。
 """
-import argparse, glob, html, re
+import json, argparse, glob, html, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -144,9 +144,10 @@ STORY_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true
               '<circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8v8M8 12h8"/></svg>')
 
 
-def share_bar(title, url, story, name, extra=""):
+def share_bar(title, url, story, name, extra="", spec=None):
+    src = f'data-story="{esc(json.dumps(spec, ensure_ascii=False, separators=(",", ":")))}"' if spec else f'data-img="{esc(story)}"'
     return (f'<div class="share"><button type="button" class="sh" data-t="{esc(title)}" data-u="{esc(url)}" aria-label="分享" title="分享">{SHARE_ICON}</button>'
-            f'<button type="button" class="sh ig" data-u="{esc(url)}" data-img="{esc(story)}" data-name="{esc(name)}" aria-label="分享到 IG 限動" title="分享到 IG 限動">{STORY_ICON}</button>'
+            f'<button type="button" class="sh ig" data-u="{esc(url)}" {src} data-name="{esc(name)}" aria-label="分享到 IG 限動" title="分享到 IG 限動">{STORY_ICON}</button>'
             f'{extra}<span class="shm"></span></div>')
 
 
@@ -163,16 +164,18 @@ document.addEventListener('click', async function(e){
 });
 (function(){
   var cache = {};
-  function load(src){ if(!cache[src]) cache[src] = fetch(src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ cache[src+'#b'] = b; return b; }); return cache[src]; }
-  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(b.dataset.img) load(b.dataset.img).catch(function(){}); }); };
+  /* data-story：手機現做（story.js）；data-img：網站上現成的圖 */
+  function key(b){ return b.dataset.story || b.dataset.img; }
+  function load(b){ var k = key(b); if(!cache[k]) cache[k] = (b.dataset.story && window.hundredStoryBlob ? window.hundredStoryBlob(JSON.parse(b.dataset.story)) : fetch(b.dataset.img).then(function(r){ if(!r.ok) throw 0; return r.blob(); })).then(function(bl){ cache[k+'#b'] = bl; return bl; }); return cache[k]; }
+  window.hundredStoryPreload = function(root){ (root||document).querySelectorAll('button.ig').forEach(function(b){ if(key(b)) load(b).catch(function(){}); }); };
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('button.ig'); if(!b) return;
-    var u = b.dataset.u, src = b.dataset.img, name = b.dataset.name || 'hundred-story.jpg';
+    var u = b.dataset.u, src = key(b), name = b.dataset.name || 'hundred-story.jpg';
     var m = b.parentNode.querySelector('.shm');
     var say = function(t){ if(m){ m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function(){ m.textContent=''; }, 6000); } };
     try{ navigator.clipboard.writeText(u); }catch(err){}
     var blob = cache[src+'#b'];
-    if(!blob){ say('圖片準備中，請再按一次'); load(src).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
+    if(!blob){ say('圖片準備中，請再按一次'); load(b).then(function(){ say('準備好了，再按一次'); }).catch(function(){ say('圖片載入失敗'); }); return; }
     var file = new File([blob], name, {type:'image/jpeg'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
       say('網址已複製：選 Instagram →「限時動態」，再加「連結」貼紙貼上');
@@ -248,9 +251,10 @@ def piece_page(pid, cat, files):
 <main class="piece">
 <div class="imgs n{len(files)}">{imgs}</div>
 <div class="no">{pid}</div>
-{share_bar(title, url, f"s/{low}.jpg", f"hundred-{low}.jpg", book)}
+{share_bar(title, url, f"s/{low}.jpg", f"hundred-{low}.jpg", book, spec={"k": "work", "label": pid, "imgs": [f"../img/gallery/{f}" for f in files]})}
 <a class="all" href="../works.html">所有作品</a>
 </main>
+<script src="../story.js"></script>
 {SHARE_JS}
 <script>hundredStoryPreload();</script>
 </body>
