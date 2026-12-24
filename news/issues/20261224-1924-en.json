@@ -1,0 +1,185 @@
+{
+ "published": "2026-12-24T19:24:00+08:00",
+ "edition": "morning",
+ "art": 0,
+ "order": [
+  "far",
+  "main",
+  "news",
+  "lit",
+  "lesson",
+  "music",
+  "own"
+ ],
+ "id": "20261224-1924-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261224-1924",
+  "label": "中文版"
+ },
+ "cover": "https://houiooiooo.github.io/hundred/news/fig/20261224-1924-cover.webp",
+ "cover_alt": "A painting by Hou Bai-Cian: red pressed onto cloth, scattered in patches",
+ "opening": "The moon is big tonight. Fifty-eight years ago today, three people spent Christmas Eve beside it.",
+ "special": "Christmas Eve",
+ "title": "The moon is big tonight",
+ "far": {
+  "tag": "The Moon",
+  "sub": "1968",
+  "title": "Three people beside the moon",
+  "body": "Full moon, at 9:28 this morning, Taiwan time. It was 356,740 kilometres away, the closest full moon since 2018 [1]. To the eye, though, it looks much the same as usual.\n\nOn Christmas Eve fifty-eight years ago, the moon was 🌙 [2]. That night there were three people beside it. They were Frank Borman, Jim Lovell and William Anders, and they went in Apollo 8. Before that, nobody had ever been there. They kept going round, a hundred-odd kilometres above the surface. They went round ten times and did not land [3].\n\nThere was a television broadcast that night. NASA had not told them what to say, only to say something appropriate [4]. About a billion people around the world were watching [3]. They took turns reading the opening of Genesis. They read as far as the light, as far as the evening and the morning. Then Borman said good night, good luck, a Merry Christmas, and God bless all of you, all of you on the good Earth.\n\nAfter a while, Houston answered. They said thank you, it was a very good show. When you're ready to copy, we have a set of figures for you [5].\n\nThat year Dr King was shot dead, and so was Robert Kennedy, and there was still a war in Vietnam. After the three of them were back on Earth, Borman received a telegram. It said: Thank you Apollo 8. You saved 1968 [6].\n\nNobody knows now who sent it.",
+  "notes": [
+   "The moon was full at 01:28 UTC on 24 December, 9:28 am in Taipei, at a distance of about 356,740 kilometres. The last closer full moon was on 2 January 2018. The moon is nearest the Earth at 4:30 pm today, Taipei time. NASA describes the difference between a close full moon and an ordinary one as subtle. https://watchers.news/epicenter/decembers-supermoon-will-be-the-closest-full-moon-since-2018-but-the-difference-from-a-regular-full-moon-is-subtle/",
+   "On 24 December 1968 the moon was a waxing crescent, about 26% lit. https://theskylive.com/moon/1968-12-24",
+   "NASA: the orbit was about 70 miles (about 113 kilometres) above the surface, ten times round; the Christmas Eve broadcast was watched by an estimated one billion people in 64 countries. https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/",
+   "Borman and Lovell later said that NASA gave them no instruction except to say something appropriate. https://www.history.com/articles/remembering-the-apollo-8-christmas-eve-broadcast",
+   "NASA's Apollo Flight Journal, ninth orbit, has the full transcript. Houston's words were: 'Thank you for a very good show. We have a maneuver PAD for you when you're ready to copy.' https://www.nasa.gov/history/afj/ap08fj/21day4_orbit9.html",
+   "NASA's version is 'Thank you Apollo 8. You saved 1968.' https://www.nasa.gov/history/dec-27-1968-apollo-8-returns-from-the-moon . The Associated Press gives it as 'Thanks, you saved 1968.' and also describes that year: https://wjla.com/news/nation-world/nasas-1st-flight-to-moon-apollo-8-marks-50th-anniversary . The sender is not known: https://www.alaskasnewssource.com/content/news/50-years-on-the-Christmas-message-from-the-moon-that-saved-1968-503463231.html"
+  ],
+  "tags": [
+   "Science",
+   "Time"
+  ],
+  "figure": [
+   {
+    "src": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/a/as08-14-2383.jpg?w=1024&h=1024&fit=clip",
+    "href": "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/",
+    "caption": "The Earth seen from beside the moon, Apollo 8, 24 December 1968 (US time). NASA/Bill Anders.",
+    "alt": "The grey surface of the moon below, and half of a blue and white Earth floating in a black sky"
+   }
+  ]
+ },
+ "main": {
+  "tag": "The trenches",
+  "sub": "1914",
+  "title": "Caps for goalposts",
+  "body": "Christmas Eve 1914. The war was in its fifth month.\n\nGraham Williams, a British soldier, was in his trench when he saw a row of lights appear on the German side. They were Christmas trees, makeshift ones, with candles on them. It was very cold that night and there was no wind, so the candles kept burning [1].\n\nThe Germans sang a song. The British listened, and then sang one too. One song from each side. Later the British sang 'O Come, All Ye Faithful', and the other side joined in, in Latin [2].\n\nThe next morning, some of them came out of the trenches. Nobody had given permission. They exchanged cigarettes, chocolate and spirits, and they buried the men lying in the middle [3][4]. Somebody brought a ball. A German lieutenant said that the Scots marked their goal with their caps, and the Germans did the same with theirs. The record of that German regiment says three to two, to the Germans. A Scottish newspaper printed another match, four to one, to the Scots [4].\n\nIt was not like this everywhere. On Christmas Day, in other places along the front, people were still dying [3].\n\nThe day after that, at half past eight in the morning, the British captain Stockwell fired three shots in the air and put up a flag with Merry Christmas on it. The other side put up a sheet with Thank you on it. The two captains stood up, bowed, saluted, and went back down into their trenches. Then the German captain fired two shots in the air as well [1].\n\nThe war was on again.",
+  "notes": [
+   "Accounts by Graham Williams (5th Battalion, London Rifle Brigade) and Captain Charles Stockwell (2nd Battalion, Royal Welch Fusiliers), collected by The Gazette, UK. https://www.thegazette.co.uk/all-notices/content/287",
+   "The British sang O Come, All Ye Faithful and the Germans sang the Latin Adeste Fideles, the same hymn. For Williams's recollection: https://theweek.com/world-news/first-world-war/61816/wwi-christmas-truce-soldiers-memories-of-the-brief-peace",
+   "Imperial War Museums: the two sides met, exchanged gifts, buried the dead and repaired trenches; the truce did not cover the whole Western Front, and there were still casualties elsewhere that day. https://www.iwm.org.uk/history/the-real-story-of-the-christmas-truce",
+   "The cigarettes, spirits, chocolate and the caps for goalposts come from Lieutenant Johannes Niemann of the German 133rd Regiment; three to two comes from that regiment's history; four to one comes from a letter in the Glasgow News of 2 January 1915, and was a different match. https://www.smithsonianmag.com/history/the-story-of-the-wwi-christmas-truce-11972213/ . Some historians say that no unit records support the idea of organised matches, and that it was more like a kickabout. https://www.npr.org/sections/parallels/2014/12/25/370381693/a-century-ago-when-the-guns-fell-silent-on-christmas"
+  ],
+  "tags": [
+   "War",
+   "Europe"
+  ],
+  "figure": [
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Christmas_Truce_by_Frederic_Villiers.jpg",
+    "href": "https://commons.wikimedia.org/wiki/File:Christmas_Truce_by_Frederic_Villiers.jpg",
+    "caption": "A German soldier walks over holding up a Christmas tree. Drawn by Frederic Villiers, front page of The Illustrated London News, 9 January 1915. Public domain.",
+    "alt": "In front of barbed wire at night, a German soldier holds up a small Christmas tree; two British soldiers, their backs to us, look at him"
+   }
+  ]
+ },
+ "news": {
+  "tag": "The telephone",
+  "sub": "1955",
+  "title": "Reindeer on the radar",
+  "body": "On 30 November 1955, in Colorado in the United States, a telephone rang at the air defence command. The job there was to watch whether the Soviet Union was flying over.\n\nIt was a child. The child wanted to know if this was Santa Claus, who lives at the very top of the world.\n\nColonel Harry Shoup took the call. According to the next day's papers, he said there may be a guy called Santa Claus at the North Pole, but he's not the one I worry about coming from that direction [1].\n\nAfter that the story became gentler each time it was told. Some said the call came on Christmas Eve. The colonel's daughters remember that it was the red hotline that rang, that the child cried, and that their father played along. The colonel himself also said later that he had answered, I am Santa Claus. The papers at the time had none of this [1][2].\n\nThe papers at the time had something else. On 23 December, the command put out the news that Santa Claus had been seen on radar. Altitude 35,000 feet, speed 45 knots. They would escort him all the way, in case anyone who did not believe in Christmas attacked him. The track looked wide, so he was probably carrying a full load [3].\n\nForty-five knots is about 83 kilometres an hour. That is slower than the cars on a motorway.\n\nThey have done it every year since, and this year is the seventy-first. From seven o'clock tonight, Taiwan time, more than a thousand volunteers will be sitting there answering the phones, until three o'clock tomorrow afternoon. Last year they took nearly 440,000 calls [4].",
+  "notes": [
+   "Military Times, 24 December 2025, which looks into the story and quotes the wire reports of 1955. The colonel's words were: 'There may be a guy called Santa Claus at the North Pole but he's not the one I worry about coming from that direction.' Whether the child misdialled or the Sears advertisement had a misprint has never been settled. https://www.militarytimes.com/veterans/military-history/2025/12/24/the-real-story-of-how-norad-began-tracking-santa-claus/",
+   "The colonel's three children, interviewed in 2014, tell the version with December, the red telephone and the crying child. https://www.npr.org/2014/12/19/371647099/norads-santa-tracker-began-with-a-typo-and-a-good-sport",
+   "Associated Press, Colorado Springs, 23 December 1955; the full text is in this article. https://gizmodo.com/how-the-u-s-military-turned-santa-claus-into-a-cold-wa-1664149776",
+   "The phones are answered from 4 am to midnight on 24 December, US Mountain Time. https://ktar.com/national-news/where-in-the-world-is-jolly-saint-nick-a-joint-military-operation-in-colorado-can-tell-you"
+  ],
+  "tags": [
+   "United States",
+   "People"
+  ],
+  "figure": [
+   {
+    "src": "https://unwritten-record.blogs.archives.gov/wp-content/uploads/sites/6/2015/12/norad-santa.jpg",
+    "href": "https://unwritten-record.blogs.archives.gov/2015/12/22/vintage-footage-shows-how-norad-tracks-santa/",
+    "caption": "A film the air defence command made for television stations, 1974. There are reindeer on the radar screen. US National Archives.",
+    "alt": "A serviceman in a headset looks at a radar screen; on it, blue reindeer pull a sleigh"
+   }
+  ]
+ },
+ "lit": {
+  "tag": "Fiction",
+  "sub": "O. Henry",
+  "title": "The frying pan on the stove",
+  "body": "In December 1905, a New York newspaper sent a man to collect a story from O. Henry. The story had not been written. The man would not leave. It is said that he finished it in two hours [1].\n\nThis story also seems to have been in the textbooks of primary schools in Taiwan. That is how the editor, who is thirty-something this year, remembers it, though he may have read it outside class. Readers are welcome to write in and tell us.\n\nThe story goes like this.\n\nTomorrow is Christmas, and Della has only one dollar and eighty-seven cents.\n\nShe and Jim rent a flat for eight dollars a week. There are two things in the house to be proud of. One is Jim's gold watch, which went from his grandfather to his father and from his father to him. The other is Della's hair, which comes down below her knees.\n\nShe goes and sells her hair, for twenty dollars. She buys a chain for Jim's watch, for twenty-one. When she walks home she has eighty-seven cents left.\n\nAt seven in the evening the coffee is made, and the frying pan is hot on the stove, waiting for the chops.\n\nJim opens the door, looks at her, and stands there without moving. Della says, my hair grows awfully fast.\n\nJim takes a package out of his coat pocket. It is a set of tortoiseshell combs, the ones in the window on Broadway that she had looked at for a long time.\n\nShe gives him the watch chain. He drops onto the couch, puts his hands behind his head, and smiles. The watch is sold. It went to buy the combs.\n\nHe says, let's put our Christmas presents away and keep them a while. They're too nice to use just at present.\n\nAnd then he says, suppose you put the chops on [2].",
+  "notes": [
+   "'The Gift of the Magi' appeared in the Sunday edition of the New York World on 10 December 1905. The magi are the wise men in the Bible who brought gifts to the newborn Jesus. For the day of the deadline: https://www.smithsonianmag.com/history/history-o-henrys-gift-magi-180973840/ . For the date: https://en.wikipedia.org/wiki/The_Gift_of_the_Magi_(O._Henry_story)",
+   "The original is at Project Gutenberg, in the public domain. This paper has retold it from the original and cut a great deal; the last two lines follow the original closely. https://www.gutenberg.org/files/7256/7256-h/7256-h.htm"
+  ],
+  "tags": [
+   "Fiction",
+   "United States"
+  ],
+  "figure": [
+   {
+    "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/210049/412753/main-image",
+    "href": "https://www.metmuseum.org/art/collection/search/210049",
+    "caption": "A tortoiseshell comb, 1848–49, fifty-odd years older than the story. The Metropolitan Museum of Art, public domain.",
+    "alt": "A tortoiseshell comb, its teeth coarse on the left and fine on the right, with a few on the left broken"
+   }
+  ]
+ },
+ "lesson": {
+  "tag": "The far side",
+  "sub": "1968",
+  "title": "No answer",
+  "body": "Back to the three people beside the moon.\n\nTo get home, they had to fire the engine once, behind the moon. But once they flew behind it, they could not talk to the Earth. That time it was silent for forty-three minutes. Houston did not know whether the engine had fired.\n\nIn Houston it was just past midnight. It was Christmas Day.\n\nWhen it was about time, Houston began to call. Apollo 8, Houston. No answer. Apollo 8, Houston. No answer. Again. No answer. Again. No answer.\n\nHalf a minute after the fifth call, Lovell's voice came through.\n\nHouston, Apollo 8.\n\nLoud and clear.\n\nLovell said, please be informed, there is a Santa Claus.\n\nHouston said, that's affirmative, you are the best ones to know [1].",
+  "notes": [
+   "Apollo Flight Journal: signal lost at 88 hours 51 minutes into the mission, and regained at 89 hours 34 minutes. Lovell's words were: 'Please be informed there is a Santa Claus.' In Houston it was Ken Mattingly, who said: 'You're the best ones to know.' The journal cannot be sure who said 'That's affirmative' before that. https://apollojournals.org/afj/ap08fj/22b-day4_tei.html"
+  ],
+  "tags": [
+   "Science",
+   "People"
+  ],
+  "figure": [
+   {
+    "src": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/3d/resources/image/moon---lunar-far-side/preview.webp",
+    "href": "https://science.nasa.gov/3d-resources/moon-lunar-far-side/",
+    "caption": "The far side of the moon, photographed from Apollo 8. NASA.",
+    "alt": "The far side of the moon, craters large and small, with very black shadows"
+   }
+  ]
+ },
+ "music": {
+  "tag": "Mixing",
+  "sub": "DJ IOO",
+  "title": "'fullmoon', and the last slot",
+  "body": "Full moon tonight, so first, Ryuichi Sakamoto's 'fullmoon'. It opens with the voice of the writer Paul Bowles, asking how many more times you will watch the full moon rise. He answers himself: perhaps twenty. Then Sakamoto's friends read the same passage again, in different languages [1].\n\nThe next thirty-eight minutes are a mix by DJ IOO. There are no Christmas songs.\n\n【播放器】\n\nEarly on the morning of 22 November, on the platform in the playground of Yacheng Elementary School, DJ IOO had the last slot. This version was recorded afterwards, with almost the same track list as on the day [2]. It starts with Jon Hopkins, and along the way there are breakbeats, a very loud guitar and some jazz. The last track is Ryuichi Sakamoto as well, from the same album as 'fullmoon'. It is called 'andata'.\n\nItalian, for the outward journey.",
+  "notes": [
+   "On Ryuichi Sakamoto's 2017 album async. Paul Bowles is reading from his own 1949 novel The Sheltering Sky. https://en.wikipedia.org/wiki/Async_(album) . For the passage: https://libquotes.com/paul-bowles/works/the-sheltering-sky",
+   "The early-morning set at Yacheng Elementary School, 22 November 2026, 38 minutes 23 seconds; the track list is on the Sound page (in Chinese). https://houiooiooo.github.io/hundred/sound/20261122.html"
+  ],
+  "tags": [
+   "DJ",
+   "Mixing"
+  ],
+  "audio": {
+   "embed": "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&feed=%2Fhouiooiooo%2F20261122djioomoringata%2F",
+   "title": "DJ IOO, the early-morning set at Yacheng Elementary School, re-recorded.",
+   "caption": "DJ IOO, the early-morning set at Yacheng Elementary School, re-recorded.",
+   "href": "https://houiooiooo.github.io/hundred/sound/20261122.html",
+   "href_label": "歌單"
+  },
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/UyK1VYUY_BI",
+   "href": "https://www.youtube.com/watch?v=UyK1VYUY_BI",
+   "title": "Ryuichi Sakamoto, 'fullmoon'",
+   "caption": "Ryuichi Sakamoto, 'fullmoon', from async (2017). The official channel of the label, Milan Records."
+  }
+ },
+ "own": {
+  "title": "貓年",
+  "kind": "Prose",
+  "body": "一千個名字的貓（小玉），在過年的時候，在街上滑滑板。他是第一次在這個城市過年。這裡不常下雨，人們特別喜歡吃PIZZA（或許只是刻板印象）。\n\n回想起來，每一次過年的記憶，小玉都在某個交通工具上面奔馳，往不同的未知前進。\n\n熊年在卡車前進在漆黑山路上，連結著鴨年陽光明媚的海灘，與長頸鹿年出生的他，在開滿向日葵的鄉間尋找著回民宿的路。\n\n小玉想起過去的家人。現在的小玉會衷心的希望大家都過得很好。因為現在的他已經長大了。\n\n他在不常下雨的城市，將食物送給需要的人，APP說，過年期間送外送有獎勵加成。",
+  "notes": [],
+  "tags": [
+   "Prose",
+   "The Cat with a Thousand Names"
+  ],
+  "public": true,
+  "source": {
+   "title": "侯百千・一千個名字的貓",
+   "url": "https://houiooiooo.github.io/hundred/writing/cats-02.html"
+  },
+  "untranslated": true
+ }
+}
