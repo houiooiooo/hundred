@@ -5,6 +5,7 @@
 - 百千報：news/a/*.html（每篇單篇頁；英文版略過）
 - 文字：根目錄有作品段落（piece）的頁面，每段一筆
 - 聲音：sound/*.html，每頁一筆
+- 記者侯百千：reporter.html 整頁一筆，內文是報導標題（2026-12-24）
 build_news_pages.py 結束時會自動呼叫，也可單獨跑：python3 tools/build_search.py
 """
 import json
@@ -91,8 +92,20 @@ def sound():
     return out
 
 
+def reporter():
+    """記者侯百千：由私人 repo 的 research/hou-baician/reporter/web/build.py 產生"""
+    p = ROOT / "reporter.html"
+    if not p.exists():
+        return []
+    s = p.read_text("utf-8")
+    intro = re.search(r'<div class="w intro">(.*?)<nav', s, re.S).group(1)
+    titles = re.findall(r'<span class="ti">(.*?)</span></a>', s, re.S)
+    return [{"k": "writing", "t": "記者侯百千", "s": "報導與照片", "d": "2015–2019", "u": "reporter.html",
+             "x": text(intro + "".join(f"<p>{t}</p>" for t in titles))}]
+
+
 def main():
-    items = news() + writing() + sound()
+    items = news() + writing() + reporter() + sound()
     (ROOT / "search.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), "utf-8")
     kb = (ROOT / "search.json").stat().st_size // 1024
     print(f"搜尋索引 {len(items)} 筆（百千報 {sum(i['k']=='news' for i in items)}、文字 {sum(i['k']=='writing' for i in items)}、聲音 {sum(i['k']=='sound' for i in items)}），{kb} KB")
