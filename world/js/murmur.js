@@ -9,7 +9,8 @@ const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, rnd = (a, b) => a 
 const mem = { get() { try { return localStorage.getItem('bw.mute') === '1'; } catch { return false; } }, set(v) { try { localStorage.setItem('bw.mute', v ? '1' : '0'); } catch { } } };
 
 // 在哪裡：[環境多大聲, 悶不悶（高音留到多少）]。沒寫到的頁面（試貼、聲音、DJ 台、合成獸）整個安靜，讓給它們。
-// 家裡沒有環境音（主編 2026-12-24：「表裏世界的家裡都給我安靜不要環境音」），不是調小，是沒有；從家裡點開的照片、書、畫也一樣，走回路上才有。碰了才響的照舊
+// 家裡沒有環境音（主編 2026-12-24：「表裏世界的家裡都給我安靜不要環境音」），不是調小，是沒有；從家裡點開的照片、書、畫也一樣，走回路上才有。
+// 但不是無聲室：他自己點的、翻的、碰的都有小小一聲（同一天：「在家裡點開東西可以有音效啊」「我們之前說主動的可以不是嗎」），看 hands()
 const PLACE = { road: [1, 9000], month: [.75, 5000], home: [0, 1500], gym: [.45, 1100], isle: [.6, 3800], page: [.42, 1200] }, SOFT = ['tarot', 'stars', 'books', 'art', 'ink', 'diary', 'wall'];
 const WOOD = [440, 493.9, 554.4, 659.3, 740, 880, 987.8]; // 路邊的東西，一樣一顆
 
@@ -56,7 +57,7 @@ export function murmur({ S, world, stage, busy = () => false }) {
   function frame(ms) {
     requestAnimationFrame(frame); const dt = Math.min(.4, (ms - last) / 1000); last = ms; T += dt; const w = spot(); if (w !== where) moved(w);
     if (!R.c || R.rest) return; if (where === 'off') { if ((gone += dt) > 1.4) { R.rest = true; return; } } else gone = 0; if (R.c.state !== 'running') return; if (!N) { if (where === 'off') return; build(); }
-    events(); if ((slow += dt) > .08) { levels(slow); slow = 0; }
+    events(); hands(); if ((slow += dt) > .08) { levels(slow); slow = 0; }
   }
   let slow = 0;
   function levels(dt) {
@@ -86,6 +87,20 @@ export function murmur({ S, world, stage, busy = () => false }) {
     if (where === 'isle') { const v = stage.view.bv || 0; if (v > 3 && bell < 3 && may(0)) R.ping(293.7, .05, 5, .2, 1, [[1, 1], [2.4, .6], [3, .4], [4.5, .25], [.5, .5]]); bell = v; }
     if (S.home) { const v = window.__bw?.homeView?.(), q = v?.lid ?? 1; if (q < lid && q < .1 && may(0)) { R.burst(170, 420, .5, .42, 1.4, 'bandpass', -.1, .5); R.burst(500, 1700, 1.1, .1, .5, 'bandpass', 0, .7); } lid = q; } else lid = 1; // 屋頂掀開
   }
+  // 家裡的手：點東西、翻照片、舉相機、換水、換頁，都用原本就有的紙聲和輕輕一碰，不另外做音色。只看畫面變了沒有
+  let aim = '', pg = '', pv = -1, cam = null, dn = false, wet = false; const touch = (v = .06) => R.burst(900, 420, .09, v, .8, 'bandpass', 0, .25), turn = () => R.burst(3000, 1000, .2, .035, .5, 'bandpass', rnd(-.25, .25), .35), $ = q => document.querySelector(q);
+  function drip() { const { c, G, osc, send } = R, t = c.currentTime, o = osc('sine', 560), g = G(0); o.frequency.setValueAtTime(560, t); o.frequency.exponentialRampToValueAtTime(1480, t + .07); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.028, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .13); send(o.connect(g), .8); o.stop(t + .2); } // 詩稿那滴水，小聲一點
+  function hands() {
+    if (where !== 'home') { aim = ''; pg = S.page; pv = -1; cam = null; dn = wet = false; return; }
+    const V = S.home ? window.__bw?.homeView?.() : null, a = V ? `${V.tgW.x.toFixed(2)},${V.tgW.z.toFixed(2)}` : '', p = S.page, k = $('#pv:not([hidden]) .pv-s') || $('.wk-v .wk-t'), n = k ? Math.round(k.scrollLeft / (k.clientWidth || 1)) : -1, C = $('#cam.on'), m = !!C?.querySelector('.cam-m.dn'), w = !!V?.mid?.busy();
+    if (p !== pg && pg && may(.2)) R.burst(700, 380, .09, .05, .8, 'bandpass', 0, .4);
+    if (n !== pv && may(.1)) pv < 0 ? paper(true) : n < 0 ? paper(false) : turn();
+    if (!!C !== !!cam && may(.1)) C ? paper(true) : paper(false); else if (C && m && !dn && may(.1)) turn();
+    if (w && !wet && may(0)) drip();
+    if (a !== aim && a && aim && may(.2)) touch(a === '0.00,0.00' ? .03 : .06);
+    aim = a; pg = p; pv = n; cam = C; dn = m; wet = w;
+  }
+  document.addEventListener('click', e => { if (where !== 'home' || S.page === 'tarot' || S.page === 'diary' || !e.target.closest?.('button,a,[data-i]') || e.target.closest('#nav,#b-mute')) return; setTimeout(() => { if (where === 'home' && may(.25)) touch(.045); }, 110); }, true); // 其他按得到的：前一天、清單、分頁。剛剛已經響過就不再響；塔羅和日記本本來就有自己的紙聲
   function mast(up) { const { c, G, F, osc, send } = R, t = c.currentTime, o = osc('sawtooth', 150), f = F('bandpass', 1150, 1.3), g = G(0); o.frequency.setValueAtTime(up ? 118 : 150, t); o.frequency.linearRampToValueAtTime(up ? 152 : 124, t + 1); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.014, t + .07); g.gain.setValueAtTime(.014, t + .95); g.gain.linearRampToValueAtTime(0, t + 1.06); send(o.connect(f).connect(g), .15); o.stop(t + 1.2); setTimeout(() => ready() && R.burst(1900, 1100, .025, .05, 1.4, 'bandpass', 0, .2), 1040); }
   function moved(w) { const a = where; where = w; place(); if (w !== 'off') { gone = 0; if (!mute && R.rest) R.rest = false; } if (a && w !== 'isle' && a !== 'isle' && may(.2)) R.burst(700, 380, .09, .05, .8, 'bandpass', 0, .4); }
 
