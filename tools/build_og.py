@@ -102,8 +102,8 @@ def cover_photo(x, Image):
     return Image.open(p).convert("RGB") if p and p.exists() else None
 
 
-def render_cover(photo, title, x, fonts, ImageFont, Image, ImageDraw):
-    """有自己封面圖的期（2026-12-23 主編：使用說明用截圖當封面）：左邊滿版截圖，右邊報頭、篇名、開場。"""
+def render_cover(photo, title, x, fonts, ImageFont, Image, ImageDraw, word=""):
+    """有自己封面圖的期（2026-12-23 主編：使用說明用截圖當封面）：左邊滿版截圖，右邊報頭、篇名。word 是本期詞，只有整期縮圖會帶進來。"""
     img = Image.new("RGB", (W, H), DARK)
     d = ImageDraw.Draw(img)
     k = max(560 / photo.width, H / photo.height)
@@ -115,6 +115,10 @@ def render_cover(photo, title, x, fonts, ImageFont, Image, ImageDraw):
     d.text((L + d.textlength("百 千 報", font=brand) + 18, 86), "The Hundred", font=load(ImageFont, fonts["regular"], 22), fill=CREAM3)
     small = load(ImageFont, fonts["regular"], 26)
     d.text((L, 134), "特刊" if x.get("special") else when(x), font=small, fill=CREAM2)
+    sub = load(ImageFont, fonts["regular"], 28)
+    if word and word == title:  # 標題就是本期詞：上面標明「本期詞：」，字只印一次
+        d.text((L, 196), "本期詞：", font=sub, fill=CREAM2)
+        word = ""
     for size in (56, 50, 44, 38):
         f = load(ImageFont, fonts["semibold"], size)
         lines = wrap(d, title, f, R - L)
@@ -124,22 +128,18 @@ def render_cover(photo, title, x, fonts, ImageFont, Image, ImageDraw):
     for ln in lines:
         d.text((L, y), ln, font=f, fill=CREAM)
         y += int(size * 1.45)
-    y += 38
-    sub = load(ImageFont, fonts["regular"], 28)
-    for part in [t for t in (x.get("opening") or "").split("。") if t]:
-        for ln in wrap(d, part, sub, R - L):
-            if y < 500:
-                d.text((L, y), ln, font=sub, fill=CREAM2)
-            y += 46
+    if word:
+        d.text((L, y + 38), f"本期詞：{word}", font=sub, fill=CREAM2)
     d.text((L, 540), "侯百千 主編", font=small, fill=CREAM3)
     return img
 
 
 def render(meta, x, fonts, ImageFont, Image, ImageDraw):
-    """2026-11-12 主編定：分享縮圖用侯百千的畫＋開場白，不放新聞標題。畫依期數輪流，與滑卡封面同一張。"""
+    """2026-11-12 主編定：分享縮圖用侯百千的畫，不放新聞標題，與滑卡封面同一張。
+    2026-12-24 主編改：開場白換成「本期詞：〇〇」（JSON 的 opening）；沒有本期詞的（夜刊）印標題。"""
     photo = cover_photo(x, Image)
     if photo:
-        return render_cover(photo, meta.get("title") or meta.get("special") or "", x, fonts, ImageFont, Image, ImageDraw)
+        return render_cover(photo, meta.get("title") or meta.get("special") or "", x, fonts, ImageFont, Image, ImageDraw, x.get("opening") or "")
     img = Image.new("RGB", (W, H), DARK)
     d = ImageDraw.Draw(img)
     no_i = int(x.get("issue_no") or meta.get("issue_no") or 0)
@@ -166,14 +166,18 @@ def render(meta, x, fonts, ImageFont, Image, ImageDraw):
         d.text((L, 168), when(x), font=small, fill=CREAM2)
     else:
         d.text((L, 134), line, font=small, fill=CREAM2)
-    text = x.get("opening") or meta.get("title") or ""
-    for size in (46, 42, 38, 34, 30):
+    word = x.get("opening") or ""
+    text = word or meta.get("title") or ""
+    for size in ((92, 84, 76, 68, 60) if word else (46, 42, 38, 34, 30)):
         f = load(ImageFont, fonts["semibold"], size)
         lines = wrap(d, text, f, R - L)
-        if len(lines) <= 6:
+        if len(lines) <= (1 if word else 6):
             break
     lh = int(size * 1.55)
     top = 200 + (470 - 200 - lh * len(lines)) // 2 + 20
+    if word:
+        d.text((L, top - 34), "本期詞：", font=load(ImageFont, fonts["regular"], 28), fill=CREAM2)
+        top += 10
     for i, ln in enumerate(lines):
         d.text((L, top + i * lh), ln, font=f, fill=CREAM)
     credit = "侯百千 主編"
@@ -358,14 +362,20 @@ def story_spec(meta, x, key, o, root="../../"):
 
 def issue_story_spec(meta, x, root=""):
     """整期限動圖（滑卡封面的「整期限動」鍵）：上半當期的畫，下半特輯名或期數、標題。
-    只印標題，不印開場句（主編 2026-12-24 21:55「可不可以改程式只抓標題即可」）：特輯用整期標題，日刊用第一篇的標題，夜刊用該篇標題，
+    大字印本期詞（JSON 的 opening，主編 2026-12-24 定），前面標明「本期詞：」；沒有本期詞的（夜刊）印標題：特輯用整期標題，日刊用第一篇的標題，夜刊用該篇標題，
     都是 news/issues/index.json 那一期的 title（最早十期是頭條那篇的標題）。沒有標題就回 None。"""
-    title = meta.get("title") or ""
+    word = x.get("opening") or ""
+    title = word or meta.get("title") or ""
     if not title:
         return None
     _, no_i = art_of(meta, x)
     tag = "特輯" if meta.get("special") else ("夜刊" if x.get("edition") == "night" else f"第 {no_i} 期")
-    return story_spec(meta, x, "issue", {"title": title, "tag": tag}, root)
+    if word and meta.get("special") and meta["special"] != word:
+        tag = meta["special"]
+    spec = story_spec(meta, x, "issue", {"title": title, "tag": tag}, root)
+    if word:
+        spec["head"] = "本期詞："
+    return spec
 
 
 ABOUT_STORY = {"k": "news", "col": "關於本報", "head": "", "title": "百千報＝100%私人報", "art": "news/art/03.webp"}  # 跟 render_about_story 同一張

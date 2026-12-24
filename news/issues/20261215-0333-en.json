@@ -18,7 +18,7 @@
   "id": "20261215-0333",
   "label": "中文版"
  },
- "opening": "Magnetic north, the north a compass knows, is moving toward Siberia.",
+ "opening": "Magnetic north",
  "now": {
   "title": "The point a compass points to",
   "pre": "A phone's compass has to turn magnetic north into true north. But the magnetic north it relies on keeps moving.",

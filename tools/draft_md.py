@@ -56,7 +56,7 @@ def render(doc, doc_id="", version="v1（03:33 排程初稿）"):
     except ValueError:
         pass
 
-    out = [f"# 百千報 {title}｜初稿", ""]
+    out = [f"# 百千報 {title}｜初稿", "", f"本期詞：{doc.get('opening') or ''}", ""]
     out.append(f"- 期數：{no if no is not None else '特輯，不算期數'}")
     out.append(f"- 出刊時間（台北）：{when or '未記'}")
     out.append(f"- 版本：{version}")
@@ -71,8 +71,6 @@ def render(doc, doc_id="", version="v1（03:33 排程初稿）"):
         lim = LIMITS.get(k)
         sizes.append(f"{label(k, doc[k])} {n}" + (f"／{lim[0]}–{lim[1]}" if lim and k != "own" and not special else ""))
     out.append("- 各欄正文字數（不含背景框與附註）：" + "、".join(sizes))
-    if doc.get("opening"):
-        out += ["", "## 開場", "", doc["opening"]]
 
     why = doc.get("why") or {}
     out += ["", "## 選題理由", ""]

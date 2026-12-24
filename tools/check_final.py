@@ -24,6 +24,10 @@
         只有 Apple Music 等外部連結不算。
   夜刊不查這一項。判斷方式跟網站產生器 tools/build_news_pages.py 一樣：網址格式不對、網站不會畫出來的，也算沒有。
 
+四、本期詞（2026-12-24 主編定：每期最前面只給一個詞，JSON 的 opening）：
+  【擋】定稿有「本期詞：」那一行，跟網站的 opening 不一樣。
+  【提醒】網站有本期詞、定稿沒有那一行（2026-12-24 以前的定稿都沒有）。
+
 有【擋】時結束碼是 1，否則 0。只讀檔案，不改任何東西，不上網。
 """
 import argparse
@@ -207,6 +211,18 @@ def check_media(doc):
     return block
 
 
+def check_word(doc, text):
+    """本期詞：定稿最上面「本期詞：〇〇」要跟網站的 opening 一樣。"""
+    if isinstance(doc.get("data"), dict):
+        doc = doc["data"]
+    site = (doc.get("opening") or "").strip()
+    m = re.search(r"^[ \t>*-]*本期詞[ \t*]*[：:][ \t*]*([^\n]*)$", text, re.M)
+    if not m:
+        return [], [f"定稿沒有「本期詞：」那一行，網站是「{site}」"] if site else []
+    want = m[1].strip().strip("*").strip()
+    return ([] if site == want else [f"本期詞：網站「{site}」，定稿「{want}」"]), []
+
+
 def main():
     ap = argparse.ArgumentParser(description="百千報上線前比對（正文、附註）", usage=__doc__)
     ap.add_argument("issue")
@@ -246,6 +262,11 @@ def main():
         code = 1
     else:
         print("附註通過" + ("（含初稿比對）。" if draft else "（沒給初稿，未比初稿）。"))
+    wblock, wwarn = check_word(issue, final_text)
+    warn += wwarn
+    if wblock:
+        print("【擋】" + wblock[0])
+        code = 1
     mblock = check_media(issue)
     if mblock:
         print(f"【擋】圖影音 {len(mblock)} 處：")

@@ -1040,8 +1040,12 @@ def main():
         meta["_headline"] = headline
         no = x.get("issue_no", meta.get("issue_no"))
         L = lab(meta)
-        title = f"{headline}｜百千報 The Hundred {L}" if not EN else f"{headline} | The Hundred (百千報)"
-        desc = x.get("opening") or headline
+        word = (x.get("opening") or "").strip()  # 本期詞：每期最前面只給一個詞（主編 2026-12-24 定，以前是一句開場）
+        word_line = (f"Word of the issue: {word}" if EN else f"本期詞：{word}") if word else ""
+        same = bool(word) and word == headline  # 標題就是本期詞（聖誕夜特輯）：頁首只出現一次，不重複
+        L_ = ("Special" if EN else "特輯") if same and meta.get("special") else L
+        open_ = f'<p class="open">{esc(word_line)}</p>' if word and not same else ""
+        title = f"{headline}｜百千報 The Hundred {L_}" if not EN else f"{headline} | The Hundred (百千報)"
         url = f"{SITE}news/p/{iid}.html"
         if EN:
             en_when = when(x)
@@ -1061,16 +1065,16 @@ def main():
             art = f'<img class="artp" src="{esc(x["cover"])}" alt="{esc(x.get("cover_alt") or "")}">'
         if EN:
             body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>{art}'
-                    f'<div class="date">{esc(L)}　{esc(en_when)}</div>'
-                    f"<h1>{esc(headline)}</h1>"
-                    f'<p class="open">{esc(x.get("opening"))}</p><div class="swipe"><a href="../#{esc(iid)}">Read this issue as cards, or write to Hou Bai-Cian →</a></div>'
+                    f'<div class="date">{esc(L_)}　{esc(en_when)}</div>'
+                    f"<h1>{esc(word_line if same else headline)}</h1>"
+                    f'{open_}<div class="swipe"><a href="../#{esc(iid)}">Read this issue as cards, or write to Hou Bai-Cian →</a></div>'
                     f"{sections(x)}"
                     f'{letter_form_en(L, iid)}<nav class="pn"><span></span><a href="../en/index.html">All English issues</a><span></span></nav>{FORM_JS}')
         else:
           body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>{art}'
-                f'<div class="date">{esc(L)}　{esc(when(x))}{"　夜刊" if x.get("edition") == "night" else ""}</div>'
-                f"<h1>{esc(headline)}</h1>"
-                f'<p class="open">{esc(x.get("opening"))}</p>'
+                f'<div class="date">{esc(L_)}　{esc(when(x))}{"　夜刊" if x.get("edition") == "night" else ""}</div>'
+                f"<h1>{esc(word_line if same else headline)}</h1>"
+                f'{open_}'
                 f'<div class="swipe"><a href="../#{esc(iid)}">用滑卡讀這一期，也可以寫信給侯百千 →</a></div>{world_link(iid, "在百千世界裡讀這一期")}'
                 f"{sections(x)}"
                 f'<section class="intro">{INTRO}</section>'
@@ -1078,13 +1082,16 @@ def main():
         og = None
         ogf = next((f"{iid}.{e}" for e in ("png", "jpg") if (NEWS / "og" / f"{iid}.{e}").exists()), None)  # 2026-12-24 起新的存 JPEG，舊期是 PNG
         if ogf:
-            og = {"url": f"{SITE}news/og/{ogf}", "alt": f"百千報 The Hundred {L}：{headline}"}
+            og = {"url": f"{SITE}news/og/{ogf}", "alt": f"百千報 The Hundred {L_}：{headline}"}
+        mine = collect(x, meta, headline, L, og)
+        titles = ("; " if EN else "、").join(a["o"]["title"] for a in mine) or headline
+        desc = (word_line + (". " if EN else "。") if word else "") + titles  # 網頁摘要：本期詞，後面接各篇標題
         other = alt.get("id") if alt.get("id") in ids else None
         pu = lambda i: f"{SITE}news/p/{i}.html"
         pair = ((pu(other), pu(iid)) if EN else (pu(iid), pu(other))) if other else None
         (OUT / f"{iid}.html").write_text(page(title, desc, url, body, og, pair=pair, sw=f"{other}.html" if other else None), "utf-8")
         keep.add(f"{iid}.html")
-        arts += collect(x, meta, headline, L, og)
+        arts += mine
         if not EN and issue_story_spec(meta, x):
             STORY[iid] = issue_story_spec(meta, x)
     EN = False
