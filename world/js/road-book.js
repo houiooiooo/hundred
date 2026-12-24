@@ -9,7 +9,7 @@ import { one, ONE } from './land-scenes.js';
 import { Pet, SEATS } from './maru.js';
 
 const K = .8, V = new T.Vector3(), B = new T.Box3(), Q = new T.Box3(), mem = { get() { try { return JSON.parse(localStorage.getItem('bw.met')) || {}; } catch { return {}; } }, set(o) { try { localStorage.setItem('bw.met', JSON.stringify(o)); } catch { } } };
-const WHO = ['her', 'me', 'smith', 'kid', 'runner', 'nun', 'keeper', 'lao', 'shorts', 'zombie', 'mount', 'seaman', 'goose', 'kitten', 'maltese', 'horse', 'mouse', 'sparrow', 'scooter'], SMALL = { goose: 1, kitten: 1, maltese: 1, mouse: 1, sparrow: 1 }, N = { kid: 2, kitten: 2 };
+const WHO = ['her', 'me', 'smith', 'kid', 'runner', 'nun', 'keeper', 'lao', 'shorts', 'zombie', 'mount', 'seaman', 'goose', 'kitten', 'maltese', 'horse', 'mouse', 'sparrow', 'scooter'].filter(k => !CAST[k].rest), SMALL = { goose: 1, kitten: 1, maltese: 1, mouse: 1, sparrow: 1 }, N = { kid: 2, kitten: 2 };
 const rare = (L, met) => L.map(k => [k, (met[k] || 0) + Math.random() * 3.2e8]).sort((a, b) => a[1] - b[1]).map(q => q[0]); // 沒遇過的先，最近遇過的後
 
 class Pal extends Pet { // 路上的小動物：平常自己走，拎起來就跟丸丸一樣

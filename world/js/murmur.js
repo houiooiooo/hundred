@@ -1,5 +1,6 @@
-// 百千世界平常的聲音：遠遠的風、晚上的蟲、隔很久才一顆的音，和開車、碰到東西、開關頁面。
+// 百千世界平常的聲音：遠遠的風、晚上的蟲，和開車、碰到東西、開關頁面。
 // 主編 2026-12-24：「現在安靜的太大聲了」「不用太複雜」。跟詩神的聲音（relic-voice.js）同一種做法：全部用算的，沒有錄音檔。
+// 自己隔一陣子響一顆的單音拿掉了（主編 2026-12-24：「拿掉單音」），不要加回去。
 // 這裡只看、不改別人的東西：每一格讀 world 的狀態，自己決定要出什麼聲音。裏表同一份。
 import { room as R, voice } from './relic-voice.js';
 import { stage } from './stage.js';
@@ -7,20 +8,14 @@ import { stage } from './stage.js';
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, rnd = (a, b) => a + Math.random() * (b - a), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), on = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const mem = { get() { try { return localStorage.getItem('bw.mute') === '1'; } catch { return false; } }, set(v) { try { localStorage.setItem('bw.mute', v ? '1' : '0'); } catch { } } };
 
-// 在哪裡：[環境多大聲, 悶不悶（高音留到多少）, 音符]。沒寫到的頁面（試貼、聲音、DJ 台、合成獸）整個安靜，讓給它們
-const PLACE = { road: [1, 9000, 1], month: [.75, 5000, 1], home: [.75, 1500, 1], gym: [.45, 1100, .6], isle: [.6, 3800, .7], page: [.42, 1200, .5] }, SOFT = ['tarot', 'stars', 'books', 'art', 'ink', 'diary', 'wall'];
-// 音符：每一顆自己繞一圈，長短都不一樣，所以永遠不會重複同一句。[頻率, 幾秒一次]
-const NOTES = {
-  dawn: [[329.6, 25], [493.9, 33], [415.3, 42], [554.4, 49], [659.3, 60]], day: [[277.2, 27], [329.6, 35], [493.9, 44], [370, 51], [659.3, 63]],
-  dusk: [[220, 25], [277.2, 37], [370, 42], [415.3, 55], [329.6, 60]], night: [[220, 29], [246.9, 38], [329.6, 45], [185, 51], [493.9, 68]],
-  isle: [[293.7, 41], [440, 57], [370, 73]],
-};
+// 在哪裡：[環境多大聲, 悶不悶（高音留到多少）]。沒寫到的頁面（試貼、聲音、DJ 台、合成獸）整個安靜，讓給它們
+const PLACE = { road: [1, 9000], month: [.75, 5000], home: [.75, 1500], gym: [.45, 1100], isle: [.6, 3800], page: [.42, 1200] }, SOFT = ['tarot', 'stars', 'books', 'art', 'ink', 'diary', 'wall'];
 const WOOD = [440, 493.9, 554.4, 659.3, 740, 880, 987.8]; // 路邊的東西，一樣一顆
 
 const HUM = .016; // 查理多大聲
 
 export function murmur({ S, world, stage, busy = () => false }) {
-  let N = null, mute = mem.get(), where = '', T = 0, last = 0, gone = 0, gust = .4, gustTo = .5, gustAt = 0, bird = 9, next = [], key = '', hush = 1, seen = new WeakSet(), tap = -9, holding = null, hops = new Map(), pace = 0, near = 0, ant = null, lid = 1, isle = null, swapped = false, bell = 0, card = -9;
+  let N = null, mute = mem.get(), where = '', T = 0, last = 0, gone = 0, gust = .4, gustTo = .5, gustAt = 0, bird = 9, hush = 1, seen = new WeakSet(), tap = -9, holding = null, hops = new Map(), pace = 0, near = 0, ant = null, lid = 1, isle = null, swapped = false, bell = 0, card = -9;
 
   // ── 一直在的 ──
   function loop(sec, f) { const c = R.c, sr = c.sampleRate, n = sec * sr | 0, b = c.createBuffer(1, n, sr); f(b.getChannelData(0), sr, n); const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.start(0, Math.random() * sec); return s; }
@@ -35,9 +30,9 @@ export function murmur({ S, world, stage, busy = () => false }) {
     { const a = noise(true, .7), b = noise(true, 1), f = F('lowpass', 560, .4), h = F('bandpass', 1900, .5), m = G(.6), q = G(.05), g = put('sea', G(0)); a.connect(f).connect(m).connect(g); b.connect(h).connect(q).connect(g); lfo(.083, 260, f.frequency); lfo(.083, .3, m.gain); lfo(.061, .035, q.gain); }
     { const a = noise(true, 1.1), f = F('highpass', 2600, .4), h = F('lowpass', 7000, .4), g = put('rain', G(0)); a.connect(f).connect(h).connect(G(.16)).connect(g); rain().connect(G(.5)).connect(g); }
     { const g = put('snow', G(0)), a = noise(true, .45), f = F('lowpass', 700, .2); a.connect(f).connect(g); for (const [q, v] of [[293.7, .05], [440, .03]]) { const o = R.osc('sine', q), w = G(v); o.connect(w).connect(g); lfo(rnd(.05, .1), v * .6, w.gain); } }
-    // 查理：不寫實，是一團柔柔的低鳴，跟環境裡那些音同一個調。只有正弦波，沒有雜訊（主編：「引擎聲還是沙沙的」「有點夢幻的空間或許有一些些就好了」）
+    // 查理：不寫實，是一團柔柔的低鳴，跟詩神那些音同一個調。只有正弦波，沒有雜訊（主編：「引擎聲還是沙沙的」「有點夢幻的空間或許有一些些就好了」）
     const car = { mot: G(0), up: G(.3), o: [], turn: null }, warm = F('lowpass', 620, .3), sway = G(.86); { for (const [q, a, up] of [[82.4, .5, 0], [164.8, .85, 0], [247.2, .6, 1], [329.6, .42, 1], [494.4, .09, 1]]) for (const k of [-1, 1]) { const o = R.osc('sine', q), g = G(a * .5), p = P(k * .4); o.q = q * (1 + k * .0011); o.connect(g).connect(p).connect(up ? car.up : warm); lfo(rnd(.07, .19), a * .2, g.gain); car.o.push(o); } car.up.connect(warm); car.turn = lfo(3, .1, sway.gain); warm.connect(sway).connect(car.mot); send(car.mot, .8); }
-    N = { bed, door, L, car }; next = []; key = '';
+    N = { bed, door, L, car };
   }
 
   // ── 一下就過的 ──
@@ -67,7 +62,7 @@ export function murmur({ S, world, stage, busy = () => false }) {
   }
   let slow = 0;
   function levels(dt) {
-    const { L, car, bed, door } = N, { to } = R, d = world.d, isle_ = where === 'isle', md = where === 'isle' ? stage.view.md : null, [g, cut, nk] = PLACE[where] || [0, 1200, 0], held = document.getElementById('app').classList.contains('held'); hush = damp(hush, held ? .16 : 1, held ? 5 : 1.1, dt); // 拿起詩神的東西，這邊讓開
+    const { L, car, bed, door } = N, { to } = R, d = world.d, isle_ = where === 'isle', md = where === 'isle' ? stage.view.md : null, [g, cut] = PLACE[where] || [0, 1200], held = document.getElementById('app').classList.contains('held'); hush = damp(hush, held ? .16 : 1, held ? 5 : 1.1, dt); // 拿起詩神的東西，這邊讓開
     to(bed.gain, g * hush * (where === 'road' && world.trip.y(d.x, d.z) > .05 ? .36 : .6), where === 'off' ? .3 : 1.1); to(door.frequency, cut, .5);
     if (T > gustAt) { gustAt = T + rnd(4, 11); gustTo = Math.random() ** 1.6; } gust = damp(gust, gustTo, .35, dt);
     const h = world.hour ?? 12, dark = md ? md.dark ? 1 : 0 : on(.55, 1, world.sky?.lamp ?? (h < 6 || h > 18 ? 1 : 0)), out = md ? 0 : 1, wx = md?.w; // 島上有自己的天氣
@@ -77,9 +72,6 @@ export function murmur({ S, world, stage, busy = () => false }) {
     // 查理
     const drive = (where === 'road' || world.isle && where === 'isle') && !S.car, sp = drive ? Math.min(13, Math.abs(d.v)) : 0; // 起步慢慢浮上來、音滑到準；越快越亮一點；停下來滑下去、淡掉
     pace = damp(pace, sp, sp > pace ? 1.5 : 1, dt); near = damp(near, sp > .3 ? .4 + .6 * clamp(sp / 9) : 0, sp > .3 ? 1.6 : 1.1, dt); const tune = (isle_ ? .891 : 1) * 2 ** (-3 * (1 - on(0, 5, pace)) / 12); for (const o of car.o) to(o.frequency, o.q * tune, .15); to(car.up.gain, .3 + .7 * clamp(pace / 11), .3); to(car.turn.frequency, 1.6 + pace * .22, .4); to(car.mot.gain, near * hush * HUM, .25);
-    // 音符
-    const k = md ? 'isle' : dark > .5 ? 'night' : h < 8.5 ? 'dawn' : h > 15.6 ? 'dusk' : 'day'; if (k !== key) { const first = !key; key = k; next = NOTES[k].map(([, s], i) => T + (first && !i ? rnd(2, 4) : rnd(.15, 1) * s)); }
-    NOTES[k].forEach(([q, s], i) => { if (T < next[i]) return; next[i] = T + s * rnd(.92, 1.08); if (hush > .7 && nk && Math.random() < .82) felt(q, rnd(.022, .04) * nk, (i / (NOTES[k].length - 1) - .5) * 1.1); });
     if (out && dark < .15 && (bird -= dt) < 0) { bird = rnd(14, 46); if (where === 'road' || where === 'month') chirp(); }
   }
   function events() { // 這一格發生了什麼
