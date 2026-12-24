@@ -12,6 +12,7 @@
   function img(src) {
     return new Promise(function (ok, no) {
       var i = new Image();
+      i.crossOrigin = 'anonymous';  // 圖從別的網域來（例如預覽網址）也能把畫好的圖交出去
       i.decoding = 'async';
       i.onload = function () { ok(i); };
       i.onerror = function () { no(new Error('img ' + src)); };
