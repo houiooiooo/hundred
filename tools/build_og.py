@@ -299,38 +299,40 @@ def render_story(meta, x, key, o, fonts, ImageFont, Image, ImageDraw):
     """IG 限動用直式圖（1080×1920）：上半當期的畫，下半報頭、欄名・期數、篇名。連結貼紙由發的人自己加，所以下方留白。"""
     img = Image.new("RGB", (SW, SH), DARK)
     d = ImageDraw.Draw(img)
+    L, R = 110, SW - 110
+    text = o.get("title") or ""
+    # 只印標題後字變少：一行放得下就用大字，兩行以內用次大字；整塊再往下移一點，下面不會空一大塊（2026-12-24）
+    for size, most in ((120, 1), (96, 2), (76, 5), (68, 5), (62, 5), (56, 5), (50, 5), (44, 99)):
+        f = load(ImageFont, fonts["semibold"], size)
+        lines = wrap_words(d, text, f, R - L)
+        if len(lines) <= most and len(lines[-1].strip()) > 1:  # 不讓最後一行只剩一個字
+            break
+    lh = int(size * 1.45)
+    dy = max(0, min(100, (SH - 220 - (1230 + len(lines) * lh + 90)) // 2))
     art_n, no_i = art_of(meta, x)
     photo = cover_photo(x, Image)
     if photo:
         photo.thumbnail((SW - 280, 740), Image.LANCZOS) if photo.height > 740 else None
         m = Image.new("L", (photo.width * 2, photo.height * 2), 0)
         ImageDraw.Draw(m).rounded_rectangle((0, 0, photo.width * 2 - 1, photo.height * 2 - 1), 48, fill=255)
-        img.paste(photo, ((SW - photo.width) // 2, 220), m.resize(photo.size, Image.LANCZOS))
+        img.paste(photo, ((SW - photo.width) // 2, 220 + dy), m.resize(photo.size, Image.LANCZOS))
     elif art_n:
-        paste_art(img, Image, art_n, (140, 230, SW - 140, 930))
-    L, R = 110, SW - 110
+        paste_art(img, Image, art_n, (140, 230 + dy, SW - 140, 930 + dy))
     brand = load(ImageFont, fonts["black"], 60)
-    d.text((L, 1020), "百 千 報", font=brand, fill=SEAL_D)
+    d.text((L, 1020 + dy), "百 千 報", font=brand, fill=SEAL_D)
     en = load(ImageFont, fonts["regular"], 32)
-    d.text((L + d.textlength("百 千 報", font=brand) + 24, 1044), "The Hundred", font=en, fill=CREAM3)
+    d.text((L + d.textlength("百 千 報", font=brand) + 24, 1044 + dy), "The Hundred", font=en, fill=CREAM3)
     small = load(ImageFont, fonts["regular"], 38)
     col = load(ImageFont, fonts["semibold"], 38)
     c = column(key, o)
     head = meta["special"] if meta.get("special") else f"第 {no_i} 期"
-    if column(key, o) == head:  # 欄名就是特輯名時不重複
+    if head in (c, o.get("title")):  # 欄名或篇名就是特輯名時不重複
         head = ""
-    d.text((L, 1120), c, font=col, fill=SEAL_D)
-    d.text((L + d.textlength(c, font=col) + 22, 1120), head, font=small, fill=CREAM2)
-    text = o.get("title") or ""
-    for size in (76, 68, 62, 56, 50, 44):
-        f = load(ImageFont, fonts["semibold"], size)
-        lines = wrap_words(d, text, f, R - L)
-        if len(lines) <= 5 and len(lines[-1].strip()) > 1:  # 不讓最後一行只剩一個字
-            break
-    lh = int(size * 1.45)
+    d.text((L, 1120 + dy), c, font=col, fill=SEAL_D)
+    d.text((L + d.textlength(c, font=col) + 22, 1120 + dy), head, font=small, fill=CREAM2)
     for i, ln in enumerate(lines):
-        d.text((L, 1230 + i * lh), ln, font=f, fill=CREAM)
-    d.text((L, 1230 + len(lines) * lh + 40), "侯百千 主編", font=small, fill=CREAM3)
+        d.text((L, 1230 + dy + i * lh), ln, font=f, fill=CREAM)
+    d.text((L, 1230 + dy + len(lines) * lh + 40), "侯百千 主編", font=small, fill=CREAM3)
     return img
 
 
@@ -344,7 +346,7 @@ def story_spec(meta, x, key, o, root="../../"):
         cover = None
     col = column(key, o)
     head = meta["special"] if meta.get("special") else f"第 {no_i} 期"
-    if col == head:  # 欄名就是特輯名時不重複，跟 render_story 一致
+    if head in (col, o.get("title")):  # 欄名或篇名就是特輯名時不重複，跟 render_story 一致
         head = ""
     spec = {"k": "news", "col": col, "head": head, "title": o.get("title") or ""}
     if cover:
@@ -355,8 +357,10 @@ def story_spec(meta, x, key, o, root="../../"):
 
 
 def issue_story_spec(meta, x, root=""):
-    """整期限動圖（滑卡封面的「整期限動」鍵）：上半當期的畫，下半特輯名或期數、開場句。沒有開場句也沒有標題就回 None。"""
-    title = x.get("opening") or meta.get("title") or ""
+    """整期限動圖（滑卡封面的「整期限動」鍵）：上半當期的畫，下半特輯名或期數、標題。
+    只印標題，不印開場句（主編 2026-12-24 21:55「可不可以改程式只抓標題即可」）：特輯用整期標題，日刊用第一篇的標題，夜刊用該篇標題，
+    都是 news/issues/index.json 那一期的 title（最早十期是頭條那篇的標題）。沒有標題就回 None。"""
+    title = meta.get("title") or ""
     if not title:
         return None
     _, no_i = art_of(meta, x)

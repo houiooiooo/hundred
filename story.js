@@ -93,11 +93,21 @@
       var ctx = c.getContext('2d');
       ctx.fillStyle = DARK; ctx.fillRect(0, 0, SW, SH);
       ctx.imageSmoothingQuality = 'high';
+      var L = 110, R = SW - 110;
+      // 大字只印標題（主編 2026-12-24）。一行放得下就用大字，兩行以內用次大字；整塊再往下移一點，下面不會空一大塊
+      var size, lines, sizes = [[120, 1], [96, 2], [76, 5], [68, 5], [62, 5], [56, 5], [50, 5], [44, 99]];
+      for (var i = 0; i < sizes.length; i++) {
+        size = sizes[i][0]; ctx.font = '600 ' + size + 'px ' + F;
+        lines = wrapWords(ctx, o.title || '', R - L);
+        if (lines.length <= sizes[i][1] && lines[lines.length - 1].trim().length > 1) break;
+      }
+      var lh = Math.floor(size * 1.45);
+      var dy = Math.max(0, Math.min(100, Math.floor((SH - 220 - (1230 + lines.length * lh + 90)) / 2)));
       if (pic && o.cover) {
         var w = pic.naturalWidth, h = pic.naturalHeight;
         if (h > 740) { var s = Math.min((SW - 280) / w, 740 / h); w = Math.round(w * s); h = Math.round(h * s); }
         var x = Math.floor((SW - w) / 2);
-        ctx.save(); roundRect(ctx, x, 220, w, h, 24); ctx.clip(); ctx.drawImage(pic, x, 220, w, h); ctx.restore();
+        ctx.save(); roundRect(ctx, x, 220 + dy, w, h, 24); ctx.clip(); ctx.drawImage(pic, x, 220 + dy, w, h); ctx.restore();
       } else if (pic) {
         var bw = 800, bh = 700, s2 = Math.min(1, bw / pic.naturalWidth, bh / pic.naturalHeight);
         var aw = Math.round(pic.naturalWidth * s2), ah = Math.round(pic.naturalHeight * s2);
@@ -105,25 +115,17 @@
         var tc = t.getContext('2d'); tc.imageSmoothingQuality = 'high';
         tc.drawImage(pic, 0, 0, aw, ah);
         tc.globalCompositeOperation = 'source-in'; tc.fillStyle = CREAM; tc.fillRect(0, 0, aw, ah);  // 畫是透明底的線，染成米白
-        ctx.drawImage(t, 140 + Math.floor((bw - aw) / 2), 230 + Math.floor((bh - ah) / 2));
+        ctx.drawImage(t, 140 + Math.floor((bw - aw) / 2), 230 + dy + Math.floor((bh - ah) / 2));
       }
-      var L = 110, R = SW - 110;
       var brand = '900 60px ' + F, en = '400 32px ' + F, small = '400 38px ' + F, col = '600 38px ' + F;
-      text(ctx, '百 千 報', L, 1020, brand, SEAL_D);
+      text(ctx, '百 千 報', L, 1020 + dy, brand, SEAL_D);
       ctx.font = brand; var bwid = ctx.measureText('百 千 報').width;
-      text(ctx, 'The Hundred', L + bwid + 24, 1044, en, CREAM3);
-      text(ctx, o.col, L, 1120, col, SEAL_D);
+      text(ctx, 'The Hundred', L + bwid + 24, 1044 + dy, en, CREAM3);
+      text(ctx, o.col, L, 1120 + dy, col, SEAL_D);
       ctx.font = col; var cw = ctx.measureText(o.col).width;
-      if (o.head) text(ctx, o.head, L + cw + 22, 1120, small, CREAM2);
-      var size, lines, sizes = [76, 68, 62, 56, 50, 44];
-      for (var i = 0; i < sizes.length; i++) {
-        size = sizes[i]; ctx.font = '600 ' + size + 'px ' + F;
-        lines = wrapWords(ctx, o.title || '', R - L);
-        if (lines.length <= 5 && lines[lines.length - 1].trim().length > 1) break;
-      }
-      var lh = Math.floor(size * 1.45);
-      lines.forEach(function (ln, k) { text(ctx, ln, L, 1230 + k * lh, '600 ' + size + 'px ' + F, CREAM); });
-      text(ctx, '侯百千 主編', L, 1230 + lines.length * lh + 40, small, CREAM3);
+      if (o.head) text(ctx, o.head, L + cw + 22, 1120 + dy, small, CREAM2);
+      lines.forEach(function (ln, k) { text(ctx, ln, L, 1230 + dy + k * lh, '600 ' + size + 'px ' + F, CREAM); });
+      text(ctx, '侯百千 主編', L, 1230 + dy + lines.length * lh + 40, small, CREAM3);
       return c;
     });
   }
