@@ -1,0 +1,85 @@
+{
+ "published": "2026-12-24T10:00:00+08:00",
+ "edition": "morning",
+ "art": 63,
+ "order": [
+  "craft"
+ ],
+ "id": "20261224-1000-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261224-1000",
+  "label": "中文版"
+ },
+ "cover": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-cover.webp",
+ "cover_alt": "The synth beast: a blue egg set with a gold, a white and a black bead, and three glowing orbs in its belly",
+ "opening": "There is an empty egg, and it eats sounds.",
+ "special": "How to play Hundred's World (4): The synth beast",
+ "title": "How to play Hundred's World (4): The synth beast",
+ "craft": {
+  "tag": "Special",
+  "sub": "Hundred's World",
+  "title": "How to play Hundred's World (4): The synth beast",
+  "target": "There is an empty egg, and it eats sounds.",
+  "body": "Beside the DJ decks in the house there is an egg. He is an instrument, he is called the synth beast, and he exists only in Hundred's World, so nobody has learned to play him yet.\n\nOpen the synth beast｜https://houiooiooo.github.io/hundred/beast/\n\nTap it once and it makes a sound. Pull outward on its body with a finger, and the body gets longer and so does the sound. The further you pull, the higher the note, like a string. Let go, and it springs back.\n\nPress and hold, and you can pick it up and move it. On the left it sounds like a drum, and on the right like a synthesizer.\n\n【圖1】\n\nIts skin is cut from Bai-Cian's paintings. There are three, and you change them by pressing the egg at the top right.\n\n## The belly\n\nPress \"聲音\" (sounds), and there is a row of glowing orbs at the bottom, one sound to an orb. Drag one upward and put it in the belly, and the egg starts to breathe with it.\n\nThere are drums, bass and electric piano, and also rain, insects, a train and a washing machine. The washing machine can go in together with the techno drums. Out on the balcony, where it usually is, it repeats itself all the time as well.\n\nTap an orb in the belly, and it changes to another part of the same sound. There are four kinds of rain: in a puddle, inside a tent, in the woods, inside a house. One of the parts of the train was recorded in 2007 by somebody in Argentina, in between two carriages [1].\n\nAn egg holds four sounds at most. Put in a fifth, and the earliest one is spat out. If you can't bear to part with it you can put it back, and then the next one is spat out.\n\n【圖2】\n\nYour own sounds are fine too. Press \"加聲音\" (add a sound), inside \"我的\" (mine). A video is also fine. It only eats the sound.\n\n## Size\n\nIts size is its pitch. Spread two fingers and it gets bigger, and the sound gets lower. Pinch, and it gets smaller, and the sound gets higher. It is probably the same with elephants and mice.\n\nBrightness is volume. Slide a finger up its body and it gets brighter and louder. Slide all the way down and it turns grey, with no sound. It is still there.\n\n【圖3】\n\nSliding left and right is speed, from a quarter to four times. Whatever the multiple, it stays on the beat with the others, so you can change it as you like. When there are sounds in the belly and you want to stretch it, take hold of its edge.\n\nIf one is not enough, drag another up from the bottom left, twelve at most. Push one into another and wait a moment, and they stick together into one.\n\n【圖4】\n\nThe beads, changing scenes and recording are written at the end, and the rest is in the \"?\" at the top right. Scroll to the very bottom of it and there are some example eggs: techno, house, jazz. The examples used to be at the front, and later I put them away. To open it and see something already made is too limiting.\n\n## Empty\n\nSo every time you open it, it is an empty egg. It doesn't remember where you got to last time.\n\nIf you want to keep one, press an empty place under \"蛋\" (eggs) and give it a name, and it will stay on the shelf. If you use Safari, though, and don't come back for seven days, it tidies it away for you. Next to it is \"傳出去\" (send), which can save it as a file, an MP3.\n\nSend this MP3 to a friend, and what the friend hears is a piece of sound. When he presses \"打開檔案\" (open a file) in the synth beast, what hatches is that egg, with all the sounds still in its belly. He can take one out and put something else in.\n\n【圖5】\n\nThe name synth beast is temporary too. At first it was called the synthesizer creature, and later it was called this for the time being. Perhaps one day there will be a new name.\n\n## More: the beads\n\nThe beads are effects. There are three, and you see them when you press \"珠子\" (beads). Drag one upward and set it into the body, and it affects only that egg.\n\n1. Filter, on the left. The middle is the original sound. Push up and only the high part is left, push down and only the low part is left.\n2. Delay, on the right, is an echo. Push up for more, down for less.\n3. Reverb, in the middle, is like putting it in a very large room. Again, push up for more, down for less.\n\n【圖6】\n\nWhile one hand pushes a bead, the other can go on tapping. If you don't want a bead any more, press and hold it, drag it outside the egg and let go. A very small egg has room for only one.\n\n## More: changing scenes\n\n1. Press \"場\" (scenes), and then \"存這場\" (save this scene). The eggs on the screen now, with the sounds in their bellies, their sizes and their beads, are saved together as scene 1.\n2. Add an egg, or change a few of the sounds, and save again. That is scene 2.\n3. Press a number to change scenes. It waits until the next bar to change, so you can press a little early. Press again before it changes, and it is cancelled.\n\n【圖7】\n\nSaved scenes are still there after you close it and open it again. To delete one, press the egg at the top right.\n\n## More: recording\n\n1. Press the red dot at the top left, and the time starts running beside it.\n2. Press again to stop. One recording can be twenty minutes at most.\n3. A recording can be saved as an MP3. It also becomes the first thing under \"我的\" (mine), and you can drag it back and feed it to the egg. The DJ decks can get at it too.\n\n【圖8】\n\nOnly the sound of the synth beast is recorded. The sound of the room doesn't get in.",
+  "notes": [
+   "It was recorded by felix.blume on a train from Tucumán to Buenos Aires, and is on Freesound: https://freesound.org/people/felix.blume/sounds/165845/ . The authors of the built-in recordings, such as the rain, the train and the washing machine, have opened them to anyone to use (CC0). The melodies were synthesized by Hundred's World itself."
+  ],
+  "tags": [
+   "Synthesizers",
+   "DJ",
+   "Making things"
+  ],
+  "question": "",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft.webp",
+    "alt": "Two phone screens of the synth beast: on the left a blue egg, and on the right the egg being stretched upward",
+    "caption": "On the left a tap, and on the right a pull upward. The words on red are this paper's explanations (labels in Chinese)."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-2.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-2.webp",
+    "alt": "On the left a pale blue orb being dragged toward the egg, and on the right the egg with four glowing orbs inside",
+    "caption": "On the left, dragging the rain up. The belly on the right has rain, techno drums, electric piano and a washing machine."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-3.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-3.webp",
+    "alt": "On the left one large egg and one small one, and on the right one bright egg and one that has turned grey",
+    "caption": "Size is pitch, and brightness is volume."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-4.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-4.webp",
+    "alt": "On the left the egg with ×2 written above it, and on the right two eggs touching and about to stick together",
+    "caption": "On the left, slid to twice the speed. On the right, two about to stick together."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-5.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-5.webp",
+    "alt": "On the left the screen for saving an egg and giving it a name, and on the right the screen for saving it as a file",
+    "caption": "On the left giving it a name, and on the right saving it as a file."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-6.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-6.webp",
+    "alt": "On the left a gold bead being dragged toward the egg, and on the right the egg set with a gold, a white and a black bead",
+    "caption": "On the left, dragging the filter up. On the right all three are set."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-7.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-7.webp",
+    "alt": "On the left two eggs on the screen, with two small pictures of scenes below, and on the right scene 1 again, with only one egg",
+    "caption": "On the left two scenes have been saved, and on the right it is back to scene 1."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-8.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261224-1000-craft-8.webp",
+    "alt": "On the left 0:12 beside the red dot, and on the right the waveform of the finished recording and a button for saving it as an MP3",
+    "caption": "On the left, twelve seconds into recording. On the right, what it looks like when it is done."
+   }
+  ]
+ }
+}
