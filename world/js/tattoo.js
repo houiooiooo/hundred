@@ -8,6 +8,7 @@ import { store, today, hash, LIVE } from './store.js';
 import { save as saveTo, fileUrl } from './save.js';
 import { book } from './book.js';
 import { placeName } from './place.js';
+import { ruler } from './ruler.js';
 
 const SKIN = ['#efd2ba', '#dfb18e', '#c08c66', '#8b5b3e', '#e8e3d9'], BG = '#e8e1d5';
 const OFF = 58, PH = 178; let root, V, works = [], mine = [], trials = [];
@@ -38,7 +39,7 @@ class BodyView {
     if (!A.anchor || !A.design) return; const h = A.w / A.design.ratio, R = Math.hypot(A.w, h) / 2 + 2.5; this.body.unfold(A.anchor.tri, A.anchor.p, A.anchor.n, A.anchor.up, R); this.stick();
   }
   stick() { if (!A.anchor || !A.design) return; const g = this.body.sticker(A.w, A.w / A.design.ratio, A.rot, A.flip); this.st.geometry.dispose(); this.st.geometry = g; this.gp.geometry = g; stage.draw(); }
-  tex() { const mk = c => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; return t; }; this.ink.map?.dispose(); this.ink.map = mk(A.design.canvas); this.ink.opacity = .94; this.ink.needsUpdate = true; A.gaps = gaps(A.design); this.gapM.map?.dispose(); this.gapM.map = mk(A.gaps.canvas); this.gapM.needsUpdate = true; this.gp.visible = A.gap; }
+  tex() { const mk = c => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; return t; }; this.ink.map?.dispose(); this.ink.map = mk(A.design.canvas); this.ink.opacity = .94; this.ink.needsUpdate = true; A.gaps = A.design.gap || gaps(A.design); this.gapM.map?.dispose(); this.gapM.map = mk(A.gaps.canvas); this.gapM.needsUpdate = true; this.gp.visible = A.gap; }
   setSkin(i) { A.skin = i; this.mat.color.set(SKIN[i]); stage.draw(); }
   reshape(o) { const b = this.body; b.shape(o); if (A.anchor) { const a = A.anchor, i = b.index, P = b.pos; a.p.set(0, 0, 0); a.n.set(0, 0, 0); for (let k = 0; k < 3; k++) { const v = i[a.tri * 3 + k] * 3; a.p.x += P[v] * a.k[k]; a.p.y += P[v + 1] * a.k[k]; a.p.z += P[v + 2] * a.k[k]; a.n.x += b.nor[v]; a.n.y += b.nor[v + 1]; a.n.z += b.nor[v + 2]; } a.n.normalize(); a.bone = b.axisAt(a.p.x, a.p.y, a.p.z, a.up); this.tgtW.copy(a.p); this.redo(); } stage.draw(); }
   girth() { return A.anchor ? this.body.girth(A.anchor.tri, A.anchor.p, A.anchor.up) : 0; }
@@ -58,7 +59,7 @@ class PhotoView {
   resize(w, h) { if (!this.iw) return; const H = h - 70 - PH; this.k = Math.min(w / this.iw, H / this.ih) * (this.z || 1); const vw = w / this.k, vh = h / this.k, oy = (70 - PH) / 2 / this.k; Object.assign(this.camera, { left: -vw / 2 - this.px, right: vw / 2 - this.px, top: vh / 2 + oy - this.py, bottom: -vh / 2 + oy - this.py }); this.camera.updateProjectionMatrix(); this.oy = oy; }
   toWorld(px, py) { return [(px - stage.w / 2) / this.k - this.px, -(py - stage.h / 2) / this.k + this.oy - this.py]; }
   toScreen(x, y) { return [(x + this.px) * this.k + stage.w / 2, -(y + this.py - this.oy) * this.k + stage.h / 2]; }
-  tex() { if (!A.design) return; const c = cv(A.design.w, A.design.h), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.globalAlpha = .93; x.drawImage(A.design.canvas, 0, 0); this.mat.map?.dispose(); this.mat.map = new T.CanvasTexture(c); this.mat.map.colorSpace = T.SRGBColorSpace; this.mat.map.anisotropy = 8; this.mat.needsUpdate = true; A.gaps = gaps(A.design); this.gapM.map?.dispose(); this.gapM.map = new T.CanvasTexture(A.gaps.canvas); this.gapM.needsUpdate = true; this.gp.visible = A.gap; this.redo(); }
+  tex() { if (!A.design) return; const c = cv(A.design.w, A.design.h), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.globalAlpha = .93; x.drawImage(A.design.canvas, 0, 0); this.mat.map?.dispose(); this.mat.map = new T.CanvasTexture(c); this.mat.map.colorSpace = T.SRGBColorSpace; this.mat.map.anisotropy = 8; this.mat.needsUpdate = true; A.gaps = A.design.gap || gaps(A.design); this.gapM.map?.dispose(); this.gapM.map = new T.CanvasTexture(A.gaps.canvas); this.gapM.needsUpdate = true; this.gp.visible = A.gap; this.redo(); }
   size() { return Math.min(this.iw, this.ih) * this.p.s; }
   at(u, v) { // u,v：-.5～.5
     const p = this.p, W = this.size(), H = W / A.design.ratio; let x = (A.flip ? -u : u), y = v; const b = p.bend * 1.45; let X = Math.abs(b) > .01 ? Math.sin(x * 2 * b) / (2 * b) : x; let Y = y; const sh = Math.abs(b) > .01 ? (1 - Math.cos(x * 2 * b)) * .12 * p.tilt : 0; const pr = 1 + p.tilt * y * .55; X *= pr; Y = Y * (1 - Math.abs(p.tilt) * .18) - sh; let gx = 0, gy = 0; for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const w = B2(i, u + .5) * B2(j, v + .5); gx += w * p.g[j * 3 + i][0]; gy += w * p.g[j * 3 + i][1]; } X = X * W + gx * W; Y = Y * H + gy * W; const c = Math.cos(p.rot), s = Math.sin(p.rot); return [p.x + X * c - Y * s, p.y + X * s + Y * c]; }
@@ -69,12 +70,12 @@ const B2 = (i, t) => i === 0 ? (1 - t) ** 2 : i === 1 ? 2 * t * (1 - t) : t * t;
 let bodyV, photoV;
 
 // ── 介面 ──
-const IC = { lib: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M16.500 13.500v6M13.500 16.500h6"/>', flip: '<path d="M12 3v18M9 7 4 17h5zM15 7l5 10h-5z"/>', gap: '<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 0 0 17z" fill="currentColor"/>', body: '<circle cx="12" cy="5" r="2.500"/><path d="M12 9c-4 0-5 1.500-6 6M12 9c4 0 5 1.500 6 6M9.500 10v11M14.500 10v11"/>', out: '<path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M4.500 19.500h15"/>', save: '<path d="M6 4h12v16l-6-4.500L6 20z"/>' };
+const IC = { lay: '<path d="M12 3.500c2.500 2 2.500 4.500 0 6-2.500-1.500-2.500-4 0-6ZM6.500 11.500c2.500 2 2.500 4.500 0 6-2.500-1.500-2.500-4 0-6ZM17.500 11.500c2.500 2 2.500 4.500 0 6-2.500-1.500-2.500-4 0-6Z"/><path d="M12 9.500v2M6.500 17.500v2.500M17.500 17.500v2.500"/>', lib: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M16.500 13.500v6M13.500 16.500h6"/>', flip: '<path d="M12 3v18M9 7 4 17h5zM15 7l5 10h-5z"/>', gap: '<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 0 0 17z" fill="currentColor"/>', body: '<circle cx="12" cy="5" r="2.500"/><path d="M12 9c-4 0-5 1.500-6 6M12 9c4 0 5 1.500 6 6M9.500 10v11M14.500 10v11"/>', out: '<path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M4.500 19.500h15"/>', save: '<path d="M6 4h12v16l-6-4.500L6 20z"/>' };
 const btn = (k, t) => `<button data-a="${k}"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${t}</span></button>`;
 export async function init(el) {
   root = el; el.innerHTML = `<div class="top"><div class="dim"><b id="t-w"></b><em>×</em><b id="t-h"></b><span>公分</span></div><div class="tools"><button class="ic" data-tell aria-label="分享試貼">${UP}</button><button class="ic" data-a="save" aria-label="存起來"><svg viewBox="0 0 24 24">${IC.save}</svg></button></div></div><div id="t-knobs" hidden></div>
-  <div class="t-panel"><button class="pill t-own" data-own>＋ 自己的圖</button><input type="file" accept="image/*" hidden data-ownf><div class="t-modes" role="tablist"></div><div class="ruler" role="slider" tabindex="0"><canvas></canvas><i></i><output></output></div><div class="t-bar">${btn('lib', '圖')}${btn('flip', '翻面')}${btn('gap', '留白')}${btn('body', '身體')}${btn('out', '存圖・預約')}</div></div>`;
-  el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); }); el.querySelector('[data-tell]').onclick = () => tell('tattoo'); ruler(); { const f = el.querySelector('[data-ownf]'); el.querySelector('[data-own]').onclick = () => f.click(); f.onchange = async () => { await upload(f.files[0]); f.value = ''; }; }
+  <div class="t-panel"><button class="pill t-own" data-own>＋ 自己的圖</button><input type="file" accept="image/*" hidden data-ownf><div class="t-modes" role="tablist"></div><div class="ruler" role="slider" tabindex="0"><canvas></canvas><i></i><output></output></div><div class="t-bar" style="grid-template-columns:repeat(5,1fr) 1.4fr">${btn('lib', '圖')}${btn('lay', '排圖')}${btn('flip', '翻面')}${btn('gap', '留白')}${btn('body', '身體')}${btn('out', '存圖・預約')}</div></div>`;
+  el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); }); el.querySelector('[data-tell]').onclick = () => tell('tattoo'); rule = ruler(el.querySelector('.ruler'), () => MODES[A.tool], { change: show }); { const f = el.querySelector('[data-ownf]'); el.querySelector('[data-own]').onclick = () => f.click(); f.onchange = async () => { await upload(f.files[0]); f.value = ''; }; }
   bodyV = new BodyView(); photoV = new PhotoView(); V = bodyV; handlers.tattoo = gest;
   const [w] = await Promise.all([worksIndex(), bodyV.ready()]); works = w; A.design = await fromWork(works[Math.floor(hash(today() + 'w') * works.length)]?.[0] || 'P060').catch(() => fromWork('P060')); bodyV.tex(); modes();
   // 開場：貼在左前臂
@@ -82,37 +83,28 @@ export async function init(el) {
   store.list('designs').then(l => { mine = l; }); store.list('trials').then(l => { trials = l.sort((a, b) => b.t - a.t); });
 }
 export function enter(o) { stage.show(V); show(); drawRuler(); if (o) come(o); }
-async function come(o) { // 從部位、畫作、繪圖桌過來的
+async function come(o) { // 從部位、畫作、繪圖桌過來的，或 try/#lay 直接打開排圖
+  if (o.lay) return layout();
   if (A.mode !== 'body') setMode('body'); if (o.work) try { await use(await fromWork(o.work)); } catch { toast('圖沒有載到，再按一次'); }
   if (o.at) { A.anchor = { tri: o.at.tri, k: o.at.k, p: new T.Vector3(), n: new T.Vector3(), up: new T.Vector3() }; bodyV.reshape({}); show(); } if (A.anchor) bodyV.lookAt(A.anchor);
 }
 export function leave() {}
-function show() { if (!A.design) return; const cm = A.mode === 'body' ? A.w : photoV.cm ? photoV.size() / photoV.cm : null, f = v => v >= 10 ? v.toFixed(1) : v.toFixed(1); $('#t-w').textContent = cm ? f(cm) : '—'; $('#t-h').textContent = cm ? f(cm / A.design.ratio) : '—'; $('[data-a=flip]').setAttribute('aria-pressed', A.flip); $('[data-a=gap]').setAttribute('aria-pressed', A.gap); drawRuler(); }
+const cmNow = () => A.mode === 'body' ? A.w : photoV.cm ? photoV.size() / photoV.cm : null;
+function show() { if (!A.design) return; const cm = cmNow(), f = v => v >= 10 ? v.toFixed(1) : v.toFixed(1); $('#t-w').textContent = cm ? f(cm) : '—'; $('#t-h').textContent = cm ? f(cm / A.design.ratio) : '—'; $('[data-a=flip]').setAttribute('aria-pressed', A.flip); $('[data-a=gap]').setAttribute('aria-pressed', A.gap); drawRuler(); }
 
 // ── 尺 ──
 const MODES = {
   size: { t: '大小', get: () => A.mode === 'body' ? A.w : photoV.cm ? photoV.size() / photoV.cm : photoV.p.s * 100, set: v => { if (A.mode === 'body') { A.w = v; bodyV.redo(); } else { photoV.p.s = photoV.cm ? v * photoV.cm / Math.min(photoV.iw, photoV.ih) : v / 100; photoV.redo(); } }, min: 1.5, max: 60, px: 26, u: () => A.mode === 'body' || photoV.cm ? '公分' : '%', d: 1 },
   rot: { t: '角度', get: () => { let r = (A.mode === 'body' ? A.rot : photoV.p.rot) * 180 / Math.PI; r = ((r + 180) % 360 + 360) % 360 - 180; return r; }, set: v => { const r = v * Math.PI / 180; if (A.mode === 'body') { A.rot = r; bodyV.stick(); } else { photoV.p.rot = r; photoV.redo(); } }, min: -180, max: 180, px: 5, u: () => '度', d: 0, step: 5 },
-  girth: { t: '粗細', body: 1, get: () => GI.v, set: v => { const k = A.anchor.bone.k; if (k === 'sp') return; const th = { ...bodyV.body.o.thick }; th[k] = clamp(th[k] * v / GI.v, .55, 1.9); bodyV.reshape({ thick: th }); GI.v = bodyV.girth(); }, min: 10, max: 95, px: 22, u: () => '公分一圈', d: 1 },
+  girth: { t: '粗細', body: 1, get: () => GI.v, set: v => { const k = A.anchor.bone.k; if (k === 'sp') return; const th = { ...bodyV.body.o.thick }; th[k] = clamp(th[k] * v / GI.v, .55, 1.9); bodyV.reshape({ thick: th }); GI.v = bodyV.girth(); }, min: 10, max: 95, px: 22, still: true, u: () => '公分一圈', d: 1 },
   bend: { t: '弧度', photo: 1, get: () => photoV.p.bend * 100, set: v => { photoV.p.bend = v / 100; photoV.redo(); }, min: 0, max: 100, px: 6, u: () => '', d: 0, step: 5 },
   tilt: { t: '斜度', photo: 1, get: () => photoV.p.tilt * 100, set: v => { photoV.p.tilt = v / 100; photoV.redo(); }, min: -100, max: 100, px: 5, u: () => '', d: 0, step: 5 },
   pull: { t: '拉', photo: 1, knobs: 1, get: () => 0, set() {}, min: 0, max: 0, px: 10, u: () => '拉圓點貼合', d: 0 },
   meas: { t: '量', photo: 1, knobs: 1, get: () => photoV.mv || 5, set: v => { photoV.mv = v; setCm(); }, min: 1, max: 60, px: 26, u: () => '公分長', d: 1 },
 }, GI = { v: 0 };
-let glide = 0; // 尺放手後還在滑的那一格
-function modes() { cancelAnimationFrame(glide); const L = Object.entries(MODES).filter(([, m]) => A.mode === 'body' ? !m.photo : !m.body); if (!L.some(([k]) => k === A.tool)) A.tool = 'size'; $('.t-modes').innerHTML = L.map(([k, m]) => `<button role="tab" data-m="${k}" aria-selected="${k === A.tool}">${m.t}</button>`).join(''); $('.t-modes').querySelectorAll('button').forEach(b => { b.onclick = () => { A.tool = b.dataset.m; if (A.tool === 'girth') { GI.v = bodyV.girth(); if (A.anchor?.bone.k === 'sp') toast('軀幹用「身體」調'); } if (A.tool === 'meas' && !photoV.m) { photoV.m = [[-.18, -.3], [.18, -.3]].map(q => [q[0] * photoV.iw * .6, q[1] * photoV.ih * .5]); setCm(); } modes(); knobs(); drawRuler(); }; }); $('#t-knobs').hidden = !MODES[A.tool].knobs; }
+function modes() { const L = Object.entries(MODES).filter(([, m]) => A.mode === 'body' ? !m.photo : !m.body); if (!L.some(([k]) => k === A.tool)) A.tool = 'size'; $('.t-modes').innerHTML = L.map(([k, m]) => `<button role="tab" data-m="${k}" aria-selected="${k === A.tool}">${m.t}</button>`).join(''); $('.t-modes').querySelectorAll('button').forEach(b => { b.onclick = () => { rule.stop(); A.tool = b.dataset.m; if (A.tool === 'girth') { GI.v = bodyV.girth(); if (A.anchor?.bone.k === 'sp') toast('軀幹用「身體」調'); } if (A.tool === 'meas' && !photoV.m) { photoV.m = [[-.18, -.3], [.18, -.3]].map(q => [q[0] * photoV.iw * .6, q[1] * photoV.ih * .5]); setCm(); } modes(); knobs(); drawRuler(); }; }); $('#t-knobs').hidden = !MODES[A.tool].knobs; }
 function setCm() { const m = photoV.m; if (!m) return; photoV.cm = Math.hypot(m[0][0] - m[1][0], m[0][1] - m[1][1]) / (photoV.mv || 5); show(); }
-function drawRuler() {
-  const el = $('.ruler'), c = el.querySelector('canvas'), w = el.clientWidth, h = el.clientHeight, r = Math.min(3, devicePixelRatio || 1); if (!w) return; if (c.width !== w * r) { c.width = w * r; c.height = h * r; } const x = c.getContext('2d'), M = MODES[A.tool], v = M.get(); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); el.querySelector('output').textContent = (M.max > M.min ? v.toFixed(M.d) + ' ' : '') + M.u(); el.setAttribute('aria-valuenow', v.toFixed(M.d)); el.setAttribute('aria-label', M.t); if (M.max <= M.min) return;
-  const st = M.step || .5, n = w / 2 / M.px + st; x.lineCap = 'round'; for (let q = Math.ceil((v - n) / st) * st; q <= v + n; q += st) { if (q < M.min - 1e-6 || q > M.max + 1e-6) continue; const X = w / 2 + (q - v) * M.px, big = Math.abs(q / (st * 10) - Math.round(q / (st * 10))) < 1e-6, mid = Math.abs(q / (st * 2) - Math.round(q / (st * 2))) < 1e-6; const f = 1 - Math.abs(X - w / 2) / (w / 2); x.globalAlpha = clamp(f * 1.6, 0, 1); x.strokeStyle = '#1a1a1a'; x.lineWidth = big ? 1.5 : 1; x.beginPath(); x.moveTo(X, 0); x.lineTo(X, big ? 22 : mid ? 14 : 8); x.stroke(); if (big) { x.fillStyle = '#7a756f'; x.font = '500 13px "Cormorant Garamond",serif'; x.textAlign = 'center'; if (Math.abs(X - w / 2) > 34) x.fillText(String(Math.round(q * 10) / 10), X, 36); } } x.globalAlpha = 1;
-}
-function ruler() {
-  const el = $('.ruler'); let s = null, vv = 0; const set = v => { const M = MODES[A.tool]; M.set(clamp(v, M.min, M.max)); show(); };
-  el.onpointerdown = e => { el.setPointerCapture(e.pointerId); cancelAnimationFrame(glide); s = { x: e.clientX, v: MODES[A.tool].get(), t: performance.now() }; vv = 0; };
-  el.onpointermove = e => { if (!s) return; const M = MODES[A.tool], v = s.v - (e.clientX - s.x) / M.px; const n = performance.now(); vv = .6 * vv + .4 * (v - MODES[A.tool].get()) / Math.max(1, n - s.t); s.t = n; set(v); };
-  el.onpointerup = el.onpointercancel = () => { if (!s) return; s = null; if (A.tool === 'girth') return; let v = MODES[A.tool].get(); const go = () => { vv *= .92; if (Math.abs(vv) < .0006) return; v += vv * 16; set(v); glide = requestAnimationFrame(go); }; if (Math.abs(vv) > .004) go(); };
-  el.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { const M = MODES[A.tool]; set(M.get() + d * (M.step || .1)); } };
-}
+let rule = null; const drawRuler = () => rule?.draw();
 
 // ── 手勢 ──
 let g = null;
@@ -137,16 +129,18 @@ function knobs() { // 照片上可以拉的點
 function act(k) {
   if (k === 'flip') { A.flip = !A.flip; A.mode === 'body' ? bodyV.stick() : photoV.redo(); show(); }
   if (k === 'gap') { A.gap = !A.gap; bodyV.gp.visible = photoV.gp.visible = A.gap; stage.draw(); show(); if (A.gap && A.gaps) toast(`留白 ${Math.round(A.gaps.open * 100)}%`); }
-  if (k === 'lib') lib(); if (k === 'body') bodySheet(); if (k === 'out') exportSheet(); if (k === 'save') save();
+  if (k === 'lay') return layout(); if (k === 'lib') lib(); if (k === 'body') bodySheet(); if (k === 'out') exportSheet(); if (k === 'save') save();
 }
-async function use(d) { const area = A.w * A.w / A.design.ratio; A.design = d; if (d.cm) A.w = d.cm; else A.w = clamp(Math.sqrt(area * d.ratio), 1.5, 60); bodyV.tex(); if (photoV.iw) photoV.tex(); bodyV.redo(); show(); }
+// 排圖（留白）：排好回來就貼在原來的位置，照排的時候的公分數
+async function layout() { rule.stop(); closeSheet(); try { const m = await import('./layout.js'); await m.open(root, { lib, done(d) { if (d) use(d).then(() => { if (A.mode === 'body' && A.anchor) bodyV.lookAt(A.anchor); }); show(); } }, A.design.lay ? cmNow() : null); } catch (e) { console.warn(e); toast('排圖打不開，再按一次'); } }
+async function use(d) { const area = A.w * A.w / A.design.ratio; A.design = d; if (d.cm) A.w = d.cm; else A.w = clamp(Math.sqrt(area * d.ratio), 1.5, 60); if (d.cm && photoV.cm) photoV.p.s = d.cm * photoV.cm / Math.min(photoV.iw, photoV.ih); bodyV.tex(); if (photoV.iw) photoV.tex(); bodyV.redo(); show(); }
 async function upload(f) { if (!f) return; try { const d = await fromFile(f); await use(d); closeSheet(); keep(d); } catch { toast('這張圖讀不出來'); } }
-function lib() {
-  const C = 20, T_ = 96, el = openSheet(`<div class="lib-top"><button class="pill dark" data-up>＋ 自己的圖</button><input type="file" accept="image/*" hidden></div><p class="note">上傳的圖只留在你的手機。</p>${trials.length ? `<div class="strip">${trials.map(t => `<button data-t="${esc(t.id)}" aria-label="存過的試貼">${t.thumb ? `<img alt="" src="${t.thumb}">` : ''}</button>`).join('')}</div>` : ''}<div class="lib">${mine.map(m => `<button data-mine="${esc(m.id)}" aria-label="自己的圖"><img alt="" src="${m.thumb}"></button>`).join('')}${works.map((w, i) => `<button data-w="${w[0]}" aria-label="${w[0]}"><i style="background-position:${i % C / (C - 1) * 100}% ${Math.floor(i / C) / (Math.ceil(works.length / C) - 1) * 100}%"></i></button>`).join('')}</div>`);
-  const inp = el.querySelector('input'); el.querySelector('[data-up]').onclick = () => inp.click(); inp.onchange = () => upload(inp.files[0]);
-  el.querySelectorAll('[data-w]').forEach(b => { b.onclick = async () => { b.classList.add('on'); try { await use(await fromWork(b.dataset.w)); closeSheet(); } catch { toast('圖沒有載到，再按一次'); } }; });
-  el.querySelectorAll('[data-mine]').forEach(b => { b.onclick = async () => { const m = mine.find(q => q.id === b.dataset.mine); try { await use(await openMine(m)); closeSheet(); } catch { toast('圖沒有載到'); } }; });
-  el.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => openTrial(trials.find(t => t.id === b.dataset.t)); });
+function lib(o = null) { // o：從排圖打開，選到的圖交給它
+  const strip = o ? o.strip : trials, pick = o?.pick || use, C = 20, el = openSheet(`<div class="lib-top"><button class="pill dark" data-up>＋ 自己的圖</button><input type="file" accept="image/*"${o ? ' multiple' : ''} hidden></div><p class="note">上傳的圖只留在你的手機。</p>${strip.length ? `<div class="strip">${strip.map(t => `<button data-t="${esc(t.id)}" aria-label="${o ? '存過的排法' : '存過的試貼'}">${t.thumb ? `<img alt="" src="${t.thumb}">` : ''}</button>`).join('')}</div>` : ''}<div class="lib">${mine.map(m => `<button data-mine="${esc(m.id)}" aria-label="自己的圖"><img alt="" src="${m.thumb}"></button>`).join('')}${works.map((w, i) => `<button data-w="${w[0]}" aria-label="${w[0]}"><i style="background-position:${i % C / (C - 1) * 100}% ${Math.floor(i / C) / (Math.ceil(works.length / C) - 1) * 100}%"></i></button>`).join('')}</div>`);
+  const inp = el.querySelector('input'); el.querySelector('[data-up]').onclick = () => inp.click(); inp.onchange = () => o ? o.files(inp.files) : upload(inp.files[0]);
+  el.querySelectorAll('[data-w]').forEach(b => { b.onclick = async () => { b.classList.add('on'); try { await pick(await fromWork(b.dataset.w)); closeSheet(); } catch { toast('圖沒有載到，再按一次'); } }; });
+  el.querySelectorAll('[data-mine]').forEach(b => { b.onclick = async () => { const m = mine.find(q => q.id === b.dataset.mine); try { await pick(await openMine(m)); closeSheet(); } catch { toast('圖沒有載到'); } }; });
+  el.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => (o ? o.open : openTrial)(strip.find(t => t.id === b.dataset.t)); });
 }
 async function openMine(m) { const i = await load(m.data), c = cv(i.naturalWidth, i.naturalHeight); c.getContext('2d').drawImage(i, 0, 0); return { src: 'mine', id: m.id, canvas: c, w: c.width, h: c.height, ratio: c.width / c.height }; }
 const thumb = (c, n = 160, bg) => { const k = Math.min(1, n / Math.max(c.width, c.height)), t = cv(c.width * k, c.height * k), x = t.getContext('2d'); if (bg) { x.fillStyle = bg; x.fillRect(0, 0, t.width, t.height); } x.drawImage(c, 0, 0, t.width, t.height); return t.toDataURL(bg ? 'image/jpeg' : 'image/png', .72); };

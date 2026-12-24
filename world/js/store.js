@@ -22,6 +22,7 @@ let db = null; const open = () => db ||= new Promise((ok, no) => { const q = ind
 const kv = async (mode, f) => { const d = await open(); return new Promise((ok, no) => { const t = d.transaction('kv', mode), r = f(t.objectStore('kv')); t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => no(t.error); }); };
 
 export const store = {
+  local: true, // 訪客的東西只存在他自己的手機（排圖看這個決定存哪裡）
   issues: [], by: {}, dates: [], subs: new Set(), driveState: 'none',
   on(f) { this.subs.add(f); return () => this.subs.delete(f); }, emit(w) { this.subs.forEach(f => f(w)); },
   async init() {

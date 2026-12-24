@@ -1,0 +1,24 @@
+/* 排圖（留白） */
+#p-tattoo.laying>.top,#p-tattoo.laying>.t-panel,#p-tattoo.laying>#t-knobs{display:none}
+#t-lay{position:absolute;inset:0 0 var(--nav);background:#f5f2ed}
+#p-tattoo #t-lay .top,#p-tattoo #t-lay .dim,#p-tattoo #t-lay .ic{color:#1a1a1a}
+#t-lay>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#t-lay .top>div:first-child{pointer-events:none}
+#p-tattoo #t-lay .top::before{display:block;inset:0 0 -14px;background:linear-gradient(#f5f2ed 72%,rgba(245,242,237,0));opacity:1}
+#t-lay .dim b{font-size:36px}#t-lay .dim em{font-size:20px}
+#t-lay .tools{display:flex;margin-right:-8px}
+#t-lay .ic:disabled,#t-lay .t-bar button:disabled{opacity:.3}
+#t-lay .say{font:500 17px/1.3 var(--num);font-variant-numeric:lining-nums tabular-nums;color:#a8391f;margin-top:5px;white-space:nowrap}
+#t-lay .say span{font:400 14px/1.3 var(--zh)}#t-lay .say b{font-weight:500;font-size:20px;margin:0 4px}#t-lay .say b+span{margin-left:6px}#t-lay .say b+span:last-child{margin-left:0}
+#t-lay .t-panel{bottom:0}
+#t-lay .seg{top:-56px;bottom:auto}
+#t-lay .seg button{padding:0 17px}
+#t-lay .t-modes button{padding:0 12px}
+#t-lay .none{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;pointer-events:none;padding:0 32px}
+#t-lay .none button{pointer-events:auto}
+#t-lay .none p{font-size:16px;line-height:1.8;color:#4b4742}
+.cutup{position:relative;background:#f5f2ed;border-radius:12px;margin-top:12px;display:grid;place-items:center;padding:8px}
+.cutup+.rg{margin-top:12px}
+.cutup canvas{max-width:100%;max-height:min(25vh,300px);display:block}
+.cutup-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+@media(min-width:900px){#t-lay .t-panel{left:50%;right:auto;width:560px;margin-left:-280px}}

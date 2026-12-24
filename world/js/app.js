@@ -232,7 +232,7 @@ store.on(async w => {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
     const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
     const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/beast/、/draw/、/stars/），或網址指定某一頁、某一張圖
-    if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
+    if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : st === 'tattoo' && /(^|-)lay$/.test(h) ? { lay: 1 } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
     boot(); free(); stage.show(world); const at = a ? store.day(S.date).findIndex(e => e.id === 'press-' + a[1]) : -1; await go(S.date, 0, { intro: true, nowIndex: at >= 0 ? at : null }); world.wake(); setTimeout(people, 1500);
     if (a?.[2]) openArt(h); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
       const q = world.day.spots.find(s => s.e.id === 'press-' + a[1]); if (q) { setTimeout(() => { if (S.page === 'today' && !S.home && !S.car && S.date === dayOf(a[1]) && !sheet.classList.contains('on')) openSpot(q); }, quick() ? 0 : 1500); }
