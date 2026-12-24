@@ -1,6 +1,6 @@
 // 百千世界平常的聲音：遠遠的風、晚上的蟲，和開車、碰到東西、開關頁面。
 // 主編 2026-12-24：「現在安靜的太大聲了」「不用太複雜」。跟詩神的聲音（relic-voice.js）同一種做法：全部用算的，沒有錄音檔。
-// 自己隔一陣子響一顆的單音拿掉了（主編 2026-12-24：「拿掉單音」），不要加回去。
+// 單音拿掉了，不要加回去（主編 2026-12-24：「拿掉單音」「百千的書那座島還是有單音？」）：自己隔一陣子響一顆的、遇到角色亮出篇名時的那顆琴、下雪起霧時底下一直響的兩個音。車子撞到東西、路邊東西冒出來那顆很輕的木頭音，他說留著。
 // 這裡只看、不改別人的東西：每一格讀 world 的狀態，自己決定要出什麼聲音。裏表同一份。
 import { room as R, voice } from './relic-voice.js';
 import { stage } from './stage.js';
@@ -15,7 +15,7 @@ const WOOD = [440, 493.9, 554.4, 659.3, 740, 880, 987.8]; // 路邊的東西，�
 const HUM = .016; // 查理多大聲
 
 export function murmur({ S, world, stage, busy = () => false }) {
-  let N = null, mute = mem.get(), where = '', T = 0, last = 0, gone = 0, gust = .4, gustTo = .5, gustAt = 0, bird = 9, hush = 1, seen = new WeakSet(), tap = -9, holding = null, hops = new Map(), pace = 0, near = 0, ant = null, lid = 1, isle = null, swapped = false, bell = 0, card = -9;
+  let N = null, mute = mem.get(), where = '', T = 0, last = 0, gone = 0, gust = .4, gustTo = .5, gustAt = 0, bird = 9, hush = 1, seen = new WeakSet(), tap = -9, holding = null, hops = new Map(), pace = 0, near = 0, ant = null, lid = 1, isle = null, swapped = false, bell = 0;
 
   // ── 一直在的 ──
   function loop(sec, f) { const c = R.c, sr = c.sampleRate, n = sec * sr | 0, b = c.createBuffer(1, n, sr); f(b.getChannelData(0), sr, n); const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.start(0, Math.random() * sec); return s; }
@@ -29,16 +29,13 @@ export function murmur({ S, world, stage, busy = () => false }) {
     { const a = noise(true, .8), b = noise(true, 1), f = F('bandpass', 620, .6), h = F('bandpass', 1700, .8), q = G(.3), m = G(.6), g = put('lake', G(0)); a.connect(f).connect(m).connect(g); b.connect(h).connect(q).connect(g); lfo(.19, .34, m.gain); lfo(.13, .22, q.gain); lfo(.11, 160, f.frequency); }
     { const a = noise(true, .7), b = noise(true, 1), f = F('lowpass', 560, .4), h = F('bandpass', 1900, .5), m = G(.6), q = G(.05), g = put('sea', G(0)); a.connect(f).connect(m).connect(g); b.connect(h).connect(q).connect(g); lfo(.083, 260, f.frequency); lfo(.083, .3, m.gain); lfo(.061, .035, q.gain); }
     { const a = noise(true, 1.1), f = F('highpass', 2600, .4), h = F('lowpass', 7000, .4), g = put('rain', G(0)); a.connect(f).connect(h).connect(G(.16)).connect(g); rain().connect(G(.5)).connect(g); }
-    { const g = put('snow', G(0)), a = noise(true, .45), f = F('lowpass', 700, .2); a.connect(f).connect(g); for (const [q, v] of [[293.7, .05], [440, .03]]) { const o = R.osc('sine', q), w = G(v); o.connect(w).connect(g); lfo(rnd(.05, .1), v * .6, w.gain); } }
+    { const g = put('snow', G(0)), a = noise(true, .45), f = F('lowpass', 700, .2); a.connect(f).connect(g); }
     // 查理：不寫實，是一團柔柔的低鳴，跟詩神那些音同一個調。只有正弦波，沒有雜訊（主編：「引擎聲還是沙沙的」「有點夢幻的空間或許有一些些就好了」）
     const car = { mot: G(0), up: G(.3), o: [], turn: null }, warm = F('lowpass', 620, .3), sway = G(.86); { for (const [q, a, up] of [[82.4, .5, 0], [164.8, .85, 0], [247.2, .6, 1], [329.6, .42, 1], [494.4, .09, 1]]) for (const k of [-1, 1]) { const o = R.osc('sine', q), g = G(a * .5), p = P(k * .4); o.q = q * (1 + k * .0011); o.connect(g).connect(p).connect(up ? car.up : warm); lfo(rnd(.07, .19), a * .2, g.gain); car.o.push(o); } car.up.connect(warm); car.turn = lfo(3, .1, sway.gain); warm.connect(sway).connect(car.mot); send(car.mot, .8); }
     N = { bed, door, L, car };
   }
 
   // ── 一下就過的 ──
-  function felt(f, v, pan) { // 像隔著一層布的琴
-    const { c, G, F, P, osc, send } = R, t = c.currentTime, p = P(pan), lp = F('lowpass', Math.min(2400, f * 4.5), .3), d = rnd(4.5, 7); lp.connect(p); send(p, .95); for (const [r, a, k] of [[1, 1, 1], [1.0022, .5, 1], [2, .24, .6], [3.01, .07, .35]]) { const o = osc('sine', f * r), g = G(0); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .022); g.gain.setTargetAtTime(0, t + .03, d * k / 4.2); o.connect(g).connect(lp); o.stop(t + d * 1.4); }
-  }
   const wood = (f, v, pan = 0) => R.ping(f, v, .42, pan, .55, [[1, 1], [3.93, .16], [9.2, .03]]), thud = (v, pan = 0) => { R.burst(230, 85, .13, v, .8, 'lowpass', pan, .25); R.burst(900, 420, .05, v * .22, .8, 'bandpass', pan, .3); };
   function chirp() { // 很遠的一隻鳥：兩三聲，大半是回音
     const { c, G, P, osc, send, F } = R, p = P(rnd(-.8, .8)), h = F('lowpass', 3400, .3), f = rnd(1900, 2700), n = 2 + (Math.random() * 3 | 0), v = rnd(.006, .012); h.connect(p); send(p, 1); let t = c.currentTime + .05; for (let i = 0; i < n; i++) { const d = rnd(.07, .15), a = f * rnd(.94, 1.12), o = osc('sine', a), g = G(0); o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(a * rnd(1.08, 1.22), t + d * .4); o.frequency.exponentialRampToValueAtTime(a * rnd(.82, .95), t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .3); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g).connect(h); o.stop(t + d + .1); t += d + rnd(.05, .16); }
@@ -96,9 +93,8 @@ export function murmur({ S, world, stage, busy = () => false }) {
   function place() { const bq = where === 'isle' && document.querySelector('.bq'), at = bq || document.querySelector('#p-today .tools'); if (at && btn.parentNode !== at) { at.prepend(btn); btn.style.right = bq ? bq.classList.contains('isle') ? '112px' : '62px' : ''; } }
   function label() { btn.setAttribute('aria-pressed', mute); btn.setAttribute('aria-label', mute ? '打開聲音' : '關掉聲音'); }
   btn.onclick = () => { mute = !mute; mem.set(mute); label(); if (mute) { if (N) R.to(N.bed.gain, 0, .05); R.rest = true; } else { R.rest = false; hush = 1; } }; label(); place(); if (mute) R.rest = true;
-  // 面板打開、收起；遇到角色亮出篇名
+  // 面板打開、收起
   { const el = document.getElementById('sheet'); let was = false; if (el) new MutationObserver(() => { const q = el.classList.contains('on'); if (q === was) return; was = q; if (may(.05)) paper(q); }).observe(el, { attributes: true, attributeFilter: ['class'] }); }
-  { let el = null; const look = () => { const n = document.querySelector('.bq-n'); if (!n || el) return; el = n; let was = ''; new MutationObserver(() => { const q = n.hidden ? '' : n.textContent; if (q === was) return; was = q; if (q && T - card > 3 && may(0)) { card = T; felt(WOOD[Math.random() * 4 | 0], .034, .35); } }).observe(n, { attributes: true, attributeFilter: ['hidden'], childList: true }); }; const m = setInterval(() => { look(); if (el) clearInterval(m); }, 1500); }
   document.addEventListener('visibilitychange', () => { if (!R.c || R.rest) return; document.hidden ? R.c.suspend() : R.c.resume(); }); // 切到別的 App 就停
   requestAnimationFrame(t => { last = t; frame(t); }); return { get mute() { return mute; }, get where() { return where; }, get N() { return N; }, R };
 }
