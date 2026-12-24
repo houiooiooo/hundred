@@ -302,7 +302,7 @@ def render_story(meta, x, key, o, fonts, ImageFont, Image, ImageDraw):
     L, R = 110, SW - 110
     text = o.get("title") or ""
     # 只印標題後字變少：一行放得下就用大字，兩行以內用次大字；整塊再往下移一點，下面不會空一大塊（2026-12-24）
-    for size, most in ((120, 1), (96, 2), (76, 5), (68, 5), (62, 5), (56, 5), (50, 5), (44, 99)):
+    for size, most in ((120, 1), (96, 2), (94, 1), (84, 2), (76, 5), (68, 5), (62, 5), (56, 5), (50, 5), (44, 99)):
         f = load(ImageFont, fonts["semibold"], size)
         lines = wrap_words(d, text, f, R - L)
         if len(lines) <= most and len(lines[-1].strip()) > 1:  # 不讓最後一行只剩一個字

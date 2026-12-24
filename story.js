@@ -95,7 +95,7 @@
       ctx.imageSmoothingQuality = 'high';
       var L = 110, R = SW - 110;
       // 大字只印標題（主編 2026-12-24）。一行放得下就用大字，兩行以內用次大字；整塊再往下移一點，下面不會空一大塊
-      var size, lines, sizes = [[120, 1], [96, 2], [76, 5], [68, 5], [62, 5], [56, 5], [50, 5], [44, 99]];
+      var size, lines, sizes = [[120, 1], [96, 2], [94, 1], [84, 2], [76, 5], [68, 5], [62, 5], [56, 5], [50, 5], [44, 99]];
       for (var i = 0; i < sizes.length; i++) {
         size = sizes[i][0]; ctx.font = '600 ' + size + 'px ' + F;
         lines = wrapWords(ctx, o.title || '', R - L);
