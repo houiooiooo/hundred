@@ -3,9 +3,11 @@ import * as T from '../vendor/three.js';
 import { stage } from './stage.js';
 import { meshOf } from './kit.js';
 import { back } from './press.js';
-import { BASE } from './store.js';
+import { BASE, J } from './store.js';
 
-export const pic = q => Array.isArray(q) ? { u: `${BASE}img/gallery/${q[1]}`, r: q[2], id: q[0] } : { u: 'photo/' + q.f, r: q.r }; // [編號, 檔名, 比例] 或 {f, r}
+export const pic = q => q.u ? { u: BASE + q.u, r: q.r } : Array.isArray(q) ? { u: `${BASE}img/gallery/${q[1]}`, r: q[2], id: q[0] } : { u: 'photo/' + q.f, r: q.r }; // [編號, 檔名, 比例] 或 {f, r}；照片牆的是 {u, s, r}，s 是小張的
+let W = null; export const wall = () => W ||= J('data/wall.json').catch(e => { W = null; throw e; }); // 照片牆：放哪幾張寫在這份清單，順序就是翻的順序
+export const small = q => `photo/s/${q.s}.jpg`;
 export const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
 export function framed(q) { // 立在路邊的一張
   const p = pic(q), g = new T.Group(), r = p.r, h = r > 1 ? 1.5 / r : 1.72, w = h * r, u = new T.Group(), mat = new T.MeshStandardMaterial({ color: '#d8cfc0', roughness: .55 }), m = new T.Mesh(new T.PlaneGeometry(w, h), mat), bd = new T.Mesh(new T.BoxGeometry(w + .16, h + .16, .05), new T.MeshStandardMaterial({ color: '#fffdf6', roughness: .9 }));

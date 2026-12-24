@@ -1,11 +1,11 @@
 // 每樣東西自己的聲音，全部用算的，沒有錄音檔。
-let c = null, out = null, wet = null, nz = null; const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
+let c = null, out = null, wet = null, nz = null, lim = null, rest = false; const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
 function boot() {
-  if (c) return c; c = new (window.AudioContext || window.webkitAudioContext)(); out = c.createGain(); out.gain.value = .85; const lim = c.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 6; out.connect(lim).connect(c.destination);
+  if (c) return c; c = new (window.AudioContext || window.webkitAudioContext)(); out = c.createGain(); out.gain.value = .85; lim = c.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 6; out.connect(lim).connect(c.destination);
   const n = c.sampleRate * 2.6 | 0, b = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); let lp = 0; for (let i = 0; i < n; i++) { lp += ((Math.random() * 2 - 1) - lp) * (.55 - .42 * i / n); d[i] = lp * (1 - i / n) ** 2.6; } } const cv = c.createConvolver(); cv.buffer = b; wet = c.createGain(); wet.gain.value = .5; wet.connect(cv).connect(out);
   const m = c.sampleRate * 3, q = c.createBuffer(1, m, c.sampleRate), e = q.getChannelData(0); for (let i = 0; i < m; i++) e[i] = Math.random() * 2 - 1; nz = q; return c;
 }
-export function unlock() { try { boot(); if (c.state !== 'running') c.resume(); } catch { } }
+export function unlock() { if (rest) return; try { boot(); if (c.state !== 'running') c.resume(); } catch { } }
 if (typeof document !== 'undefined') for (const e of ['touchend', 'pointerup', 'click']) document.addEventListener(e, () => { if (!c || c.state !== 'running') unlock(); }, { passive: true, capture: true });
 const G = v => { const g = c.createGain(); g.gain.value = v; return g; }, F = (t, f, q = .7) => { const b = c.createBiquadFilter(); b.type = t; b.frequency.value = f; b.Q.value = q; return b; }, P = x => { const p = c.createStereoPanner ? c.createStereoPanner() : G(1); if (p.pan) p.pan.value = Math.max(-1, Math.min(1, x)); return p; };
 const noise = (loop = true, rate = 1) => { const s = c.createBufferSource(); s.buffer = nz; s.loop = loop; s.playbackRate.value = rate; s.start(0, Math.random() * 2); return s; }, osc = (t, f) => { const o = c.createOscillator(); o.type = t; o.frequency.value = f; o.start(); return o; }, lfo = (f, a, to) => { const o = osc('sine', f), g = G(a); o.connect(g).connect(to); return o; };
@@ -42,3 +42,5 @@ const HIT = {
   scrape() { const s = noise(false, 1.1), f = F('bandpass', 2300, .7), g = G(0), t = c.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .16); g.gain.linearRampToValueAtTime(0, t + .22); send(s.connect(f).connect(g), .2); s.stop(t + .3); }, strike() { burst(1100, 420, .75, .34, .4, 'bandpass', 0, .3); burst(5200, 1800, .3, .12, .5, 'highpass', 0, .2); }, out() { burst(1500, 300, .5, .05, .6, 'bandpass', 0, .5); },
   star(i, x) { const S = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], f = 659.3 * 2 ** (S[(i * 7 + (i / 5 | 0) * 3) % S.length] / 12); ping(f, .034, rnd(1.6, 2.8), x, 1); }, page() { burst(3400, 900, .38, .14, .5, 'bandpass', rnd(-.3, .3), .5); }, crack() { burst(rnd(500, 1300), 160, .2, .6, 2, 'bandpass', rnd(-.4, .4), .8); },
 };
+// 百千世界其他的聲音（murmur.js）住在同一個房間：同一個殘響、同一個音量上限，質感才會一樣。rest：靜音、或進了 DJ 台，整間先關掉
+export const room = { get c() { return c; }, get top() { return lim; }, get rest() { return rest; }, set rest(v) { if (v === rest) return; rest = v; if (v) c?.suspend(); else unlock(); }, G, F, P, noise, osc, lfo, send, to, burst, ping };

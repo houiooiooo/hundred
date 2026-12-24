@@ -24,6 +24,13 @@ g = {'p': [], 't': []}
 for cat, pid, f in re.findall(r'data-cat="(paint|tattoo)" data-id="([PT]\d+)" href="[^"]*"><img src="img/gallery/([^"]+)"', open(f'{R}/works.html').read()):
     w, h = ImageOps.exif_transpose(Image.open(f'{R}/img/gallery/{f}')).size; g['p' if cat == 'paint' else 't'].append([pid, f, round(w / h, 3)])
 json.dump(g, open(f'{W}/gallery.json', 'w'), separators=(',', ':'))
+# 家裡客廳牆上那兩幅：每次打開隨機掛一張，所以每張另外做一個小檔（十幾 KB），不用整張拼圖抓下來。畫作是挑過、遠看也清楚的；刺青照全部
+ART = 'P011 P016 P012 P004 P010 P015 P023 P206 P008 P005 P007 P027 P032 P070 P064 P148 P139 P087 P140 P146 P089 P138 P151 P161 P164 P165 P166 P228 P108 P262 P263 P270 P287 P288 P305 P316 P342 P221 P222 P193 P201 P218 P238 P352 P360 P361 P371 P378 P381 P383 P028 P085 P144 P037 P233 P074 P167 P035 P033 P153 P071 P229 P009 P076 P235 P043 P039 P145 P059 P040 P234 P236 P051 P090 P077 P088 P389 P390'
+os.makedirs(f'{R}/world/art/w', exist_ok=True); w = {'p': [q for q in g['p'] if q[0] in ART.split()], 't': g['t']}
+for pid, f, _ in w['p'] + w['t']:
+    if not os.path.exists(o := f'{R}/world/art/w/{pid}.webp'): ImageOps.fit(ImageOps.exif_transpose(Image.open(f'{R}/img/gallery/{f}')).convert('RGB'), (332, 360), Image.LANCZOS).save(o, quality=74, method=6)
+json.dump({k: [q[0] for q in L] for k, L in w.items()}, open(f'{R}/world/art/w/index.json', 'w'), separators=(',', ':'))
+
 print(len(out), '期', sum(len(o['it']) for o in out), '篇；畫', len(g['p']), '刺青', len(g['t']), os.path.getsize(f'{W}/press.json'))
 
 # 單獨的工具頁：同一個程式，打開直接是那個工具。網址後面加 ?embed 就是嵌在網站其他頁裡用的樣子
@@ -36,6 +43,8 @@ TOOLS = {
     'stars': ('stars', '星盤', '現在的天空，和你出生那一刻的天空。輸入生日就有完整的星盤，生日只留在你的手機。免費，不用註冊。'),
 }
 src = open(f'{R}/world/index.html').read()
+# 工具頁一打開是安靜的（那裡沒有靜音鍵），走到路上才接上平常的聲音
+LATE = '<script type="module">let q; const t = setInterval(() => { const p = window.__bw?.S.page; if (p && p !== "today") q = p; else if (p && q) { clearInterval(t); import(new URL("js/murmur.js", document.baseURI).href); } }, 400);</script>'
 for d, (page_, name, desc) in TOOLS.items():
     s = src
     def sub(pat, to, n=1):
@@ -50,6 +59,7 @@ for d, (page_, name, desc) in TOOLS.items():
     sub(r'<meta name="apple-mobile-web-app-title" content="[^"]*">', f'<meta name="apple-mobile-web-app-title" content="{name}">')
     sub(r'href="manifest\.json"', f'href="../{d}/manifest.json"'); sub(r'href="icon-192\.png"', f'href="../{d}/icon-192.png"'); sub(r'href="icon-180\.png"', f'href="../{d}/icon-180.png"')
     sub(r'(?<=class="boot"><b>)百千世界', name)
+    sub(r'<script type="module" src="js/murmur\.js"></script>', LATE)
     os.makedirs(f'{R}/{d}', exist_ok=True); open(f'{R}/{d}/index.html', 'w').write(s)
     json.dump({'name': name, 'short_name': name, 'start_url': './', 'scope': '../', 'display': 'standalone', 'background_color': '#f5f2ed', 'theme_color': '#f5f2ed', 'lang': 'zh-Hant', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, open(f'{R}/{d}/manifest.json', 'w'), ensure_ascii=False)
 print('工具頁', ' '.join(TOOLS))

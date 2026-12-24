@@ -7,13 +7,16 @@ import { pup } from './marumaru.js';
 import { parts } from './things.js';
 import { front, label } from './press.js';
 import { openSheet, closeSheet, esc, openArt, pressHtml, bindPress } from './app.js';
-import { store, taipei, hash, J, BASE } from './store.js';
+import { store, taipei, J, BASE } from './store.js';
 import { Relics } from './relic.js';
+import { pick, renew, hung } from './shuffle.js';
+import { wall as hangings, small, load } from './photos.js';
 import { book as reserve, calendar, free as days, soon, md } from './book.js';
 
 const env = () => { const k = new Kit(); k.box(.3, .014, .2, '#f1e6cf', { y: .007, r: .004 }).box(.21, .003, .008, '#d9c7a4', { x: -.052, y: .0155, z: -.038, ry: -.62, r: .001 }).box(.21, .003, .008, '#d9c7a4', { x: .052, y: .0155, z: -.038, ry: .62, r: .001 }).cyl(.026, .026, .008, '#a8322a', { y: .018, z: .012, n: 18 }).cyl(.018, .018, .003, '#8e2620', { y: .0235, z: .012, n: 18 }); return meshOf(k.build()); }; // 桌上的信封：寄信給百千
 const TOP = 78, EL = 1.09, still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const V3 = new T.Vector3();
+renew(() => { if (V?.H) { V.hang(); V.swap(); V.draft?.(); } });
 
 export class HomeView {
   constructor(cb) {
@@ -21,7 +24,7 @@ export class HomeView {
     this.camera = new T.PerspectiveCamera(22, 1, 1, 200); this.hemi = new T.HemisphereLight('#fff6e8', '#b98f6d', 1.25); this.sun = new T.DirectionalLight('#ffe9c8', 2.1); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); Object.assign(this.sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 40 }); this.sun.shadow.radius = 5; this.sun.shadow.bias = -.0004; this.sun.shadow.normalBias = .02;
     this.bulbs = [0, 1, 2, 3].map(i => new T.PointLight(i === 3 ? '#7f9dff' : '#ffb765', 0, i === 3 ? 3 : 5.2, 1.5)); this.scene.add(this.hemi, this.sun, this.sun.target, ...this.bulbs); this.ray = new T.Raycaster(); this.az = this.azW = 0; this.el = this.elW = EL; this.zoom = this.zoomW = 1; this.tg = new T.Vector3(); this.tgW = new T.Vector3(); this.lid = 0; this.t = 0; this.panel = 330; this.props = new T.Group(); this.scene.add(this.props);
   }
-  make(L) { if (this.H) return; this.H = build(L); this.scene.add(this.H.g); this.walls(); this.egg(); this.roof = roof(this.H.W, this.H.D); this.scene.add(this.roof); this.roof.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; } });
+  make(L) { if (this.H) return; this.H = build(L); this.scene.add(this.H.g); this.walls(); this.rail(L); this.egg(); this.roof = roof(this.H.W, this.H.D); this.scene.add(this.roof); this.roof.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; } });
     const sh = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: .16 })); sh.rotation.x = -Math.PI / 2; sh.position.y = -.23; sh.receiveShadow = true; this.scene.add(sh); this.dog = pup(Kit, mats); const b = this.H.at.dogbed; if (b) { this.dog.group.position.set(b.x, .17, b.z); this.dog.group.scale.setScalar(.62); this.dog.group.rotation.y = 1.1; } this.scene.add(this.dog.group); const A = this.H.at; if (A.table) A.letter = { x: A.table.x + A.table.w * .3, z: A.table.z + .02, w: .3 }; const put = (i, k, x, y, z) => { if (A[k]) this.bulbs[i].position.set(A[k].x + x, y, A[k].z + z); }; put(0, 'lamp', -.18, .95, 0); put(1, 'night', 0, .62, .05); put(2, 'desk', .1, .85, -.15); put(3, 'dj', 0, .95, .35); if (!stage.soft) this.relics = new Relics(this); } // 沒有 3D 加速的電腦沒有詩神留下的東西
   resize(w, h) { this.camera.aspect = w / h; this.fit(); }
   fit() { // 上面留一排牌子、下面留兩排，中間放房子
@@ -31,21 +34,35 @@ export class HomeView {
   light() { const now = taipei(), h = now.getHours() + now.getMinutes() / 60, n = clamp(h < 12 ? (6.6 - h) / 1.2 : (h - 16.6) / 1.6, 0, 1); this.night = n; this.scene.background.set('#efe4d6').lerp(new T.Color('#4a4254'), n * .92); this.hemi.intensity = lerp(1.4, 1.05, n); this.hemi.color.set('#fff8ec').lerp(new T.Color('#cdbad0'), n); this.sun.intensity = lerp(2.3, 1.05, n); this.sun.color.set('#fff0d6').lerp(new T.Color('#9fa8dc'), n); this.sun.position.set(-3.6, 9, 4.5); this.bulbs.forEach((b, i) => { b.intensity = n * [6, 3.8, 3.2, 2.6][i]; }); this.relics?.mood.base(); return n; }
   paint(r) { this.relics ? this.relics.paint(r) : r.render(this.scene, this.camera); }
   top() { const e = this.lid < .5 ? 2 * this.lid ** 2 : 1 - (2 - 2 * this.lid) ** 2 / 2; this.roof.position.y = e * 5.2; this.roof.rotation.z = e * .16; this.roof.traverse(o => { if (o.isMesh) o.material.opacity = 1 - clamp((e - .3) / .6, 0, 1); }); this.roof.visible = this.lid < 1; }
-  day(D) { // 茶几上是今天那一期和預約簿，繪圖桌上是今天的畫
+  day(D) { // 茶几上是今天那一期和預約簿，繪圖桌上是抽到的一張畫
     this.props.clear(); this.paper = null; const A = this.H.at, G = this.props, put = (m, x, y, z, s = 1, r = 0) => { m.position.set(x, y, z); m.scale.setScalar(s); m.rotation.y = r; G.add(m); return m; };
     if (A.table && D.press) { const g = new T.Group(), f = new T.Mesh(new T.PlaneGeometry(.34, .465), new T.MeshStandardMaterial({ map: front(D.press), roughness: .95 })); f.rotation.x = -Math.PI / 2; f.position.y = .012; g.add(f); const b = new T.Mesh(new T.BoxGeometry(.345, .02, .47), new T.MeshStandardMaterial({ color: D.press.ed === 'night' ? '#2a2f3d' : '#e9e1cf' })); g.add(b); put(g, A.table.x - A.table.w * .27, .377, A.table.z, 1, .12); g.y0 = .377; this.paper = g; }
     if (A.table) { put(meshOf(parts('coffee')), A.table.x + A.table.w * .04, .365, A.table.z - .18, .12); put(env(), A.table.x + A.table.w * .3, .367, A.table.z + .02, 1, -.1); }
-    if (A.desk) { const c = document.createElement('canvas'); c.width = 200; c.height = 260; const x = c.getContext('2d'); x.fillStyle = '#fbf7ee'; x.fillRect(0, 0, 200, 260); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; import('./design.js').then(async m => { const L = await m.worksIndex(), id = D.work = L[Math.floor(hash(D.date + 'w') * L.length)][0], w = await m.fromWork(id), s = Math.min(170 / w.w, 230 / w.h); x.drawImage(w.canvas, 100 - w.w * s / 2, 130 - w.h * s / 2, w.w * s, w.h * s); t.needsUpdate = true; stage.draw(); }).catch(() => { }); const p = new T.Mesh(new T.PlaneGeometry(.3, .39), new T.MeshStandardMaterial({ map: t, roughness: .9 })); p.rotation.set(-Math.PI / 2, 0, Math.PI / 2 + .08); p.position.set(A.desk.x + .02, .527, A.desk.z + .06); G.add(p); }
+    if (A.desk) { const c = document.createElement('canvas'); c.width = 200; c.height = 260; const x = c.getContext('2d'); x.fillStyle = '#fbf7ee'; x.fillRect(0, 0, 200, 260); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; this.draft = () => import('./design.js').then(async m => { const id = this.work = pick('desk', (await m.worksIndex()).map(w => w[0])), w = await m.fromWork(id), s = Math.min(170 / w.w, 230 / w.h); if (id !== this.work) return; x.fillRect(0, 0, 200, 260); x.drawImage(w.canvas, 100 - w.w * s / 2, 130 - w.h * s / 2, w.w * s, w.h * s); t.needsUpdate = true; stage.draw(); }).catch(() => { }); this.draft(); const p = new T.Mesh(new T.PlaneGeometry(.3, .39), new T.MeshStandardMaterial({ map: t, roughness: .9 })); p.rotation.set(-Math.PI / 2, 0, Math.PI / 2 + .08); p.position.set(A.desk.x + .02, .527, A.desk.z + .06); G.add(p); }
     G.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); stage.draw();
   }
-  walls() { // 牆上的兩幅
-    for (const k of ['art', 'ink']) { const a = this.H.at[k]; if (!a) continue; const m = new T.MeshStandardMaterial({ color: '#d9d0c2', roughness: .7 }), p = new T.Mesh(new T.PlaneGeometry(a.w - .1, .52), m); p.position.set(a.x, .55, a.z + .021); this.scene.add(p); const i = new Image(); i.onload = () => { const t = new T.Texture(i), r = i.naturalWidth / i.naturalHeight, q = (a.w - .1) / .52; t.colorSpace = T.SRGBColorSpace; r > q ? (t.repeat.x = q / r, t.offset.x = (1 - q / r) / 2) : (t.repeat.y = r / q, t.offset.y = (1 - r / q) / 2); t.needsUpdate = true; m.map = t; m.color.set('#fff'); m.needsUpdate = true; stage.draw(); }; i.src = `art/wall-${k}.webp`; } }
+  walls() { // 牆上的兩幅：畫作一張、刺青照一張，每次打開換
+    this.fr = []; for (const [k, q] of [['art', 'p'], ['ink', 't']]) { const a = this.H.at[k]; if (!a) continue; const m = new T.MeshStandardMaterial({ color: '#d9d0c2', roughness: .7 }), p = new T.Mesh(new T.PlaneGeometry(a.w - .1, .52), m); p.position.set(a.x, .55, a.z + .021); this.scene.add(p); this.fr.push({ q, m }); } this.swap();
+  }
+  swap() { for (const f of this.fr) hung(f.q).then(async u => { if (u === f.u) return; f.u = u; const i = await load(u); if (u !== f.u) return; const t = new T.Texture(i); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; f.m.map?.dispose(); f.m.map = t; f.m.color.set('#fff'); f.m.needsUpdate = true; stage.draw(); }).catch(() => { f.u = null; }); }
+  rail(L) { // 房間床尾右邊那段空牆，只掛一張照片（主編 2026-12-24：「右邊明明有空牆。你放一張就好了」）
+    const b = L.items.find(q => q.k === 'bed'), e = L.out[2]; if (!b || e - b.r[2] > 30) return; const z1 = b.r[3], z2 = Math.min(L.out[3], ...L.items.filter(q => q.r[2] > e - 30 && q.r[1] > z1).map(q => q.r[1])), x = (e - L.c[0]) * .01 - .06, z = ((z1 + z2) / 2 - L.c[1]) * .01; if (z2 - z1 < 80) return;
+    this.pg = new T.Group(); this.pg.position.set(x, .54, z); this.pg.rotation.y = -Math.PI / 2; this.scene.add(this.pg); this.pa = { x: x - .04, z, w: .1, d: .6 }; this.hp = new T.Mesh(new T.BoxGeometry(.16, .72, .8), new T.MeshBasicMaterial({ visible: false })); this.hp.position.set(x - .06, .54, z); this.scene.add(this.hp); this.hp.updateMatrixWorld(); this.hang();
+  }
+  hang() { // 從牆上那些照片抽一張，每次打開換；點它翻全部
+    if (!this.pg || !this.ph) return; const id = pick('photo', this.ph.map(q => q.s)), p = this.ph.find(q => q.s === id), A = this.H.at; if (p) A.photos = this.pa; else delete A.photos; if (p?.s === this.ps) return; this.ps = p?.s; this.pg.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); }); this.pg.clear(); if (p) this.print(p); stage.draw();
+  }
+  print(p) { // 深木框、白襯紙、照片
+    const r = clamp(p.r, .66, 1.5), h = Math.min(.5, .6 / r), w = h * r, B = (W, H, D, z, c) => { const o = new T.Mesh(new T.BoxGeometry(W, H, D), new T.MeshStandardMaterial({ color: c, roughness: .8 })); o.position.z = z; o.castShadow = o.receiveShadow = true; this.pg.add(o); }, m = new T.MeshStandardMaterial({ color: '#d9d0c2', roughness: .7 }), f = new T.Mesh(new T.PlaneGeometry(w, h), m);
+    B(w + .12, h + .12, .03, .015, '#3a241a'); B(w + .08, h + .08, .006, .031, '#fffaf0'); f.position.z = .036; f.receiveShadow = true; this.pg.add(f);
+    load(small(p)).then(i => { const a = w / h, H = 560 / Math.max(1, a), c = document.createElement('canvas'); c.height = Math.round(H); c.width = Math.round(H * a); const k = Math.max(c.width / i.naturalWidth, c.height / i.naturalHeight), W = i.naturalWidth * k, Q = i.naturalHeight * k, n = c.getContext('2d'); n.imageSmoothingQuality = 'high'; n.drawImage(i, (c.width - W) / 2, (c.height - Q) * .4, W, Q); const x = new T.CanvasTexture(c); x.colorSpace = T.SRGBColorSpace; x.anisotropy = 8; m.map = x; m.color.set('#fff'); m.needsUpdate = true; stage.draw(); }).catch(() => { });
+  }
   egg() { // 盤旁邊的蛋：合成獸
     const a = this.H.at.dj; if (!a) return; const x = a.x - a.w * .22, z = a.z + a.d / 2 + .52, g = new T.Group(), m = new T.MeshStandardMaterial({ color: '#5b74b8', roughness: .32 }), e = this.eg = new T.Mesh(new T.SphereGeometry(.19, 40, 30), m), c = new T.Mesh(new T.CylinderGeometry(.25, .27, .1, 36), new T.MeshStandardMaterial({ color: '#2a2623', roughness: .9 })); c.position.y = .06; const p = e.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / .19, k = 1 - .13 * y; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); p.setY(i, y * .235); } e.geometry.computeVertexNormals(); e.position.y = .33; e.rotation.y = 1.2; g.add(c, e); g.position.set(x, 0, z); g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); this.scene.add(g); const h = new T.Mesh(new T.BoxGeometry(.56, .62, .56), new T.MeshBasicMaterial({ visible: false })); h.position.set(x, .3, z); h.userData.k = 'creature'; this.scene.add(h); h.updateMatrixWorld(); this.H.hits.push(h); this.H.at.creature = { x, z, w: .5, d: .5 };
     const i = new Image(); i.onload = () => { const t = new T.Texture(i); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.MirroredRepeatWrapping; t.repeat.x = 2; t.needsUpdate = true; m.map = t; m.color.set('#fff'); m.needsUpdate = true; stage.draw(); }; i.src = 'skin/blue.webp';
   }
-  pick(px, py) { this.ray.setFromCamera(new T.Vector2(px / stage.w * 2 - 1, -(py / stage.h) * 2 + 1), this.camera); if (this.ray.intersectObject(this.dog.mesh, false).length) return 'dogbed'; const h = this.ray.intersectObjects(this.H.hits, false)[0], k = h?.object.userData.k; if (k === 'table' && h.point.x > this.H.at.table.x + .12) return 'letter'; return k || null; }
-  look(k) { const a = k && this.H.at[k]; const dog = k === 'dogbed'; this.zoomW = a ? dog ? 3.5 : 2 : 1; this.tgW.set(a ? clamp(a.x, -2.6, 2.6) : 0, a ? .35 : 0, a ? a.z - (dog ? 0 : .1) : 0); if (dog) this.tgW.x = a.x; this.elW = a ? dog ? .6 : .78 : EL; stage.draw(); }
+  pick(px, py) { this.ray.setFromCamera(new T.Vector2(px / stage.w * 2 - 1, -(py / stage.h) * 2 + 1), this.camera); if (this.ray.intersectObject(this.dog.mesh, false).length) return 'dogbed'; if (this.H.at.photos && this.ray.intersectObject(this.hp, false).length) return 'photos'; const h = this.ray.intersectObjects(this.H.hits, false)[0], k = h?.object.userData.k; if (k === 'table' && h.point.x > this.H.at.table.x + .12) return 'letter'; return k || null; }
+  look(k) { const a = k && this.H.at[k]; const dog = k === 'dogbed'; this.zoomW = a ? dog ? 3.5 : 2 : 1; this.tgW.set(a ? clamp(a.x, -2.6, 2.6) : 0, a ? .35 : 0, a ? a.z - (dog ? 0 : .1) : 0); if (dog) this.tgW.x = a.x; this.elW = a ? dog ? .6 : .78 : EL; if (a && k === 'photos') { this.low = true; this.zoomW = 2.8; this.elW = .6; this.tgW.set(a.x, .6, a.z); this.azW = -1.05; } stage.draw(); }
   tick(dt) {
     if (!this.H) return false; this.t += dt; let more = false; const s = (o, k, w, r = 6) => { const v = damp(o[k], w, r, dt); if (Math.abs(v - w) > .001) more = true; o[k] = v; }; s(this, 'az', this.azW, this.spin ? 22 : 7); s(this, 'el', this.elW, 7); s(this, 'zoom', this.zoomW, 5); s(this.tg, 'x', this.tgW.x, 5); s(this.tg, 'y', this.tgW.y, 5); s(this.tg, 'z', this.tgW.z, 5);
     if (this.lid < 1) { this.lid = Math.min(1, this.lid + dt / 1.15); this.top(); more = true; this.cb.lid?.(this.lid); }
@@ -62,14 +79,14 @@ async function gather(date) { const pr = store.by[date] || [], F = await soon();
 const fresh = () => days().then(F => { if (on && D && F.days[0] !== D.next) { D.next = F.days[0]; chips(); size(); } }); // 行事曆比較慢回來的話，門口的牌子再換
 function chips() { // 牌子放在屋外，拉一條線到那件家具；上排、下排
   const L = [], add = (k, side, b, s = '') => { if (V.H.at[k]) L.push({ k, side, b: String(b), s }); };
-  add('art', 't', '畫作'); add('ink', 't', '刺青'); if (D.next) add('door', 't', md(D.next), '有空'); add('tarot', 't', '塔羅'); add('scope', 't', '星盤');
+  add('art', 't', '畫作'); add('ink', 't', '刺青'); if (D.next) add('door', 't', md(D.next), '有空'); add('tarot', 't', '塔羅'); add('scope', 't', '星盤'); add('photos', 't', '照片');
   add('dj', 'b', '聲音台'); add('creature', 'b', '合成獸'); add('tyre', 'b', '查理'); add('desk', 'b', '試貼'); add('shelf', 'b', '文字'); if (D.press) add('table', 'b', D.press.no || label(D.press), D.press.no ? '期' : ''); add('lounge', 'b', '部位'); add('letter', 'b', '寄信'); add('speaker', 'b', '混音'); add('dogbed', 'b', '丸丸');
   const box = $('.h-lb'); box.innerHTML = '<svg></svg>' + L.map((q, i) => `<button data-i="${i}"${/^[\d,.:/]+$/.test(q.b) ? '' : ' class="zh"'}><b>${esc(q.b)}</b>${q.s ? `<span>${esc(q.s)}</span>` : ''}</button>`).join(''); [...box.querySelectorAll('button')].forEach((b, i) => { b.onclick = () => tap(L[i].k); }); D.chips = L;
 }
 const spread = (R, a, b) => { R.sort((p, q) => p.x - q.x); for (let n = 0; n < 40; n++) { for (let i = 0; i < R.length - 1; i++) { const p = R[i], q = R[i + 1], o = (p.w + q.w) / 2 + 6 - (q.x - p.x); if (o > 0) { p.x -= o / 2; q.x += o / 2; } } if (R[0]) R[0].x = Math.max(R[0].x, a + R[0].w / 2); const z = R[R.length - 1]; if (z) z.x = Math.min(z.x, b - z.w / 2); } };
 function place() { // 牌子跟著房子走
   if (!D?.chips || !V.H) return; const box = $('.h-lb'), A = V.H.at, el_ = box.querySelectorAll('button'), svg = box.firstChild, hid = V.lid < .8 || V.zoomW > 1.1; box.style.opacity = hid ? 0 : 1; box.classList.toggle('off', hid); if (hid || !svg) return; const P = (x, y, z) => { V3.set(x, y, z).project(V.camera); return [(V3.x + 1) / 2 * stage.w, (1 - V3.y) / 2 * stage.h]; }, W = V.H.W / 2, H = V.H.D / 2, wide = stage.w > 900, x1 = wide ? 24 : 6, x2 = wide ? stage.w - 440 : stage.w - 6;
-  const c4 = [[-W, -H], [W, -H], [-W, H], [W, H]].flatMap(([x, z]) => [P(x, .95, z), P(x, -.22, z)]), top = Math.min(...c4.map(p => p[1])), bot = Math.max(...c4.map(p => p[1])), O = D.chips.map((q, i) => { const a = A[q.k], b = el_[i]; q.w ||= b.offsetWidth; const [x, y] = P(a.x, { door: .7, art: .7, ink: .7, tarot: .5, scope: .7, speaker: .6, shelf: .9, desk: .5, dj: .6 }[q.k] ?? .3, a.z); return { b, x, w: q.w, side: q.side, ax: x, ay: y }; });
+  const c4 = [[-W, -H], [W, -H], [-W, H], [W, H]].flatMap(([x, z]) => [P(x, .95, z), P(x, -.22, z)]), top = Math.min(...c4.map(p => p[1])), bot = Math.max(...c4.map(p => p[1])), O = D.chips.map((q, i) => { const a = A[q.k], b = el_[i]; q.w ||= b.offsetWidth; const [x, y] = P(a.x, { door: .7, photos: .84, art: .7, ink: .7, tarot: .5, scope: .7, speaker: .6, shelf: .9, desk: .5, dj: .6 }[q.k] ?? .3, a.z); return { b, x, w: q.w, side: q.side, ax: x, ay: y }; });
   const t = O.filter(o => o.side === 't'), b = O.filter(o => o.side === 'b').sort((p, q) => p.x - q.x), fits = b.reduce((s, o) => s + o.w + 6, 0) <= x2 - x1, rows = fits ? [b] : [b.filter((_, i) => i % 2 === 0), b.filter((_, i) => i % 2)]; spread(t, x1, x2); t.forEach(o => { o.y = top - 17; }); rows.forEach((r, i) => { spread(r, x1, x2); r.forEach(o => { o.y = bot + 17 + i * 28; }); });
   svg.innerHTML = O.map(o => `<path d="M${o.x.toFixed(1)} ${(o.y + (o.side === 't' ? 12 : -12)).toFixed(1)}L${o.ax.toFixed(1)} ${o.ay.toFixed(1)}"/><circle cx="${o.ax.toFixed(1)}" cy="${o.ay.toFixed(1)}" r="2.5"/>`).join(''); O.forEach(o => { o.b.style.transform = `translate(${(o.x - o.w / 2).toFixed(1)}px,${(o.y - 12).toFixed(1)}px)`; });
 }
@@ -92,10 +109,10 @@ function grab() { // 往上拉看全部，拉到底再往下收
 }
 
 // ── 點家裡的東西 ──
-const GO = { dj: 'sound', creature: 'creature', chair: 'tattoo', desk: 'tattoo', shelf: 'books', art: 'art', ink: 'ink', tarot: 'tarot', scope: 'stars' }; // 這些東西會打開另一頁，離開就回到家
+const GO = { dj: 'sound', creature: 'creature', chair: 'tattoo', desk: 'tattoo', shelf: 'books', art: 'art', ink: 'ink', tarot: 'tarot', scope: 'stars', photos: 'wall' }; // 這些東西會打開另一頁，離開就回到家
 export function tap(k) {
   const back = () => { V.look(null); V.lift = 0; V.dog.rest(); };
-  if (GO[k]) { V.look(k); return void setTimeout(() => on && hooks.page(GO[k], k === 'desk' && D.work ? { work: D.work } : undefined), still() ? 0 : 620); }
+  if (GO[k]) { V.look(k); return void setTimeout(() => on && hooks.page(GO[k], k === 'desk' && V.work ? { work: V.work } : undefined), still() ? 0 : 620); }
   if (k === 'table') { if (!D.press) return; const b = openSheet(pressHtml(D.press), back); bindPress(b); V.look('table'); V.lift = 26; return; }
   if (k === 'letter') { V.look('letter'); V.lift = 26; return void import('./letter.js').then(m => m.open(back)); }
   if (k === 'door') { V.look('door'); V.lift = 26; return void calendar(back); }
@@ -116,8 +133,8 @@ let g0 = null, g0r = 0; const ptr = {
 };
 export const hand = () => ptr;
 export async function open(host, h, date, quick) {
-  hooks = h; el = host; if (!V) { el.innerHTML = '<div class="h-lb"></div><div class="h-panel"></div>'; V = new HomeView({ frame: place }); grab(); } if (!V.H) { V.make(await J('data/home.json')); }
-  on = true; el.hidden = false; tall(false); V.lid = quick || still() ? 1 : 0; V.roof.visible = !V.lid; V.lift = 0; V.zoom = V.zoomW = 1; V.az = V.azW = 0; V.tgW.set(0, 0, 0); V.tg.set(0, 0, 0); await show(date); if (V.relics) { stage.w && V.fit(); await V.relics.enter(); } stage.show(V); return V;
+  hooks = h; el = host; if (!V) { el.innerHTML = '<div class="h-lb"></div><div class="h-panel"></div>'; V = new HomeView({ frame: place }); grab(); } if (!V.H) { const [L, ph] = await Promise.all([J('data/home.json'), hangings().catch(() => [])]); V.ph = ph; V.make(L); }
+  on = true; el.hidden = false; tall(false); V.lid = quick || still() ? 1 : 0; V.roof.visible = !V.lid; V.lift = 0; V.zoom = V.zoomW = 1; V.az = V.azW = 0; if (V.low) { V.low = false; V.el = V.elW = EL; } V.tgW.set(0, 0, 0); V.tg.set(0, 0, 0); await show(date); if (V.relics) { stage.w && V.fit(); await V.relics.enter(); } stage.show(V); return V;
 }
 export function leave() { on = false; if (el) el.hidden = true; V?.relics?.leave(); V?.dog.rest(); }
 // 手機把手勢收走的時候（來電、切出去），東西自己放回去

@@ -70,3 +70,9 @@
 
 /* 自由開：右下角的篇名讓開下面那張卡；過橋、在島上，卡和分享收起來 */
 #app:has(.cap.on) .bq.road .bq-n{bottom:calc(var(--nav) + 92px)}#app.isle .cap{opacity:0!important;pointer-events:none!important}@media(min-width:900px){#app:has(.cap.on) .bq.road .bq-n{bottom:calc(var(--nav) + 14px)}}
+
+/* 照片牆 */
+.wl{position:absolute;inset:0 0 var(--nav);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#e9dcc6 linear-gradient(180deg,rgba(255,250,238,.55),rgba(150,110,75,.10));background-attachment:local}.wl::-webkit-scrollbar{display:none}
+.wl-g{position:relative;margin:64px auto 40px}
+.wl-g button{position:absolute;padding:7px;background:#fffdf6;border-radius:2px;box-shadow:0 1px 1px rgba(70,45,25,.25),0 9px 18px -7px rgba(70,45,25,.5);overflow:hidden;transition:transform .18s}.wl-g button:active{transform:scale(.985)}
+.wl-g img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;background:#d9cdb8;opacity:0;transition:opacity .3s}.wl-g img.on{opacity:1}.wl-g .no{opacity:.4}
