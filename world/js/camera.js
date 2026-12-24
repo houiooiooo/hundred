@@ -1,5 +1,5 @@
 // 記者時期的相機（主編 2026-12-24「好做」「在家裡不用特別標示」「有按到再去看就好」）。裏表同一份。
-// 放在沙發扶手上，沒有牌子。按到了就拿起來，畫面變成觀景窗，翻他 2015 到 2019 年在《焦點事件》拍的照片。
+// 放在房間的櫃子上，沒有牌子。按到了就拿起來，畫面變成觀景窗，翻他 2015 到 2019 年在《焦點事件》拍的照片。
 // 照他當時那種黑色小單眼配短鏡頭的感覺做，不放廠牌字樣，也不是哪一台的複製品。照片清單在 data/reporter.json（裏表各一份，tools/mkcam.py 產生）。沒有聲音。
 import { Kit, meshOf } from './kit.js';
 
@@ -13,9 +13,9 @@ export function camera() { // 正面朝 +Z，底在 y=0，寬 .31
   k.cyl(.079, .079, .016, S, z(.054)).cyl(.071, .074, .04, K, z(.078)).cyl(.075, .075, .046, '#201d1b', z(.118)).cyl(.0725, .0725, .008, S, z(.146)).cyl(.071, .07, .034, K, z(.163)); // 鏡頭
   for (let i = 0; i < 30; i++) { const a = i * PI / 15; k.box(.0065, .0065, .04, '#3a3532', { x: .024 + Math.cos(a) * .0755, y: .092 + Math.sin(a) * .0755, z: .118, rz: a, r: .002 }); }
   k.cyl(.056, .056, .004, '#0c1016', z(.1795)).cyl(.044, .044, .004, '#1d2c42', z(.181)).cyl(.026, .026, .004, '#35466b', z(.1825)).cyl(.009, .009, .004, '#dfe8f2', { ...z(.184), x: .008, y: .11, layer: 'glow' });
-  // 背帶：兩邊的耳環，一條繞到後面，一條垂到扶手外側
+  // 背帶：兩邊的耳環，一圈鬆鬆地放在檯面上
   for (const s of [-1, 1]) k.tor(.012, .0035, S, { x: s * .152, y: .148, ry: PI / 2 });
-  k.tube([[.152, .14, 0], [.2, .09, -.012], [.215, .012, -.05], [.13, .008, -.09], [.02, .008, -.098], [-.1, .006, -.105], [-.2, -.05, -.112], [-.215, -.17, -.11], [-.15, -.235, -.108], [-.085, -.17, -.11], [-.12, -.03, -.106], [-.19, .012, -.06], [-.186, .09, -.012], [-.152, .14, 0]], .0085, '#3b3733', { seg: 90 });
+  k.tube([[.152, .14, 0], [.18, .09, -.01], [.2, .012, -.03], [.17, .01, -.085], [.06, .012, -.1], [-.02, .012, -.085], [-.1, .012, -.105], [-.175, .01, -.08], [-.215, .01, -.005], [-.2, .03, .03], [-.178, .1, .012], [-.152, .14, 0]], .0085, '#3b3733', { seg: 90 });
   const g = meshOf(k.build()); return g;
 }
 
@@ -32,7 +32,7 @@ const css = `.cam{position:absolute;inset:0;z-index:60;background:#0c0b0a;color:
 .cam .ic{position:absolute;right:10px;top:12px;color:#f7f2e8;background:rgba(40,36,33,.6)}
 @media (max-height:520px){.cam-f{width:min(100%,calc((100dvh - 84px)*var(--r)));border-radius:5px}.cam{grid-template-rows:8px auto 1fr}.cam-b{padding-top:2px}.cam-t{padding-top:3px}.cam-t time{display:inline}.cam-t b{display:inline;margin:0 8px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.cam,.cam-f img,.cam-t{transition:none}}
-.h-lb .q-cam{pointer-events:auto}.h-lb.off .q-cam{pointer-events:none}.h-lb .q-cam::after{left:-21px;right:-21px;top:-21px;bottom:-19px}`;
+.h-lb .q-cam{pointer-events:auto}.h-lb.off .q-cam{pointer-events:none}.h-lb .q-cam::after{left:-22px;right:-14px;top:-22px;bottom:-5px}`;
 export const style = () => { if (document.querySelector('#cam-css')) return; const s = document.createElement('style'); s.id = 'cam-css'; s.textContent = css; document.head.append(s); };
 const AF = [[50, 50], [50, 36], [50, 64], [36, 43], [36, 57], [64, 43], [64, 57], [25, 50], [75, 50]].map(([x, y]) => `M${x * 1.5 - 1.5} ${y - 1.5}h3v3h-3z`).join(''), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches, load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
