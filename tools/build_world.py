@@ -59,7 +59,9 @@ for d, (page_, name, desc) in TOOLS.items():
     sub(r'<meta name="apple-mobile-web-app-title" content="[^"]*">', f'<meta name="apple-mobile-web-app-title" content="{name}">')
     sub(r'href="manifest\.json"', f'href="../{d}/manifest.json"'); sub(r'href="icon-192\.png"', f'href="../{d}/icon-192.png"'); sub(r'href="icon-180\.png"', f'href="../{d}/icon-180.png"')
     sub(r'(?<=class="boot"><b>)百千世界', name)
-    sub(r'<script type="module" src="js/murmur\.js"></script>', LATE)
+    sub(r'<script type="module" src="js/murmur\.js"></script>\n' if d == 'beast' else r'<script type="module" src="js/murmur\.js"></script>', '' if d == 'beast' else LATE)  # 合成獸不接平常的聲音
+    if d == 'beast': sub(r'</body>', '<script defer src="../beast/off.js"></script>\n</body>')  # 離線版，只有從主畫面打開才動
     os.makedirs(f'{R}/{d}', exist_ok=True); open(f'{R}/{d}/index.html', 'w').write(s)
     json.dump({'name': name, 'short_name': name, 'start_url': './', 'scope': '../', 'display': 'standalone', 'background_color': '#f5f2ed', 'theme_color': '#f5f2ed', 'lang': 'zh-Hant', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, open(f'{R}/{d}/manifest.json', 'w'), ensure_ascii=False)
 print('工具頁', ' '.join(TOOLS))
+import runpy; runpy.run_path(f'{R}/tools/beast_offline.py')  # 合成獸離線版的清單，每次都要重算
