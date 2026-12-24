@@ -8,21 +8,22 @@ import { stage } from './stage.js';
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, rnd = (a, b) => a + Math.random() * (b - a), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), on = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const mem = { get() { try { return localStorage.getItem('bw.mute') === '1'; } catch { return false; } }, set(v) { try { localStorage.setItem('bw.mute', v ? '1' : '0'); } catch { } } };
 
-// 在哪裡：[環境多大聲, 悶不悶（高音留到多少）]。沒寫到的頁面（試貼、聲音、DJ 台、合成獸）整個安靜，讓給它們
-const PLACE = { road: [1, 9000], month: [.75, 5000], home: [.75, 1500], gym: [.45, 1100], isle: [.6, 3800], page: [.42, 1200] }, SOFT = ['tarot', 'stars', 'books', 'art', 'ink', 'diary', 'wall'];
+// 在哪裡：[環境多大聲, 悶不悶（高音留到多少）]。沒寫到的頁面（試貼、聲音、DJ 台、合成獸）整個安靜，讓給它們。
+// 家裡沒有環境音（主編 2026-12-24：「表裏世界的家裡都給我安靜不要環境音」），不是調小，是沒有；從家裡點開的照片、書、畫也一樣，走回路上才有。碰了才響的照舊
+const PLACE = { road: [1, 9000], month: [.75, 5000], home: [0, 1500], gym: [.45, 1100], isle: [.6, 3800], page: [.42, 1200] }, SOFT = ['tarot', 'stars', 'books', 'art', 'ink', 'diary', 'wall'];
 const WOOD = [440, 493.9, 554.4, 659.3, 740, 880, 987.8]; // 路邊的東西，一樣一顆
 
 const HUM = .016; // 查理多大聲
 
 export function murmur({ S, world, stage, busy = () => false }) {
-  let N = null, mute = mem.get(), where = '', T = 0, last = 0, gone = 0, gust = .4, gustTo = .5, gustAt = 0, bird = 9, hush = 1, seen = new WeakSet(), tap = -9, holding = null, hops = new Map(), pace = 0, near = 0, ant = null, lid = 1, isle = null, swapped = false, bell = 0;
+  let N = null, mute = mem.get(), where = '', T = 0, last = 0, gone = 0, gust = .4, gustTo = .5, gustAt = 0, bird = 9, hush = 1, seen = new WeakSet(), tap = -9, holding = null, hops = new Map(), pace = 0, near = 0, ant = null, lid = 1, isle = null, swapped = false, bell = 0, inn = false;
 
   // ── 一直在的 ──
   function loop(sec, f) { const c = R.c, sr = c.sampleRate, n = sec * sr | 0, b = c.createBuffer(1, n, sr); f(b.getChannelData(0), sr, n); const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.start(0, Math.random() * sec); return s; }
   const cricket = (sec, f, hz, n, gap) => loop(sec, (d, sr, N_) => { let t = .1; while (t < sec - 1.2) { const m = n + (Math.random() * 2 | 0), a = rnd(.6, 1); for (let k = 0; k < m; k++) { const i0 = (t + k / hz) * sr | 0, L = sr * .62 / hz | 0, q = f * rnd(.995, 1.005); for (let i = 0; i < L && i0 + i < N_; i++) d[i0 + i] += Math.sin(i / L * Math.PI) ** 2 * Math.sin(6.28318 * q * i / sr) * a * (.6 + .4 * k / m); } t += m / hz + (Math.random() < .2 ? rnd(1.2, 2.6) : rnd(gap, gap * 1.5)); } }); // 一隻：叫幾下，停一停
   const rain = () => loop(7.3, (d, sr, n) => { for (let k = 0; k < 520; k++) { const i0 = Math.random() * (n - 3000) | 0, L = sr * rnd(.004, .016) | 0, f = rnd(1400, 5200), a = Math.random() ** 3; for (let i = 0; i < L; i++) d[i0 + i] += a * Math.exp(-5 * i / L) * Math.sin(6.28318 * f * (1 + i / L * .3) * i / sr); } });
   function build() {
-    const { c, G, F, P, noise, lfo, send } = R, bed = G(0), door = F('lowpass', 9000, .3), L = {}, put = (k, g) => { L[k] = g; g.connect(door); return g; }; door.connect(bed); send(bed, .35); const n = [];
+    const { c, G, F, P, noise, lfo, send } = R, bed = G(0), door = F('lowpass', 9000, .3), L = {}, put = (k, g) => { L[k] = g; g.connect(door); return g; }; door.connect(bed); send(bed, .35); const sky = G(1); send(sky, 1);
     { const a = noise(true, .6), f = F('lowpass', 520, .3), g = put('air', G(0)); a.connect(f).connect(g); lfo(.047, 140, f.frequency); } // 遠遠的城市
     { const a = noise(true, .9), f = F('bandpass', 1100, .45), g = put('wind', G(0)); a.connect(f).connect(g); L.windF = f.frequency; } // 風過樹葉
     { const g = put('bugs', G(0)); for (const [q, p, a] of [[cricket(6.7, 4180, 31, 3, .55), -.55, .5], [cricket(9.1, 4630, 27, 4, .8), .5, .34], [cricket(11.3, 3350, 44, 12, 2.2), .1, .2]]) q.connect(G(a)).connect(P(p)).connect(g); }
@@ -32,13 +33,13 @@ export function murmur({ S, world, stage, busy = () => false }) {
     { const g = put('snow', G(0)), a = noise(true, .45), f = F('lowpass', 700, .2); a.connect(f).connect(g); }
     // 查理：不寫實，是一團柔柔的低鳴，跟詩神那些音同一個調。只有正弦波，沒有雜訊（主編：「引擎聲還是沙沙的」「有點夢幻的空間或許有一些些就好了」）
     const car = { mot: G(0), up: G(.3), o: [], turn: null }, warm = F('lowpass', 620, .3), sway = G(.86); { for (const [q, a, up] of [[82.4, .5, 0], [164.8, .85, 0], [247.2, .6, 1], [329.6, .42, 1], [494.4, .09, 1]]) for (const k of [-1, 1]) { const o = R.osc('sine', q), g = G(a * .5), p = P(k * .4); o.q = q * (1 + k * .0011); o.connect(g).connect(p).connect(up ? car.up : warm); lfo(rnd(.07, .19), a * .2, g.gain); car.o.push(o); } car.up.connect(warm); car.turn = lfo(3, .1, sway.gain); warm.connect(sway).connect(car.mot); send(car.mot, .8); }
-    N = { bed, door, L, car };
+    N = { bed, door, L, car, sky };
   }
 
   // ── 一下就過的 ──
   const wood = (f, v, pan = 0) => R.ping(f, v, .42, pan, .55, [[1, 1], [3.93, .16], [9.2, .03]]), thud = (v, pan = 0) => { R.burst(230, 85, .13, v, .8, 'lowpass', pan, .25); R.burst(900, 420, .05, v * .22, .8, 'bandpass', pan, .3); };
   function chirp() { // 很遠的一隻鳥：兩三聲，大半是回音
-    const { c, G, P, osc, send, F } = R, p = P(rnd(-.8, .8)), h = F('lowpass', 3400, .3), f = rnd(1900, 2700), n = 2 + (Math.random() * 3 | 0), v = rnd(.006, .012); h.connect(p); send(p, 1); let t = c.currentTime + .05; for (let i = 0; i < n; i++) { const d = rnd(.07, .15), a = f * rnd(.94, 1.12), o = osc('sine', a), g = G(0); o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(a * rnd(1.08, 1.22), t + d * .4); o.frequency.exponentialRampToValueAtTime(a * rnd(.82, .95), t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .3); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g).connect(h); o.stop(t + d + .1); t += d + rnd(.05, .16); }
+    const { c, G, P, osc, F } = R, p = P(rnd(-.8, .8)), h = F('lowpass', 3400, .3), f = rnd(1900, 2700), n = 2 + (Math.random() * 3 | 0), v = rnd(.006, .012); h.connect(p); p.connect(N.sky); let t = c.currentTime + .05; for (let i = 0; i < n; i++) { const d = rnd(.07, .15), a = f * rnd(.94, 1.12), o = osc('sine', a), g = G(0); o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(a * rnd(1.08, 1.22), t + d * .4); o.frequency.exponentialRampToValueAtTime(a * rnd(.82, .95), t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .3); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g).connect(h); o.stop(t + d + .1); t += d + rnd(.05, .16); }
   }
   function touched(o, sp) { // 車開過去，路邊的東西讓開
     const k = clamp(sp / 9, .25, 1), d = world.d, pan = clamp(((o.x - d.x) * Math.cos(d.yaw) - (o.z - d.z) * Math.sin(d.yaw)) * .3, -.6, .6), kind = o.in?.e.k;
@@ -50,7 +51,7 @@ export function murmur({ S, world, stage, busy = () => false }) {
   const may = (gap = .07) => { if (!ready() || T - tap < gap) return false; tap = T; return true; };
 
   // ── 在哪裡 ──
-  function spot() { const v = stage.view; if (busy()) return 'off'; if (v?.md && v.hero) return 'isle'; if (S.page !== 'today') return SOFT.includes(S.page) ? 'page' : 'off'; return S.home ? 'home' : S.gym ? 'gym' : S.mode === 'month' ? 'month' : 'road'; }
+  function spot() { const v = stage.view; if (busy()) return 'off'; if (v?.md && v.hero) return 'isle'; if (S.page !== 'today') return SOFT.includes(S.page) ? inn ? 'home' : 'page' : 'off'; return (inn = !!(S.home || S.homeBusy)) ? 'home' : S.gym ? 'gym' : S.mode === 'month' ? 'month' : 'road'; }
 
   function frame(ms) {
     requestAnimationFrame(frame); const dt = Math.min(.4, (ms - last) / 1000); last = ms; T += dt; const w = spot(); if (w !== where) moved(w);
@@ -59,8 +60,8 @@ export function murmur({ S, world, stage, busy = () => false }) {
   }
   let slow = 0;
   function levels(dt) {
-    const { L, car, bed, door } = N, { to } = R, d = world.d, isle_ = where === 'isle', md = where === 'isle' ? stage.view.md : null, [g, cut] = PLACE[where] || [0, 1200], held = document.getElementById('app').classList.contains('held'); hush = damp(hush, held ? .16 : 1, held ? 5 : 1.1, dt); // 拿起詩神的東西，這邊讓開
-    to(bed.gain, g * hush * (where === 'road' && world.trip.y(d.x, d.z) > .05 ? .36 : .6), where === 'off' ? .3 : 1.1); to(door.frequency, cut, .5);
+    const still = where === 'home', { L, car, bed, door } = N, { to } = R, d = world.d, isle_ = where === 'isle', md = where === 'isle' ? stage.view.md : null, [g, cut] = PLACE[where] || [0, 1200], held = document.getElementById('app').classList.contains('held'); hush = damp(hush, held ? .16 : 1, held ? 5 : 1.1, dt); // 拿起詩神的東西，這邊讓開
+    to(bed.gain, g * hush * (where === 'road' && world.trip.y(d.x, d.z) > .05 ? .36 : .6), still ? .22 : where === 'off' ? .3 : 1.1); to(N.sky.gain, still ? 0 : 1, .15); to(door.frequency, cut, .5);
     if (T > gustAt) { gustAt = T + rnd(4, 11); gustTo = Math.random() ** 1.6; } gust = damp(gust, gustTo, .35, dt);
     const h = world.hour ?? 12, dark = md ? md.dark ? 1 : 0 : on(.55, 1, world.sky?.lamp ?? (h < 6 || h > 18 ? 1 : 0)), out = md ? 0 : 1, wx = md?.w; // 島上有自己的天氣
     to(L.air.gain, out * (.085 - .015 * dark), 1.5); to(L.wind.gain, out * (.014 + .085 * gust * gust * (1 - .35 * dark)), .8); to(L.windF, 900 + 700 * gust, 1);
@@ -68,7 +69,7 @@ export function murmur({ S, world, stage, busy = () => false }) {
     { const K = world.day?.lake; let e = 1e3; if (K && where === 'road') e = Math.hypot(Math.max(0, Math.abs(d.x - K.x) - K.hx), Math.max(0, K.z0 - d.z, d.z - K.z1)); to(L.lake.gain, .11 * clamp(1 - e / 9) ** 2, .5); } // 靠近湖才聽得到水
     // 查理
     const drive = (where === 'road' || world.isle && where === 'isle') && !S.car, sp = drive ? Math.min(13, Math.abs(d.v)) : 0; // 起步慢慢浮上來、音滑到準；越快越亮一點；停下來滑下去、淡掉
-    pace = damp(pace, sp, sp > pace ? 1.5 : 1, dt); near = damp(near, sp > .3 ? .4 + .6 * clamp(sp / 9) : 0, sp > .3 ? 1.6 : 1.1, dt); const tune = (isle_ ? .891 : 1) * 2 ** (-3 * (1 - on(0, 5, pace)) / 12); for (const o of car.o) to(o.frequency, o.q * tune, .15); to(car.up.gain, .3 + .7 * clamp(pace / 11), .3); to(car.turn.frequency, 1.6 + pace * .22, .4); to(car.mot.gain, near * hush * HUM, .25);
+    pace = damp(pace, sp, sp > pace ? 1.5 : 1, dt); near = damp(near, sp > .3 ? .4 + .6 * clamp(sp / 9) : 0, sp > .3 ? 1.6 : 1.1, dt); const tune = (isle_ ? .891 : 1) * 2 ** (-3 * (1 - on(0, 5, pace)) / 12); for (const o of car.o) to(o.frequency, o.q * tune, .15); to(car.up.gain, .3 + .7 * clamp(pace / 11), .3); to(car.turn.frequency, 1.6 + pace * .22, .4); if (still) near = 0; to(car.mot.gain, near * hush * HUM, .25);
     if (out && dark < .15 && (bird -= dt) < 0) { bird = rnd(14, 46); if (where === 'road' || where === 'month') chirp(); }
   }
   function events() { // 這一格發生了什麼
