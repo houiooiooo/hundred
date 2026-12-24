@@ -141,6 +141,7 @@ const D = {
   '後一期': 'Next issue',
   '這裡是丸之屋': 'This is OneOne’s House',
   '聲音頁': 'Sound page',
+  '停止混音': 'Stop the mix',
   '照片牆': 'Photo wall',
   '收起照片': 'Close the photo',
   '打開聲音': 'Sound on',
