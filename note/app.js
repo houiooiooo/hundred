@@ -1,7 +1,7 @@
 // 筆記本：一頁一頁空白，寫什麼就原樣留著，全部存在這支手機裡，沒有任何往外傳的程式。交出去＝複製全文、分享照片，由本人按。
 // e 紀錄（文字，開機一次讀進來）、p 照片小圖與資料、b 照片大圖、m 雜項（開頭的話、交過的幾批、刪掉但交過的）
 {
-  const VER = '12/25 17:29', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
+  const VER = '12/25 17:36', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
   const key = t => { const d = new Date(t); return `${d.getFullYear()}-${P2(d.getMonth() + 1)}-${P2(d.getDate())}`; }, hm = t => { const d = new Date(t); return `${P2(d.getHours())}:${P2(d.getMinutes())}`; }, noon = k => new Date(k + 'T12:00').getTime();
   const full = k => `${k}（${WK[new Date(noon(k)).getDay()]}）`, md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`, fmt = n => (Math.round(n * 10) / 10).toLocaleString('en-US'), clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600); return (h ? h + ':' + P2(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + P2(s % 60); }, dur = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `${m} 分`; };
   const RULE = 'life/NOTEBOOK.md'; // 收到的 AI 照這份做，做法不寫在複製的文字裡（主編 2026-12-25）
@@ -29,10 +29,10 @@
     const e = id && E.get(id), t = Date.now(); reps = null; W = { id: e ? id : null, ph: e ? [...e.ph] : [], day, back: !e && day !== today, lt: e?.lt ? [...e.lt] : [], s: text ?? (e ? e.text : ''), gym: false, set: 0 }; if (W.s && !W.lt.length) W.lt = W.s.split('\n').map(() => e ? e.t : t);
     if (!stay) $('#toast').classList.remove('on'); show(); if (!quiet && !e) { WT.focus(); WT.setSelectionRange(WT.value.length, WT.value.length); }
   }
-  function show() { $('#w').hidden = false; $('#w-menu').hidden = true; WT.value = W.s; WT.scrollTop = 0; if (W.back || !fresh) $('#w-day').textContent = W.back ? `補記 ${wk(W.day)}` : ''; deep(); pics(); tool(); }
-  const deep = () => $('#w').classList.toggle('deep', WT.value.length > 120), pics = () => { $('#w-ph').innerHTML = W.ph.map(i => `<div><img data-p="${i}" alt="照片"><button data-x="${i}" aria-label="拿掉這張"></button></div>`).join(''); thumbs($('#w-ph')); };
+  function show() { $('#w').hidden = false; $('#w-menu').hidden = true; WT.value = W.s; WT.scrollTop = 0; if (W.back || !fresh) $('#w-day').textContent = W.back ? `補記 ${wk(W.day)}` : ''; pics(); tool(); }
+  const pics = () => { $('#w-ph').innerHTML = W.ph.map(i => `<div><img data-p="${i}" alt="照片"><button data-x="${i}" aria-label="拿掉這張"></button></div>`).join(''); thumbs($('#w-ph')); };
   function typed() { // 每一行記下是幾點開始打的，交出去的時候附在旁邊
-    const n = WT.value.split('\n').length, at = WT.value.slice(0, WT.selectionStart).split('\n').length, d = n - W.lt.length, t = Date.now(); if (d > 0) W.lt.splice(Math.max(0, at - d), 0, ...Array(d).fill(t)); else if (d < 0) W.lt.splice(at, -d); deep(); hold();
+    const n = WT.value.split('\n').length, at = WT.value.slice(0, WT.selectionStart).split('\n').length, d = n - W.lt.length, t = Date.now(); if (d > 0) W.lt.splice(Math.max(0, at - d), 0, ...Array(d).fill(t)); else if (d < 0) W.lt.splice(at, -d); hold();
   }
   async function store(w, s, run) { // 存好，回傳 id
     const old = w.id && E.get(w.id), t0 = Date.now(), ts = w.lt[0] || t0, back = w.back ? w.day : null, tm = !old && timerOf(s); let t = old?.t ?? (back ? new Date(`${back}T${hm(ts)}`).getTime() : ts), mt = old ? !!old.mt : !!back;
@@ -96,16 +96,16 @@
   function draw(to) {
     const L = of(day), s = total(L), d = new Date(noon(day)); $('#h-num').textContent = d.getDate(); $('#h-txt').textContent = `${day.slice(0, 4) === today.slice(0, 4) ? '' : day.slice(0, 4) + ' 年 '}${d.getMonth() + 1} 月\n星期${WK[d.getDay()]}`;
     const u = []; if (s.eat) u.push([s.kcal, '大卡'], [s.prot, '蛋白質']); if (s.out) u.push([s.out, '花']); if (s.in) u.push([s.in, '收']); $('#sum').innerHTML = u.map(([n, t]) => `<div><b>${fmt(n)}</b>${t}</div>`).join('');
-    const n = count(); $('#n-send').textContent = n || ''; $('#b-send').classList.toggle('on', !!n && navigator.onLine);
+    const n = count(); $('#n-send').textContent = n || ''; $('#b-send').classList.toggle('on', !!n); stock();
     $('#run').innerHTML = [...E.values()].filter(e => e.run).map(e => `<div><span>${esc(label(e))}</span><b data-t="${e.t}"></b><button data-stop="${e.id}">結束</button></div>`).join('');
-    const back = day === today ? '' : `<button class="pill back" data-today>回到今天</button>`;
+    const back = day === today ? '' : `<button class="back" data-today>回到今天</button>`;
     $('#list').innerHTML = L.map(row).join('') + back + `<div class="ver">${ready}</div>`;
     thumbs($('#list')); tick(); const el = to && $(`[data-id="${to}"]`), m = $('#list'); if (el) el.scrollIntoView({ block: 'nearest' }); else if (to === undefined || to === 'end') m.scrollTop = day === today ? m.scrollHeight : 0;
   }
   const go = d => { day = d > today ? today : d; draw('end'); if (W && !W.id && !WT.value && !W.ph.length) page(null, '', true); }, step = n => go(key(noon(day) + n * 864e5));
 
   // ── 交出去 ──
-  let S = null; const RANGE = { new: '還沒交的', week: '最近七天' };
+  let S = null;
   function build(ids, dead) { // 每一頁都是全文，前面只加時間和代號，怎麼讀寫在 RULE 那份檔案
     const L = ids.map(i => E.get(i)).filter(Boolean).sort((a, b) => a.t - b.t), ph = [], out = [], tz = -new Date().getTimezoneOffset() / 60, no = id => '#' + id.split('-').pop(), cap = (x, n) => x.length > n ? x.slice(0, n) + '…' : x;
     for (const e of L) {
@@ -115,27 +115,32 @@
     if (dead?.length) out.push('', '── 刪掉', ...dead.map(g => `${no(g.id)} ${g.n}`));
     const used = {}, pics = ph.map(([id, e]) => { const t = INFO.get(id)?.shot || e.t, x = (e.text ? label(e) : '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 16).trim(); let n = `${key(t)} ${hm(t).replace(':', '')}${x ? ' ' + x : ''}`; used[n] = (used[n] || 0) + 1; if (used[n] > 1) n += ' ' + used[n]; return { id, name: n + '.jpg' }; });
     if (pics.length) out.push('', '── 照片', ...pics.map((p, i) => `${i + 1}. ${p.name}`));
-    return { text: [`【筆記本】${L.length} 頁${pics.length ? `、照片 ${pics.length} 張` : ''}${tz === 8 ? '' : `，時間是 UTC${tz < 0 ? '' : '+'}${tz}`}，照 ${RULE}`, ...out].join('\n'), pics, ids: L.map(e => e.id), n: L.length + (dead?.length || 0) };
+    return { text: [`【筆記本】${L.length} 頁${pics.length ? `、照片 ${pics.length} 張` : ''}${tz === 8 ? '' : `，時間是 UTC${tz < 0 ? '' : '+'}${tz}`}，照 ${RULE}（共筆或 Google 雲端都有）`, ...out].join('\n'), pics, ids: L.map(e => e.id), n: L.length + (dead?.length || 0) };
   }
-  async function hand(range) {
+  // 還沒交的照片先備好放著，按「交」的那一下才來得及一起分享（iPhone 只認按下去的那一刻）
+  const STOCK = new Map(); let loading = false; const fresh_ = () => [...E.values()].filter(e => !e.sent && !e.run);
+  async function stock() { const want = new Set(fresh_().flatMap(e => e.ph)); for (const k of STOCK.keys()) if (!want.has(k)) STOCK.delete(k); if (loading) return; loading = true; try { for (const id of want) if (!STOCK.has(id)) { const b = await get('b', id) || await get('p', id); if (b) STOCK.set(id, b.b || b.s); } } catch (e) { console.warn(e); } loading = false; }
+  const pack = L => L.map(p => STOCK.has(p.id) ? new File([STOCK.get(p.id)], p.name, { type: 'image/jpeg' }) : null);
+  async function hand(range) { // 按「交」：文字直接複製好；有照片就同時叫出分享，選 GPT 或 Claude，把文字貼上去就好
     if (W && (WT.value.trim() || W.ph.length)) await shut();
-    const w = noon(today) - 6 * 864e5, ids = [...E.values()].filter(e => !e.run && (range === 'new' ? !e.sent : noon(key(e.t)) >= w)).map(e => e.id); S = { range, ...build(ids, range === 'new' ? gone : []), files: null }; prep(S); sheet('send'); paper();
+    if (range === 'new') { const L = fresh_(); if (!L.length && !gone.length) { S = past[0] ? { range: 'old', ...past[0], files: null } : { range: 'new', n: 0, pics: [] }; if (past[0]) prep(S); sheet('send'); return paper(); }
+      S = { range, ...build(L.map(e => e.id), gone), files: null }; const f = pack(S.pics); S.files = f.every(Boolean) ? f : null; const c = copy(), h = S.files?.length ? share(S.files) : null; if (!S.files) prep(S); sheet('send'); paper(); await c; await h; return; }
+    const w = noon(today) - 6 * 864e5; S = { range, ...build([...E.values()].filter(e => !e.run && noon(key(e.t)) >= w).map(e => e.id), []), files: null }; prep(S); paper();
   }
   async function prep(s) { const f = []; for (const p of s.pics) { const b = await get('b', p.id) || await get('p', p.id); if (b) f.push(new File([b.b || b.s], p.name, { type: 'image/jpeg' })); } s.files = f; if (S === s) paper(); }
   function paper() {
-    const b = $('#s-send .body'), y = b.scrollTop, k = S.pics.length, big = [...INFO.values()].reduce((a, p) => a + (p.n || 0), 0), h = S.done ? '複製好了' : S.range === 'old' ? `${md(key(S.t))} ${hm(S.t)} 交的 ${S.n} 頁` : S.n ? `${S.range === 'new' ? '' : RANGE[S.range] + ' '}${S.n} 頁${k ? `，照片 ${k} 張` : ''}` : S.range === 'new' ? '都交了' : '沒有東西';
-    const go2 = `<div class="go2"><a href="https://claude.ai/new" target="_blank" rel="noopener">打開 Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">打開 ChatGPT</a></div>`;
-    b.innerHTML = `<h2>${h}</h2>${S.n ? `<button class="wide${S.done ? '' : ' dark'}" data-copy>${S.done ? '再複製一次' : '複製全文'}</button>${k ? `<button class="wide${S.done ? ' dark' : ''}" data-share ${S.files ? '' : 'disabled'}>${S.files ? `送照片 ${k} 張` : '照片準備中'}</button>` : ''}${S.done ? go2 : ''}${S.raw ? `<div class="pre">${esc(S.text)}</div>` : ''}` : ''}
+    const b = $('#s-send .body'), y = b.scrollTop, k = S.pics.length, big = [...INFO.values()].reduce((a, p) => a + (p.n || 0), 0), old = S.range === 'old', h = S.raw ? '長按字，自己選' : S.done ? '複製好了' : old ? `${md(key(S.t))} ${hm(S.t)} 交的` : S.n ? `最近七天，${S.n} 頁` : '還沒有東西';
+    b.innerHTML = `<h2>${h}</h2>${S.raw ? `<div class="pre">${esc(S.text)}</div>` : ''}${S.n ? `${S.done ? '' : `<button class="wide" data-copy>${old ? '再複製一次' : '複製'}</button>`}${k ? `<button class="wide" data-share ${S.files ? '' : 'disabled'}>照片 ${k} 張</button>` : ''}<div class="go2"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div>` : ''}
 <details${S.open ? ' open' : ''}><summary>其他</summary>
-${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.t)} 交的 ${p.n} 頁${p.pics.length ? `、照片 ${p.pics.length} 張` : ''}</span><button data-old="${i}">再拿一次</button></div>`).join('')}
-<div class="row"><span>最近七天全部</span><button data-range="week">拿出來</button></div>
-<div class="row"><span>備份：${E.size} 頁、照片 ${INFO.size} 張${big < 1e6 ? '' : `，${Math.round(big / 1e6)} MB`}</span><button data-back>${S.bk ? '存到檔案' : '做一份'}</button></div><div class="row"><span>從備份檔放回來</span><label class="pick">選檔案<input type="file" id="i-back"></label></div>${big > 2e7 ? `<div class="row"><span>交過的照片只留小圖</span><button data-slim>${S.sure ? '再按一次就清' : '清出空間'}</button></div>` : ''}
+${past.slice(old ? 1 : S.done ? 1 : 0, 5).map(p => `<div class="row"><span>${md(key(p.t))} ${hm(p.t)}，${p.n} 頁</span><button data-old="${past.indexOf(p)}">再拿一次</button></div>`).join('')}
+<div class="row"><span>最近七天</span><button data-range="week">拿出來</button></div>
+<div class="row"><span>備份</span><button data-back>${S.bk ? '存到檔案' : '做一份'}</button></div><div class="row"><span>放回備份</span><label class="pick">選檔案<input type="file" id="i-back"></label></div>${big > 2e7 ? `<div class="row"><span>照片佔 ${Math.round(big / 1e6)} MB</span><button data-slim>${S.sure ? '再按一次就清' : '交過的只留小圖'}</button></div>` : ''}
 <p>刪掉圖示，裡面的東西就沒了。</p></details>`; b.scrollTop = y; b.querySelector('details').ontoggle = e => { S.open = e.target.open; };
   }
   async function copy() {
-    let ok = false; try { await navigator.clipboard.writeText(S.text); ok = true; } catch { const a = document.createElement('textarea'); a.value = S.text; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, 1e7); try { ok = document.execCommand('copy'); } catch { } a.remove(); }
-    if (!ok) { S.raw = true; paper(); return say('複製不了，長按字自己選'); } if (S.range === 'old' || S.done) return say('複製好了');
-    const t = Date.now(), L = S.ids.map(i => ({ ...E.get(i), sent: t })); S.done = true; try { if (L.length) await put('e', ...L); L.forEach(e => E.set(e.id, e)); if (S.range === 'new') { gone = []; await setm('gone', gone); } past = [{ t, n: S.n, text: S.text, pics: S.pics }, ...past].slice(0, 12); await setm('past', past); } catch (e) { console.warn(e); } draw(null); paper(); $('#s-send .body').scrollTop = 0;
+    const s = S; let ok = false; try { await navigator.clipboard.writeText(s.text); ok = true; } catch { const a = document.createElement('textarea'); a.value = S.text; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, 1e7); try { ok = document.execCommand('copy'); } catch { } a.remove(); }
+    if (!ok) { S.raw = true; paper(); return say('複製不了，長按字自己選'); } if (S.range === 'old' || S.done) { S.done = true; return paper(); }
+    const t = Date.now(), L = S.ids.map(i => ({ ...E.get(i), sent: t })); S.done = true; try { if (L.length) await put('e', ...L); L.forEach(e => E.set(e.id, e)); if (S.range === 'new') { gone = []; await setm('gone', gone); } past = [{ t, n: S.n, text: S.text, pics: S.pics }, ...past].slice(0, 12); await setm('past', past); } catch (e) { console.warn(e); } draw(null); paper();
   }
   async function share(files, title) { const d = { files }; if (!navigator.canShare?.(d)) return false; try { await navigator.share(d); } catch (e) { if (e?.name !== 'AbortError') { console.warn(e); return false; } } return true; }
 
@@ -162,7 +167,7 @@ ${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.
   function find() { const q = $('#q').value.trim().toLowerCase(), W = q.split(/\s+/).filter(Boolean), R = W.length ? [...E.values()].filter(e => { const s = e.text.toLowerCase(); return W.every(w => s.includes(w)); }).sort((a, b) => b.t - a.t).slice(0, 80) : []; let d = ''; $('#found').innerHTML = R.map(e => { const k = key(e.t), h = k === d ? '' : `<h3>${full(d = k)}</h3>`; return h + row(e); }).join('') || (q ? '<p>找不到。</p>' : ''); thumbs($('#found')); }
 
   // ── 按 ──
-  $('#b-new').onclick = () => W && (WT.value.trim() || W.ph.length) ? (WT.focus(), shut(true)) : page(null); $('#w-close').onclick = () => shut(); $('#w-new').onclick = () => { WT.focus(); if (W && (WT.value.trim() || W.ph.length)) shut(true); }; $('#w-new').addEventListener('mousedown', e => e.preventDefault()); $('#w-more').onclick = menu; WT.addEventListener('input', typed); WT.addEventListener('pointerdown', () => { $('#w-menu').hidden = true; });
+  $('#b-new').onclick = () => W && (WT.value.trim() || W.ph.length) ? (WT.focus(), shut(true)) : page(null); $('#w-close').onclick = () => shut(); $('#w-more').onclick = menu; WT.addEventListener('input', typed); WT.addEventListener('pointerdown', () => { $('#w-menu').hidden = true; });
   $('#i-photo').addEventListener('change', async e => { const L = [...e.target.files]; e.target.value = ''; await photos(L); }); $('#w-ph').addEventListener('click', e => { const x = e.target.dataset.x, p = e.target.dataset.p; if (x) { W.ph = W.ph.filter(i => i !== x); pics(); hold(); } else if (p) look(W.ph, W.ph.indexOf(p)); });
   $('#w-menu').addEventListener('click', async e => { const d = e.target.dataset; if ('all' in d) { try { await navigator.clipboard.writeText(WT.value); say('複製好了'); } catch { say('複製不了，長按自己選'); } $('#w-menu').hidden = true; } else if ('run' in d) shut(false, true); else if ('gym' in d) { W.gym = !W.gym; reps = null; W.set ||= Date.now(); $('#w-menu').hidden = true; WT.blur(); tool(); } else if ('del' in d) { const w = W, s = WT.value, id = w.id; W = null; await free(); WT.blur(); $('#w').hidden = true; if (id) kill(id); else if (s.trim() || w.ph.length) say('刪掉了', () => { W = { ...w, s }; show(); hold(); }); if (wide.matches) page(null, '', true); } });
   $('#w-tool').addEventListener('click', e => { const d = e.target.dataset; if (d.r) { reps = Math.max(1, reps + +d.r); tool(); } else if ('again' in d) { const g = lastGym(WT.value), L = WT.value.split('\n'); if (!g) return; const l = L[g.i].replace(/\s+$/, ''); L[g.i] = l + (/\/\s*\d+$|[×x*]\s*\d+$/i.test(l) ? ' / ' : ' ') + reps; WT.value = L.join('\n'); W.set = Date.now(); hold(); tool(); } });
@@ -172,7 +177,7 @@ ${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.
   $('#list').addEventListener('click', e => { const id = tapE(e); if (id) turn(id); }); $('#found').addEventListener('click', e => { const id = tapE(e); if (id) { sheet(); go(key(E.get(id).t)); draw(id); } }); $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('e')) turn(e.target.dataset.id); });
   $('#b-date').onclick = () => { month(day.slice(0, 7)); sheet('cal'); }; $('#b-send').onclick = () => hand('new'); $('#b-find').onclick = () => { sheet('find'); $('#q').focus(); find(); }; $('#q').addEventListener('input', find); $('#shade').onclick = () => sheet(); for (const b of document.querySelectorAll('.sheet>.x')) b.onclick = () => { document.activeElement?.blur(); sheet(); };
   $('#s-cal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { const [y, m] = mon.split('-').map(Number), d = new Date(y, m - 1 + +b.dataset.m, 1); month(`${d.getFullYear()}-${P2(d.getMonth() + 1)}`); } else if (b.dataset.d) { sheet(); go(b.dataset.d); } });
-  $('#s-send').addEventListener('click', async e => { const b = e.target.closest('button'), d = b?.dataset; if (!d) return; if (d.range) hand(d.range); else if ('copy' in d) copy(); else if ('share' in d) { if (!await share(S.files)) say('這裡不能直接分享照片，加到主畫面以後可以'); } else if (d.old) { const p = past[d.old]; S = { range: 'old', ...p, files: null }; prep(S); paper(); $('#s-send .body').scrollTop = 0; } else if ('back' in d) backup().catch(oops); else if ('slim' in d) slim(); });
+  $('#s-send').addEventListener('click', async e => { const b = e.target.closest('button'), d = b?.dataset; if (!d) return; if (d.range) hand(d.range); else if ('copy' in d) copy(); else if ('share' in d) { if (!await share(S.files)) say('這裡不能直接分享照片，加到主畫面以後可以'); } else if (d.old) { const p = past[d.old]; S = { range: 'old', ...p, files: null }; prep(S); copy(); } else if ('back' in d) backup().catch(oops); else if ('slim' in d) slim(); });
   $('#s-send').addEventListener('change', e => { if (e.target.id === 'i-back' && e.target.files[0]) restore(e.target.files[0]); });
   { let x, y; const m = $('#list'); m.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, { passive: true }); m.addEventListener('touchend', e => { if (x == null) return; const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 70 && Math.abs(dy) < 45) step(dx > 0 ? -1 : 1); }, { passive: true }); }
   document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!wide.matches && W) shut(); else if (!$('#view').hidden) $('#view .x').click(); else sheet(); });
@@ -194,7 +199,7 @@ ${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.
     } catch (e) { console.warn('font', e); }
   }
   (async () => {
-    try { for (const e of await all('e')) { e.num ||= tally(e.text || ''); E.set(e.id, e); } for (const p of await all('p')) INFO.set(p.id, { shot: p.shot, n: p.n }); gone = await getm('gone') || []; past = (await getm('past') || []).map(p => ({ ...p, text: p.text.replace(/^【筆記本】[^\n]*\n下面每[\s\S]*?\n(?=\n━━)/, `【筆記本】${p.n} 頁，照 ${RULE}\n`) })); /* 早一版複製的文字前面有一大段說明，再拿一次時也換短 */ } catch (e) { console.warn(e); mem = { e: new Map(), p: new Map(), b: new Map(), m: new Map() }; }
+    try { for (const e of await all('e')) { e.num ||= tally(e.text || ''); E.set(e.id, e); } for (const p of await all('p')) INFO.set(p.id, { shot: p.shot, n: p.n }); gone = await getm('gone') || []; past = (await getm('past') || []).map(p => ({ ...p, text: p.text.replace(/^【筆記本】[^\n]*\n下面每[\s\S]*?\n(?=\n━━)/, `【筆記本】${p.n} 頁，照 ${RULE}（共筆或 Google 雲端都有）\n`) })); /* 早一版複製的文字前面有一大段說明，再拿一次時也換短 */ } catch (e) { console.warn(e); mem = { e: new Map(), p: new Map(), b: new Map(), m: new Map() }; }
     const w = [ls.get('note.w'), await Promise.resolve(getm('w')).catch(() => null)].filter(Boolean).sort((a, b) => (b.u || 0) - (a.u || 0))[0], on = w && !w.done && (w.s?.trim() || w.ph?.length) && (!w.id || E.has(w.id)); if (on) { w.ph = (w.ph || []).filter(i => INFO.has(i)); w.lt ||= []; if (w.id) day = key(E.get(w.id).t); }
     const used = new Set([...E.values()].flatMap(e => e.ph).concat(on ? w.ph : [])), lost = [...INFO.keys()].filter(i => !used.has(i)); if (lost.length && !mem) { del('p', ...lost).catch(() => { }); del('b', ...lost).catch(() => { }); lost.forEach(i => INFO.delete(i)); } // 沒人用的照片（刪掉的紀錄留下的）
     const tip = mem ? 'mem' : self !== top ? 'preview' : alone ? '' : 'web'; if (tip) { $('#tip').textContent = TIP[tip]; $('#tip').hidden = false; }
