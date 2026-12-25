@@ -18,4 +18,6 @@ export function outer(st = .4) { // 外牆一整圈；南邊那段平的是門
 export function core(m = 1, st = .4) { // 圈中間的牆，朝交叉點那頭收成圓角
   const r = .5, x = -W / Math.sin(AL) - r / Math.sin(AL); return fill([...arc(-D, RI, F0, F0 - SW, st), ...arc(x, r, -F0, F0, st * .3)], st, true).map(([a, b]) => [a * m, b]);
 }
+// 第二扇門：雕塑那圈的起點，北邊斜線的外牆（主編 2026-12-25：「應該會有兩個入口看見兩面查理」）。跟左邊那扇一南一北，不會兩扇一起看到、出現兩台車。e：離交叉點多遠，x、z：門的中間，nx、nz：往裡面
+export const GATE = (() => { const c = Math.cos(AL), n = Math.sin(AL), a = [RO * n, RO * c], h = (DOOR - W / c) / Math.tan(AL), x = (D - RO * Math.cos(F0) + h) / 2, z = (RO * Math.sin(F0) - DOOR) / 2; return { x, z, nx: n, nz: c, s: LOOP + x * c - z * n }; })();
 export const place = (i, r) => { const f = F0 - SW * ((i % N) + .5) / N, m = i < N ? 1 : -1, c = Math.cos(f), n = Math.sin(f); return { x: (-D + r * c) * m, z: r * n, nx: -c * m, nz: -n, s: (m > 0 ? 0 : LOOP) + LEG + RM * SW * ((i % N) + .5) / N }; }; // 第幾個位置（0–7 畫、8–15 雕塑）在離圓心 r 的地方

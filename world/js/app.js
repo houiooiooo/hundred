@@ -1,7 +1,7 @@
 import * as T from '../vendor/three.js';
 import { stage, clamp } from './stage.js';
 import { WorldView, skyAt } from './world.js';
-import { hang } from './hall-hill.js';
+import { hang, seat } from './hall-hill.js';
 import { MonthView } from './month.js';
 import { store, today, pad, BASE, LIVE, J } from './store.js';
 import { PARTS, XRAY } from './parts-info.js';
@@ -33,7 +33,7 @@ let bk = null, bui = null, mistEl = null; const BOOK = { // 書橋問的事
   road() { S.isle = null; stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); bk.back(); hud.x = null; lastFg = null; }, end(home) { app.classList.remove('isle'); if (S.page === 'today') chrome(true); if (home) goHome(); }, fail() { toast('島打不開，等一下再試'); },
 };
 const S = { page: 'today', date: today(), mode: 'road', events: [] };
-const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'torso', sign: 'sec', hall: !stage.soft }, hall: () => openHall(), hallNear: () => import('./hall.js').then(m => m.peek()).then(L => { hang(L); stage.draw(); }).catch(() => { }) }), month = new MonthView({ labels });
+const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'torso', sign: 'sec', hall: !stage.soft }, hall: () => openHall(), hallNear: () => import('./hall.js').then(m => m.peek().then(L => { hang(L); stage.draw(); return m.guests(); })).then(L => { seat(L); stage.draw(); }).catch(() => { }) }), month = new MonthView({ labels });
 
 // ── 底部面板 ──
 const sheet = $('#sheet'), sbody = sheet.querySelector('.body'); let onClose = null;
@@ -112,7 +112,7 @@ const PALE = '#ece8df', strolling = on => { app.classList.toggle('stroll', on); 
 async function openHall(side) { // 還沒上去：先開上去停好。停著的時候再點一次才走下去，所以只是路過不會被帶進去
   if (S.hallBusy || S.page !== 'today' || S.home || S.homeBusy || S.car || S.gym || S.mode === 'month' || world.trip.busy) return; closeSheet(); world.drop(true); world.focusOn(null); if (!world.parked()) return world.goHall();
   S.hallBusy = true; strolling(true); const m = import('./hall.js').then(async q => { await q.ready(); return q; }); m.catch(() => { });
-  try { if (!quick()) await Promise.race([world.stroll(side, 1, m), new Promise((_, no) => m.catch(no))]); const q = await m, seen = world.doorway(side); app.style.setProperty('--sky', PALE); await fade(async () => { q.from(side); q.outside(seen); await openPage('hall'); world.still_(); strolling(false); }); } catch (e) { console.error(e); world.still_(); strolling(false); hud.x = null; toast('走不進去，再點一次'); } finally { S.hallBusy = false; }
+  try { if (!quick()) await Promise.race([world.stroll(side, 1, m), new Promise((_, no) => m.catch(no))]); const q = await m, small = q.slow(), seen = [-1, 1].map(d => world.doorway(d, small ? .6 : 1)); app.style.setProperty('--sky', PALE); await fade(async () => { q.from(side); q.outside(seen); await openPage('hall'); world.still_(); strolling(false); }); } catch (e) { console.error(e); world.still_(); strolling(false); hud.x = null; toast('走不進去，再點一次'); } finally { S.hallBusy = false; }
 }
 export async function climb(side) { // 從裡面走上來
   S.hallBusy = true; strolling(true); app.style.setProperty('--sky', PALE); let up = Promise.resolve(); try { await fade(async () => { await openPage('today'); if (!quick()) up = world.stroll(side, -1); }); await up; } catch (e) { console.error(e); world.still_(); } finally { strolling(false); hud.x = null; lastFg = null; world.hung = false; S.hallBusy = false; stage.draw(); }
