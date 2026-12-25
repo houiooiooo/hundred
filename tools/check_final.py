@@ -28,6 +28,9 @@
   【擋】定稿有「標語：」那一行，跟網站的 opening 不一樣。
   【提醒】網站有標語、定稿沒有那一行（2026-12-24 以前的定稿都沒有）。
 
+五、百千欄（2026-12-25 主編同意加：第 055 期〈材料・垃圾車〉在 11/18 特輯刊過，上線前沒擋下）：
+  【擋】百千欄的正文跟以前任何一期、特輯、夜刊刊過的重複。比法在 check_issue.py 的 own_dupes。
+
 有【擋】時結束碼是 1，否則 0。只讀檔案，不改任何東西，不上網。
 """
 import argparse
@@ -211,6 +214,13 @@ def check_media(doc):
     return block
 
 
+def check_own(doc, stem):
+    """百千欄正文跟刊過的重複就擋（跟 check_issue.py 同一段程式）。"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import check_issue
+    return check_issue.own_dupes(doc, stem)
+
+
 def check_word(doc, text):
     """標語：定稿最上面「標語：〇〇」要跟網站的 opening 一樣。"""
     if isinstance(doc.get("data"), dict):
@@ -275,6 +285,13 @@ def main():
         code = 1
     elif not (issue.get("items") is not None or issue.get("edition") == "night"):
         print("圖影音通過：每欄都有，音樂欄有能播的聲音。")
+    oblock = check_own(issue, Path(a.issue).stem)
+    if oblock:
+        print("【擋】百千欄重複：")
+        print("\n".join("  " + b for b in oblock))
+        code = 1
+    elif any(k == "own" for k, _ in articles(issue)):
+        print("百千欄通過：正文沒刊過。")
     if warn:
         print("【提醒】")
         print("\n".join("  " + w for w in warn))

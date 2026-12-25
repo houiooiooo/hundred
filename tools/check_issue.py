@@ -8,7 +8,8 @@
       只查這些詞在往期哪裡出現過（寫庫存、換題、特輯定題時用）。
 
 結果分三種
-  【擋】   改到過才存檔：字數超過上限一成、附註標號對不上、缺標題或正文。
+  【擋】   改到過才存檔：字數超過上限一成、附註標號對不上、缺標題或正文、
+           百千欄的正文跟刊過的重複（2026-12-25 主編同意加，見下方「百千欄查重」；上線前的 check_final.py 也用同一段）。
   【提醒】 看一眼，自己判斷。
   【查重】 往期（所有欄）有一篇和這篇共用不少稀有的詞（人名、作品名、術語、事件）：
            讀一下那一篇；講的是同一段事實或結論就換題，否則在 why 寫明這次新在哪裡。
@@ -304,6 +305,60 @@ def dedupe(doc, past):
     return out
 
 
+# ---------- 百千欄查重 ----------
+# 第 055 期〈材料・垃圾車〉在 11/18 特輯刊過：選稿只看手記的刊過清單，上面的查重又跳過百千欄，所以沒擋下。
+# 百千欄是原作照貼，不看稀有詞，直接比正文：連續 8 個字一樣算一處，
+# 重疊到這篇的兩成、或二十處以上，就是同一篇（節錄也抓得到）。往期每一欄、特輯、夜刊都比。
+
+RUN_N = 8
+OWN_RATIO = 0.2
+OWN_MIN = 20
+# 規則訂定前就重複的舊刊，主編說不動：重跑這幾期時不擋
+OWN_KNOWN = {frozenset({"20261128-0334", "20261222-1832"})}  # 〈百的某日・鞦韆〉第 28、52 期
+
+
+def runs(text):
+    t = re.sub(r"[\W_]+", "", MARK.sub("", text or "")).lower()
+    return {t[i:i + RUN_N] for i in range(len(t) - RUN_N + 1)}
+
+
+def own_dupes(doc, stem="", issues_dir=ISSUES):
+    """百千欄正文跟全部已刊內容比，回傳要擋的句子。stem 是這期在網站上的檔名（自己不跟自己比）。"""
+    if isinstance(doc.get("data"), dict):
+        doc = doc["data"]
+    own = doc.get("own")
+    mine = runs(own.get("body")) if isinstance(own, dict) else set()
+    if not mine:
+        return []
+    stem = re.sub(r"-en$", "", stem)
+    out = []
+    for f in sorted(Path(issues_dir).glob("*.json")):
+        if f.name == "index.json" or f.stem == stem or frozenset({f.stem, stem}) in OWN_KNOWN:
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(d, dict) or d.get("lang") == "en":
+            continue
+        if doc.get("published") and d.get("published") == doc.get("published"):
+            continue
+        night = bool(d.get("items")) or d.get("edition") == "night"
+        if (not night and not doc.get("special") and not d.get("special")
+                and isinstance(doc.get("issue_no"), int) and d.get("issue_no") == doc.get("issue_no")):
+            continue  # 同一期換過時間重存；夜刊跟日刊同號，但不是同一期
+        cols = [(label(k, v), v.get("title"), v["body"]) for k, v in d.items() if isinstance(v, dict) and v.get("body")]
+        cols += [("夜刊", it.get("title"), "\n".join(v for v in it.values() if isinstance(v, str)))
+                 for it in d.get("items") or [] if isinstance(it, dict)]
+        tag = f"特輯「{d['special']}」" if d.get("special") else f"第 {d.get('issue_no', '?')} 期"
+        for name, title, body in cols:
+            n = len(mine & runs(body))
+            if n >= OWN_MIN or n >= OWN_RATIO * len(mine):
+                out.append(f"百千〈{own.get('title') or ''}〉的正文在{tag}（{str(d.get('published') or f.stem)[:10]}）"
+                           f"{name}〈{title or ''}〉刊過，重疊 {min(100, round(100 * n / len(mine)))}%，換一篇")
+    return out
+
+
 def search_terms(terms, past):
     for t in terms:
         where = [p for p in past if t.lower() in p["text"]]
@@ -348,6 +403,7 @@ def main():
 
     past = load_past(a.issues, is_self)
     block, warn, sizes = check(doc)
+    block += own_dupes(doc, a.self_id or Path(a.issue).stem, a.issues)
     dup = dedupe(doc, past)
 
     head = f"特輯「{doc['special']}」" if doc.get("special") else f"第 {doc.get('issue_no', '?')} 期"
