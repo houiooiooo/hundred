@@ -6,7 +6,7 @@ import { openPage } from './app.js';
 import { book } from './book.js';
 import { DONE } from './place.js';
 const G = { p: { col: 8 }, t: { col: 5 } }, X = '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>', still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-export const hall = { page: null, async on(el) { this.page ||= page('p'); return this.page.on(el).length; }, src: async i => `art/h/${store.gallery.p[i][0]}.webp`, view(ids, i, done) { this.page.view(i, ids, done); } }; // 美術館掛的那幾張：小圖在 art/h/，點開看的大圖跟畫廊同一份
+export const hall = { page: null, async on(el) { this.page ||= page('p'); return this.page.on(el).length; }, src: async i => `art/h/${store.gallery.p[i][0]}.webp`, view(ids, i, done) { this.page.view(i, ids, done); }, async shot(el, n, i, done) { this.ink ||= page('t'); const D = this.ink.on(el), L = n.map(x => D.findIndex(g => g[1] === `tattoo-${x}.jpg`)); this.ink.view(i, L, x => done(L.indexOf(x))); } }; // 美術館掛的那幾張：小圖在 art/h/，點開看的大圖跟畫廊同一份
 export function page(k) {
   let el, D, io; const url = i => `${BASE}img/gallery/${D[i][1]}`;
   return {
