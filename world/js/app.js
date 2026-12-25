@@ -112,14 +112,14 @@ function closeHome(show = true) { if (!S.home) return; if (show && home.dreaming
 async function homeDay(d) { if (d === S.date) return; closeSheet(); S.date = d; S.events = store.day(d); S.stale = true; head(); await home.show(d); }
 
 // ── 回家鍵：查理自己開回去，熄火收天線，車上的跳下來，屋頂掀開 ──
-function goHome() { if (S.hallBusy) return; if (world.trip.busy) return world.trip.leave(true); if (S.home || S.homeBusy || S.car || S.gym || S.mode === 'month') return; buzz(); closeSheet(); world.drop(true); world.focusOn(null); const ok = () => world.home_ && S.page === 'today' && !S.car && !S.gym && !S.home && S.mode === 'road'; world.goHome(() => { const n = world.unload(); setTimeout(() => { if (ok()) openHome(); }, n ? 1050 : 480); }); }
+function goHome() { if (S.hallBusy || world.eaten) return; if (world.trip.busy) return world.trip.leave(true); if (S.home || S.homeBusy || S.car || S.gym || S.mode === 'month') return; buzz(); closeSheet(); world.drop(true); world.focusOn(null); const ok = () => world.home_ && S.page === 'today' && !S.car && !S.gym && !S.home && S.mode === 'road'; world.goHome(() => { const n = world.unload(); setTimeout(() => { if (ok()) openHome(); }, n ? 1050 : 480); }); }
 $('#b-home').onclick = goHome;
 
 // ── 美術館：查理停在草丘中央，點左邊走下去看畫、點右邊看雕塑；出來走原路，回到車旁邊 ──
 let hallJob = null; const hallReady = (on, quiet) => hallJob ||= (async () => { const m = await import('./hall.js'), out = () => { const o = m.outside(); hang(o.pics); seat(o.figs); stage.draw(); }; m.onTurn(out); await m.prepare(on || undefined, quiet); await grown(breath); quiet ? await later(out) : out(); return m; })().catch(e => { hallJob = null; throw e; }); // 美術館：進門前就全部備好，走進走出都不用再準備
 const PALE = '#ece8df', strolling = on => { app.classList.toggle('stroll', on); stage.resize(); if (stage.view === world) stage.r.render(world.scene, world.camera); }; // 走路的時候整個畫面都是路
 async function openHall(side) { // 還沒上去：先開上去停好。停著的時候再點一次才走下去，所以只是路過不會被帶進去
-  if (S.hallBusy || S.page !== 'today' || S.home || S.homeBusy || S.car || S.gym || S.mode === 'month' || world.trip.busy) return; closeSheet(); world.drop(true); world.focusOn(null); if (!world.parked()) return world.goHall();
+  if (S.hallBusy || S.page !== 'today' || S.home || S.homeBusy || S.car || S.gym || S.mode === 'month' || world.trip.busy || world.eaten) return; closeSheet(); world.drop(true); world.focusOn(null); if (!world.parked()) return world.goHall();
   S.hallBusy = true; strolling(true); const m = import('./hall.js').then(async q => { await q.ready(); return q; }); m.catch(() => { });
   try { if (!quick()) await Promise.race([world.stroll(side, 1, m), new Promise((_, no) => m.catch(no))]); const q = await m; app.style.setProperty('--sky', PALE); await fade(async () => { q.from(side); await openPage('hall'); world.still_(); strolling(false); }); } catch (e) { console.error(e); world.still_(); strolling(false); hud.x = null; toast('走不進去，再點一次'); } finally { S.hallBusy = false; }
 }
@@ -206,7 +206,7 @@ const gl = $('#gl'), P = new Map(); let g0 = null;
 export const handlers = {}; // 試貼、塔羅、星盤、書裡的島接手畫布手勢
 const DOWN = { t: 0 }, xy = e => { const r = gl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 function drive(x, y) { if (sheet.classList.contains('on')) closeSheet(); world.press(x, y); }
-function road(e, x, y) { if (world.trip.busy || S.hallBusy) return; // 路上：按住地上就開；按住丸丸三分之一秒拎起來；點到東西就打開
+function road(e, x, y) { if (world.trip.busy || S.hallBusy || world.eaten) return; // 路上：按住地上就開；按住丸丸三分之一秒拎起來；點到東西就打開
   const open = sheet.classList.contains('on'), h = open ? { sheet: true } : world.pick(x, y); g0 = { x, y, t: e.timeStamp, h, m: 0, still: world.rest, hm: world.home_ }; clearTimeout(DOWN.t); if (!h && world.low < .1) { g0.on = 1; return drive(x, y); }
   if (h?.pet) world.calm(h.pet); const g = g0; DOWN.t = setTimeout(() => { if (g0 !== g || g.m > 9 || P.size !== 1) return; if (h?.pet) { g.grab = 1; world.grab(g.cx ?? x, g.cy ?? y, h.pet); buzz(); } else if (!h?.car) { g.on = 1; drive(g.cx ?? x, g.cy ?? y); } }, !h ? 130 : h.pet ? 330 : 280); // 低著頭的時候，等一下第二根手指再開
 }

@@ -5,7 +5,7 @@ import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { file
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), W = R + '/world/', CJ = /[\u3400-\u9fff]/, H = '\u0001';
 let E; vm.runInNewContext(fs.readFileSync(W + 'js/en.js', 'utf8'), { bwLang: { en: o => { E = o; } } });
 // 不會出現在畫面上、或刻意留中文的
-const SKIP = { 'land-cat.js': '貓的毛色，程式用的代號', 'land-cast.js': '毛色代號', 'land-scenes.js': '島上招牌是書裡的篇名', 'land-more.js': '島上的路牌', 'creature-skin.js': '', 'soft.js': '', 'letter.js': '自己有中英兩份', 'en.js': '', 'lang.js': '' };
+const SKIP = { 'land-cat.js': '貓的毛色，程式用的代號', 'land-cast.js': '毛色代號', 'land-scenes.js': '島上招牌是書裡的篇名', 'land-more.js': '島上的路牌', 'land-dream.js': '島上的招牌', 'creature-skin.js': '', 'soft.js': '', 'letter.js': '自己有中英兩份', 'en.js': '', 'lang.js': '' };
 const OK = new Set(['日一二三四五六', '東南西北', '火土風水', '百千報夜刊', '第期', '百', '台北', '有間鎖店豆腐乳之戀故障便利商店', '初', '酸屋記', '腦內的聲音01', '關於一齣叫做《初》的戲再次演出', '信', '署名', '回信方式', '來自',
   // 拼在一起用的零件：整句的說法在 en.js 的 R 裡，單獨不會出現
   '七', '八', '九', '十', '十一', '十二', '期', '左', '右', '秒', '在', '的根', '的大地', '的資訊', '（逆位）', '權杖', '聖杯', '寶劍', '錢幣', '侍者', '騎士', '國王', '一期', '篇', '感受、關係、直覺', '思考、語言、判斷', '身體、金錢、日常',

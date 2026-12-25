@@ -7,6 +7,7 @@ import { body } from './land-skin.js';
 import { cat, catMove, vn } from './land-cat.js';
 import { person } from './land-folk.js';
 import { REAL } from './real.js';
+import { bank, years, monster } from './land-dream.js';
 
 const ST = 'm:#8a8f92', IR = 'm:#5b5e60', DK = 'r:#1c1a1a', CON = 's:#8d877c', G = () => new T.Group(), at4 = f => { for (const a of [-1, 1]) for (const b of [-1, 1]) f(a, b); }, V = new T.Vector3();
 const LEAF = new T.SphereGeometry(.5, 6, 4), PEB = new T.SphereGeometry(.5, 11, 7);
@@ -157,4 +158,4 @@ function carn(W, A) {
   A.box(-1.2, .1, -.95, .85, .5); A.box(.22, .88, -.62, -.08, .67); A.box(-.45, .85, -1.0, -.86, 2.5, { roof: 1 }); A.keep(-1.5, 1.5, -1.2, 1.2); A.perch(.2, 2.47, -.93);
 }
 
-export const MORE = { suan, aqua, lake, graff, studio, brick: REAL.space, valley, view, blank, carn, wall: REAL.wall, dino: REAL.dino }; // brick 換成照照片做的那座；wall、dino 只在首頁道路
+export const MORE = { suan, aqua, lake, graff, studio, brick: REAL.space, valley, view, blank, carn, wall: REAL.wall, dino: REAL.dino, bank, years, monster }; // brick 換成照照片做的那座；wall、dino 只在首頁道路

@@ -10,7 +10,7 @@ import { terrain, sea, ground, inWorld, road, SEA, HILL, ISLES, SETS, MV, lay, a
 import { deal } from './land-draw.js';
 import { mood, air, dome, Water, fall } from './land-sky.js';
 import { cast, Walker } from './land-cast.js';
-export const ready = () => Promise.all([load('books/skins.json'), load('beast/beast.json')]); export { mood };
+export const ready = () => Promise.all([load('books/skins.json'), load('beast/beast.json'), load('beast/dream.json')]); export { mood };
 
 // 每一塊地有自己的時間，深淺不同：[x, z, 範圍, 濃度, 顏色]。操場快天亮了，山腰還留著一點傍晚，咖啡廳那一小塊是陰天的白天
 const TIME = [[-22, 19.8, 10, 5, [.62, .74, 1.05]], [9.4, -12.2, 11, 5, [1.3, 1.25, 1.5]], [24, 20, 8.5, 5, [.68, .78, 1]], [-25, -18, 9, 5, [1.5, 1.1, .95]], [-30, -43, 8, 5, [.65, .74, 1.08]], [30, -33, 8, 7, [1.7, 1.75, 1.8]], [-21, 43, 9, 4, [.7, .7, .92]], [22, 45, 9, 4, [.95, .78, .84]], [23.6, -72, 11, 5, [.95, .8, .74]], [-33, 3, 7, 4, [.74, .88, 1]], [0, 13, 6, 4, [1, .92, .96]], [-7, 29, 6, 4, [1.05, .98, 1.02]]];
@@ -34,7 +34,7 @@ export class Land {
   // ── 給地方和角色用的 ──
   air(m) { // 天色、霧、每塊地的時間
     air.sZ.value.copy(m.Z); air.sM.value.copy(m.M); air.sH.value.copy(m.H); air.sG.value.copy(m.G); air.cA.value.set(m.cloud, 0, 0, 0); air.hP.value.set(0, 0, m.near, m.far); air.hK.value = 1; air.sp.value.copy(m.M).lerp(m.H, .5).multiplyScalar(m.dark ? 1.1 : .6); lamps.sat.value = m.sat * (1 - m.grey * .25);
-    zones.b.value.set(...m.zB); TIME.forEach(([x, z, r, w, c], i) => { zones.p.value[i].set(x, z, r, w); zones.c.value[i].set(...c).lerp(zones.b.value, 1 - (ISLES.some(q => q[5] && Math.hypot(q[0] - x, q[1] - z) < 14) ? m.zK : 0)); }); // 這次空著的地，跟四周同一個時間
+    zones.b.value.set(...m.zB); zones.p.value.forEach(p => { p.w = 0; }); TIME.forEach(([x, z, r, w, c], i) => { zones.p.value[i].set(x, z, r, w); zones.c.value[i].set(...c).lerp(zones.b.value, 1 - (ISLES.some(q => q[5] && Math.hypot(q[0] - x, q[1] - z) < 14) ? m.zK : 0)); }); // 這次空著的地，跟四周同一個時間
    
   }
   S(g) { this.still.push(g); }

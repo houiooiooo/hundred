@@ -4,7 +4,7 @@ import { SETS, PLOTS, FIXED, road } from './land-places.js';
 import { CAST } from './land-cast.js';
 import { raw } from './land-skin.js';
 
-export const mem = (k = 'bw.isle') => ({ get() { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, set(o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch { } } });
+export const mem = (k = 'bw.met') => ({ get() { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, set(o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch { } } });
 export const rare = (L, met) => L.map(k => [k, (met[k] || 0) + Math.random() * 3.2e8]).sort((a, b) => a[1] - b[1]).map(q => q[0]); // 沒遇過的先，最近遇過的後
 const HOW = 12, WHO = 16, SLOTS = 12, FRONT = ['bench', 'bird', 'store', 'temple']; // 一次幾個場景、幾種角色、場景最多用幾盞燈；下橋先看到的幾塊地
 const ALWAYS = ['maru'], AIR = ['cloud', 'flocks']; // 一定在的；天上的，不算在名額裡

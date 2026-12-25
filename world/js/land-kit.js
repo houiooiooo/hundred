@@ -18,7 +18,7 @@ export const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) 
 export const rnd = s => { const q = Math.sin(s * 127.1 + 3.7) * 43758.5453; return q - Math.floor(q); }, R = Math.random, pick = a => a[Math.floor(R() * a.length)], span = (a, b) => a + R() * (b - a), chance = p => R() < p;
 
 // ── 材質：整張地圖是夜裡，每塊地的深淺不同；亮的地方是有光照著 ──
-const N = 14; export const zones = { p: { value: Array.from({ length: N }, () => new T.Vector4(0, 0, 1, 0)) }, c: { value: Array.from({ length: N }, () => new T.Vector3(1, 1, 1)) }, b: { value: new T.Vector3(1, .92, .86) } };
+const N = 16; export const zones = { p: { value: Array.from({ length: N }, () => new T.Vector4(0, 0, 1, 0)) }, c: { value: Array.from({ length: N }, () => new T.Vector3(1, 1, 1)) }, b: { value: new T.Vector3(1, .92, .86) } };
 export function zoneAt(x, z, out) { const B = zones.b.value; let w = 1, r = B.x, g = B.y, b = B.z; zones.p.value.forEach((p, i) => { const k = p.w * Math.exp(-((x - p.x) ** 2 + (z - p.y) ** 2) / (p.z * p.z)), c = zones.c.value[i]; r += c.x * k; g += c.y * k; b += c.z * k; w += k; }); return out.setRGB(r / w, g / w, b / w, T.LinearSRGBColorSpace); }
 export const mine = m => { m.userData.mine = true; return m; };
 const ZONE = `uniform vec4 zP[${N}];uniform vec3 zC[${N}],zB;vec3 zone(vec2 p){vec3 c=zB;float w=1.;for(int i=0;i<${N};i++){vec2 d=p-zP[i].xy;float k=zP[i].w*exp(-dot(d,d)/(zP[i].z*zP[i].z));c+=zC[i]*k;w+=k;}return c/w;}`;
