@@ -1,5 +1,5 @@
 // 刺青照顧卡：頁面本身不用程式，這裡只管「存進手機，沒網路也打得開」。不收資料、不記客人是誰
-const VER = '12/25 19:09';
+const VER = '12/25 19:12';
 (async () => {
   const v = document.getElementById('ver'); v.textContent = VER && `ver ${VER}`;
   if (self !== top || !('serviceWorker' in navigator)) return;
