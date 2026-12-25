@@ -251,6 +251,10 @@ def wrap_words(draw, text, font, maxw):
             lines.append(cur[:k]); cur = cur[k:]
     if cur.strip():
         lines.append(cur.strip())
+    if len(lines) == 2 and len(lines[1]) == 1 and "・" in text:  # 只剩一個字掉到第二行：改在「・」後面換行
+        i = text.index("・") + 1
+        if draw.textlength(text[:i], font=font) <= maxw and draw.textlength(text[i:], font=font) <= maxw:
+            lines = [text[:i], text[i:].strip()]
     return lines
 
 
