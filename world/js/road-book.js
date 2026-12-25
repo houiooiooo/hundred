@@ -22,7 +22,7 @@ const rare = (L, met) => L.map(k => [k, (met[k] || 0) + Math.random() * 3.2e8]).
 class Pal extends Pet { // 路上的小動物：平常自己走，拎起來就跟丸丸一樣
   constructor(rb, a, key) { super(); this.init(rb.w.petWorld()); this.rb = rb; this.a = a; this.g = a.g; this.p = a.g.position; this.key = key; this.size = 0; this.bird = !!a.B; this.tall = .5; }
   lift() { super.lift(); this.tall = clamp(size(this.g).y, .15, .9); }
-  seatAt(k) { const s = { roof: [0, 1.05, -.32], hood: [0, .69, 1.05], hatch: [0, 1.06 - this.tall * (this.key === 'x-cock' ? .34 : .62), -.06] }[k]; return { p: s, r: 0 }; }
+  seatAt(k) { const s = { roof: [0, this.key === 'x-cock' ? 1.1 : 1.05, -.32], hood: [0, .69, 1.05], hatch: [0, 1.06 - this.tall * (this.key === 'x-cock' ? .34 : .62), -.06] }[k]; return { p: s, r: 0 }; }
   off() { if (this.g.parent !== this.W.scene) this.W.scene.attach(this.g); this.seat = null; }
   back() { this.rb.root.attach(this.g); this.g.position.y = 0; const a = this.a; a.yaw = this.yaw; a.y = 0; a.to = null; a.a = null; a.wait = 8; if (a.home) a.home = { x: this.p.x, z: this.p.z, r: 3 }; } // 放在地上就待在附近
   drop(seat, far) { super.drop(seat, far); if (!seat && this.hop) { const e = this.hop.end; this.hop.end = () => { e(); this.mode = 'roam'; this.back(); }; } }
