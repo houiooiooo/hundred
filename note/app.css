@@ -1,4 +1,4 @@
-/* 跟網站同一張紙：#f5f2ed、細的 Noto Serif、Cormorant 數字、一條細線。沒有圓角、陰影、色塊；介面只有字和空白 */
+/* 跟網站同一張紙：#f5f2ed、細的 Noto Serif、Cormorant 數字、一條細線。沒有圓角、陰影、色塊；介面只有細線、字和空白 */
 :root{color-scheme:light dark;--bg:light-dark(#f5f2ed,#141210);--ink:light-dark(#1a1a1a,#ece7de);--mid:light-dark(#6f6962,#9b9389);--line:light-dark(#d4d0cb,#38332d);--num:'Cormorant Garamond','Noto Serif TC',serif;--zh:'Noto Serif TC','Songti TC',serif;--b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -20,10 +20,10 @@ header{flex:none;display:grid;grid-template-columns:1fr auto;align-items:start;p
 #b-date{display:flex;align-items:flex-end;gap:14px;text-align:left;justify-self:start}
 #h-num{font:400 76px/.76 var(--num);font-variant-numeric:lining-nums;letter-spacing:-.02em}
 #h-txt{font-size:13px;line-height:1.7;letter-spacing:.2em;white-space:pre;color:var(--mid);margin-bottom:-4px}
-/* 三個字：交、找、寫 */
-#b-send,#b-find,#b-new{min-width:60px;height:60px;padding:0 16px;font-size:25px;font-weight:300;line-height:60px;text-align:center}
+/* 三個鍵只有圖示：交（往上送出去）、找（放大鏡）、寫（紙和筆） */
+#b-send,#b-find,#b-new{min-width:60px;height:60px;padding:0 16px;display:flex;align-items:center;justify-content:center}#b-send svg,#b-find svg,#b-new svg{width:28px;height:28px}
 #b-send{position:relative;top:-10px;color:var(--mid)}#b-send.on{color:var(--ink)}
-#n-send{font:500 17px/1 var(--num);font-variant-numeric:lining-nums;margin-left:5px;vertical-align:.55em}#n-send:empty{display:none}
+#n-send{font:500 17px/1 var(--num);font-variant-numeric:lining-nums;margin:-16px 0 0 5px}#n-send:empty{display:none}
 #sum{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;margin-top:16px}#sum:empty{display:none}
 #sum div{font-size:12px;letter-spacing:.12em;color:var(--mid)}#sum b{font:500 19px/1.2 var(--num);font-variant-numeric:lining-nums;letter-spacing:0;color:var(--ink);margin-right:5px}
 #run{flex:none;padding:0 28px}#run:empty{display:none}
