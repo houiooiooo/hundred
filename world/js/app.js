@@ -297,7 +297,7 @@ async function setOut(go_, plain, was) { if (S.out) return; S.out = 1; // 從單
   S.ready = true; const v = stage.view; v?.tick(.001); if (!plain && v) { v.paint ? v.paint(stage.r) : stage.r.render(v.scene, v.camera); await settled(); } mark(); setTimeout(() => { trip.ok(); mark(); }, 20000); fog.at(1); stage.hold = false; stage.draw(); fog.lift();
 }
 function hint() { // 第一次來：一行字，車子開動就收起來
-  const el = $('#hint'); el.hidden = false; const t = setInterval(() => { if (S.page !== 'today' || S.home || S.mode !== 'road' || Math.abs(world.d.v) < .6 || world.d.rail) return; clearInterval(t); el.classList.add('off'); setTimeout(() => { el.hidden = true; }, 400); mem.set('drive', '1'); }, 120);
+  const el = $('#hint'); el.hidden = false; const t = setInterval(() => { if (el.hidden = S.page !== 'today' || S.home || S.car || S.gym || S.mode !== 'road') return; if (Math.abs(world.d.v) < .6 || world.d.rail) return; clearInterval(t); el.classList.add('off'); setTimeout(() => { el.hidden = true; }, 400); mem.set('drive', '1'); }, 120);
 }
 // 路先出來，角色和場景在背後慢慢放上去。單獨的工具頁沒走到路上就不載；沒有 3D 加速、開了省流量的也不載
 let came = 0;
