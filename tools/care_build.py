@@ -4,7 +4,7 @@
 import re, sys, json, hashlib, datetime, pathlib, urllib.parse, urllib.request
 R = pathlib.Path(__file__).resolve().parent.parent; N = R / 'care'; CHK = '--check' in sys.argv
 FONT = {'zh': 'Noto+Serif+TC:wght@300', 'title': 'Cormorant+Garamond:wght@400', 'text': 'Source+Serif+4:opsz,wght@8..60,400'}
-core = ['index.html', 'app.css', 'app.js', 'lang.js', 'manifest.json'] + [f'font/{k}.woff2' for k in FONT]
+core = ['index.html', 'app.css', 'app.js', 'lang.js', 'manifest.json'] + [f'font/{k}.woff2' for k in FONT] + sorted(f'img/{p.name}' for p in (N / 'img').glob('*.jpg'))
 VER, HASH, LIST = r"(const VER = ')[^']*(')", r"(C = 'care-)[^']*(')", r"(FILES = )\{[^}]*\}()"
 def fill(s, v='', h='', files={}): s = re.sub(VER, rf'\g<1>{v}\2', s, count=1); s = re.sub(HASH, rf'\g<1>{h}\2', s, count=1); return re.sub(LIST, lambda m: m[1] + json.dumps(files), s, count=1)
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'})).read()
