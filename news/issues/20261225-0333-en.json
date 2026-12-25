@@ -48,12 +48,7 @@
     "caption": "A Sony MiniDV cassette, photographed by Michael Krahe, 2005, CC BY-SA 3.0. Not a prop from Aftersun."
    }
   ],
-  "video": {
-   "embed": "https://www.youtube-nocookie.com/embed/G9jOaggGPKQ",
-   "href": "https://www.youtube.com/watch?v=G9jOaggGPKQ",
-   "title": "A24, Aftersun, official trailer",
-   "caption": "Video | A24's official trailer for Aftersun."
-  }
+  "ednote": "Video | A24's official trailer for Aftersun. https://www.youtube.com/watch?v=G9jOaggGPKQ"
  },
  "now": {
   "question": "",
@@ -153,12 +148,7 @@
     "caption": "Oneohtrix Point Never, 'Stress Waves'"
    }
   ],
-  "video": {
-   "embed": "https://www.youtube-nocookie.com/embed/DvQj8dT0Ctg",
-   "href": "https://www.youtube.com/watch?v=DvQj8dT0Ctg",
-   "title": "Oneohtrix Point Never, 'Stress Waves'",
-   "caption": "Video | 'Stress Waves', official release audio."
-  }
+  "ednote": "Video | Official release of the track https://www.youtube.com/watch?v=DvQj8dT0Ctg"
  },
  "news": {
   "question": "",

@@ -44,12 +44,7 @@
     "caption": "Sony MiniDV 錄影帶實物，Michael Krahe，2005，CC BY-SA 3.0。非《日麗》電影原道具。"
    }
   ],
-  "video": {
-   "embed": "https://www.youtube-nocookie.com/embed/G9jOaggGPKQ",
-   "href": "https://www.youtube.com/watch?v=G9jOaggGPKQ",
-   "title": "A24《Aftersun》官方預告",
-   "caption": "影片｜A24《Aftersun》官方預告。"
-  }
+  "ednote": "影片｜A24《Aftersun》官方預告。https://www.youtube.com/watch?v=G9jOaggGPKQ"
  },
  "now": {
   "question": "",
@@ -149,12 +144,7 @@
     "caption": "Oneohtrix Point Never〈Stress Waves〉"
    }
   ],
-  "video": {
-   "embed": "https://www.youtube-nocookie.com/embed/DvQj8dT0Ctg",
-   "href": "https://www.youtube.com/watch?v=DvQj8dT0Ctg",
-   "title": "Oneohtrix Point Never〈Stress Waves〉",
-   "caption": "影片｜〈Stress Waves〉官方發行曲目。"
-  }
+  "ednote": "影片｜官方發行曲目 https://www.youtube.com/watch?v=DvQj8dT0Ctg"
  },
  "news": {
   "question": "",
