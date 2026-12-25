@@ -1,7 +1,8 @@
 // 雕塑：純白的石膏人形，身上只有一件刺青。人是用「刺青部位」那個 3D 人體（MakeHuman，CC0）擺的姿勢，沒有五官、不是任何一位客人。
 // 形狀和光都先算好了，存在 sculpt/；點開看的照片用作品集已經公開的那一張（gallery.js 的 shot）。
 import * as T from '../vendor/three.js';
-export const SET = [[13, .25], [19, -.35], [11, -.3], [28, .3], [24, .1], [18, -.25], [27, .2], [6, .3]]; // 刺青編號、站上台座多轉一點。以後超過八件，多的自動輪流
+export const SET = [[13, .25], [19, -.35], [11, -.3], [28, .3], [24, .1], [18, -.25], [27, .2], [6, .3],
+  [16, -.2], [14, -.15], [21, -.2], [23, 0], [12, -.4], [29, -.3], [10, -.4], [15, -.65]]; // 刺青編號、站上台座多轉一點。台座八個，多的在背後輪流
 const raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer, C = new T.Color(), all = new Map(), uG = { value: 1 }, uM = { value: null };
 const img = (s, w) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new T.Texture(i); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; ok(t); }; i.onerror = no; i.src = 'data:image/webp;base64,' + s; });
 function grain() { // 石膏的粗糙：一張小小的凹凸，從上面打光，貼在三個方向
