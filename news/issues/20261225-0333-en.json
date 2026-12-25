@@ -1,0 +1,277 @@
+{
+ "published": "2026-12-25T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 55,
+ "art": 136,
+ "order": [
+  "craft",
+  "now",
+  "tattoo",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "id": "20261225-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261225-0333",
+  "label": "中文版"
+ },
+ "opening": "Reshoot",
+ "craft": {
+  "domain": "Film",
+  "question": "",
+  "title": "The pink of the bedsheet",
+  "pre": "The same patch of pink bedsheet was recorded on MiniDV and then reshot on 35mm film. The digital noise and film grain remain in the same image.",
+  "source": {
+   "title": "Kodak: Filmmaker Stories — Aftersun",
+   "url": "https://www.kodak.com/en/motion/blog-post/aftersun/"
+  },
+  "tags": [
+   "Film",
+   "Craft",
+   "Time"
+  ],
+  "body": "Scottish director Charlotte Wells's first feature, Aftersun (2022), follows a father and daughter on holiday in Turkey. There are two kinds of image in the film: most of it was shot on 35mm film with an aspect ratio of 1.85:1; the other footage is recorded by the father and daughter on a home MiniDV camcorder [1].\n\nIn an interview with Kodak, cinematographer Gregory Oke said that they agreed early on that, 'being a film about memory, Aftersun had to be captured on 35mm' [1]. They used an ARRICAM LT and Kodak VISION3 stock: the slower 200T for daytime exteriors, and 500T for low-light scenes and night shoots. They chose Cooke S4 lenses, having also tried the older Zeiss Standard Speed and Ultra Prime lenses: the former felt too retro, the latter too sharp [1].\n\nThe budget allowed about 4,000 feet of film per day. At 24 frames per second, 1,000 feet of 35mm film lasts about eleven minutes. A day's shooting therefore yielded less than 45 minutes of footage [2]. Oke said, 'Film imposes a way of working, especially if you have a limited budget, which is extremely helpful' [1]. The pandemic also changed the processing arrangements: travel restrictions in the UK led them to send the film to Cinelab in Bucharest, Romania, for processing and 2K scans, with a few shots that needed reframing scanned again at 4K [1].\n\nOne image in the MiniDV layer was shot twice. During the 2022 New York Film Festival, Wells told The Playlist that the father holds the camera at night, with the night mode on, and an 'incredible, latticed pattern' appears on the screen. Then he puts the camera down with the lens pointing into the sheet, and all that is left is 'this pink texture' [3].\n\nThey later reshot that pink image on 35mm film. As Wells described it, 'you have the grain of 35mm, on top of this weird digital noise' [3]. The home camcorder left a layer of digital noise, and reshooting on 35mm added the film grain on top. Both are there, in that patch of pink on the screen.",
+  "notes": [
+   "Kodak, Filmmaker Stories interview with Gregory Oke (4 April 2023): 35mm, 1.85:1, ARRICAM LT, Cooke S4, older Zeiss Standard Speed and Ultra Prime lenses, VISION3 200T 5213 and 500T 5219, an 81EF filter for daytime exteriors and very bright interiors, 4,000 feet per day, Cinelab in Bucharest and 2K/4K scans. https://www.kodak.com/en/motion/blog-post/aftersun/ . No Film School mentions two possible MiniDV camera models without establishing which was used, so the text says only MiniDV.",
+   "This paper's calculation: standard four-perforation 35mm film has 16 frames per foot; at 24 frames per second, one minute takes 90 feet. One thousand feet lasts about 11.1 minutes, and 4,000 feet about 44 minutes.",
+   "The Playlist, interview at the 2022 New York Film Festival: Wells describes night mode, the lattice pattern, the lens pointing at the sheet and the texture. The image that was reshot was the pink bedsheet after the camera was put down, not the whole night-time recording. https://theplaylist.net/director-charlotte-wells-on-aftersun-and-the-accumulation-artifacts-of-memory-nyff-20221021/2/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-craft.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:MiniDV_cassette.jpg",
+    "alt": "A Sony MiniDV cassette lying on a wooden table: black shell, red lid, two red reels visible through the clear window, marked 60 minutes.",
+    "caption": "A Sony MiniDV cassette, photographed by Michael Krahe, 2005, CC BY-SA 3.0. Not a prop from Aftersun."
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/G9jOaggGPKQ",
+   "href": "https://www.youtube.com/watch?v=G9jOaggGPKQ",
+   "title": "A24, Aftersun, official trailer",
+   "caption": "Video | A24's official trailer for Aftersun."
+  }
+ },
+ "now": {
+  "question": "",
+  "title": "The orbit at more than two hundred kilometres a second",
+  "pre": "The Sun carries the entire solar system around the centre of the Milky Way at about 230 kilometres per second; one orbit still takes around 230–240 million years.",
+  "source": {
+   "title": "NASA StarChild",
+   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html"
+  },
+  "tags": [
+   "Physics",
+   "Time"
+  ],
+  "body": "The Earth goes around the Sun, and the Sun, carrying the entire solar system with it, goes around the centre of the Milky Way. The solar system is about 28,000 light-years from the galactic centre [2].\n\nNASA's science website for children, StarChild, gives the average speed on this orbit as approximately 828,000 kilometres per hour [2], or around 230 kilometres per second. At that speed, the straight line from Taipei to Kaohsiung, about 300 kilometres, is gone in less than two seconds.\n\nEven at this speed, one orbit takes about 230 million years [1][2]; NASA's more recent science page puts it at about 240 million years [3]. In the time it takes to read these lines, the Earth has already travelled several thousand kilometres through the galaxy along with the Sun.",
+  "notes": [
+   "Harvard-Smithsonian Center for Astrophysics, Chandra X-ray Observatory FAQ: the Sun is about two-thirds of the way out from the galactic centre, moving at a few hundred kilometres per second, completing an orbit approximately every 230 million years. https://chandra.harvard.edu/resources/faq/sources/solsys/solsys-6.html",
+   "NASA StarChild: 'We are moving at an average velocity of 828,000 km/hr', taking around 230 million years to complete an orbit. 828,000 divided by 3,600 is 230 kilometres per second; this paper's calculation. The straight-line distance from Taipei to Kaohsiung is about 300 kilometres. https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html",
+   "NASA Science, Galaxies: about 240 million years for the solar system to orbit the galaxy, an estimate. https://science.nasa.gov/universe/galaxies/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-now.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:The_Galaxy.jpg",
+    "alt": "An illustration of the Milky Way seen from above: a bright yellow bar at the centre, blue-grey spiral arms winding outwards, and below it a yellow arrow pointing to a spot labelled Sun.",
+    "caption": "The Milky Way from above, with the position of the solar system. NASA/JPL-Caltech/R. Hurt (SSC), public domain. An illustration, not a photograph taken from outside the galaxy."
+   }
+  ],
+  "ednote": "Video | NASA Scientific Visualization Studio, Milky Way Center in Multiple Wavelengths (2018). Near-infrared, mid-infrared and X-ray images show the galactic centre; this is not footage of the Sun's orbit. https://science.nasa.gov/svs/milky-way-center-in-multiple-wavelengths/"
+ },
+ "tattoo": {
+  "topic": "Linework",
+  "question": "",
+  "title": "The women's hair in Mucha's pictures",
+  "pre": "TOMO learnt to draw waves from the movement of women's hair in Mucha's pictures. He also wants his tattoo linework to remain legible from a distance.",
+  "source": {
+   "title": "Inkers: TOMO interview",
+   "url": "https://inkers.app/en-US/mag/category/portraits/content/88"
+  },
+  "tags": [
+   "Japan",
+   "Painting",
+   "Craft"
+  ],
+  "body": "TOMO, a tattooist in Nagaoka, Niigata, learnt his way of drawing waves from someone who drew hair. In an interview with the tattoo magazine Inkers, he said he liked Alfons Mucha, the Czech painter who made posters and decorative art in Paris in the late nineteenth century. He said, 'I find inspiration for waves in the organic movements of the hair' [1].\n\nOn paper, hair and waves depend on the same thing: how a line bends, where it thickens or thins, and in which direction it runs. Mucha's women are often enveloped in masses of curling hair. Lock overlaps lock, but you can still see where each begins and where it ends. TOMO did not name a particular picture; the 1896 poster for the Job brand of cigarette papers is one a reader can look at for comparison [2].\n\nTOMO was born in Nagaoka in 1975. After graduating from design school, he taught himself tattooing and opened a shop in 2002. He joined Yellow Blaze as an apprentice in 2009, and returned to Nagaoka to open Silk Needle Tattoo in 2015 [3].\n\nMost customers come for the density of his detail. But in the same interview he said he wanted fewer details in his drawings, so the composition would be easier to recognise from afar. He took Utagawa Kuniyoshi, an ukiyo-e artist of the late Edo period, as an example: 'a good tattoo is something that should be very readable at a distance'. This is TOMO's reading of Kuniyoshi [1].\n\nHe also said that a tattooist must take the movement of muscles and joints into account. Researching the story and background for a large upper-back piece may take longer than the tattooing itself [1].",
+  "notes": [
+   "Inkers, Pascal Bagot's interview with TOMO (no date given): the movement of hair as inspiration for waves; readability at a distance as TOMO's interpretation of Kuniyoshi, not a direct quotation from Kuniyoshi; the movement of muscles and joints. https://inkers.app/en-US/mag/category/portraits/content/88",
+   "Alfons Mucha, Job (1896), colour lithographic poster, public domain. This paper selected the image for comparison, not TOMO. https://commons.wikimedia.org/wiki/File:Mucha-job.jpg",
+   "Silk Needle Tattoo, official profile: born in May 1975 in Nagaoka, Niigata Prefecture; opened his shop in Niigata City in 2002; joined YELLOW BLAZE in 2009; returned to Nagaoka in March 2015. https://silkneedletattoo.com/index.php/top2/profile/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Mucha-job.jpg",
+    "alt": "A Mucha poster: a woman in profile tilts back her head with her eyes closed, a lit cigarette in her hand; a mass of red-brown hair curls in loop after loop behind and in front of her, with the large letters JOB in the background.",
+    "caption": "Alfons Mucha, Job (1896), public domain. Look at the lines of the long hair; TOMO did not name this picture."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-tattoo-2.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/45287",
+    "alt": "An ukiyo-e print: a wooden boat drives into great blue waves that curl high on both sides, their bodies filled with parallel curving lines; at the bow a monk in red leans forward with prayer beads, while the passengers behind clutch their heads and raise their hands.",
+    "caption": "Utagawa Kuniyoshi, Calming the Stormy Sea at Tsunoda in Exile to Sado Island, from Concise Illustrated Biography of Monk Nichiren (1835–36), Metropolitan Museum of Art JP2860, public domain. For comparing the lines and movement of the waves; TOMO did not name this print."
+   }
+  ]
+ },
+ "music": {
+  "topic": "Equipment",
+  "question": "",
+  "title": "His father's Juno-60 and 'Stress Waves'",
+  "pre": "Lopatin got to know synthesizers through his father's Juno-60. He recorded Returnal in his parents' house in 2009; 'Stress Waves' is track three.",
+  "source": {
+   "title": "Spotify: Oneohtrix Point Never — Stress Waves",
+   "url": "https://open.spotify.com/track/36hmE7NEtdCF02XTzQj3p0"
+  },
+  "tags": [
+   "Equipment",
+   "Experimental music",
+   "Ambient music"
+  ],
+  "body": "Between July and August 2009, Daniel Lopatin finished recording an entire album in Massachusetts, USA. He went by the name Oneohtrix Point Never. The album was Returnal, released in 2010 by the Vienna label Editions Mego. 'Stress Waves' is the third track, lasting 5 minutes 41 seconds [1].\n\nThe equipment list on the album page is short: two synthesizers, the Akai AX-60 and Roland Juno-60; a Roland MSQ-700 sequencer (a box that arranges notes so the machine plays them on its own); a Korg Electribe ES-1 sampling rhythm machine; plus vocals recorded on a computer [1]. This is the list for the whole album; it does not mean every instrument was used on every track.\n\nIn June 2010, he told the British music magazine FACT in an email interview that as a child he was drawn to his father's Juno-60. Like his sister's blue ten-speed bicycle, it was a mysterious machine whose purpose he did not know [2].\n\nReturnal was recorded in his parents' home in suburban Boston. He described a quiet summer, spending most of his time in an air-conditioned room. In the same interview, he said: 'Synthesizers equals paint' [2].\n\nA year later, in an interview with Self-Titled, he described Returnal as the last of a series of albums made by the same method. On the next album, Replica, much of the source material came from television commercials [3].",
+  "notes": [
+   "Editions Mego, eMEGO 104, Returnal album page: 'Stress Waves' is track 3, 5:41; recorded and mixed at Ridge Valley Digital (Massachusetts), July–August 2009; mastered by James Plotkin, with assistance from Al Carlson; equipment listed as Akai AX-60, Roland Juno-60, Roland MSQ-700, Korg Electribe ES-1, and vocals recorded on a computer. https://mego.at/release/eMEGO-104 . Listen: https://open.spotify.com/track/36hmE7NEtdCF02XTzQj3p0 ; label Bandcamp 2021 reissue https://opnemego.bandcamp.com/album/returnal-2021-edition",
+   "FACT, Kiran Sande, email interview, 22 June 2010: his father's Roland Juno-60, his sister's blue ten-speed bicycle, his parents' home in suburban Boston, the air-conditioned room. https://www.factmag.com/2010/06/22/oneohtrix-point-never-computer-vision/",
+   "The Self-Titled Interview: Oneohtrix Point Never https://www.self-titledmag.com/the-self-titled-interview-oneohtrix-point-never/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-music.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Roland_JUNO-60.jpg",
+    "alt": "A Roland JUNO-60 synthesizer: rows of sliders and yellow and white buttons on a black panel, wood-grain end cheeks, and white keys below.",
+    "caption": "A Roland JUNO-60, photographed by Automaton399, 2012, CC0. Not the one that belonged to Lopatin's father."
+   }
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/36hmE7NEtdCF02XTzQj3p0",
+    "title": "Oneohtrix Point Never, 'Stress Waves'",
+    "caption": "Oneohtrix Point Never, 'Stress Waves'"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/DvQj8dT0Ctg",
+   "href": "https://www.youtube.com/watch?v=DvQj8dT0Ctg",
+   "title": "Oneohtrix Point Never, 'Stress Waves'",
+   "caption": "Video | 'Stress Waves', official release audio."
+  }
+ },
+ "news": {
+  "question": "",
+  "title": "Five days after Taiwanese bicycles were let back in, they were on a US list",
+  "pre": "Five days after the US Withhold Release Order against Giant bicycles was modified, Taiwanese bicycles, electronics and textiles were added to a forced-labour risk list. The two measures have different legal effects.",
+  "source": {
+   "title": "Central News Agency (CNA): US forced-labour list adds three Taiwanese industries; economic affairs ministry says it is not a trade ban and cannot detain goods or raise tariffs (in Chinese)",
+   "url": "https://www.cna.com.tw/news/afe/202612240054.aspx"
+  },
+  "tags": [
+   "Migrant workers",
+   "Labour",
+   "Taiwan"
+  ],
+  "body": "On 16 December, US Customs and Border Protection (CBP) modified the Withhold Release Order against Giant Manufacturing, allowing Giant bicycles, parts and accessories made in Taiwan to enter the United States again [1]. The order had been issued on 24 September 2025, the first time a Taiwanese manufacturer's goods were blocked by the US on forced-labour grounds. Five days later, on 21 December, the US Department of Labor updated its List of Goods Produced by Child Labor or Forced Labor, adding Taiwanese bicycles, electronics and textiles to its forced-labour listings; fish from Taiwan's distant-water fleet was already on it [2][3].\n\nThe list and the Withhold Release Order are two different things. On 24 December, Taiwan's Ministry of Economic Affairs said that the Department of Labor list was an administrative warning, alerting international buyers to risks when sourcing goods. It cannot detain goods or impose additional duties. What can actually keep goods at the port is a Withhold Release Order issued by CBP under section 307 of the US Tariff Act [3]. One company had just come out from under an order when its whole industry went onto the list as a category of goods.\n\nBefore the Withhold Release Order was issued, Danish journalist Peter Bengtsen had already submitted an investigative report to the US Department of Labor in March 2025. He had interviewed migrant workers at Giant's Taichung factory in 2024, pointing to the risk of debt bondage created by the recruitment fees paid by workers, as well as issues with wage deductions and dormitory conditions [1]. After the goods were blocked, Giant extended its zero-recruitment-fee policy to all migrant workers currently employed. By the end of 2025, it had refunded around NT$100 million in recruitment and service fees and government charges to 545 migrant workers, an average of roughly NT$180,000 per person [1].\n\nThe Ministry of Economic Affairs said the government would help companies respond if investigated by the US, drawing on Giant's experience [3]. The Department of Labor list is organised by country and category of goods: it does not mean that every company uses forced labour. The Ministry's response did not say how many migrant workers are employed in those three industries.",
+  "notes": [
+   "CBP announcement, 16 December 2026, modifying the Withhold Release Order against Giant Manufacturing Co. Ltd. (originally issued on 24 September 2025), allowing its bicycles, parts and accessories to enter the US from that date. https://content.govdelivery.com/accounts/USDHSCBP/bulletins/436a7c6 . Bengtsen's report, zero recruitment fees and refunds of approximately NT$100 million to 545 people by the end of 2025: Taipei Times, 18 December 2026. https://www.taipeitimes.com/News/biz/archives/2026/12/18/2003869649 . This paper calculated the average by dividing NT$100 million by 545.",
+   "US Department of Labor, 2026 mandated reports executive summary: the twelfth edition of the list adds 64 country-goods pairs; bicycles, electronics and textiles from Taiwan appear among new forced-labour findings. Table 3 and Appendix 7, Generalizability of Findings. https://www.dol.gov/sites/dolgov/files/ILAB/child_labor_reports/tda2025/2026-Mandated-Reports-Executive-Summary.pdf#page=18 . The update date of 21 December is given in the CNA report.",
+   "CNA, 24 December 2026: according to the Ministry of Economic Affairs, the list has no legal force to detain goods or impose additional tariffs. https://www.cna.com.tw/news/afe/202612240054.aspx ; Liberty Times (in Chinese) also reports the Ministry's response: https://ec.ltn.com.tw/article/breakingnews/5682314 . For the pre-existing listing of distant-water fish, see PTS (in Chinese) https://news.pts.org.tw/article/841522 ."
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/QpfW-Q5hWhE",
+   "href": "https://www.youtube.com/watch?v=QpfW-Q5hWhE",
+   "title": "PTS News: US updates forced-labour list, adding bicycles, electronics and a third category from Taiwan (in Chinese)",
+   "caption": "Video | PTS evening news, 24 December 2026, on the same event (in Chinese)."
+  },
+  "ednote": "Original data | US Department of Labor, 2026 mandated reports executive summary, p. 18, Table 3: the newly listed countries and goods. https://www.dol.gov/sites/dolgov/files/ILAB/child_labor_reports/tda2025/2026-Mandated-Reports-Executive-Summary.pdf#page=18"
+ },
+ "astro": {
+  "domain": "Tarot",
+  "question": "",
+  "title": "The Empress sitting in front of the wheatfield",
+  "pre": "Compare the Empress's eagle shield in the fifteenth century with her Venus shield in 1909, and consider Waite's original meanings, including fruitfulness, action and the unknown.",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: III. The Empress",
+   "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/iii-the-empress"
+  },
+  "tags": [
+   "Tarot",
+   "Art history",
+   "Symbols"
+  ],
+  "body": "The third card of the Major Arcana in the Rider-Waite-Smith tarot, conceived by Arthur Edward Waite and illustrated by Pamela Colman Smith in 1909, is the Empress. At the top is III; at the bottom, THE EMPRESS [1].\n\nFirst, look at the image. She sits outdoors, on soft orange-red cushions. Her light-coloured robe is covered with red fruit motifs, often interpreted as pomegranates. On her crown are stars; Waite specifies twelve, gathered in a cluster [2]. In her right hand (on the left of the image) she holds a sceptre topped by a sphere, which Waite calls 'the globe of this world'. Beside her rests a heart-shaped shield bearing the symbol of Venus, ♀. In the foreground is ripening grain, depicted as ears of wheat; Waite's original word is corn, which in his English refers to grain in general, not maize. Behind her on the right are trees and a fall of water [2][3].\n\nHow did Waite read this card? The Empress is 'the Earthly Paradise', 'all that is symbolized by the visible house of man'; most importantly, she is 'universal fecundity' [2]. The sceptre and globe preserve her identity as an empress, but she is not seated in a palace. Around her are grain and water. The Venus symbol connects her to beauty, the senses and relationships.\n\nUpright, Waite lists fruitfulness, action, initiative and length of days; the same list also includes the unknown, secrecy, difficulty, doubt and ignorance [4]. So the card is not just about motherhood or good fortune. Reversed, he lists light, truth, the unravelling of involved matters and public rejoicings, with vacillation as another reading [4]. 'Over-caring' or 'creative block', meanings often heard today, are not Waite's original words.\n\nSmith did not invent the Empress. The Visconti di Modrone (also called Cary-Yale) tarot in Yale University's Beinecke Library is dated roughly 1440–1445. Its Empress wears a golden gown, has four people beside her and an eagle depicted on her shield [5]. In the Morgan Library's Visconti-Sforza tarot, made in Milan around 1450–1480, the Empress wears a veil, holds a sceptre and also has a shield bearing an eagle [6].\n\nPlace the two side by side: the fifteenth-century Empress sits against a gold background, with an eagle on her shield. In 1909, the sky behind her is still golden. The shield has become heart-shaped; Venus replaces the eagle; wheat and flowing water have appeared around her. We cannot tell which picture, if any, Smith worked from. What we can see is that the image on the shield has changed.",
+  "notes": [
+   "Pamela Colman Smith, The Empress, original 1909 card scan, public domain. https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg ; Morgan Library tarot exhibition: https://www.themorgan.org/exhibitions/tarot",
+   "Waite, The Pictorial Key to the Tarot, III. The Empress: the twelve stars, the globe atop the sceptre, Venus on the shield, ripening corn and the fall of water; the Earthly Paradise and universal fecundity. https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/iii-the-empress",
+   "This paper observed the heart-shaped shield, the fruit motif on the robe and the colours of the cushions from the original card; Waite's text does not describe the shield as heart-shaped.",
+   "Waite, divinatory meanings of the Major Arcana: 'Fruitfulness, action, initiative, length of days … difficulty, doubt, ignorance'; reversed, 'Light, truth, the unravelling of involved matters, public rejoicings'; alternative reading: vacillation. https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings",
+   "Yale University Library dates the deck to approximately 1440–1445. https://library.yale.edu/news/cards-library-partners-work-together-solve-mysteries-rare-tarot-deck ; image: https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_The_Empress.jpg",
+   "Morgan Library, M.630.2, 'shield decorated with eagle'. https://ica.themorgan.org/manuscript/page/2/158525"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg",
+    "alt": "The Empress of the Rider-Waite-Smith tarot: crowned with stars, she raises a sceptre topped by a globe and sits on orange-red cushions in a white robe covered with red fruit; a heart-shaped shield marked ♀ rests at her feet, with ears of wheat in front and trees and falling water behind on the right.",
+    "caption": "Pamela Colman Smith, The Empress, Rider-Waite-Smith tarot (1909), scan from the collection of Saskia Jansen, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_The_Empress.jpg",
+    "alt": "A hand-painted fifteenth-century Empress card: against a gold ground, the Empress in a golden gown faces us, a slender sceptre in one hand and the other resting on a golden shield with a black eagle; two attendants in red stand behind her, and a smaller figure kneels on each side below.",
+    "caption": "The Empress, Cary-Yale Tarot (Visconti di Modrone), c. 1440–45, Cary Collection, Yale University, public domain."
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "title": "The first figure in the box",
+  "pre": "The two groups building Lego figures had the same piece-rate schedule, but the group whose finished figures were dismantled in front of them built 3.4 fewer on average. Our willingness to keep going is not necessarily something we decide alone.",
+  "tags": [
+   "Psychology",
+   "Labour",
+   "Nihilism"
+  ],
+  "body": "If we can decide the value of a thing entirely for ourselves, can we be equally happy to keep making it when someone else takes apart what we have just finished?\n\nIn 2008, Dan Ariely, Emir Kamenica and Drazen Prelec published an experiment [1]. Forty male Harvard undergraduates entered a room one by one. On the table was a box of Lego Bionicle figures, with 40 pieces; building the first figure took around ten minutes on average.\n\nPayment was by the piece: two US dollars for the first figure, $1.89 for the second, a little less for each subsequent figure, with a fixed payment of two cents from the twentieth figure onwards. The students could decide when to stop [2].\n\nThe forty participants were randomly allocated to two groups of twenty. They were given exactly the same payment schedule. In the first group, the finished figures stayed on the table. In the other group, as the student was building his second figure, the experimenter dismantled his first in front of him and put its pieces back in the box. Once the student handed over the second figure, the experimenter pushed the first box back to him so he could build his third. The researchers called this the 'Sisyphean condition', after the man in Greek mythology who had to push a rock uphill again and again [2].\n\nThe group whose finished figures were left intact built 10.6 figures on average. The students who watched their figures dismantled built 7.2, a difference of 3.4 figures [3]. Payment was calculated in exactly the same way for both groups.\n\nThis design changed two things at once: the finished figures were not preserved, and the students watched them being taken apart. It cannot tell us which mattered more. The participants were just forty male Harvard students, doing a brief manual task over and over [3].\n\nAt the end of the paper, the authors say that when work is erased again and again, the question 'Why am I doing this?' becomes hard not to ask [4]. It is the authors' question, not a statement made by a participant.\n\nIn this experiment, payment was calculated in the same way, and the work itself was the same. When the work was dismantled in front of them, the students made on average more than three fewer figures. This does not mean that people cannot give meaning to things themselves. It tells us only that whether we can keep doing something sometimes depends on how others treat it.",
+  "notes": [
+   "Ariely, Kamenica and Prelec (2008), 'Man's search for meaning: The case of Legos', Journal of Economic Behavior & Organization 67: 671–677, DOI 10.1016/j.jebo.2008.01.004; experiment 2. https://people.duke.edu/~dandan/webfiles/PapersPayoff/Ariely%20at%20al%202008.pdf",
+   "Ibid., §3.1: 40 male Harvard undergraduates randomly allocated to two groups of twenty; forty pieces; the first figure took about ten minutes. The first paid $2, the second $1.89, and every figure from the twentieth paid two cents. In the Sisyphean condition, a finished figure was dismantled while the next was being built, and the same box was returned for the following round. Footnote 8: participants in both conditions could keep track of how many they had built.",
+   "Ibid., §3.2 and Figure 2: the group whose models were left intact built an average of 10.6 Bionicles, compared with 7.2 for the dismantling group. Retention of finished products and visible dismantling changed simultaneously, a limitation of the design.",
+   "Ibid., §4: 'Why am I doing this?' is a question posed by the authors."
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-main.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Bionicle_G1_Toa_Hahli.jpg",
+    "alt": "A close-up of a Lego Bionicle figure on a black background: red eyes glow through a black and blue mask, two long blades spread behind it, and a round shield in its hand carries six red dots; the body is made of yellow-green and silver parts.",
+    "caption": "Bionicle G1 Toa Hahli, Lisa Roe (2007), CC BY-SA 2.0. A model from the same series, not the exact one used in the experiment."
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/c8iswsLT3Jc",
+   "href": "https://www.ted.com/talks/dan_ariely_what_makes_us_feel_good_about_our_work?view=transcript",
+   "title": "Dan Ariely, 'What makes us feel good about our work?'",
+   "caption": "Video | Dan Ariely, 'What makes us feel good about our work?', TEDxRiodelaPlata (2012). The author looks back on experiments including the Lego one. Official TED-Ed video."
+  }
+ },
+ "own": {
+  "kind": "Prose",
+  "public": true,
+  "question": "",
+  "title": "材料・垃圾車",
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-01.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "body": "在公園的側邊，鄰居們將累積多日的垃圾拿出來等車來，不久後，一貫的《給愛麗絲》響起，廣播提醒著回收是資源，亂丟是垃圾。等待的過程一切都井然有序，結束後阿姨們坐在鐵椅上，敲著膝蓋聊天。他戴著耳機，裡面沒有音樂。散步回家。\n\n這些例行公事，有時會讓他想起剩餘的一些些感情，和曾經與誰一起的記憶。但他的世界已經沒有垃圾會被亂丟，沒有資源可以回收，自小萍姐後，他的生活就是這樣的。",
+  "notes": [],
+  "untranslated": true
+ },
+ "title": "The pink of the bedsheet"
+}

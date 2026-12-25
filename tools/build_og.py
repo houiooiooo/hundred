@@ -241,7 +241,9 @@ def wrap_words(draw, text, font, maxw):
         elif len(t) == 1 and t in "，。、：；！？」』）》〉…—,.":
             cur += t
         else:
-            lines.append(cur.rstrip()); cur = t
+            head = re.search(r"[「『（《〈]*$", cur).group(0)  # 開頭的括號不掛在行尾，帶到下一行
+            head = head if head != cur else ""
+            lines.append(cur[:len(cur) - len(head)].rstrip()); cur = head + t
         while draw.textlength(cur.rstrip("，。、：；！？」』）》〉…—,."), font=font) > maxw and len(cur) > 1:  # 行尾標點可以超出一點，不掉到下一行開頭；  # 單字比整行還長才拆
             k = len(cur)
             while k > 1 and draw.textlength(cur[:k], font=font) > maxw:

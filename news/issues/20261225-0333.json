@@ -1,0 +1,275 @@
+{
+ "published": "2026-12-25T03:33:00+08:00",
+ "date": "2026-12-25",
+ "weekday": "星期五",
+ "edition": "morning",
+ "issue_no": 55,
+ "art": 136,
+ "order": [
+  "craft",
+  "now",
+  "tattoo",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "opening": "重拍",
+ "craft": {
+  "domain": "影",
+  "question": "",
+  "title": "對著床單的粉紅色",
+  "pre": "同一片粉紅色床單先由 MiniDV 攝影機錄下，再以 35mm 底片重拍。數位雜訊和底片顆粒留在同一畫面。",
+  "source": {
+   "title": "Kodak: Filmmaker Stories — Aftersun",
+   "url": "https://www.kodak.com/en/motion/blog-post/aftersun/"
+  },
+  "tags": [
+   "電影",
+   "工藝",
+   "時間"
+  ],
+  "body": "蘇格蘭導演 Charlotte Wells 的第一部長片《日麗》（Aftersun，2022）講一對父女在土耳其度假。片子裡有兩種影像：大部分畫面用 35mm 底片拍，畫面比例 1.85:1；另一種是父女用家用 MiniDV 攝影機拍的錄影 [1]。\n\n攝影師 Gregory Oke 在柯達的訪談裡說，他們很早就同意，一部關於記憶的電影必須用 35mm 拍 [1]。攝影機是 ARRICAM LT，底片是柯達 VISION3：白天外景用感光度較低的 200T，光線少的場景和夜戲換成 500T。鏡頭選了 Cooke S4；他們也試過老款的蔡司 Standard Speed 和 Ultra Prime，前者太復古，後者太銳利 [1]。\n\n預算是一天大約四千英尺底片。35mm 每秒 24 格，一千英尺大約十一分鐘，一天能拍的畫面不到 45 分鐘 [2]。Oke 說，底片會強迫你用一種方式工作，預算有限的時候，這反而很有幫助 [1]。沖洗也因為疫情改了路線：英國的旅行限制讓他們把底片送到羅馬尼亞布加勒斯特的 Cinelab 沖洗，做 2K 掃描，少數需要重新構圖的鏡頭再用 4K 掃一次 [1]。\n\nMiniDV 那一層裡，有一個畫面被拍了兩次。Wells 在 2022 年紐約影展期間接受 The Playlist 訪問時說，父親在夜裡拿著攝影機，夜間模式開著，螢幕上出現一種格狀的花紋；然後他把攝影機放下，鏡頭對著床單，只剩一片粉紅色的質地 [3]。\n\n這個對著床單的粉紅畫面，他們後來用 35mm 底片重拍。Wells 的說法是，這樣「你會看到 35mm 的顆粒，疊在那種奇怪的數位雜訊上面」[3]。家用攝影機留下了一層數位雜訊，35mm 重拍又讓底片的顆粒疊在上面。銀幕上那一片粉紅，兩種都有。",
+  "notes": [
+   "柯達 Filmmaker Stories 訪問攝影師 Gregory Oke（2023-04-04）：35mm、1.85:1、ARRICAM LT、Cooke S4、老 Zeiss Standard Speed「太復古」與 Ultra Prime「太銳利」、VISION3 200T 5213 與 500T 5219、81EF 濾鏡用於白天外景與很亮的室內、「4,000 feet per day」、布加勒斯特 Cinelab 與 2K／4K 掃描；原話 being a film about memory, Aftersun had to be captured on 35mm；Film imposes a way of working, especially if you have a limited budget, which is extremely helpful：https://www.kodak.com/en/motion/blog-post/aftersun/ 。MiniDV 段落的攝影機型號，No Film School 寫兩個型號擇一，未能確認，正文只寫 MiniDV。",
+   "本報換算：35mm 標準四齒孔每英尺 16 格，每秒 24 格，一分鐘 90 英尺，一千英尺約 11.1 分鐘，四千英尺約 44 分鐘。",
+   "The Playlist，2022 年紐約影展訪談：the camera's on this weird night mode, and there's this incredible, latticed pattern on the screen；He puts the camera down, and it's just pointing into the sheet, and it's this pink texture. We reshot it with 35mm, so you have the grain of 35mm, on top of this weird digital noise。重拍的是放下攝影機後對著床單的粉紅畫面，不是整段夜拍：https://theplaylist.net/director-charlotte-wells-on-aftersun-and-the-accumulation-artifacts-of-memory-nyff-20221021/2/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-craft.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:MiniDV_cassette.jpg",
+    "alt": "一捲 Sony MiniDV 錄影帶平放在木桌上，黑色外殼、紅色上蓋，透明窗裡看得到兩個紅色捲軸，標著 60 分鐘。",
+    "caption": "Sony MiniDV 錄影帶實物，Michael Krahe，2005，CC BY-SA 3.0。非《日麗》電影原道具。"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/G9jOaggGPKQ",
+   "href": "https://www.youtube.com/watch?v=G9jOaggGPKQ",
+   "title": "A24《Aftersun》官方預告",
+   "caption": "影片｜A24《Aftersun》官方預告。"
+  }
+ },
+ "now": {
+  "question": "",
+  "title": "每秒兩百多公里的那一圈",
+  "pre": "太陽帶著整個太陽系，以每秒約230公里繞銀河中心運行，一圈仍需約2.3至2.4億年。",
+  "source": {
+   "title": "NASA StarChild",
+   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html"
+  },
+  "tags": [
+   "物理",
+   "時間"
+  ],
+  "body": "地球繞著太陽轉，太陽也帶著整個太陽系，繞著銀河系的中心轉。太陽系距離銀河中心約兩萬八千光年 [2]。\n\n美國航太總署的兒童科學網站 StarChild 寫，這一圈的平均時速大約 82 萬 8 千公里 [2]，換算成每秒約 230 公里。台北到高雄的直線距離，不到兩秒就過去了。\n\n就算這麼快，走完一圈還是要大約 2 億 3 千萬年 [1][2]；NASA 較新的科普頁面估計約 2 億 4 千萬年 [3]。讀完這幾行字的時間裡，地球已經跟著太陽在銀河裡移動了好幾千公里。",
+  "notes": [
+   "哈佛史密松天文物理中心 Chandra X 光天文台常見問答：太陽在「about 2/3 of the way out from the center of the Galaxy」，速度「a few hundred kilometers per second」，「about every 230 million years」繞一圈：https://chandra.harvard.edu/resources/faq/sources/solsys/solsys-6.html",
+   "NASA StarChild：「We are moving at an average velocity of 828,000 km/hr」，約 2 億 3 千萬年一圈。828,000 除以 3,600 約等於每秒 230 公里，為本報換算；台北到高雄直線約三百公里：https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html",
+   "NASA Science Galaxies：太陽系繞銀河約2.4億年，為估算值：https://science.nasa.gov/universe/galaxies/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-now.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:The_Galaxy.jpg",
+    "alt": "從上方俯視的銀河系示意圖：中央是一道亮黃的棒狀核心，藍灰色的旋臂一圈圈往外繞，下方一個黃色箭頭指著一點，標著 Sun。",
+    "caption": "銀河俯視示意與太陽系位置，NASA/JPL-Caltech/R. Hurt (SSC)，公有領域。非銀河外實拍。"
+   }
+  ],
+  "ednote": "影片｜NASA Scientific Visualization Studio〈Milky Way Center in Multiple Wavelengths〉（2018），近紅外、中紅外及 X 光影像顯示銀河中心，並非太陽軌道實拍。https://science.nasa.gov/svs/milky-way-center-in-multiple-wavelengths/"
+ },
+ "tattoo": {
+  "topic": "線條",
+  "question": "",
+  "title": "慕夏畫裡女人的頭髮",
+  "pre": "TOMO 從慕夏畫中女人頭髮的動勢學會畫浪，也希望刺青的線條讓人遠看仍能辨認。",
+  "source": {
+   "title": "Inkers: TOMO interview",
+   "url": "https://inkers.app/en-US/mag/category/portraits/content/88"
+  },
+  "tags": [
+   "日本",
+   "繪畫",
+   "工藝"
+  ],
+  "body": "新潟長岡的刺青師 TOMO 畫浪的方法，是從畫頭髮的人那裡學來的。他在刺青媒體 Inkers 的訪談裡說，他喜歡慕夏（Alfons Mucha，十九世紀末在巴黎畫海報與裝飾畫的捷克畫家），從慕夏筆下女人頭髮「有機的動勢」裡，找到了畫浪的方式 [1]。\n\n頭髮和浪在紙上靠的是同一件事：線怎麼彎、哪裡變粗變細、往哪個方向走。慕夏的女人常被一大片捲曲的長髮包住，一綹一綹交疊，卻看得出每一綹從哪裡起、到哪裡收。TOMO 沒有說是哪一幅；1896 年捲菸紙品牌 Job 的海報，是讀者自己能拿來對照的一張 [2]。\n\nTOMO 1975 年生於長岡，設計學校畢業後自學刺青，2002 年開店；2009 年進 Yellow Blaze 當學徒，2015 年回長岡開 Silk Needle Tattoo [3]。\n\n客人多半是衝著他密集的細節來的。但他在同一篇訪談說，自己想讓圖少一點細節，讓整體遠看更好辨認。他拿歌川國芳（江戶後期的浮世繪師）當例子：好的刺青，要「遠看也讀得出來」，這是 TOMO 對國芳的讀法 [1]。\n\n他也說，肌肉和關節怎麼動，是刺青師必須算進去的條件；替一件上背的大圖查故事和資料，花的時間可能比刺本身還長 [1]。",
+  "notes": [
+   "Inkers，Pascal Bagot 訪 TOMO（頁面未標日期）：I find inspiration for waves in the organic movements of the hair；國芳 a good tattoo is something that should be very readable at a distance（TOMO 的解讀，不是國芳原話）；movements of the muscles and the articulations：https://inkers.app/en-US/mag/category/portraits/content/88",
+   "慕夏《Job》，1896，彩色石版海報，公有領域。TOMO 未指定這一幅，只供對照：https://commons.wikimedia.org/wiki/File:Mucha-job.jpg",
+   "Silk Needle Tattoo 官方簡介：1975 年 5 月生於新潟縣長岡市，2002 年於新潟市開店，2009 年入 YELLOW BLAZE，2015 年 3 月回長岡：https://silkneedletattoo.com/index.php/top2/profile/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Mucha-job.jpg",
+    "alt": "慕夏的海報：一個女人側臉仰頭、閉著眼，手裡拿著點燃的菸；一大片紅褐色長髮在她身後和身前捲成一圈圈線條，背後是大字 JOB。",
+    "caption": "Alfons Mucha《Job》（1896），公有領域。看女人長髮線條；非 TOMO 指定的畫。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-tattoo-2.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/45287",
+    "alt": "浮世繪：一條木船衝進藍色大浪，浪頭從左右兩邊高高捲起，浪身畫滿平行的彎線；船頭一位紅衣僧人俯身持念珠，後面的船客抱頭、舉手。",
+    "caption": "歌川國芳〈高祖御一代略圖　佐州流刑角田波題目〉（1835–36），紐約大都會藝術博物館 JP2860，公有領域。對照海浪的線條與動勢，非 TOMO 指定的作品。"
+   }
+  ]
+ },
+ "music": {
+  "topic": "器材",
+  "question": "",
+  "title": "父親的 Juno-60 與〈Stress Waves〉",
+  "pre": "Lopatin 從父親的 Juno-60 開始認識合成器，2009 年在父母家錄了《Returnal》，〈Stress Waves〉是第三首。",
+  "source": {
+   "title": "Spotify: Oneohtrix Point Never — Stress Waves",
+   "url": "https://open.spotify.com/track/36hmE7NEtdCF02XTzQj3p0"
+  },
+  "tags": [
+   "器材",
+   "實驗音樂",
+   "環境音樂"
+  ],
+  "body": "2009 年 7 月到 8 月，Daniel Lopatin 在美國麻薩諸塞州錄完一整張唱片。他用的名字是 Oneohtrix Point Never，唱片叫《Returnal》，2010 年由維也納廠牌 Editions Mego 發行；〈Stress Waves〉是第三首，5 分 41 秒 [1]。\n\n唱片頁列的器材很短：Akai AX-60、Roland Juno-60 兩台合成器，Roland MSQ-700 音序器（把音符排好、讓機器自己彈的盒子），Korg Electribe ES-1 取樣節奏機，加上用電腦錄的人聲 [1]。這是整張唱片的名單，不是每一首都用到。\n\n2010 年 6 月，他接受英國音樂媒體 FACT 的電郵訪問，說小時候被父親那台 Juno-60 吸引，覺得它和姊姊那台藍色的十段變速腳踏車一樣，是一台不知道拿來做什麼的神秘機器 [2]。\n\n《Returnal》是在波士頓郊區父母家錄的。他說那個夏天很安靜，他大半時間待在有冷氣的房間。同一篇訪談，他說了一句：合成器等於顏料 [2]。\n\n一年後在 Self-Titled 雜誌的訪談裡，他把《Returnal》說成用同一種方法做的一系列唱片裡的最後一張；下一張《Replica》，改用大量電視廣告的聲音當材料 [3]。",
+  "notes": [
+   "Editions Mego eMEGO 104《Returnal》唱片頁：Stress Waves 第三首 5:41；2009 年 7–8 月於 Ridge Valley Digital（Massachusetts）錄音混音，James Plotkin 母帶，Al Carlson 協助；器材 Akai AX-60、Roland Juno-60、Roland MSQ-700、Korg Electribe ES-1、電腦錄人聲：https://mego.at/release/eMEGO-104 。可聽：Spotify https://open.spotify.com/track/36hmE7NEtdCF02XTzQj3p0 ；廠牌 Bandcamp 2021 再版 https://opnemego.bandcamp.com/album/returnal-2021-edition",
+   "FACT，Kiran Sande，2010-06-22 電郵訪問：父親的 Roland Juno 60、姊姊的藍色十段變速腳踏車、波士頓郊區父母家、冷氣房；原話 Synthesizers equals paint：https://www.factmag.com/2010/06/22/oneohtrix-point-never-computer-vision/",
+   "The Self-Titled Interview: Oneohtrix Point Never：https://www.self-titledmag.com/the-self-titled-interview-oneohtrix-point-never/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-music.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Roland_JUNO-60.jpg",
+    "alt": "一台 Roland JUNO-60 合成器，黑色面板上有一排排滑桿和黃白色按鍵，兩側是木紋飾板，下面是白色琴鍵。",
+    "caption": "Roland JUNO-60 外觀，Automaton399，2012，CC0。非 Lopatin 父親的那台。"
+   }
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/36hmE7NEtdCF02XTzQj3p0",
+    "title": "Oneohtrix Point Never〈Stress Waves〉",
+    "caption": "Oneohtrix Point Never〈Stress Waves〉"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/DvQj8dT0Ctg",
+   "href": "https://www.youtube.com/watch?v=DvQj8dT0Ctg",
+   "title": "Oneohtrix Point Never〈Stress Waves〉",
+   "caption": "影片｜〈Stress Waves〉官方發行曲目。"
+  }
+ },
+ "news": {
+  "question": "",
+  "title": "台灣自行車解禁五天後，上了美國的清單",
+  "pre": "巨大自行車的美國暫扣令修改後五天，台灣自行車、電子產品及紡織品被列入強迫勞動風險清單；兩種措施的法律效果不同。",
+  "source": {
+   "title": "中央社：美強迫勞動清單納台灣3產業 經部：非貿易禁令不具扣貨加稅強制力",
+   "url": "https://www.cna.com.tw/news/afe/202612240054.aspx"
+  },
+  "tags": [
+   "移工",
+   "勞動",
+   "台灣"
+  ],
+  "body": "12 月 16 日，美國海關暨邊境保護局解除對巨大機械的暫扣令，捷安特在台灣做的自行車、零件和配件可以再進美國 [1]。這道令 2025 年 9 月 24 日發出，是台灣廠商第一次被美國以強迫勞動為由擋下貨物。五天後，12 月 21 日，美國勞工部更新「童工及強迫勞動製品清單」，把台灣的自行車、電子產品和紡織品列為新增的強迫勞動品項；遠洋漁獲原已在清單中 [2][3]。\n\n清單和暫扣令是兩件事。經濟部 12 月 24 日說，勞工部的清單是行政警示，提醒國際買家採購時留意風險，不能扣貨，也不能加稅；真正能把貨留在港口的，是海關依美國關稅法第 307 條發出的暫扣令 [3]。一家公司剛走出暫扣令，同一個產業接著以整個品項上了名單。\n\n在暫扣令發出以前，丹麥記者 Peter Bengtsen 已於 2025 年 3 月向美國勞工部提交調查報告。他 2024 年訪問巨大台中廠的移工，指出工人付的仲介費造成債務拘束風險，也有扣薪和宿舍條件問題 [1]。被擋之後，巨大把零仲介費擴大到所有在職移工，到 2025 年底退還 545 名移工約新台幣 1 億元的仲介、服務與政府規費，平均一人約 18 萬元 [1]。\n\n經濟部說，業者若被美方調查，政府會協助因應，並借鏡巨大的經驗 [3]。勞工部的清單以國家和品項為單位，並不是說每一家企業都存在強迫勞動。經濟部的回應沒有說這三類產業裡有多少移工。",
+  "notes": [
+   "CBP 2026-12-16 公告修改對 Giant Manufacturing Co. Ltd. 的暫扣令（原令 2025-09-24），自當日起准許其自行車、零件與配件入境：https://content.govdelivery.com/accounts/USDHSCBP/bulletins/436a7c6 。Bengtsen 報導、零仲介費、2025 年底退還約 1 億元給 545 人，見 Taipei Times 2026-12-18：https://www.taipeitimes.com/News/biz/archives/2026/12/18/2003869649 。平均金額為本報以 1 億除以 545 估算。",
+   "美國勞工部 2026 年法定報告摘要：第十二版清單新增 64 組「品項與國家」，台灣的自行車、電子產品、紡織品列在新增的強迫勞動發現：https://www.dol.gov/sites/dolgov/files/ILAB/child_labor_reports/tda2025/2026-Mandated-Reports-Executive-Summary.pdf#page=18 ；Table 3 及 Appendix 7 的 Generalizability of Findings；更新日期21日見中央社。",
+   "中央社記者曾筠庭 2026-12-24，經濟部原話：清單「不具扣押貨物或加徵關稅的法律強制力」：https://www.cna.com.tw/news/afe/202612240054.aspx ；自由時報另有經部回應全文要點：https://ec.ltn.com.tw/article/breakingnews/5682314 。遠洋漁獲為原列品項，見公視：https://news.pts.org.tw/article/841522"
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/QpfW-Q5hWhE",
+   "href": "https://www.youtube.com/watch?v=QpfW-Q5hWhE",
+   "title": "公視新聞：美「強迫勞動清單」更新 台再增自行車、電子產品等3類",
+   "caption": "影片｜公視 2026-12-24 晚間新聞報導同一事件。"
+  },
+  "ednote": "原始資料｜美國勞工部 2026 年法定報告摘要第18頁 Table 3，可核對新增列名國家與品項。https://www.dol.gov/sites/dolgov/files/ILAB/child_labor_reports/tda2025/2026-Mandated-Reports-Executive-Summary.pdf#page=18"
+ },
+ "astro": {
+  "domain": "塔羅",
+  "question": "",
+  "title": "麥田前面坐著的女皇",
+  "pre": "比較十五世紀女皇的鷹紋盾與1909年女皇的金星盾，也看豐饒、行動及未知等偉特原意。",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: III. The Empress",
+   "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/iii-the-empress"
+  },
+  "tags": [
+   "塔羅",
+   "藝術史",
+   "符號"
+  ],
+  "body": "偉特塔羅（Rider-Waite-Smith，1909 年由 Arthur Edward Waite 構想、Pamela Colman Smith 繪製）大阿爾克那第三號是女皇，牌頂印 III，牌底印 THE EMPRESS [1]。\n\n先看牌面。她坐在戶外，身下是柔軟的紅橘色靠墊；長袍是淺色的，畫滿紅色果實的圖樣，常被讀成石榴。頭上的冠飾是星星，Waite 寫明是十二顆，聚成一簇 [2]。她右手（畫面左側）拿著權杖，頂端是一顆圓球，Waite 說那是「這個世界的球」。座旁靠著一面心形的盾，上面畫著金星符號 ♀。前景是正在成熟的穀物，畫成麥穗；Waite 原文寫 corn，在他的英文裡泛指穀物，不是玉米。她背後右方是樹，還有一道往下落的水 [2][3]。\n\nWaite 怎麼讀這張牌：女皇是「人間樂園」，是人看得見的那個家所象徵的一切；最重要的，是普遍的豐饒與繁衍 [2]。權杖和地球讓她保有女皇的身分，可是她不坐在宮殿裡，身邊是穀物和水。金星符號把她連到美、感官與關係。\n\n正位，Waite 列的占卜詞是豐饒、行動、主動、長壽；同一串裡也有未知、隱密、困難、懷疑、無知 [4]。所以這張牌不只是母性或好運。逆位，他列的是光、真相、把糾纏的事解開、公眾的歡慶，另引一種讀法是搖擺不定 [4]。現在常聽到的「過度照顧」「創意卡住」，不是 Waite 的原文。\n\n女皇不是 Smith 發明的。耶魯大學拜內克圖書館藏的 Visconti di Modrone（又稱 Cary-Yale）塔羅，約畫於 1440 到 1445 年；裡面的女皇穿金色長袍，身旁有四個人，手邊的盾牌畫著一隻鷹 [5]。紐約摩根圖書館藏的 Visconti-Sforza 塔羅，米蘭約 1450 到 1480 年，女皇戴面紗、拿權杖，也有一面鷹紋盾 [6]。\n\n兩張擺在一起：十五世紀的女皇坐在金色的底上，盾牌上是鷹；1909 年，她身後的天空還是金色的，盾牌換成心形，鷹換成金星，四周多了麥田和流水。看不出 Smith 照著哪一張畫，看得到的只是盾牌上的圖換了。",
+  "notes": [
+   "Pamela Colman Smith，The Empress，1909 年原牌掃描，公有領域：https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg ；摩根圖書館塔羅展：https://www.themorgan.org/exhibitions/tarot",
+   "Waite《The Pictorial Key to the Tarot》III. The Empress：Her diadem is of twelve stars, gathered in a cluster；The sceptre which she bears is surmounted by the globe of this world；The symbol of Venus is on the shield which rests near her；A field of corn is ripening in front of her, and beyond there is a fall of water；the Earthly Paradise, all that is symbolized by the visible house of man；universal fecundity：https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/iii-the-empress",
+   "盾牌呈心形、長袍果實圖樣、靠墊顏色為本報看原牌所見，Waite 原文沒寫心形。",
+   "Waite 大阿爾克那占卜義：正位 Fruitfulness, action, initiative, length of days … difficulty, doubt, ignorance；逆位 Light, truth, the unravelling of involved matters, public rejoicings；另一讀法 vacillation：https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings",
+   "耶魯大學圖書館：Dating from ca. 1440–45：https://library.yale.edu/news/cards-library-partners-work-together-solve-mysteries-rare-tarot-deck ；圖：https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_The_Empress.jpg",
+   "摩根圖書館 M.630.2，shield decorated with eagle：https://ica.themorgan.org/manuscript/page/2/158525"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg",
+    "alt": "偉特塔羅的女皇：頭戴星星冠，右手舉著頂端有圓球的權杖，坐在橘紅色靠墊上，白袍畫滿紅色果實；腳邊一面心形盾畫著 ♀，前景是麥穗，右後方有樹和落水。",
+    "caption": "Pamela Colman Smith，偉特塔羅〈女皇〉（1909），Saskia Jansen 收藏掃描，公有領域。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_The_Empress.jpg",
+    "alt": "十五世紀的手繪女皇牌：金底上，穿金色長袍的女皇正面坐著，一手拿細長權杖，一手扶著畫有黑鷹的金盾；身旁站著兩名紅衣侍女，下方左右各有一個較小的人。",
+    "caption": "Cary-Yale Tarot（Visconti di Modrone）〈女皇〉，約1440–45年，耶魯大學 Cary Collection，公有領域。"
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "title": "盒子裡的第一隻",
+  "pre": "拼樂高人偶的計件報酬規則相同，成品被當面拆掉的一組卻平均少拼3.4隻；人的持續意願不必然只由自己決定。",
+  "tags": [
+   "心理學",
+   "勞動",
+   "虛無主義"
+  ],
+  "body": "如果事情的價值可以完全由自己決定，那麼，做完的東西被別人拆掉，是否還能一樣樂意繼續做？\n\n2008 年，Dan Ariely、Emir Kamenica 和 Drazen Prelec 發表了一個實驗 [1]。40 名哈佛男大學生一個一個進房間，桌上是一盒 Bionicle 樂高人偶，40 個零件，拼第一隻平均要十分鐘左右。\n\n報酬照件計：第一隻 2 美元，第二隻 1.89 美元，之後每隻再少一點，第 20 隻以後固定 2 美分。什麼時候停，學生自己決定 [2]。\n\n40 人隨機分成兩組，各 20 人，價目表一模一樣。第一組拼好的人偶就留在桌上。第二組不一樣：學生拼第二隻的時候，研究員在他面前把第一隻拆開，零件倒回盒子；等他交出第二隻，研究員再把剛才那盒推回去，讓他拼第三隻。研究者叫這組「薛西弗斯組」，取自希臘神話裡一再把石頭推上山的人 [2]。\n\n結果，成品留下的那組平均拼了 10.6 隻；看著自己的人偶被拆掉的那組，平均 7.2 隻，少了 3.4 隻 [3]。兩組的錢算法完全一樣。\n\n這個設計同時改了兩件事：成品沒有留下，學生也親眼看著它被拆，所以分不出哪一件的影響比較大。受試者只有 40 位哈佛男生，做的是一件短時間、一再重複的手工 [3]。\n\n作者在論文結尾問：工作一再被抹掉的時候，「我為什麼要做這個？」會變得很難不去想 [4]。那是作者的問題，不是哪一位受試者說的話。\n\n在這個實驗裡，報酬的算法一樣，做的事也一樣；當作品在眼前被拆掉，學生平均少做三隻多。這不是說人無法自己賦予事情意義，只是我們能否持續做一件事，有時也受到別人怎麼對待它的影響。",
+  "notes": [
+   "Ariely, Kamenica, Prelec (2008) Man's search for meaning: The case of Legos，Journal of Economic Behavior & Organization 67: 671–677，DOI 10.1016/j.jebo.2008.01.004；實驗二：https://people.duke.edu/~dandan/webfiles/PapersPayoff/Ariely%20at%20al%202008.pdf",
+   "同上 §3.1：哈佛男大學生 40 人各 20 人隨機分組，40 件零件，第一隻約 10 分鐘，第一隻 2 美元、第二隻 1.89 美元，第 20 隻起 2 美分；拆除組（Sisyphean condition）在拼下一隻時拆前一隻，同一盒下一輪交回。註 8：兩組都能看到自己已拼的數量。",
+   "同上 §3.2 與圖 2：subjects built an average of 10.6 Bionicles（留下組），拆除組 7.2 隻。成品留著與當面拆除同時改變，為設計上的限制。",
+   "同上第 4 節，原文 Why am I doing this?，為作者提出的問題。"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261225-0333-main.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Bionicle_G1_Toa_Hahli.jpg",
+    "alt": "黑底上一隻 Bionicle 樂高人偶的近照：黑藍色面罩裡透出紅色的眼睛，背後張開兩片長翼，手上的圓盾排著六顆紅點，身上是黃綠和銀色的零件。",
+    "caption": "Bionicle G1 Toa Hahli，Lisa Roe（2007），CC BY-SA 2.0。同系列模型照片，並非實驗確切型號。"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/c8iswsLT3Jc",
+   "href": "https://www.ted.com/talks/dan_ariely_what_makes_us_feel_good_about_our_work?view=transcript",
+   "title": "Dan Ariely〈What makes us feel good about our work?〉",
+   "caption": "影片｜Dan Ariely〈What makes us feel good about our work?〉，TEDxRiodelaPlata（2012），作者回顧含樂高的實驗。官方 TED-Ed 影片。"
+  }
+ },
+ "own": {
+  "kind": "散文",
+  "public": true,
+  "question": "",
+  "title": "材料・垃圾車",
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-01.html"
+  },
+  "tags": [
+   "散文",
+   "材料"
+  ],
+  "body": "在公園的側邊，鄰居們將累積多日的垃圾拿出來等車來，不久後，一貫的《給愛麗絲》響起，廣播提醒著回收是資源，亂丟是垃圾。等待的過程一切都井然有序，結束後阿姨們坐在鐵椅上，敲著膝蓋聊天。他戴著耳機，裡面沒有音樂。散步回家。\n\n這些例行公事，有時會讓他想起剩餘的一些些感情，和曾經與誰一起的記憶。但他的世界已經沒有垃圾會被亂丟，沒有資源可以回收，自小萍姐後，他的生活就是這樣的。",
+  "notes": []
+ },
+ "alt": {
+  "id": "20261225-0333-en",
+  "label": "English"
+ }
+}
