@@ -34,6 +34,7 @@ const KINDS = {
 let kind = null; const KIND = () => KINDS[kind ||= pick('bloom', Object.keys(KINDS))]; // 輪流：最近看過的先不抽
 export const under = () => { const q = KIND(); return [K(q.under), q.mix]; };
 
+export const sprig = r => { const q = KIND(); return { g: q.geo(r), n: q.n, size: q.size, tone: q.tone, wind: q.wind, kind }; }; // 一株，給美術館正中央那片草坡用
 const U = { more: { value: 0 }, half: { value: 0 } }; let B = null; // 長好的那一片
 export function* bloom({ height, hole, inv, eave, run, A0, AG, AW, rnd }) {
   const q = KIND(), r = rnd(17 + SEED), g = q.geo(rnd(5)), L = [], s0 = SEED; for (let i = 0; L.length < q.n && i < 90000; i++) {
