@@ -67,9 +67,10 @@ for d, (page_, name, desc) in TOOLS.items():
     sub(r'(?<=class="boot"><b>)百千世界', name)
     sub(r'<script type="module" src="js/murmur\.js"></script>\n' if d == 'beast' else r'<script type="module" src="js/murmur\.js"></script>', '' if d == 'beast' else LATE)  # 合成獸不接平常的聲音
     if d == 'beast': sub(r'</body>', '<script defer src="../beast/off.js"></script>\n</body>')  # 離線版，只有從主畫面打開才動
+    if d in ('draw', 'stars'): sub(r'</body>', f'<script defer src="../offline.js" data-k="{d}"></script>\n</body>')  # 抽塔羅、星盤的離線版，同樣只有從主畫面打開才動
     os.makedirs(f'{R}/{d}', exist_ok=True); open(f'{R}/{d}/index.html', 'w').write(s)
     json.dump({'name': name, 'short_name': name, 'start_url': './', 'scope': '../', 'display': 'standalone', 'background_color': '#f5f2ed', 'theme_color': '#f5f2ed', 'lang': 'zh-Hant', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, open(f'{R}/{d}/manifest.json', 'w'), ensure_ascii=False)
     m = json.load(open(f'{R}/{d}/manifest.json')); json.dump({**m, 'name': EN[d], 'short_name': EN[d], 'lang': 'en'}, open(f'{R}/{d}/manifest-en.json', 'w'), ensure_ascii=False)
 m = json.load(open(f'{R}/world/manifest.json')); json.dump({**m, 'name': 'Hundred World', 'short_name': 'Hundred World', 'lang': 'en'}, open(f'{R}/world/manifest-en.json', 'w'), ensure_ascii=False)
 print('工具頁', ' '.join(TOOLS))
-import runpy; runpy.run_path(f'{R}/tools/beast_offline.py')  # 合成獸離線版的清單，每次都要重算
+import runpy; runpy.run_path(f'{R}/tools/beast_offline.py'); runpy.run_path(f'{R}/tools/tool_offline.py')  # 合成獸、抽塔羅、星盤離線版的清單，每次都要重算
