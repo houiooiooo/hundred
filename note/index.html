@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>筆記本</title>
+<meta name="claude:search" content="離線隨身筆記本：一打開就是一頁空白，寫什麼留什麼，自動記時間，順便算花了多少、吃了多少，連上網路再把全文和照片一次複製交出去。">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' blob: data:;style-src 'self' 'unsafe-inline';connect-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#f5f2ed" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#161412" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="筆記本">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="font/num.css"><link rel="stylesheet" href="font/zh.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+<div id="left">
+  <header>
+    <button id="b-date" aria-label="看整個月"><b id="h-num"></b><span id="h-txt"></span></button>
+    <div class="tools">
+      <button id="b-send" class="pill">交出去<i id="n-send"></i></button>
+    </div>
+    <div id="sum"></div>
+  </header>
+  <div id="run"></div>
+  <p id="tip" hidden></p>
+  <main id="list"></main>
+  <div id="bar"><button id="b-find"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/></svg>搜尋</button><button id="b-new" aria-label="寫"><svg viewBox="0 0 24 24"><path d="M12.500 5H6.500A1.500 1.500 0 0 0 5 6.500v11A1.500 1.500 0 0 0 6.500 19h11a1.500 1.500 0 0 0 1.500-1.500v-6"/><path d="m10 14 .6-2.700 7.700-7.700 2.100 2.100-7.700 7.700z"/></svg></button></div>
+</div>
+<section id="w" aria-label="一頁空白" hidden>
+  <div id="w-top"><button id="w-close" class="ic" aria-label="收起，自動存好"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="w-day"></span><button id="w-more" class="ic" aria-label="其他" aria-expanded="false"><svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5.500" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="18.500" cy="12" r="1.600"/></g></svg></button></div>
+  <div id="w-menu" hidden></div>
+  <div id="w-ph"></div>
+  <textarea id="w-t" aria-label="寫在這裡" placeholder="點一下就能寫"></textarea>
+  <div id="w-tool"></div>
+  <div id="w-bar"><label class="ic" aria-label="放照片"><svg viewBox="0 0 24 24"><path d="M4 8h3.500l1.500-2.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></svg><input type="file" id="i-photo" accept="image/*" multiple></label><button id="w-new" class="ic" aria-label="存好，再開一頁"><svg viewBox="0 0 24 24"><path d="M12.500 5H6.500A1.500 1.500 0 0 0 5 6.500v11A1.500 1.500 0 0 0 6.500 19h11a1.500 1.500 0 0 0 1.500-1.500v-6"/><path d="m10 14 .6-2.700 7.700-7.700 2.100 2.100-7.700 7.700z"/></svg></button></div>
+</section>
+</div>
+<section id="s-cal" class="sheet" aria-label="整個月"><button class="x ic" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="body"></div></section>
+<section id="s-send" class="sheet" aria-label="交出去"><button class="x ic" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="body"></div></section>
+<section id="s-find" class="sheet full" aria-label="找"><button class="x ic" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="body"><input id="q" type="search" placeholder="找一件事、一個東西" aria-label="找" enterkeyhint="search"><div id="found"></div></div></section>
+<div id="shade"></div>
+<div id="view" hidden><div id="v-row"></div><button class="x ic" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div id="toast" role="status"><span></span><button hidden>復原</button></div>
+<script src="food.js"></script><script src="parse.js"></script><script src="app.js"></script>
+</body>
+</html>
