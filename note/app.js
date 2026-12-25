@@ -1,10 +1,10 @@
 // 筆記本：一頁一頁空白，寫什麼就原樣留著，全部存在這支手機裡，沒有任何往外傳的程式。交出去＝複製全文、分享照片，由本人按。
 // e 紀錄（文字，開機一次讀進來）、p 照片小圖與資料、b 照片大圖、m 雜項（開頭的話、交過的幾批、刪掉但交過的）
 {
-  const VER = '12/25 17:26', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
+  const VER = '12/25 17:29', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
   const key = t => { const d = new Date(t); return `${d.getFullYear()}-${P2(d.getMonth() + 1)}-${P2(d.getDate())}`; }, hm = t => { const d = new Date(t); return `${P2(d.getHours())}:${P2(d.getMinutes())}`; }, noon = k => new Date(k + 'T12:00').getTime();
   const full = k => `${k}（${WK[new Date(noon(k)).getDay()]}）`, md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`, fmt = n => (Math.round(n * 10) / 10).toLocaleString('en-US'), clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600); return (h ? h + ':' + P2(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + P2(s % 60); }, dur = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `${m} 分`; };
-  const OPEN = '下面每一頁都是我的原話，一個字沒動。先把全文原樣存進「原文紀錄」，再整理：錯字、語音輸入的贅字修好，修過的才進生活紀錄；有錢的記帳，有吃的估熱量和蛋白質，抓高不抓低。是日記、散文、小說還是平常的紀錄由你判斷，分不清就先當紀錄，不用硬分，平常的紀錄以後也可能變成素材。看起來是創作的不要改字。照片另外傳，順序照最後的清單，請存檔。ID 記過的跳過；標「更正」的是我改過的新版，原文紀錄兩版都留。';
+  const RULE = 'life/NOTEBOOK.md'; // 收到的 AI 照這份做，做法不寫在複製的文字裡（主編 2026-12-25）
 
   // ── 存 ──
   let db = null, mem = null;
@@ -17,7 +17,7 @@
   const setm = (k, v) => mem ? void mem.m.set(k, v) : tx(['m'], 'readwrite', o => { o('m').put(v, k); }), getm = k => mem ? mem.m.get(k) : tx(['m'], 'readonly', o => o('m').get(k));
   const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } } };
 
-  const E = new Map(), INFO = new Map(), URLS = new Map(); let day = key(Date.now()), today = day, gone = [], past = [], hello = OPEN, reps = null;
+  const E = new Map(), INFO = new Map(), URLS = new Map(); let day = key(Date.now()), today = day, gone = [], past = [], reps = null;
   const uid = t => `${key(t).replace(/-/g, '')}-${hm(t).replace(':', '')}-${Math.random().toString(36).slice(2, 6)}`;
   let tt; const say = (t, undo, word = '復原') => { const el = $('#toast'), b = el.lastElementChild; el.firstElementChild.textContent = t; b.hidden = !undo; b.textContent = word; b.onclick = () => { el.classList.remove('on'); undo(); }; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), undo ? 6000 : 2600); };
   const oops = e => { console.warn(e); say(e?.name === 'QuotaExceededError' ? '手機空間不夠，沒存進去。字還在，先別關' : '沒存進去。字還在，先別關，再按一次'); };
@@ -92,30 +92,30 @@
     return `<div class="e${e.sent ? '' : ' new'}" data-id="${e.id}" role="button" tabindex="0"><time>${hm(e.t)}</time><div>${e.text ? `<p>${esc(e.text)}</p>` : ''}${b.length ? `<small>${b.join('　')}</small>` : ''}${e.ph.length ? `<div class="ph">${e.ph.map(i => `<img data-p="${i}" alt="照片">`).join('')}</div>` : ''}</div></div>`;
   }
   function tick() { const d = key(Date.now()); if (d !== today) { const was = day === today; today = d; if (was) day = d; draw(); return; } const b = $('#rest2'); if (b) b.textContent = W?.set ? `休息 ${clock(Date.now() - W.set)}` : ''; for (const x of document.querySelectorAll('#run b')) x.textContent = clock(Date.now() - x.dataset.t); }
-  const TIP = { preview: '這是試用版，隨便按。這裡記的東西不會帶到正式版。', web: '先加到主畫面再開始記：按分享，選「加入主畫面」。主畫面那本和這裡分開存，這裡記的不會跟過去。', mem: '這裡存不住東西（可能是無痕模式），關掉就不見。' }; let ready = '';
+  const TIP = { preview: '試用版，這裡寫的不會帶到正式版。', web: '按分享，選「加入主畫面」，再從主畫面打開寫。這裡寫的不會帶過去。', mem: '這裡存不住東西（可能是無痕模式），關掉就不見。' }; let ready = '';
   function draw(to) {
     const L = of(day), s = total(L), d = new Date(noon(day)); $('#h-num').textContent = d.getDate(); $('#h-txt').textContent = `${day.slice(0, 4) === today.slice(0, 4) ? '' : day.slice(0, 4) + ' 年 '}${d.getMonth() + 1} 月\n星期${WK[d.getDay()]}`;
     const u = []; if (s.eat) u.push([s.kcal, '大卡'], [s.prot, '蛋白質']); if (s.out) u.push([s.out, '花']); if (s.in) u.push([s.in, '收']); $('#sum').innerHTML = u.map(([n, t]) => `<div><b>${fmt(n)}</b>${t}</div>`).join('');
     const n = count(); $('#n-send').textContent = n || ''; $('#b-send').classList.toggle('on', !!n && navigator.onLine);
     $('#run').innerHTML = [...E.values()].filter(e => e.run).map(e => `<div><span>${esc(label(e))}</span><b data-t="${e.t}"></b><button data-stop="${e.id}">結束</button></div>`).join('');
     const back = day === today ? '' : `<button class="pill back" data-today>回到今天</button>`;
-    $('#list').innerHTML = (L.length ? L.map(row).join('') : `<p class="none">${day === today ? '今天還沒有寫。' : '這天沒有寫。'}</p>`) + back + `<div class="ver">${ready}</div>`;
+    $('#list').innerHTML = L.map(row).join('') + back + `<div class="ver">${ready}</div>`;
     thumbs($('#list')); tick(); const el = to && $(`[data-id="${to}"]`), m = $('#list'); if (el) el.scrollIntoView({ block: 'nearest' }); else if (to === undefined || to === 'end') m.scrollTop = day === today ? m.scrollHeight : 0;
   }
   const go = d => { day = d > today ? today : d; draw('end'); if (W && !W.id && !WT.value && !W.ph.length) page(null, '', true); }, step = n => go(key(noon(day) + n * 864e5));
 
   // ── 交出去 ──
   let S = null; const RANGE = { new: '還沒交的', week: '最近七天' };
-  function build(ids, dead) { // 每一頁都是全文，前面只加時間和 ID
-    const L = ids.map(i => E.get(i)).filter(Boolean).sort((a, b) => a.t - b.t), ph = [], out = [], tz = -new Date().getTimezoneOffset() / 60;
+  function build(ids, dead) { // 每一頁都是全文，前面只加時間和代號，怎麼讀寫在 RULE 那份檔案
+    const L = ids.map(i => E.get(i)).filter(Boolean).sort((a, b) => a.t - b.t), ph = [], out = [], tz = -new Date().getTimezoneOffset() / 60, no = id => '#' + id.split('-').pop(), cap = (x, n) => x.length > n ? x.slice(0, n) + '…' : x;
     for (const e of L) {
-      const k = key(e.t), h = [`${full(k)}${hm(e.t)}${e.end ? `–${hm(e.end)}（計時 ${dur(e.end - e.t)}）` : ''}${e.mt ? '（自己寫的時間）' : ''}`]; if (e.was) h.push('更正'); if (e.ph.length) h.push('照片 ' + e.ph.map(i => { ph.push([i, e]); return ph.length; }).join('、')); h.push('ID ' + e.id); out.push('', '━━ ' + h.join('｜') + ' ━━', e.text || '（只有照片）');
-      const m = []; let last = e.lt?.[0] || e.t; if (!e.mt) e.text.split('\n').forEach((x, i) => { const t = e.lt?.[i], y = x.trim(); if (i && y && t - last >= 3e5) { m.push(`「${y.slice(0, 8)}${y.length > 8 ? '…' : ''}」${key(t) === k ? '' : md(key(t)) + ' '}${hm(t)}`); last = t; } }); if (m.length) out.push(`（筆記本附註，不是原文：同一頁後來才寫的，${m.join('、')}）`);
+      const k = key(e.t), h = [`${full(k)}${hm(e.t)}${e.end ? `–${hm(e.end)} 計時` : ''}${e.mt ? ' 自填' : ''}`]; if (e.was) h.push('更正'); if (e.ph.length) h.push('照片 ' + e.ph.map(i => { ph.push([i, e]); return ph.length; }).join('、')); h.push(no(e.id)); out.push('', '── ' + h.join('　'), e.text);
+      const m = []; let last = e.lt?.[0] || e.t; if (!e.mt) e.text.split('\n').forEach((x, i) => { const t = e.lt?.[i], y = x.trim(); if (i && y && t - last >= 3e5) { m.push(`${key(t) === k ? '' : md(key(t)) + ' '}${hm(t)} ${cap(y, 6)}`); last = t; } }); if (m.length) out.push(`〔${m.join('｜')}〕`);
     }
-    if (dead?.length) out.push('', '━━ 刪掉的（之前交過，請從生活紀錄拿掉） ━━', ...dead.map(g => `${key(g.t)} ${hm(g.t)}｜${g.n}｜ID ${g.id}`));
+    if (dead?.length) out.push('', '── 刪掉', ...dead.map(g => `${no(g.id)} ${g.n}`));
     const used = {}, pics = ph.map(([id, e]) => { const t = INFO.get(id)?.shot || e.t, x = (e.text ? label(e) : '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 16).trim(); let n = `${key(t)} ${hm(t).replace(':', '')}${x ? ' ' + x : ''}`; used[n] = (used[n] || 0) + 1; if (used[n] > 1) n += ' ' + used[n]; return { id, name: n + '.jpg' }; });
-    if (pics.length) out.push('', '━━ 照片 ━━', ...pics.map((p, i) => `${i + 1}. ${p.name}`));
-    return { text: [`【筆記本】${full(key(Date.now()))}${hm(Date.now())} 交出，${L.length} 頁${pics.length ? `、照片 ${pics.length} 張` : ''}`, hello, `時間是${tz === 8 ? '台北時間' : `當地時間（UTC${tz < 0 ? '' : '+'}${tz}）`}，開始寫的當下自動記的。`, ...out].join('\n'), pics, ids: L.map(e => e.id), n: L.length + (dead?.length || 0) };
+    if (pics.length) out.push('', '── 照片', ...pics.map((p, i) => `${i + 1}. ${p.name}`));
+    return { text: [`【筆記本】${L.length} 頁${pics.length ? `、照片 ${pics.length} 張` : ''}${tz === 8 ? '' : `，時間是 UTC${tz < 0 ? '' : '+'}${tz}`}，照 ${RULE}`, ...out].join('\n'), pics, ids: L.map(e => e.id), n: L.length + (dead?.length || 0) };
   }
   async function hand(range) {
     if (W && (WT.value.trim() || W.ph.length)) await shut();
@@ -123,18 +123,18 @@
   }
   async function prep(s) { const f = []; for (const p of s.pics) { const b = await get('b', p.id) || await get('p', p.id); if (b) f.push(new File([b.b || b.s], p.name, { type: 'image/jpeg' })); } s.files = f; if (S === s) paper(); }
   function paper() {
-    const b = $('#s-send .body'), y = b.scrollTop, k = S.pics.length, big = [...INFO.values()].reduce((a, p) => a + (p.n || 0), 0), h = S.done ? '複製好了，去貼上' : S.range === 'old' ? `${md(key(S.t))} ${hm(S.t)} 交的 ${S.n} 頁` : S.n ? `${RANGE[S.range]} ${S.n} 頁${k ? `，照片 ${k} 張` : ''}` : S.range === 'new' ? '都交出去了' : '沒有東西';
+    const b = $('#s-send .body'), y = b.scrollTop, k = S.pics.length, big = [...INFO.values()].reduce((a, p) => a + (p.n || 0), 0), h = S.done ? '複製好了' : S.range === 'old' ? `${md(key(S.t))} ${hm(S.t)} 交的 ${S.n} 頁` : S.n ? `${S.range === 'new' ? '' : RANGE[S.range] + ' '}${S.n} 頁${k ? `，照片 ${k} 張` : ''}` : S.range === 'new' ? '都交了' : '沒有東西';
     const go2 = `<div class="go2"><a href="https://claude.ai/new" target="_blank" rel="noopener">打開 Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">打開 ChatGPT</a></div>`;
-    b.innerHTML = `<h2>${h}</h2>${S.n ? `<button class="wide${S.done ? '' : ' dark'}" data-copy>${S.done ? '再複製一次' : '複製全文'}</button>${k ? `<button class="wide${S.done ? ' dark' : ''}" data-share ${S.files ? '' : 'disabled'}>${S.files ? `送照片 ${k} 張` : '照片準備中'}</button>` : ''}${S.done ? go2 : ''}<div class="pre">${esc(S.text)}</div>` : ''}
+    b.innerHTML = `<h2>${h}</h2>${S.n ? `<button class="wide${S.done ? '' : ' dark'}" data-copy>${S.done ? '再複製一次' : '複製全文'}</button>${k ? `<button class="wide${S.done ? ' dark' : ''}" data-share ${S.files ? '' : 'disabled'}>${S.files ? `送照片 ${k} 張` : '照片準備中'}</button>` : ''}${S.done ? go2 : ''}${S.raw ? `<div class="pre">${esc(S.text)}</div>` : ''}` : ''}
 <details${S.open ? ' open' : ''}><summary>其他</summary>
 ${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.t)} 交的 ${p.n} 頁${p.pics.length ? `、照片 ${p.pics.length} 張` : ''}</span><button data-old="${i}">再拿一次</button></div>`).join('')}
 <div class="row"><span>最近七天全部</span><button data-range="week">拿出來</button></div>
 <div class="row"><span>備份：${E.size} 頁、照片 ${INFO.size} 張${big < 1e6 ? '' : `，${Math.round(big / 1e6)} MB`}</span><button data-back>${S.bk ? '存到檔案' : '做一份'}</button></div><div class="row"><span>從備份檔放回來</span><label class="pick">選檔案<input type="file" id="i-back"></label></div>${big > 2e7 ? `<div class="row"><span>交過的照片只留小圖</span><button data-slim>${S.sure ? '再按一次就清' : '清出空間'}</button></div>` : ''}
-<p>東西只存在這個圖示裡，刪掉圖示就沒了。</p><p>複製時最前面那段話，可以改：</p><textarea id="i-hello" aria-label="複製時最前面那段話">${esc(hello)}</textarea></details><div class="ver">${ready}</div>`; b.scrollTop = y; b.querySelector('details').ontoggle = e => { S.open = e.target.open; };
+<p>刪掉圖示，裡面的東西就沒了。</p></details>`; b.scrollTop = y; b.querySelector('details').ontoggle = e => { S.open = e.target.open; };
   }
   async function copy() {
     let ok = false; try { await navigator.clipboard.writeText(S.text); ok = true; } catch { const a = document.createElement('textarea'); a.value = S.text; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, 1e7); try { ok = document.execCommand('copy'); } catch { } a.remove(); }
-    if (!ok) return say('複製不了，長按下面的字自己選'); if (S.range === 'old' || S.done) return say('複製好了');
+    if (!ok) { S.raw = true; paper(); return say('複製不了，長按字自己選'); } if (S.range === 'old' || S.done) return say('複製好了');
     const t = Date.now(), L = S.ids.map(i => ({ ...E.get(i), sent: t })); S.done = true; try { if (L.length) await put('e', ...L); L.forEach(e => E.set(e.id, e)); if (S.range === 'new') { gone = []; await setm('gone', gone); } past = [{ t, n: S.n, text: S.text, pics: S.pics }, ...past].slice(0, 12); await setm('past', past); } catch (e) { console.warn(e); } draw(null); paper(); $('#s-send .body').scrollTop = 0;
   }
   async function share(files, title) { const d = { files }; if (!navigator.canShare?.(d)) return false; try { await navigator.share(d); } catch (e) { if (e?.name !== 'AbortError') { console.warn(e); return false; } } return true; }
@@ -143,12 +143,12 @@ ${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.
   const b64 = buf => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(new Blob([buf])); }), unb = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
   async function backup() {
     if (S.bk) { const f = S.bk; if (await share([f])) return; const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); return; }
-    say('做備份中'); const parts = [JSON.stringify({ note: 1, t: Date.now(), hello }) + '\n']; for (const e of E.values()) parts.push(JSON.stringify({ e }) + '\n'); for (const id of INFO.keys()) { const p = await get('p', id), b = await get('b', id); if (p) parts.push(new Blob([JSON.stringify({ p: { ...p, s: await b64(p.s) }, b: b ? await b64(b.b) : null }) + '\n'])); }
+    say('做備份中'); const parts = [JSON.stringify({ note: 1, t: Date.now() }) + '\n']; for (const e of E.values()) parts.push(JSON.stringify({ e }) + '\n'); for (const id of INFO.keys()) { const p = await get('p', id), b = await get('b', id); if (p) parts.push(new Blob([JSON.stringify({ p: { ...p, s: await b64(p.s) }, b: b ? await b64(b.b) : null }) + '\n'])); }
     const n = `筆記本備份 ${key(Date.now())}`, f = new File(parts, n + '.json', { type: 'application/json' }); S.bk = navigator.canShare && !navigator.canShare({ files: [f] }) ? new File([f], n + '.txt', { type: 'text/plain' }) : f; paper(); say('做好了，按「存到檔案」');
   }
   async function restore(file) {
     let n = 0, m = 0, buf = '', first = true; const rd = file.stream().getReader(), dec = new TextDecoder(), one = async l => {
-      if (!l.trim()) return; const o = JSON.parse(l); if (first) { first = false; if (!o.note) throw new Error('not a backup'); if (o.hello && hello === OPEN) { hello = o.hello; await setm('hello', hello); } return; }
+      if (!l.trim()) return; const o = JSON.parse(l); if (first) { first = false; if (!o.note) throw new Error('not a backup'); return; }
       if (o.e) { const h = E.get(o.e.id); if (!h || h.u < o.e.u) { await put('e', o.e); E.set(o.e.id, o.e); n++; } } if (o.p && !INFO.has(o.p.id)) { await put('p', { ...o.p, s: unb(o.p.s) }); if (o.b) await put('b', { id: o.p.id, b: unb(o.b) }); INFO.set(o.p.id, { shot: o.p.shot, n: o.b ? o.p.n : 0 }); m++; }
     };
     try { for (; ;) { const { value, done } = await rd.read(); buf += done ? dec.decode() : dec.decode(value, { stream: true }); let i; while ((i = buf.indexOf('\n')) >= 0) { await one(buf.slice(0, i)); buf = buf.slice(i + 1); } if (done) break; } await one(buf); say(`放回 ${n} 頁、照片 ${m} 張`); } catch (e) { console.warn(e); say(n || m ? `放回 ${n} 頁、照片 ${m} 張，後面讀不到了` : '這個檔讀不懂，要選「筆記本備份」'); } draw(null); hand('new');
@@ -173,7 +173,7 @@ ${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.
   $('#b-date').onclick = () => { month(day.slice(0, 7)); sheet('cal'); }; $('#b-send').onclick = () => hand('new'); $('#b-find').onclick = () => { sheet('find'); $('#q').focus(); find(); }; $('#q').addEventListener('input', find); $('#shade').onclick = () => sheet(); for (const b of document.querySelectorAll('.sheet>.x')) b.onclick = () => { document.activeElement?.blur(); sheet(); };
   $('#s-cal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { const [y, m] = mon.split('-').map(Number), d = new Date(y, m - 1 + +b.dataset.m, 1); month(`${d.getFullYear()}-${P2(d.getMonth() + 1)}`); } else if (b.dataset.d) { sheet(); go(b.dataset.d); } });
   $('#s-send').addEventListener('click', async e => { const b = e.target.closest('button'), d = b?.dataset; if (!d) return; if (d.range) hand(d.range); else if ('copy' in d) copy(); else if ('share' in d) { if (!await share(S.files)) say('這裡不能直接分享照片，加到主畫面以後可以'); } else if (d.old) { const p = past[d.old]; S = { range: 'old', ...p, files: null }; prep(S); paper(); $('#s-send .body').scrollTop = 0; } else if ('back' in d) backup().catch(oops); else if ('slim' in d) slim(); });
-  $('#s-send').addEventListener('change', e => { if (e.target.id === 'i-hello') { hello = e.target.value.trim() || OPEN; setm('hello', hello); if (S.range !== 'old' && !S.done) hand(S.range); } else if (e.target.id === 'i-back' && e.target.files[0]) restore(e.target.files[0]); });
+  $('#s-send').addEventListener('change', e => { if (e.target.id === 'i-back' && e.target.files[0]) restore(e.target.files[0]); });
   { let x, y; const m = $('#list'); m.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, { passive: true }); m.addEventListener('touchend', e => { if (x == null) return; const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 70 && Math.abs(dy) < 45) step(dx > 0 ? -1 : 1); }, { passive: true }); }
   document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!wide.matches && W) shut(); else if (!$('#view').hidden) $('#view .x').click(); else sheet(); });
   // 鍵盤出來的時候，整頁縮到鍵盤上面
@@ -194,7 +194,7 @@ ${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.
     } catch (e) { console.warn('font', e); }
   }
   (async () => {
-    try { for (const e of await all('e')) { e.num ||= tally(e.text || ''); E.set(e.id, e); } for (const p of await all('p')) INFO.set(p.id, { shot: p.shot, n: p.n }); gone = await getm('gone') || []; past = await getm('past') || []; hello = await getm('hello') || OPEN; } catch (e) { console.warn(e); mem = { e: new Map(), p: new Map(), b: new Map(), m: new Map() }; }
+    try { for (const e of await all('e')) { e.num ||= tally(e.text || ''); E.set(e.id, e); } for (const p of await all('p')) INFO.set(p.id, { shot: p.shot, n: p.n }); gone = await getm('gone') || []; past = (await getm('past') || []).map(p => ({ ...p, text: p.text.replace(/^【筆記本】[^\n]*\n下面每[\s\S]*?\n(?=\n━━)/, `【筆記本】${p.n} 頁，照 ${RULE}\n`) })); /* 早一版複製的文字前面有一大段說明，再拿一次時也換短 */ } catch (e) { console.warn(e); mem = { e: new Map(), p: new Map(), b: new Map(), m: new Map() }; }
     const w = [ls.get('note.w'), await Promise.resolve(getm('w')).catch(() => null)].filter(Boolean).sort((a, b) => (b.u || 0) - (a.u || 0))[0], on = w && !w.done && (w.s?.trim() || w.ph?.length) && (!w.id || E.has(w.id)); if (on) { w.ph = (w.ph || []).filter(i => INFO.has(i)); w.lt ||= []; if (w.id) day = key(E.get(w.id).t); }
     const used = new Set([...E.values()].flatMap(e => e.ph).concat(on ? w.ph : [])), lost = [...INFO.keys()].filter(i => !used.has(i)); if (lost.length && !mem) { del('p', ...lost).catch(() => { }); del('b', ...lost).catch(() => { }); lost.forEach(i => INFO.delete(i)); } // 沒人用的照片（刪掉的紀錄留下的）
     const tip = mem ? 'mem' : self !== top ? 'preview' : alone ? '' : 'web'; if (tip) { $('#tip').textContent = TIP[tip]; $('#tip').hidden = false; }
