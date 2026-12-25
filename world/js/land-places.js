@@ -6,7 +6,7 @@ import { air, HAZE } from './land-sky.js';
 // 很淺的水面上，一塊一塊分開的地。場景裡面寫的還是原本的座標；這次抽到誰、站在哪塊地，由 land-draw.js 決定，lay() 照著搬。
 // 每個場景：plot 自己原本的地、w/d 佔多大（半寬、半長）、g 地面、mv [原本的範圍 x0,x1,z0,z1, 站在自己的地上時往 x 移, 往 z 移]、
 // lamp 自己的燈 [x, y, z, 多遠, 顏色]（原本的座標）、skin 要用到哪些烤好的身體（檔案還是舊的就先不抽它）、tree 旁邊的大樹 [離中心 x, z, 哪一種]、only 只能待在自己的地
-export const SETS = {
+export const SETS = { // rest：收起來休息的場景（後面是篇名代號），島上、路上都不抽，書頁上也不寫那篇的句子；拿掉 rest 就回來（主編 2026-12-26「奇幻場景收起來」）
   store: { plot: 'store', w: 8.8, d: 5.8, g: 'stone', mv: [[-14.8, -4.6, 22.6, 29.4, -10.4, 18]], lamp: [[-10.6, 2.3, 28.6, 8.5, [2.5, 2.45, 2]]], tree: [[-7.4, 2.6, 'bamboo']] },
   temple: { plot: 'temple', w: 8, d: 5.8, g: 'stone', mv: [[5.2, 14.2, 22.4, 28.9, 12.4, 19.4]], lamp: [[9.6, 2.7, 25.9, 7, [2.1, 1.05, .42]]], tree: [[-6.4, 2.2, 'bamboo'], [6.6, -2.6, 'banyan']] },
   bench: { plot: 'bench', w: 3.7, d: 2.9, g: 'grass', mv: [[-13.2, -9.8, 13.2, 15.2, 4.6, 14.8]], tree: [[2, 1.4, 'frangi']] },
@@ -28,7 +28,7 @@ export const SETS = {
   suan: { w: 5.6, d: 5.4, g: 'stone', lamp: [[0, 2.4, .2, 7.5, [2.3, 1.05, .7]]], tree: [[-4.7, -.6, 'banyan']] },
   aqua: { w: 4.9, d: 4.1, g: 'stone', skin: ['gold', 'seal'], lamp: [[-.4, 2.0, -.2, 7, [.55, 1.7, 1.75]]] },
   lake: { w: 4.6, d: 4.6, g: '', lamp: [[0, 2.2, .3, 6.5, [.5, 1.35, 1.45]]] },
-  graff: { w: 4, d: 3.1, g: 'stone', lamp: [[.2, 2.5, .6, 5.5, [2.0, 1.45, .8]]], tree: [[-3, 1.6, 'frangi']] },
+  graff: { rest: 'bairi-03', w: 4, d: 3.1, g: 'stone', lamp: [[.2, 2.5, .6, 5.5, [2.0, 1.45, .8]]], tree: [[-3, 1.6, 'frangi']] },
   studio: { w: 4.1, d: 3, g: 'stone', skin: ['hen'], lamp: [[1.1, 1.9, .5, 4.5, [2.3, 1.7, .9]]], tree: [[-3.1, -1.3, 'camphor']] },
   brick: { w: 2.9, d: 2.6, g: 'stone' },
   valley: { w: 6.6, d: 5.2, g: 'grass' },
