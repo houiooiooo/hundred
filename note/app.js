@@ -1,7 +1,7 @@
 // 筆記本：一頁一頁空白，寫什麼就原樣留著，全部存在這支手機裡，沒有任何往外傳的程式。交出去＝複製全文、分享照片，由本人按。
 // e 紀錄（文字，開機一次讀進來）、p 照片小圖與資料、b 照片大圖、m 雜項（開頭的話、交過的幾批、刪掉但交過的）
 {
-  const VER = '12/25 18:08', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
+  const VER = '12/25 18:16', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
   const key = t => { const d = new Date(t); return `${d.getFullYear()}-${P2(d.getMonth() + 1)}-${P2(d.getDate())}`; }, hm = t => { const d = new Date(t); return `${P2(d.getHours())}:${P2(d.getMinutes())}`; }, noon = k => new Date(k + 'T12:00').getTime();
   const full = k => `${k}（${WK[new Date(noon(k)).getDay()]}）`, md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`, fmt = n => (Math.round(n * 10) / 10).toLocaleString('en-US'), clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600); return (h ? h + ':' + P2(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + P2(s % 60); }, dur = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `${m} 分`; };
   const RULE = 'life/NOTEBOOK.md'; // 收到的 AI 照這份做，做法不寫在複製的文字裡（主編 2026-12-25）
@@ -192,8 +192,10 @@ ${past.slice(old ? 1 : S.done ? 1 : 0, 5).map(p => `<div class="row"><span>${md(
     if (self !== top || !('serviceWorker' in navigator) || !self.caches) return note(VER.includes('_') ? '' : `ver ${VER}`);
     navigator.serviceWorker.addEventListener('message', e => { if (e.data?.ver) { next = e.data.ver; note(base); } });
     fresh = !navigator.serviceWorker.controller; reg = await navigator.serviceWorker.register('sw.js'); // 打開之後還沒碰過，新版一存好就直接換上；碰過就等下次打開
-    const swap = open => { if (reg.waiting && navigator.serviceWorker.controller && (open || !touched) && !(W && (WT.value || W.ph.length))) { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); reg.waiting.postMessage('go'); } }, watch = () => { const n = reg.installing; n?.addEventListener('statechange', () => { if (n.state === 'installed') swap(); }); };
-    reg.addEventListener('updatefound', watch); watch(); swap(true);
+    let turn = 0; const still = () => !touched && !(W && (WT.value || W.ph.length)), swap = () => { // 喊一次有時候會被漏掉，喊到換好為止；中途他開始寫就停，也不重新整理
+      if (turn || !reg.waiting || !navigator.serviceWorker.controller || !still()) return; let n = 0; const go = () => { if (++n > 20 || !still() || !reg.waiting) { clearInterval(turn); turn = 0; } else reg.waiting.postMessage('go'); };
+      navigator.serviceWorker.addEventListener('controllerchange', () => { clearInterval(turn); if (still()) location.reload(); }, { once: true }); turn = setInterval(go, 500); go(); }, watch = () => { const n = reg.installing; if (!n) return swap(); /* 存得太快，聽到的時候已經好了 */ n.addEventListener('statechange', () => { if (n.state === 'installed') swap(); }); };
+    reg.addEventListener('updatefound', watch); watch(); swap();
     if (!reg.active) note(`正在存進手機，先別關　ver ${VER}`); await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sw')), 45000))]); navigator.storage?.persist?.().catch(() => { }); note(`ver ${VER}`);
     try { // 字型在背後補，補不到不吵他，下次連網再補；看得到版本就是能用
       const c = await caches.open('note-font'), L = await (await fetch('font/files.json')).json(), have = new Set((await c.keys()).map(r => new URL(r.url).pathname.split('/').pop())), Q = L.filter(f => !have.has(f));
