@@ -108,7 +108,7 @@ async function openHome(quick_, tap) {
   if (S.home || S.homeBusy || S.mode === 'month') return; S.homeBusy = true; closeSheet(); world.drop(true); const far = quick_ || world.homeFar(); if (!far) world.focusOn({ home: true });
   try { const [m] = await Promise.all([home || import('./home.js'), new Promise(r => setTimeout(r, far ? 0 : 620))]); home = m; if (S.page !== 'today' || S.car || S.gym) return; await fade(async () => { await home.open($('#home'), homeHooks, S.date, quick_); { const v = home.view(); stage.hold = true; try { await soak(v.scene, v.camera); } finally { stage.hold = false; } } S.home = true; homeH = home.hand(); chrome('home'); head(); }); track('world_home'); if (tap) home.tap(tap); } catch (e) { console.error(e); $('#home').hidden = true; world.focusOn(null); toast('家打不開，再按一次'); } finally { S.homeBusy = false; }
 }
-function closeHome(show = true) { if (!S.home) return; S.home = false; homeH = null; closeSheet(); home.leave(); chrome(true); hud.x = null; lastFg = null; if (show) fade(() => { stage.show(world); if (S.stale) go(S.date); else world.focusOn(null); S.stale = false; }); head(); }
+function closeHome(show = true) { if (!S.home) return; if (show && home.dreaming()) return; S.home = false; homeH = null; closeSheet(); home.leave(); chrome(true); hud.x = null; lastFg = null; if (show) fade(() => { stage.show(world); if (S.stale) go(S.date); else world.focusOn(null); S.stale = false; }); head(); }
 async function homeDay(d) { if (d === S.date) return; closeSheet(); S.date = d; S.events = store.day(d); S.stale = true; head(); await home.show(d); }
 
 // ── 回家鍵：查理自己開回去，熄火收天線，車上的跳下來，屋頂掀開 ──
