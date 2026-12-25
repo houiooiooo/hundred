@@ -244,7 +244,7 @@ function paint() { if (!root) return; const h = $('.zo-h'), f = cells.some(eaten
 
 // ── 吃 ──
 const alive = () => new Set(cells.flatMap(c => c.L.map(l => l.f)).filter(Boolean));
-async function cook(f) { const c = await chef('chew', { f: { ch: f.ch, sr: f.sr, beat: f.beat, flow: f.flow } }).catch(async () => { const c = await chew(f); return { ...c, hit: c.hit && !!f.beat && !f.flow }; }); send({ t: 'food', id: f.id, beats: f.beats, ...c }); }
+async function cook(f) { const c = await chef('chew', { f: { ch: f.ch, sr: f.sr, beat: f.beat, flow: f.flow }, sr: eng.ctx?.sampleRate }).catch(async () => { const c = await chew(f); return { ...c, hit: c.hit && !!f.beat && !f.flow }; }); send({ t: 'food', id: f.id, beats: f.beats, ...c }); }
 const tune = (it, c) => { if (!it.hz || eaten(c)) return; let d = 12 * Math.log2(it.hz / freq(c.R)); d -= 12 * Math.round(d / 12); c.R = lim(c.R * 2 ** (-d / 24)); }; // 有音高的，牠會長成合那個音的大小
 // 一口就是「哪個聲音、從哪裡開始」，換一段就是另一口；同一個聲音的不同段可以同時在不同顆裡
 function mouthOf(it, at) { if (it.food) { for (const q of [it.food, ...it.src]) if (!foods.has(q.id)) foods.set(q.id, { ...q, ok: null, it: null }); return foods.get(it.food.id); } const id = `${it.id}@${at.toFixed(2)}`; let f = foods.get(id); if (!f) { const p = mouthful(it); foods.set(id, f = { id, item: it.id, name: it.name, at, len: p.len, beats: p.beats, bpm: p.bpm, sr: it.sr, beat: !!it.bpm, flow: it.flow, ch: bite(it, at, p.len) }); } return f; }
