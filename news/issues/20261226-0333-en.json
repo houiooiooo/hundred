@@ -1,0 +1,275 @@
+{
+ "published": "2026-12-26T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 56,
+ "art": 82,
+ "order": [
+  "far",
+  "now",
+  "tattoo",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "id": "20261226-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261226-0333",
+  "label": "中文版"
+ },
+ "opening": "Moving",
+ "far": {
+  "question": "",
+  "title": "Bamboo stakes in the blue ice",
+  "pre": "Researchers in Antarctica put bamboo stakes in the blue ice and use GPS to measure changes in the ice surface, helping them choose where to drill for million-year-old ice that may lie at shallow depths.",
+  "source": {
+   "title": "International Polar Foundation: FROID, searching for million-year-old ice",
+   "url": "https://www.polarfoundation.org/en/news/froid-searching-million-year-old-ice"
+  },
+  "tags": [
+   "Science",
+   "Environment",
+   "Time"
+  ],
+  "body": "On 8 December, four researchers and a field guide set off from the Belgian Antarctic station, towing two containers across the ice for two days. One was converted into living quarters, where they cooked, rested and sheltered from the wind; the other was a freezer that kept ice samples at −25°C [1].\n\nThey were heading for Balchenfjella, about 150 kilometres from the station [2]. In the blue-ice area there, the ground is blue. Ordinary snow contains a lot of air and looks white; when ice is tightly compressed there is little air in it and more of the red light is absorbed, so it looks blue. This kind of blue ice covers only about 1% of Antarctica's surface [3].\n\nThey are looking for ice more than a million years old. Ice that old usually lies deep within the ice sheet, but in blue ice it may be found at shallow depths: the ice is always flowing, slowly; the flow pushes the old ice upwards, and strong winds carry away the newer ice above it, layer by layer [4].\n\nTheir tool for measuring this is bamboo. The team drives bamboo stakes straight down into the blue ice. How much of a stake shows later tells them how much of the surface has gone. Beside each stake they record the position with GPS, to track how far the ice moves over the following years [1].\n\nWeather permitting, they will stay until the first week of January. What they measure this season will determine where to drill an ice core two or three hundred metres long in the future [1]. Whether million-year-old ice is there is still unknown.",
+  "notes": [
+   "International Polar Foundation, 21 December 2026: FROID project, researchers Maaike Izeboud, Sarah Wauthy, Zoe Bosman, Abby Hudak and guide Fernando Inostroza; 'pieces of bamboo set up vertically on the blue ice to monitor ice ablation rates'; ice core 200–300 metres. https://www.polarfoundation.org/en/news/froid-searching-million-year-old-ice",
+   "Vrije Universiteit Brussel, BE COOL project: 150 kilometres from the station. The ages of meteorites on the ground suggest the possible presence of ice hundreds of thousands to over a million years old. https://hydr.vub.be/projects/be-cool",
+   "NASA Earth Observatory (30 March 2026): blue ice has fewer air bubbles, absorbs more red light and covers around 1% of the Antarctic surface. https://science.nasa.gov/earth/earth-observatory/seeing-blue-during-schirmachers-summer-melt-season/ ; TanDEM-X Antarctic surface elevation study (2021), §2.3 https://tc.copernicus.org/articles/15/5241/2021/index.html",
+   "International Polar Foundation, 18 December 2026: 'the movement of the ice sheet pushes old ice up close to the surface'; ablation caused by strong winds removes surface ice. https://www.polarfoundation.org/en/news/scientists-begin-fieldwork-pea-awaits-newcomers",
+   "Izeboud et al. (2026), Open Research Europe 6:17, FROID field research in the Nils Larsen blue-ice area, previous 2024–2025 season, Figs. 10 and 12. https://doi.org/10.12688/openreseurope.21562.2 (not photographs of this season's expedition; CC BY 4.0)."
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-far.webp",
+    "href": "https://ore.eu/article/download/1212/4149/26744#page=20",
+    "alt": "A flat expanse of pale blue ice laced with fine cracks; in the middle a short length of bamboo stands upright, wrapped with a band of yellow tape. White snowfields and a blue sky lie beyond.",
+    "caption": "A bamboo stake in the Nils Larsen blue-ice area during the previous FROID season (2024–2025), with about 20 centimetres exposed. Izeboud et al. (2026), Open Research Europe 6:17, Fig. 10, CC BY 4.0. Not this season at Balchenfjella."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-far-2.webp",
+    "href": "https://ore.eu/article/download/1212/4149/26744#page=22",
+    "alt": "On the left, a yellow and black handheld satellite positioning device; on the right, the same device lies beside a bamboo stake on blue ice, with a snowmobile in the foreground and a team member with a backpack kneeling on the ice in the distance.",
+    "caption": "The satellite positioning (GNSS) device from the same previous season, its measurement position on the ice, and a team member sampling in the distance. Izeboud et al. (2026), Fig. 12, CC BY 4.0. Not this season's field site."
+   }
+  ]
+ },
+ "now": {
+  "question": "",
+  "title": "The ground rises and falls with the Moon",
+  "pre": "The gravitational pull of the Moon and Sun produces solid Earth tides. Measurements at LEP, an accelerator that once ran near Geneva, showed that these changes affect the energy of its particle beam.",
+  "source": {
+   "title": "CERN: LEP, the moon, and the TGV",
+   "url": "https://cds.cern.ch/record/43323/files/poster-2000-063.pdf"
+  },
+  "tags": [
+   "Physics",
+   "Science"
+  ],
+  "body": "The gravity of the Moon and Sun pulls on the sea, and on rock too. The crust under our feet rises a little, then falls back, roughly twice a day. This is called the solid Earth tide [1][2].\n\nUnderground near Geneva is a circular tunnel 26.7 kilometres long, where the European Organization for Nuclear Research once operated a particle accelerator called LEP. Physicists estimated that the crust there could rise and fall by as much as 25 centimetres; the circumference of the tunnel varies by about one millimetre, changing the energy of the particle beam [2].\n\nThe change is very slow and ordinarily difficult to notice [3]. Buildings, trees, streets and people all rise and fall together, making it difficult to see the movement in the surrounding landscape with the naked eye.",
+  "notes": [
+   "US Geological Survey (USGS) image caption: water levels rise and fall twice a day with Earth tides. https://www.usgs.gov/media/images/earth-tides",
+   "CERN (2000), LEP, the moon, and the TGV: 25 centimetres, 26.7 kilometres and about 1 millimetre. https://cds.cern.ch/record/43323/files/poster-2000-063.pdf ; 1993 study Effects of Tidal Force on the Beam Energy in LEP (24-hour beam-energy measurements compared with tide model). https://proceedings.jacow.org/p93/PDF/PAC1993_0044.PDF",
+   "USGS, Volcano Watch: Earth tides and volcano monitoring: small, slow periodic changes in the solid ground require sensitive instruments. https://www.usgs.gov/news/volcano-watch-earth-tides-and-volcano-monitoring"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-now.webp",
+    "href": "https://www.usgs.gov/media/images/earth-tides",
+    "alt": "A line graph: over a little more than a day, the water level in a well falls, rises and falls again, between 5.09 and 5.28 feet below the land surface. A USGS watermark is in the centre.",
+    "caption": "The water level in a monitoring well in the Appalachians, rising and falling with the solid Earth tide, 2–3 January 2025. The vertical axis is depth below the land surface in feet; preliminary data. US Geological Survey (USGS), public domain. Not a measurement of ground displacement in Geneva."
+   }
+  ],
+  "ednote": "Original material | The official CERN poster (2000) and the 1993 paper, with beam-energy measurements set against a tidal model. https://cds.cern.ch/record/43323/files/poster-2000-063.pdf | https://proceedings.jacow.org/p93/PDF/PAC1993_0044.PDF"
+ },
+ "tattoo": {
+  "topic": "Design",
+  "question": "",
+  "title": "Circles dragged out of shape on a photocopier",
+  "pre": "Thomas Hooper printed concentric circles he drew on a computer, dragged the paper across a photocopier's glass, and used the distorted lines to make the stencil for Tomm Li's back.",
+  "source": {
+   "title": "Thomas Hooper: Tomm Li, a back piece",
+   "url": "https://meditationsinatrament.com/2024/06/21/tomm-li-skull-shifting-across-multiple-realities-a-back-piece/"
+  },
+  "tags": [
+   "Making things",
+   "Equipment",
+   "Craft"
+  ],
+  "body": "Some of the twisting black lines on Tomm Li's back were made by dragging paper across a photocopier.\n\nHe was tattooed by British tattoo artist Thomas Hooper, whose work often features geometric patterns. In June 2024, Hooper described the process for this back piece on his website: first he drew concentric circles in graphics software and distorted them; then he printed them, placed them on the copier's glass and dragged the paper so the lines distorted again; finally, he used these images to make stencils [1].\n\nA photocopier's scanning head reads the image line by line. If the paper moves while it is being read, lines read at different moments are joined at different positions, and the circles can become stretched or bent [2]. Distortion on the computer can be undone, but this movement of the paper cannot be reversed step by step.\n\nHooper said he wanted it to be 'representative of things being off balance and warped'. His starting point was the abstract blackwork of tattoo artist ROXX, but he did not want to imitate it, so he looked for another way for the lines to emerge [1].\n\nHe had been letting chance into his designs long before this. In 2017 he said that he photographed his drawings at odd angles with his phone, then adjusted, vectorised and repeated them to obtain patterns he would not have thought of himself [3].\n\nLi is also a tattoo artist, originally from Hong Kong and working in Leeds, England. He was tattooed on two consecutive days. When the account was posted, the main section of the back was finished, while the backs of the legs down to the calves had only been lined [1].",
+  "notes": [
+   "Thomas Hooper, 21 June 2024, Tomm Li, skull shifting across multiple realities (A Back Piece): 'concentric circles in illustrator'; 'dragged them on the flatbed of a photocopier'; 'representative of things being off balance and warped'. https://meditationsinatrament.com/2024/06/21/tomm-li-skull-shifting-across-multiple-realities-a-back-piece/",
+   "Canon Science Lab, Two Types of Scanner Mechanism. https://global.canon/en/technology/s_labo/light/003/07.html . The explanation of scanning is this paper's; Hooper's account does not specify the copier model, or the direction and speed of the movement.",
+   "Hypebeast, April 2017 interview: Hooper describes photographing a drawing from an unusual angle on his phone, then vectorising and repeating it. https://hypebeast.com/2017/4/thomas-hooper-tattoo-artist-hypebeast-magazine-interview"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Waving_goodbye_(Fluzwup).jpg",
+    "alt": "A scan of an open hand whose three middle fingers bend from side to side like waves, against a background of yellow and black stripes.",
+    "caption": "Fingers moved during a flatbed scan come out as waves. Fluzwup, Waving goodbye (2008), public domain. Not Hooper's work."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-tattoo-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Epson_V850_scanner_open_20230920.jpg",
+    "alt": "A black flatbed scanner with its lid open, showing the glass bed and the mechanism beneath; the front is marked Epson Perfection V850 Pro.",
+    "caption": "An Epson V850 flatbed scanner with the lid open. Santeri Viinamäki (2023), CC BY-SA 4.0. Not the model used by Hooper."
+   }
+  ],
+  "ednote": "Original work | Hooper's own account, with photographs of the tattoo. https://meditationsinatrament.com/2024/06/21/tomm-li-skull-shifting-across-multiple-realities-a-back-piece/"
+ },
+ "music": {
+  "topic": "Instrumentation",
+  "question": "",
+  "title": "The two-man rehearsals before 'The Astounding Eyes of Rita'",
+  "pre": "Anouar Brahem first rehearsed with bass clarinettist Klaus Gesing. The four musicians came together as a band during the recording of The Astounding Eyes of Rita.",
+  "source": {
+   "title": "Spotify: Anouar Brahem — The Astounding Eyes of Rita",
+   "url": "https://open.spotify.com/track/6NAXW6IwUyswJk9bHe4y9S"
+  },
+  "tags": [
+   "Making things",
+   "Africa",
+   "People"
+  ],
+  "body": "Before 'The Astounding Eyes of Rita' was recorded, there were rehearsals in Udine, northern Italy, with just two people: Anouar Brahem from Tunisia playing the oud and Klaus Gesing from Germany playing bass clarinet. Neither drums nor bass had arrived yet [1].\n\nThe oud is a plucked string instrument in Arabic music, with a short neck and pear-shaped body. In a 2021 interview, Brahem said it was a chamber-music instrument that 'does not go with every timbre'; the sound of the bass clarinet moved him and suited the oud particularly well [2]. Manfred Eicher, producer at the record label ECM, knew of this preference and arranged for the two to meet first and see how they fit together [1].\n\nWhen Brahem composes, he thinks only of the melody at first; which instruments to use comes later [1]. Brahem first worked separately with the musicians. The other two are Björn Meyer from Sweden on bass and Khaled Yassine from Lebanon on the goblet-shaped darbuka and the bendir frame drum. In October 2008 the four recorded the album of the same name at Artesuono Studio in Udine; it was released the following September. Brahem said they really came together as a band during the recording [1].\n\nSpeaking in 2021 about performance, he said that the pieces are all written, but he often leaves a part open for improvisation. That is not complete freedom either, because each piece has a world of its own [2].\n\nThe piece is fourth on the album and lasts 8 minutes 41 seconds. The entire album is dedicated to Palestinian poet Mahmoud Darwish, who died in the year it was recorded [1].",
+  "notes": [
+   "ECM 2075 album page and background interview: Eicher arranged the rehearsals with Gesing and Brahem in Udine; 'Ideas for instrumentation come later'; 'we really came together as a band during the record production'; dedicated to Mahmoud Darwish (1941–2008). https://ecmrecords.com/product/the-astounding-eyes-of-rita-anouar-brahem/ . Listen: Spotify https://open.spotify.com/track/6NAXW6IwUyswJk9bHe4y9S",
+   "Opéra de Dijon, 2021 interview by Camille Prost: Brahem says that the oud is a chamber-music instrument which does not go with every timbre, and that his compositions are written but he often makes room for improvisation (our translation). https://opera-dijon.fr/fichier/rte/ITW-Anouar-Brahem_2911.pdf"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-music.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:05.10.2017_Anouar_Brahem_Quartett_in_K%C3%B6ln.jpg",
+    "alt": "In front of a church altar, below a row of tall lit candles, four musicians in black: from left to right, one stands playing bass clarinet, and three sit playing oud, electric bass and a goblet drum. The backs of the audience fill the foreground.",
+    "caption": "The same four musicians performing at Trinitatiskirche, Cologne, on 5 October 2017. Hajowi-man, CC BY-SA 4.0. Not the 2008 recording session."
+   }
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/6NAXW6IwUyswJk9bHe4y9S",
+    "title": "Anouar Brahem, 'The Astounding Eyes of Rita'",
+    "caption": "Anouar Brahem, 'The Astounding Eyes of Rita'"
+   }
+  ]
+ },
+ "news": {
+  "question": "",
+  "title": "Indonesia's court draws a line around the word 'enterprise'",
+  "pre": "Indonesia's Constitutional Court ruled that private firms cannot use the public-interest land acquisition procedure on behalf of government for national strategic projects. The effect on existing projects is still unclear.",
+  "source": {
+   "title": "Indonesia's Constitutional Court: National strategic projects are not an absolute authority and must comply with the Constitution (in Indonesian)",
+   "url": "https://www.mkri.id/berita/proyek-strategis-nasional-bukanlah-kewenangan-absolut%2C-harus-tunduk-pada-konstitusi-26402"
+  },
+  "tags": [
+   "Land",
+   "Indigenous peoples",
+   "Law",
+   "Environment"
+  ],
+  "body": "On 22 December, Indonesia's Constitutional Court ruled that where central or local government cannot itself acquire land in the public interest for a national strategic project and assigns that task to an 'enterprise', the word may only mean a state- or regionally owned enterprise [1]. Private companies can no longer use this procedure to acquire land in the public interest; they may only participate at the development stage [2].\n\n'National strategic project' is a designation the Indonesian government gives to large construction projects, allowing land acquisition and review to be expedited. It includes nickel processing areas in Sulawesi and food estates in Papua [2]. The petitioners were eight civil society organisations and thirteen individuals, including residents of project areas [1][3].\n\nOn 22 September 2025, Liborius Kodai Moiwend, a clan chief in Merauke, South Papua, testified in court. He said that before the project began nobody had sat down to talk with the landowners: 'They came in like thieves'; some three hundred excavators were brought in, and the roadblocks his people set up did not stop them. In that swamp and forest, food and water could no longer be found [4]. On the same day a government witness who lived on Rempang Island said that after relocating he received a house, land and a title deed [4].\n\nThe court did not abolish the system. It required that public participation and the environment be respected even when projects are accelerated; that equivalent farmland be provided to replace any farmland converted to other uses; and that changes in forest use involving national strategic interests obtain the consideration of parliament [1].\n\nThe legal aid organisation that brought the case demanded several projects be suspended immediately, including the food estates [2]. The following day, coordinating minister for economic affairs Airlangga Hartarto said the projects 'will not' be stopped, and that private companies would henceforth have to buy land themselves [5]. Reuters reported that the effect of the ruling on projects already under construction was still unclear [2].",
+  "notes": [
+   "Constitutional Court, 22 December 2026, press release, decision 112/PUU-XXIII/2025, partially granting the application. 'Enterprise' (Badan Usaha) must be interpreted as state-owned and/or regionally owned enterprises, otherwise it is unconstitutional. The petitioners included YLBHI, WALHI and six other organisations, and thirteen individuals. The release mistakenly dates the ruling 'Tuesday (21/12)'; the Tuesday was 22 December, the date also given in the official transcript. https://www.mkri.id/berita/proyek-strategis-nasional-bukanlah-kewenangan-absolut%2C-harus-tunduk-pada-konstitusi-26402 ; operative paragraphs four to seven: https://s.mkri.id/public/content/persidangan/risalah/15468_Risalah-pdf_Putusan%20112.143.168.189.197.203.213.238.441.PUU-XXIII.2025%20tgl%2022%20Desember%202026%20.pdf#page=28",
+   "Reuters, 22 December 2026 (republished by Kitco), quotes the court in English: 'Private companies may only be involved at the development stage.' The report also states that the impact on existing projects is unclear. https://www.kitco.com/news/off-the-wire/2026-12-22/indonesia-court-bars-private-firms-acquiring-land-strategic-projects",
+   "Indonesian Legal Aid Foundation (YLBHI), statement of 6 April 2026: twelve residents (including from Rempang, South Papua and North Kalimantan), one advocate and eight organisations. https://ylbhi.or.id/informasi/siaran-pers/berlarutnya-pembacaan-putusan-permohonan-jr-psn-merupakan-bentuk-pembiaran-mk-atas-pelanggaran-hak-korban/",
+   "Constitutional Court account of the hearing on 22 September 2025. Moiwend's words, 'Mereka masuk seperti pencuri', are our translation in the text. The number of excavators and condition of the land are his testimony; he also said military personnel were present when the forest was cleared. The government witness was Syamsuddin. https://www.mkri.id/berita/nilai-rusak-sumber-penghidupan,-warga-merauke-keluhkan-psn-program-%E2%80%9Cfood-estate%E2%80%9D--23800",
+   "Antara News, 23 December 2026, Airlangga's words: 'Tidak akan, tidak akan diberhentikan.' https://www.antaranews.com/berita/5935061/menko-airlangga-pastikan-psn-tidak-dihentikan-usai-putusan-mk"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-news.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Lokasi_Papua_Selatan_Kabupaten_Merauke.svg",
+    "alt": "An administrative map of South Papua province: a large area in the far south, along the coast and against the eastern border, is coloured red; the other regencies are pale yellow.",
+    "caption": "The location of Merauke Regency. Red marks the administrative area, not the actual area of land acquisition. Envapid (2023), CC BY-SA 4.0."
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/okUuoiE30sY",
+   "href": "https://www.youtube.com/watch?v=okUuoiE30sY",
+   "title": "Indonesia's Constitutional Court ruling, case 112/PUU-XXIII/2025",
+   "caption": "Video | Indonesia's Constitutional Court delivers its ruling on 22 December 2026, case 112/PUU-XXIII/2025 (in Indonesian)."
+  }
+ },
+ "astro": {
+  "domain": "Tarot",
+  "question": "",
+  "title": "Four rams' heads on a stone throne",
+  "pre": "The stone throne, rams' heads, armour, sceptre and golden orb of the Emperor card show power, execution and protection. It can also be compared with the fifteenth-century Cary-Yale Emperor.",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: IV. The Emperor",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar04.htm"
+  },
+  "tags": [
+   "Tarot",
+   "Art history",
+   "Symbols"
+  ],
+  "body": "Major Arcana number four in the Rider-Waite-Smith tarot (1909) is the Emperor. IV is printed at the top and THE EMPEROR below [1].\n\nAn old man with a long white beard sits facing us in a heavy grey stone chair, wearing a golden crown and a red robe. Metal leg armour shows beneath the robe: seated on his throne, he is still wearing armour. The sceptre in his right hand (on the left of the image) is topped by a loop which Waite calls a crux ansata, the ancient Egyptian ankh, signifying life; in his left hand is a golden orb signifying the world he rules [2][3]. The stone throne has four rams' heads, two at the corners of the back and two at the ends of the arms. Behind him lie bare rocky mountains, with a narrow stretch of water at their foot and an orange sky [1][3].\n\nWaite's explanation is direct: the Emperor is 'executive and realization', the power of this world [2]. The heads are those of rams, which modern readings connect with Aries and its ruling planet Mars [3]. Aries is a fire sign and a cardinal sign, concerned with beginnings and taking the first step; Mars governs action and drive. Together, they describe someone who can set things in place and keep them there.\n\nFor the upright card, Waite lists stability, power, protection, realization, reason, conviction, authority and will. The reversed card is not just tyranny: he also lists benevolence, compassion, credit, obstruction and immaturity [4]. 'Excessive control' and 'inflexibility', which are often heard today, are modern interpretations [3]. The same armour can be read as protection, or as something that cannot be taken off.\n\nThe preceding card, the Empress, leans against cushions in front of a field of wheat; the Emperor sits on stone, with almost nothing growing around him.\n\nAn earlier Emperor has people beside him. In the fifteenth-century Visconti di Modrone tarot (also known as Cary-Yale, held by Yale University), the Emperor also faces us holding a slender sceptre and a golden orb, surrounded by four people, one of whom holds a crown in both hands [5]. In the 1909 card, the attendants are gone, leaving rams' heads, a stone chair and mountains.",
+  "notes": [
+   "Pamela Colman Smith, The Emperor, original 1909 card scan, public domain. https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
+   "Waite, The Pictorial Key to the Tarot, IV. The Emperor: 'He is a crowned monarch … the arms of which are fronted by rams' heads'; 'executive and realization'; 'Crux ansata for his sceptre and a globe in his left hand'. https://sacred-texts.com/tarot/pkt/pktar04.htm",
+   "Modern readings: red robe, armour, ankh signifying life, orb signifying the world, four rams' heads, Aries, Mars and the river at the foot of the mountains. https://biddytarot.com/tarot-card-meanings/major-arcana/emperor/",
+   "Waite's divinatory meanings: upright, stability, power, protection, realization, reason, conviction, authority and will; reversed, benevolence, compassion, credit, obstruction and immaturity. https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings",
+   "Cary-Yale Emperor, Beinecke Library, Yale University, public domain image. No evidence establishes whether Smith saw this card. https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_The_Emperor.jpg"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
+    "alt": "The Emperor of the Rider-Waite-Smith tarot: an old man with a long white beard and a golden crown sits in a red robe on a grey stone throne, a sceptre topped by a loop in his right hand and a golden orb in his left, armoured legs showing beneath the robe. Four rams' heads decorate the throne; behind are rocky mountains and an orange sky.",
+    "caption": "Pamela Colman Smith, The Emperor, Rider-Waite-Smith tarot (1909), public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_The_Emperor.jpg",
+    "alt": "A hand-painted fifteenth-century Emperor card: against a patterned gold ground, the Emperor in dark armour sits facing us with a slender sceptre and a golden orb; four people surround him, and the one at lower right holds up a crown.",
+    "caption": "The Emperor, Cary-Yale tarot, fifteenth century, Beinecke Library, Yale University, public domain."
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "title": "Abstract paintings with the wrong labels",
+  "pre": "Researchers asked university students to choose between paintings with correct, incorrect or no artist labels. Even with labels reversed, students more often chose professional artists' works, but that does not prove the works are objectively better.",
+  "tags": [
+   "Psychology",
+   "Painting",
+   "Art"
+  ],
+  "body": "Standing in front of an abstract painting, many people have said that a child could paint it too. In 2011 psychologists Angelina Hawley-Dolan and Ellen Winner published an experiment in which they actually put paintings by artists alongside paintings by children and animals [1].\n\nThere were 30 pairs, two paintings in each. One was by an Abstract Expressionist artist such as Mark Rothko; the other was by a kindergarten child, or by a chimpanzee, gorilla, monkey or elephant [2]. The paintings were deliberately matched, sharing at least two of colour, line quality, brushwork and medium [1].\n\nThe viewers were 72 university students: 40 psychology majors and 32 art majors. For each pair they were asked two questions: Which do you prefer? Which is the better work [4]?\n\nThe first 10 pairs had no labels. The remaining 20 pairs had labels saying 'artist', 'child', 'monkey' or 'elephant', and half were deliberately reversed [4]. An artist's painting might carry the label of a child or an animal; a child's painting, that of an artist.\n\nWhen the labels were correct, 79.25% of non-art majors' choices on average judged the artist's work to be the better one. When the labels were reversed, the figure was 62.5%, still more than half [4]. The correct name affected their evaluations, but reversed labels did not significantly lower evaluations compared with no labels.\n\nLiking something and judging it good are also different. Without labels, this group preferred the artist's painting in 56.25% of their choices on average; when asked which was better, 65.5%. For art majors, the figure on the question of which was better was 67.53%. Overall there was no significant difference between the two groups in quality judgements [4].\n\nSome people said they chose a painting because 'It looks more planned' [3].\n\nEven though these students were not art majors, and even when the paintings carried the wrong names, they still chose the artist's more often. This does not mean that children cannot make good work, nor that artists' work must be objectively better.",
+  "notes": [
+   "Hawley-Dolan and Winner (2011), Seeing the Mind Behind the Art, Psychological Science 22(4):435–441. The abstract states that even when labels were reversed, both groups chose artists' works above chance. Above chance does not mean every choice was correct, and cannot prove artists' works are objectively better. https://journals.sagepub.com/doi/10.1177/0956797611400915 ; authors' publicly available original PDF https://www.ellenwinner.com/uploads/7/0/0/0/7000655/seeing_the_mind_behind_the_art_psych_sci_2011.pdf",
+   "Origins of the comparison works and list of artists, National Geographic. https://www.nationalgeographic.com/science/article/a-child-couldnt-paint-that-can-people-tell-abstract-art-from-a-childs-or-chimps-work",
+   "Harvard Gazette interview with Winner, April 2019. She describes superficial similarities in colour, composition and kinds of brush strokes; 'It looks more planned'. Some artists' works were frequently mistaken for those of children or animals; these were judged to show less intention and structure. https://news.harvard.edu/gazette/story/2019/04/harvard-researcher-on-psychology-of-art/",
+   "Hawley-Dolan and Winner (2011), Methods, Results, Table 2 (PDF page 5). The percentages are mean proportions of choices within each condition, not percentages of participants. Correct labels increased non-art majors' quality judgements (p<.001); the overall main effect of labels on preference was not significant (p=.30). Full text: https://www.ellenwinner.com/uploads/7/0/0/0/7000655/seeing_the_mind_behind_the_art_psych_sci_2011.pdf#page=5 . Author interview: APA Speaking of Psychology, episode 188, April 2022 https://www.apa.org/news/podcasts/speaking-of-psychology/art"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-main.webp",
+    "href": "https://www.ellenwinner.com/uploads/7/0/0/0/7000655/seeing_the_mind_behind_the_art_psych_sci_2011.pdf#page=5",
+    "alt": "A bar chart with three pairs of bars: no labels, 56.25% preferred and 65.50% judged better; correct labels, 57.75% and 79.25%; incorrect labels, 60.25% and 62.50%. A dashed line marks the 50% chance baseline.",
+    "caption": "Drawn by this paper from Hawley-Dolan & Winner (2011), Table 2: mean percentage of choices, for preference and quality, by 40 non-art majors under three labelling conditions; 50% is the chance baseline. Labels in Chinese: teal is preference, rust is judged better; from top to bottom, no label, correct label, incorrect label."
+   }
+  ],
+  "ednote": "Audio | APA, Speaking of Psychology, episode 188: an interview with Ellen Winner, co-author of the study (April 2022). https://playlist.megaphone.fm/?artwork=false&e=AMERICANPSYCHOLOGICALASSOCIATION7581902704&light=true | Transcript https://www.apa.org/news/podcasts/speaking-of-psychology/art"
+ },
+ "own": {
+  "kind": "Prose",
+  "public": true,
+  "question": "",
+  "title": "材料・溫柔",
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-53.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "body": "在日與夜的交界，太陽與月亮同時流動於天空的角落風景。\n\n在轉動的行星上，我沒有忘記自己不過是一個視線，在不知道數字但同時確切的角度，觀察著眼神的變化。\n\n在那個無法預期的生日派對上，遙遠同時在身邊的，巨蟹座的溫柔，正在漸漸承接著獅子座的熱情（在超越語言的隱喻之中）與在星星與心之間的排列組合，不停變動著。\n\n於是當我走在，熟悉同時完全不一樣的和平東路，中山北路，林森北路與信義路時，才發現，各式各樣的，無法忽視的數字，透露著，刻意的，浪漫的，連續的想像。\n\n在車牌，招牌，電話號碼，時刻表與新的追蹤數裡。\n\n引導著自然而然，片刻接著片刻裡的時間點，想起關於力量卡牌的解釋。\n\n無限的水流，帶著冷靜與憐憫，溫柔著對待著火焰的燦爛與不可控制的熱。\n\n說著，不要害怕選擇，那是一種需要練習的力量。然後再接著說，溫柔是結果，無論選擇。",
+  "untranslated": true
+ },
+ "title": "Bamboo stakes in the blue ice"
+}
