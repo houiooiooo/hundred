@@ -21,12 +21,13 @@ for m in IX:  # 中文的進 press.json，英文版進 press-en.json（選英文
     if o['it']: (outen if en else out).append(o)
     if o['it'] and not en and f'{i}-en' not in HAS: outen.append({**o, 'it': [[k, 'Chinese only', t] for k, _, t in o['it']]})
 json.dump({'issues': out}, open(f'{W}/press.json', 'w'), ensure_ascii=False, separators=(',', ':')); json.dump({'issues': outen}, open(f'{W}/press-en.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-g = {'p': [], 't': []}
+g = {'p': [], 't': []}; OFF = set('P008 P096 P097 P098 P103 P104 P105 P106 P107 P108 P109 P110 P116 P118 P119 P122 P124 P127 P128 P129 P130 P131 P132 P135 P224 P231 P232'.split())  # 主編 2026-12-25 標了要拿掉的畫，不進百千世界
 for cat, pid, f in re.findall(r'data-cat="(paint|tattoo)" data-id="([PT]\d+)" href="[^"]*"><img src="img/gallery/([^"]+)"', open(f'{R}/works.html').read()):
+    if pid in OFF: continue
     w, h = ImageOps.exif_transpose(Image.open(f'{R}/img/gallery/{f}')).size; g['p' if cat == 'paint' else 't'].append([pid, f, round(w / h, 3)])
 json.dump(g, open(f'{W}/gallery.json', 'w'), separators=(',', ':'))
 # 家裡客廳牆上那兩幅：每次打開隨機掛一張，所以每張另外做一個小檔（十幾 KB），不用整張拼圖抓下來。畫作是挑過、遠看也清楚的；刺青照全部
-ART = 'P011 P016 P012 P004 P010 P015 P023 P206 P008 P005 P007 P027 P032 P070 P064 P148 P139 P087 P140 P146 P089 P138 P151 P161 P164 P165 P166 P228 P108 P262 P263 P270 P287 P288 P305 P316 P342 P221 P222 P193 P201 P218 P238 P352 P360 P361 P371 P378 P381 P383 P028 P085 P144 P037 P233 P074 P167 P035 P033 P153 P071 P229 P009 P076 P235 P043 P039 P145 P059 P040 P234 P236 P051 P090 P077 P088 P389 P390'
+ART = 'P011 P016 P012 P004 P010 P015 P023 P206 P005 P007 P027 P032 P070 P064 P148 P139 P087 P140 P146 P089 P138 P151 P161 P164 P165 P166 P228 P262 P263 P270 P287 P288 P305 P316 P342 P221 P222 P193 P201 P218 P238 P352 P360 P361 P371 P378 P381 P383 P028 P085 P144 P037 P233 P074 P167 P035 P033 P153 P071 P229 P009 P076 P235 P043 P039 P145 P059 P040 P234 P236 P051 P090 P077 P088 P389 P390'
 os.makedirs(f'{R}/world/art/w', exist_ok=True); w = {'p': [q for q in g['p'] if q[0] in ART.split()], 't': g['t']}
 for pid, f, _ in w['p'] + w['t']:
     if not os.path.exists(o := f'{R}/world/art/w/{pid}.webp'): ImageOps.fit(ImageOps.exif_transpose(Image.open(f'{R}/img/gallery/{f}')).convert('RGB'), (332, 360), Image.LANCZOS).save(o, quality=74, method=6)
