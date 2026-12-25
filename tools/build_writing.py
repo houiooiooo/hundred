@@ -12,8 +12,8 @@
 上新作品：在對應的 data json 的 pieces 最前面（新的在上）加一筆，slug 用該合集還沒用過的下一個號碼，
 然後跑 python3 tools/build_writing.py；再跑 python3 tools/build_search.py 更新搜尋。
 代號一旦發出就不改，免得分享出去的連結壞掉。
-「材料」例外：新篇加在 pieces 最後面。百千世界的書用「第幾筆」找文章（material-22＝第 22 筆），中間插一筆，後面的場景就會讀到別篇。
-目錄與上一篇／下一篇要照日期排，在 data json 加 "order": "date"，由這支程式排，data 裡的順序不動。
+「材料」與「一千個名字的貓」例外：新篇加在 pieces 最後面。百千世界的書用「第幾筆」找文章（material-22＝第 22 筆），中間插一筆，後面的場景就會讀到別篇。
+目錄與上一篇／下一篇要照日期排，在 data json 加 "order"（"date" 或 "group-date"），由這支程式排，data 裡的順序不動。
 找不到中文字型（fonts-noto-cjk）時不產生圖片、印警告；頁面照樣產生。
 """
 import glob, html, json, re
@@ -379,8 +379,9 @@ def render(kind, title, where, date, pic, F, ImageFont, Image, ImageDraw):
 def main():
     cols = [json.loads(p.read_text("utf-8")) for p in sorted(DATA.glob("*.json"))]
     for col in cols:
-        if col.get("order") == "date":  # 同一天的照 data 裡的先後
-            col["pieces"].sort(key=lambda p: tuple(map(int, re.match(r"(\d+)月(\d+)日", p["date"]).groups())))
+        if col.get("order"):  # date：照日期；group-date：小標的順序不動，各小標裡照日期。同一天的照 data 裡的先後
+            groups = list(dict.fromkeys(p.get("group") for p in col["pieces"])) if col["order"] == "group-date" else []
+            col["pieces"].sort(key=lambda p: ((groups.index(p.get("group")) if groups else 0),) + tuple(map(int, re.match(r"(\d+)月(\d+)日", p["date"]).groups())))
     (OUT / "og").mkdir(parents=True, exist_ok=True)
     jobs, keep = [], set()
     for col in cols:
