@@ -10,3 +10,4 @@ o = {'v': hashlib.sha256(json.dumps([x for x in f if not x[0].startswith('world/
 old = json.load(open(F)) if os.path.exists(F) else {}; o = {'v': o['v'], 'd': old.get('d') if old.get('v') == o['v'] and old.get('d') else datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Taipei')).strftime('%-m/%-d %H:%M'), 'f': f}  # d：這一版是哪天幾點做的（台北），內容有改才換；合成獸右下角那行小字用
 if '--check' in sys.argv: ok = os.path.exists(F) and json.load(open(F))['v'] == o['v']; print('清單對得上' if ok else '清單過期了，跑 python3 tools/beast_offline.py'); sys.exit(not ok)
 json.dump(o, open(F, 'w'), separators=(',', ':')); print('合成獸離線清單', len(f), '個檔案', round(sum(x[1] for x in f) / 1e6, 1), 'MB', o['v'], o['d'])
+import runpy; runpy.run_path(f'{R}/tools/tool_offline.py')  # 抽塔羅、星盤的離線清單用的是同一批 world/ 的檔案，跟著一起重算，免得只記得跑這支（--check 不會走到這裡，那兩份另外查：python3 tools/tool_offline.py --check）

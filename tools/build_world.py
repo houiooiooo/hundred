@@ -73,4 +73,4 @@ for d, (page_, name, desc) in TOOLS.items():
     m = json.load(open(f'{R}/{d}/manifest.json')); json.dump({**m, 'name': EN[d], 'short_name': EN[d], 'lang': 'en'}, open(f'{R}/{d}/manifest-en.json', 'w'), ensure_ascii=False)
 m = json.load(open(f'{R}/world/manifest.json')); json.dump({**m, 'name': 'Hundred World', 'short_name': 'Hundred World', 'lang': 'en'}, open(f'{R}/world/manifest-en.json', 'w'), ensure_ascii=False)
 print('工具頁', ' '.join(TOOLS))
-import runpy; runpy.run_path(f'{R}/tools/beast_offline.py'); runpy.run_path(f'{R}/tools/tool_offline.py')  # 合成獸、抽塔羅、星盤離線版的清單，每次都要重算
+import runpy; runpy.run_path(f'{R}/tools/beast_offline.py')  # 合成獸離線版的清單，每次都要重算（它最後會接著算抽塔羅、星盤的 tool_offline.py）
