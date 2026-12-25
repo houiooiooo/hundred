@@ -10,6 +10,7 @@ import * as mound from './hall-hill.js';
 const F = mound.form8, [LA, LB] = RING;
 import { SET, figure, lite } from './hall-body.js';
 import { soak, sip, load, later } from './warm.js';
+import { trip } from './fog.js';
 const HO = RING.map(q => [q.px, q.pz, q.h]), POND = [null, [LB.px, LB.pz, LB.g - .25]]; // 天井的洞、小的那池
 const SKYU = mound.SKY, IN = `
 float cap(vec2 p){ return p.x < 0. ? length(p - vec2(${HO[0][0].toFixed(3)}, ${HO[0][1].toFixed(3)})) - ${LA.g.toFixed(3)} : length(p - vec2(${HO[1][0].toFixed(3)}, ${HO[1][1].toFixed(3)})) - ${LB.g.toFixed(3)}; }
@@ -194,7 +195,7 @@ class Hall {
   toFig(q, top) { this.face = q; this.v0 = 0; const d = abs(q.p.s - this.s); this.goal = { s: q.p.s, face: true, top: top || max(3, d * 2.4) }; stage.draw(); }
   free() { this.pho = this.lay = null; if (this.sho?.q) { this.sho.m.material.map?.dispose(); this.sho.m.material.map = null; this.sho.m.visible = false; this.sho.q = this.sho.get = null; this.sho.a = 0; } this.orb.f = null; this.orb.w = 0; this.side = null; if (this.next) for (const o of this.next) if (o.im && !o.done) { this.put(this.fr[o.i], o); o.done = true; } if (this.want?.ok) { const w = this.want, Q = this.sc.map(q => q.F); this.want = null; Q.forEach(F => F && !w.F.includes(F) && this.sit(F)); w.L.forEach((_, i) => this.place(w, i)); if (this.sc.every(q => q.F)) last(this.sc.map(q => q.F.id)); } } // 掛著的、站著的都留著，下次進來不用重新上
 }
-let lot = null, lotS = null; // 下一次進去要掛的那八張、要站的那八尊
+const WAS = trip.was('hall'); let lot = null, lotS = null; // 下一次進去要掛的那八張、要站的那八尊
 const mix = L => { for (let i = L.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[L[i], L[j]] = [L[j], L[i]]; } return L; }, last = v => { try { if (v) localStorage.setItem('bw.figs', JSON.stringify(v)); return JSON.parse(localStorage.getItem('bw.figs')) || []; } catch { return []; } };
 function order(seen = {}, cur = []) { if (!cur.length) cur = last(); const R = mix([...SET]), on = R.filter(q => cur.includes(q[0])), off = R.filter(q => !cur.includes(q[0])).sort((a, b) => !!seen[a[0]] - !!seen[b[0]]), k = SET.every(q => seen[q[0]]) ? N - 2 : N; return mix([...off.slice(0, k), ...on, ...off.slice(k)].slice(0, N)); }
 function deck() { const n = pool.a, g = () => { try { return JSON.parse(localStorage.getItem('bw.hall')) || []; } catch { return []; } }; let old = g(); const L = Array.from({ length: N }, (_, i) => { const a = Math.round(n * i / N), b = Math.round(n * (i + 1) / N), A = Array.from({ length: b - a }, (_, j) => a + j); let R = A.filter(x => !old.includes(x)); if (!R.length) { const last = old.filter(x => x >= a && x < b).slice(0, 6); old = old.filter(x => x < a || x >= b || last.includes(x)); R = A.filter(x => !last.includes(x)); } return R[Math.random() * R.length | 0]; }); for (let i = N - 1; i; i--) { const j = Math.random() * (i + 1) | 0;[L[i], L[j]] = [L[j], L[i]]; } const Q = L.map((n, i) => ({ n, i, im: null })); Q.keep = () => { try { localStorage.setItem('bw.hall', JSON.stringify([...L, ...old])); } catch { } }; return Q; } // 真的掛出來才算看過
@@ -229,11 +230,13 @@ function stair(e, mat) {
   const m = new T.Mesh(g, mat), P = g.attributes.position; m.frustumCulled = false; g.computeBoundingSphere(); g.boundingSphere.radius += 9;
   return { m, l: 0, low: null, set(l) { this.l = l; m.visible = l < 1; if (this.low) this.low.visible = m.visible; if (l >= 1) return; const w = l * l * (3 - 2 * l) * (u0 + .35 + T_ - .3); let o = 0; box.forEach((b, k) => { const [x, y, z, a] = spot(max(.2, u0 + .35 + run * k - w)), s = sin(a), c = cos(a), p = b.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Z = p.getZ(i); P.setXYZ(o++, x + X * c + Z * s, y + p.getY(i), z - X * s + Z * c); } }); P.needsUpdate = true; } };
 }
-let made = null; const make = () => made ||= (async () => { await pools(); const t = performance.now(); V = new Hall(); V.ms = performance.now() - t; window.__hall = V; })().catch(e => { made = null; throw e; });
+let made = null; const make = () => made ||= (async () => { await pools(); if (WAS) { const P = WAS.p, F_ = WAS.f?.map(id => SET.find(q => q[0] === id)); if (P?.length === N && P.every(n => Number.isInteger(n) && n >= 0 && n < pool.a)) lot = Object.assign(P.map((n, i) => ({ n, i, im: null })), { keep() { } }); if (F_?.length === N && F_.every(Boolean) && new Set(F_).size === N) lotS = F_; } /* 重開後掛的、站的還是同一批 */ const t = performance.now(); V = new Hall(); V.ms = performance.now() - t; window.__hall = V; trip.keep('hall', () => { const p = V.fr.map(f => f.id), f = V.sc.map(q => q.F?.id); return p.every(n => n != null) && f.every(n => n != null) ? { p, f } : undefined; }); })().catch(e => { made = null; throw e; });
 export async function ready(ms = 2600) { await make(); V.gone = false; if (V.set) return; if (!V.next) V.deal(true); if (!V.sc[0].F && !V.want) V.stand(true); await Promise.race([Promise.all([...V.next.map(o => o.got), ...side > 0 && V.want ? [V.want.got] : []]), new Promise(r => setTimeout(r, ms))]); } // 進門前先把八張載好，進去就掛著
 export async function init(root) { el = root; await make(); el.innerHTML = `<button class="ic wk-x" aria-label="收起" style="visibility:hidden">${XB}</button>`; el.firstChild.onclick = () => quit(); addEventListener('popstate', back); }
 export function from(s) { side = s; } // 從哪一邊走下來
 export const slow = () => !!V?.lite;
+export const now = () => !V || V.gone ? null : { s: V.s, d: V.dir, y: V.yaw, q: V.q, f: V.up != null ? V.to_ : V.from, i: V.in < .8 && V.up == null ? 0 : 1 }; // 站在哪裡、看著哪裡
+export function wake(o) { if (!V || V.gone || !o?.i || ![o.s, o.y].every(Number.isFinite)) return; Object.assign(V, { s: (o.s % LEN + LEN) % LEN, dir: o.d < 0 ? -1 : 1, q: o.q || 0, in: 1, v: 0, rest: 9, pitch: .02, pw: .02, side: null }); V.pose(); V.yaw = o.y; for (const e of [-1, 1]) V.st[e].set(V.front(e) ? HINT : 1); stage.draw(); } // 重開後直接站回剛才的地方
 export function enter() { app.classList.add('inhall'); V.start(side); busy = off = big = false; if (V.sho) V.sho.x = null; sync(); stage.show(V); addEventListener('keydown', key); }
 export function leave() { app.classList.remove('inhall'); el.querySelector('.wk-v')?.remove(); removeEventListener('keydown', key); clearTimeout(tm); g0 = null; V.gone = true; V.free(); sync(); again?.(); turn().then(() => V.gone && again?.()); }
 let again = null; export const onTurn = f => { again = f; }; // 換好下一批，跟外面說一聲
@@ -243,7 +246,7 @@ function open(f) { V.toPic(f); busy = true; const L = V.fr.filter(q => q.id != n
 function shoot(q) { if (V.pho === q) V.shut(); else { V.toFig(q); V.pho = q; } stage.draw(); } // 點雕塑：那件刺青的照片浮在它上方；再點一次（點照片也算）收掉
 function quit(k) { if (busy) return; if (V.pho) V.shut(); else if (k) out(); } // 叉叉：只收掉眼前這件，留在原地。平常沒有叉叉
 // 手機的返回：開著作品就先收作品，沒有就走上樓梯出去。depth 是我們往瀏覽紀錄裡放了幾格
-let depth = 0, skip = 0, off = false; let big = false;
+let depth = history.state?.hall || 0, skip = 0, off = false; let big = false;
 function sync() { if (skip) return; const w = !V || V.gone || off ? 0 : V.pho || big ? 2 : 1; try { while (depth < w) { history.pushState({ hall: depth + 1 }, ''); depth++; } if (depth > w) { const n = w - depth; depth = w; skip = 1; setTimeout(() => { if (skip) { skip = 0; sync(); } }, 500); history.go(n); } } catch { } }
 function back() { if (skip) { skip = 0; return sync(); } const n = history.state?.hall || 0; depth = n; if (!V || V.gone || off) return; const v = el.querySelector('.wk-v'); if (!n) { if (big) { v?.remove(); big = false; } if (busy) return sync(); return out(); } if (big && v) v.querySelector('.wk-x').click(); else if (V.pho) V.shut(); }
 

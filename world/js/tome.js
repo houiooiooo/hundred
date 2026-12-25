@@ -32,8 +32,8 @@ const wide = w => { const b = el.querySelector('.bq-m'); b.innerHTML = w ? NEAR 
 let full = null; export const source = f => { full = f; }; // 公開版：全文（連照片）直接讀網站上的
 const REST = { 'bairi-03': 1 }; // 場景收起來的那篇，書頁上的句子也不抽（land-places.js 的 rest）
 let onRoad = false; export async function road() { make(); onRoad = true; D = D || await J('books/book.json'); for (const k in PICS) { D.w[k] = [k, []]; D.a[k] = PICS[k]; } await css; if (el.hidden) { el.className = 'bq road'; el.hidden = false; } return { near, say, hush, text: () => { const L = Object.values(D.w).filter(([id]) => !REST[id]).flatMap(([id, t]) => t.filter(q => [...q].length < 31).map(t => ({ id, t }))), one = a => a[Math.floor(Math.random() * a.length)], a = one(L), rest = L.filter(q => q.t !== a.t), same = rest.filter(q => q.id === a.id); return [a.t, one(same.length ? same : rest).t]; } }; }
-export async function mood() { const m = await import('./land.js'); await m.ready(); return m.mood(); }
-export async function grow(away, md, breath, need) { const m = await import('./land.js'); return m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md, away, need }, breath); }
+export async function mood(id) { const m = await import('./land.js'); await m.ready(); return m.mood(id); }
+export async function grow(away, md, breath, need, deal) { const m = await import('./land.js'); return m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md, away, need, deal }, breath); }
 export function isle(L, home) { nearK = null; hush(); view = L; goHome = home; dress(L.md); wide(false); el.className = `bq isle wait${!L.md.dark && L.md.k !== 'dusk' ? ' lt' : ''}`; slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); }
 export const landed = on => el.classList.toggle('wait', !on);
 export function back() { nearK = null; view = null; hush(); goHome = null; cancelAnimationFrame(raf); el.className = 'bq road'; el.style.removeProperty('--sky'); }

@@ -2,13 +2,14 @@
 // 每次打開換一種，疏密也重新撒。查理開過去會往兩邊倒，開走以後慢慢站起來。遠看只畫一半，畫得慢的手機自動再少一點。
 import * as T from '../vendor/three.js';
 import { pick } from './shuffle.js';
+import { trip } from './fog.js';
 const TAU = Math.PI * 2, sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, C = new T.Color();
 // 走道：從查理停的地方出發，繞過大池，回來交叉，再繞過小池
 const LOOPS = [[-5.02, -.78, 2.38], [4.62, .5, 1.56]], PATH = LOOPS.flatMap(([x, z, r]) => { const d = Math.hypot(x, z), a = Math.atan2(z, x), g = Math.asin(r / d), l = Math.sqrt(d * d - r * r), P = []; for (const s of [-1, 1]) for (let i = 0; i <= 24; i++) P.push([Math.cos(a + s * g) * l * i / 24, Math.sin(a + s * g) * l * i / 24]); const b = a + Math.PI; for (let i = 0; i <= 90; i++) { const f = b + (Math.PI / 2 - g) + (TAU - Math.PI + 2 * g) * i / 90; P.push([x + Math.cos(f) * r, z + Math.sin(f) * r]); } return P; });
 const h2 = (i, j) => { const v = Math.sin(i * 41.3 + j * 289.1) * 43758.5; return v - Math.floor(v); }, ns = (x, z) => { const i = Math.floor(x), j = Math.floor(z); let a = x - i, b = z - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); return (h2(i, j) * (1 - a) + h2(i + 1, j) * a) * (1 - b) + (h2(i, j + 1) * (1 - a) + h2(i + 1, j + 1) * a) * b; };
 const GS = .1, NX = 187, NZ = 95, tab = new Float32Array(NX * NZ).fill(-1), node = (i, j) => { const k = j * NX + i; if (tab[k] >= 0) return tab[k]; const x = i * GS - 9.3, z = j * GS - 4.7; let b = 1e9; for (const p of PATH) { const d = (p[0] - x) ** 2 + (p[1] - z) ** 2; if (d < b) b = d; } return tab[k] = Math.sqrt(b); };
 const near = (x, z) => { const u = (x + 9.3) / GS, v = (z + 4.7) / GS, i = u | 0, j = v | 0, a = u - i, b = v - j; if (!(u > 0 && v > 0 && i < NX - 1 && j < NZ - 1)) return 9; return (node(i, j) * (1 - a) + node(i + 1, j) * a) * (1 - b) + (node(i, j + 1) * (1 - a) + node(i + 1, j + 1) * a) * b; }; // 離走道多遠，查表
-const SEED = Math.random() * 1000 | 0; // 這一次怎麼撒
+const SEED = trip.was('bloom') ?? Math.random() * 1000 | 0; trip.keep('bloom', () => SEED); // 這一次怎麼撒
 export const dens = (x, z) => { const d0 = near(x, z); if (d0 > 2) return 0; const s = SEED, w = KIND().loose || 0, d = d0 + (ns(x * 1.3 + 9 + s, z * 1.3) - .5) * (.85 + .5 * w) + (ns(x * 4 + 3, z * 4 + s) - .5) * (.4 + .4 * w); return 1 - sm(.24, .95, d); };
 const G = () => { const p = [], n = [], c = []; return { p, n, c, v(P, N, k) { p.push(...P); n.push(...N); c.push(k.r, k.g, k.b); }, tri(A, B, D, N, k0, k1, k2) { this.v(A, N, k0); this.v(B, N, k1 || k0); this.v(D, N, k2 || k0); }, end() { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); return g; } }; };
 const K = c => new T.Color(c), mixc = (a, b, t) => a.clone().lerp(b, t);

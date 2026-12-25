@@ -13,6 +13,8 @@ import { book, calendar, free, track, md } from './book.js';
 import { tick as buzz } from './feel.js';
 import { shade } from './taipei.js';
 import * as fog from './fog.js';
+import { trip } from './fog.js';
+import { SEATS } from './maru.js';
 import { soak, sip, breath, settled, later } from './warm.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), en = self.bwLang?.get() === 'en'; // en：打開的時候是英文
@@ -27,12 +29,12 @@ if (!$('#b-home')) $('.tools').insertAdjacentHTML('beforeend', '<button id="b-ho
 if (!$('#p-wall')) $('#sheet').insertAdjacentHTML('beforebegin', '<section id="p-wall" class="page" data-page="wall" hidden></section>'); // 同上；合成獸那一頁也沒有這一格
 if (!$('#p-hall')) $('#sheet').insertAdjacentHTML('beforebegin', '<section id="p-hall" class="page" data-page="hall" hidden></section>'); // 同上
 // ── 書橋和路上的角色 ──
-let cab = null, tourKit = null, bk = null, bui = null, mistEl = null; const BOOK = { // 書橋問的事
-  line: () => bui?.text() || [], async mood() { if (!bui) { bk = await import('./tome.js'); bk.source((await import('./books.js')).piece); bui = await bk.road(); } return bk.mood(); }, land: (breath, md) => bk.grow(['maru', ...(world.book?.away || [])], md, breath, [...new Set((world.cab?.L || []).map(q => cab.LIVE[q.key]).filter(k => k && k !== 'road'))]), tour: t => tourKit && new cab.Tour(t, tourKit),
+let cab = null, tourKit = null, kit = null, bk = null, bui = null, mistEl = null; const BOOK = { // 書橋問的事
+  line: () => bui?.text() || [], async mood(id) { if (!bui) { bk = await import('./tome.js'); bk.source((await import('./books.js')).piece); bui = await bk.road(); } return bk.mood(id); }, land: (breath, md, deal) => bk.grow(['maru', ...(world.book?.away || [])], md, breath, [...new Set((world.cab?.L || []).map(q => cab.LIVE[q.key]).filter(k => k && k !== 'road'))], deal), tour: t => tourKit && new cab.Tour(t, tourKit),
   cover: () => { const c = world.scene.background, n = world.sky.lamp || 0; return fog.show('page', { soft: 1, bg: [c.r, c.g, c.b].map(x => 255 * (x <= .0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - .055)), night: n }); }, hue: md => { fog.tint(bk.hue(md)); fog.at(.12); }, at: fog.at, uncover: fog.lift,
   start() { closeSheet(); bui?.hush(); app.classList.add('isle'); chrome(false); $('#b-close').hidden = true; }, mist(k, c) { mistEl ||= app.insertBefore(Object.assign(document.createElement('div'), { className: 'mist' }), $('#p-today')); mistEl.style.opacity = (k * .55).toFixed(3); if (c && k) mistEl.style.background = '#' + c.getHexString(); },
   isle(L) { S.isle = L; stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); bk.hide(false); bk.isle(L, () => world.trip.leave(true)); }, arrived() { bk.landed(true); track('world_island'); }, leaving() { bk.landed(false); },
-  async out(L, [x, z]) { const { CAST } = await import('./land-cast.js'), land = (a, i) => { a.pop = 1; a.put?.(x - 1.5 - i * .5, z - .9 - i * .9); a.wait = 3; a.yaw = -2.6; a.pop = .6; }; let i = 0; for (const m of world.pets.filter(q => q.mode === 'ride')) { if (m === world.maru) { m.off(); m.gone = true; m.g.visible = false; L.scene.add(m.g); land(CAST.maru(L), i++); } else if (CAST[m.key]) { const k = m.key, n = L.cast.length; world.book.take(m); m.mode = 'gone'; CAST[k](L, 1, m.white); L.cast.slice(n).forEach(a => land(a, i++)); } } },
+  async out(L, [x, z]) { const { CAST } = await import('./land-cast.js'), land = (a, i) => { a.pop = 1; a.put?.(x - 1.5 - i * .5, z - .9 - i * .9); a.wait = 3; a.yaw = -2.6; a.pop = .6; }; let i = 0; for (const m of world.pets.filter(q => q.mode === 'ride')) { if (m === world.maru) { m.off(); m.gone = true; m.g.visible = false; L.scene.add(m.g); land(CAST.maru(L), i++); } else if (CAST[m.key]) { const k = m.key, n = L.cast.length; world.book.take(m); m.mode = 'gone'; L.deal?.who.push(k); CAST[k](L, 1, m.white); L.cast.slice(n).forEach(a => land(a, i++)); } } },
   aboard(L) { const m = world.maru, a = L?.P.maru; if (!m?.gone) return; m.gone = false; m.g.visible = true; if (a) { L.scene.add(m.g); m.g.position.copy(a.p); m.yaw = a.yaw; const c = world.car.group.position; if (Math.hypot(a.p.x - c.x, a.p.z - c.z) > 5) m.g.position.set(c.x - 2.6, 0, c.z - 1.6); a.g.removeFromParent(); L.cast.splice(L.cast.indexOf(a), 1); } m.sitOn('hatch', .6); },
   road() { S.isle = null; stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); bk.back(); hud.x = null; lastFg = null; }, end(home) { app.classList.remove('isle'); if (S.page === 'today') chrome(true); if (home) goHome(); }, fail() { toast('島打不開，等一下再試'); },
 };
@@ -62,6 +64,17 @@ function caption() { // 開到哪裡，下面就寫那裡是什麼
   c.innerHTML = end ? '<b>丸之屋</b><span>進來坐</span>' : `<b>${esc(e.e.press ? prHead(e.e.press) : e.e.sec || '')}</b><span>${esc(e.e.press ? e.e.n : e.e.n)}</span>`; c.onclick = () => end ? openHome() : openSpot(e);
 }
 function paintScrub() { const D = world.day, st = []; for (let i = 0; i <= 14; i++) { const z = world.max() * i / 14; st.push('#' + skyAt(shade(D.date, D.hourAt(z)).q).bg.clone().lerp(new T.Color('#8a7a66'), .18).getHexString() + ' ' + (i / 14 * 100).toFixed(0) + '%'); } $('#scrub').style.setProperty('--g', `linear-gradient(${st})`); }
+
+// ── 重開後回到原地（主編 2026-12-26；記多久、什麼時候算新的一趟在 fog.js 的 trip）──
+const spotNow = () => S.ready && !S.hallBusy && !S.homeBusy ? { d: S.date, H: location.hash, m: S.mode, p: S.page, w: [...world.here(), world.maru?.gone ? 'hatch' : world.maru?.mode === 'ride' ? world.maru.seat : 0], h: S.home ? home.now() : 0, g: S.gym ? 1 : 0, c: S.car ? 1 : 0, f: S.from || 0, k: S.deck ? 1 : 0, r: S.hear ? 1 : 0, u: S.page === 'hall' ? S.up?.() || 0 : 0, i: world.trip.now() || 0 } : undefined; // 正在走進走出、還在讀的時候不記，留著上一次的
+let BACK = (q => q && !self.START && q.H === location.hash && /^\d{4}-\d\d-\d\d$/.test(q.d) && Array.isArray(q.w) ? q : null)(trip.was('at')); trip.keep('at', spotNow); // 網址換了，就照網址去
+const mark = () => { if (S.ready) trip.save(); }; setInterval(() => { if (!document.hidden) mark(); }, 4000); addEventListener('pagehide', mark); document.addEventListener('visibilitychange', mark);
+async function resume(q, plain) { // 路上都備好了、霧還沒散：走回剛才在的那一頁
+  if (q.m === 'month') return openMonth(q.d.slice(0, 7)); if (q.i) { if (plain) return; await kit; return world.trip.wake(q.i); }
+  if (q.p === 'hall') { const g = !plain && world.hallGap(), D = world.d; if (!g) return; if (!world.parked()) { D.put(D.x - g[0], D.z - g[1], 0); world.snap(); } const m = await import('./hall.js'); m.from(q.u?.f > 0 ? 1 : -1); await openPage('hall'); S.up = m.now; m.wake(q.u); return; }
+  if (q.p && q.p !== 'today') { await openPage(q.p); S.deck = !!q.k; S.hear = !!q.r; return; }
+  if (q.h) { await openHome(true); if (S.home) home.wake(q.h); return; } if (q.g) { await openGym(); if (q.f) S.from = q.f; return; } if (q.c) { openCar(); if (q.f) S.from = q.f; }
+}
 
 // ── 換日子 ──
 async function go(date, dir = 0, opts = {}) { S.date = date; const ev = S.events = store.day(date); S.n = store.issues.length; capAt = null; const put = () => { world.setDay(date, ev, opts); head(); paintScrub(); }; if (dir) await fade(put); else put(); }
@@ -121,7 +134,7 @@ const PALE = '#ece8df', strolling = on => { app.classList.toggle('stroll', on); 
 async function openHall(side) { // 還沒上去：先開上去停好。停著的時候再點一次才走下去，所以只是路過不會被帶進去
   if (S.hallBusy || S.page !== 'today' || S.home || S.homeBusy || S.car || S.gym || S.mode === 'month' || world.trip.busy || world.eaten) return; closeSheet(); world.drop(true); world.focusOn(null); if (!world.parked()) return world.goHall();
   S.hallBusy = true; strolling(true); const m = import('./hall.js').then(async q => { await q.ready(); return q; }); m.catch(() => { });
-  try { if (!quick()) await Promise.race([world.stroll(side, 1, m), new Promise((_, no) => m.catch(no))]); const q = await m; app.style.setProperty('--sky', PALE); await fade(async () => { q.from(side); await openPage('hall'); world.still_(); strolling(false); }); } catch (e) { console.error(e); world.still_(); strolling(false); hud.x = null; toast('走不進去，再點一次'); } finally { S.hallBusy = false; }
+  try { if (!quick()) await Promise.race([world.stroll(side, 1, m), new Promise((_, no) => m.catch(no))]); const q = await m; app.style.setProperty('--sky', PALE); await fade(async () => { q.from(side); await openPage('hall'); S.up = q.now; world.still_(); strolling(false); }); } catch (e) { console.error(e); world.still_(); strolling(false); hud.x = null; toast('走不進去，再點一次'); } finally { S.hallBusy = false; }
 }
 export async function climb(side) { // 從裡面走上來
   S.hallBusy = true; strolling(true); app.style.setProperty('--sky', PALE); let up = Promise.resolve(); try { await fade(async () => { await openPage('today'); if (!quick()) up = world.stroll(side, -1); }); await up; } catch (e) { console.error(e); world.still_(); } finally { strolling(false); hud.x = null; lastFg = null; world.hung = false; S.hallBusy = false; stage.draw(); }
@@ -262,30 +275,31 @@ const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () 
 store.on(async w => {
   if (w === 'ready') {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
-    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); if (a) { const id = a[1].replace('-en', ''); a[1] = store.issues.find(p => p.id.replace('-en', '') === id)?.id || a[1]; } S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); }, plain = stage.soft || navigator.connection?.saveData;
-    const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/beast/、/draw/、/stars/），或網址指定某一頁、某一張圖
+    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); if (a) { const id = a[1].replace('-en', ''); a[1] = store.issues.find(p => p.id.replace('-en', '') === id)?.id || a[1]; } if (BACK && !store.by[BACK.d]) BACK = null; S.date = BACK ? BACK.d : a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); }, plain = stage.soft || navigator.connection?.saveData;
+    const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = BACK ? null : self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/beast/、/draw/、/stars/），或網址指定某一頁、某一張圖
     if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : st === 'tattoo' && /(^|-)lay$/.test(h) ? { lay: 1 } : undefined); stage.hold = false; fog.lift(); return boot(); } catch (e) { console.error(e); S.late = false; } }
-    free(); S.seen = true; const at = a ? store.day(S.date).findIndex(e => e.id === 'press-' + a[1]) : -1; await setOut(() => go(S.date, 0, { intro: true, nowIndex: at >= 0 ? at : null }), plain); boot();
-    if (a?.[2]) openArt(`${a[1]}-${a[2]}`); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
+    free(); S.seen = true; const at = a ? store.day(S.date).findIndex(e => e.id === 'press-' + a[1]) : -1; await setOut(async () => { await go(S.date, 0, BACK ? { at: BACK.w } : { intro: true, nowIndex: at >= 0 ? at : null }); if (BACK && SEATS[BACK.w[4]] && world.maru?.mode !== 'ride') world.maru?.sitOn(BACK.w[4], .02); }, plain, BACK); boot();
+    if (BACK) { BACK = null; } else if (a?.[2]) openArt(`${a[1]}-${a[2]}`); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
       const q = world.day.spots.find(s => s.e.id === 'press-' + a[1]); if (q) { setTimeout(() => { if (S.page === 'today' && !S.home && !S.car && S.date === dayOf(a[1]) && !sheet.classList.contains('on')) openSpot(q); }, quick() ? 0 : 1500); }
     } else if (HASH[h]) HASH[h](); else if (!mem.get('drive')) hint();
   }
   if (w === 'day' && !S.home && !world.trip.busy && S.mode === 'road' && !S.car && !S.gym && S.page === 'today' && !reading() && store.issues.length !== S.n) { const L = store.last(); if (L > S.date && world.day.canon(world.d.z) < 4) go(L); }
 });
-S.date = today(); stage.hold = true; world.setDay(S.date, [], {}); stage.show(world); stage.base = world.scene; fog.at(.08); store.init(); if (!self.START && !stage.soft && !navigator.connection?.saveData) import('./land.js').then(m => m.ready()).catch(() => { }); // 先讀不用等的
+S.date = today(); stage.hold = true; world.setDay(S.date, [], { dry: true }); stage.show(world); stage.base = world.scene; fog.at(.08); store.init(); if (!self.START && !stage.soft && !navigator.connection?.saveData) import('./land.js').then(m => m.ready()).catch(() => { }); // 先讀不用等的
 // ── 出門以前：路、丸丸、草丘、路上的角色、美術館，全部讀完、每一樣都先畫過一次，霧才散開 ──
-async function setOut(go_, plain) { if (S.out) return; S.out = 1; // 從單獨的工具頁走到路上的，也是這時候才準備
+async function setOut(go_, plain, was) { if (S.out) return; S.out = 1; // 從單獨的工具頁走到路上的，也是這時候才準備
   const t = performance.now(), late = ms => new Promise(r => setTimeout(r, Math.max(0, ms - (performance.now() - t))));
   try {
     fog.at(.16); await breath(); world.wake(); fog.at(.24); await breath(); await go_(); fog.at(.3);
-    if (!plain) { const p = [0, 0, 0], see = () => fog.at(.3 + .22 * p[0] + .2 * p[1] + .2 * p[2]), hall = hallReady(k => { p[1] = k; see(); }); hall.catch(() => { }); await grown(breath); p[0] = .3; see(); await Promise.race([people(k => { p[0] = .3 + .7 * k; see(); }), late(20000)]); await Promise.race([hall.catch(() => { }), late(25000)]); world.hung = !!hallJob; world.tick(.001); await soak(world.scene, world.camera, k => { p[2] = k; see(); }); } // 網路很慢就先出門，剩下的路上再補
+    if (!plain) { const p = [0, 0, 0], see = () => fog.at(.3 + .22 * p[0] + .2 * p[1] + .2 * p[2]), hall = hallReady(k => { p[1] = k; see(); }); hall.catch(() => { }); await grown(breath); p[0] = .3; see(); await Promise.race([people(k => { p[0] = .3 + .7 * k; see(); }), late(20000)]); await Promise.race([hall.catch(() => { }), late(25000)]); world.hung = !!hallJob; if (was) world.land(); world.tick(.001); await soak(world.scene, world.camera, k => { p[2] = k; see(); }); } // 網路很慢就先出門，剩下的路上再補
+    if (was && !trip.shy) { await Promise.race([resume(was, plain).catch(e => { console.error(e); }), new Promise(r => setTimeout(r, 20000))]); stage.hold = true; }
   } catch (e) { console.error(e); }
-  world.tick(.001); if (!plain) { stage.r.render(world.scene, world.camera); await settled(); } fog.at(1); stage.hold = false; stage.draw(); fog.lift();
+  S.ready = true; const v = stage.view; v?.tick(.001); if (!plain && v) { v.paint ? v.paint(stage.r) : stage.r.render(v.scene, v.camera); await settled(); } mark(); setTimeout(() => { trip.ok(); mark(); }, 20000); fog.at(1); stage.hold = false; stage.draw(); fog.lift();
 }
 function hint() { // 第一次來：一行字，車子開動就收起來
   const el = $('#hint'); el.hidden = false; const t = setInterval(() => { if (S.page !== 'today' || S.home || S.mode !== 'road' || Math.abs(world.d.v) < .6 || world.d.rail) return; clearInterval(t); el.classList.add('off'); setTimeout(() => { el.hidden = true; }, 400); mem.set('drive', '1'); }, 120);
 }
 // 路先出來，角色和場景在背後慢慢放上去。單獨的工具頁沒走到路上就不載；沒有 3D 加速、開了省流量的也不載
 let came = 0;
-async function people(on = () => { }) { if (came || stage.soft || navigator.connection?.saveData) return; came = 1; try { const [m, b, k] = await Promise.all([import('./road-book.js'), import('./tome.js'), import('./books.js')]); bk = b; b.source(k.piece); bui = await b.road(); if (S.page !== 'today' || S.home || S.gym || S.car || S.mode !== 'road') b.hide(true); const rb = new m.RoadBook(world, { near: q => bui.near(q), say: q => bui.say(q) }); world.book = rb; await rb.fill(breath, on); import('./land.js').then(m => m.ready()).catch(() => { }); Promise.all(['cab', 'land-places', 'land-cast', 'drive'].map(k => import(`./${k}.js`))).then(([c, p, q, d]) => { cab = c; tourKit = { road: p.road, at: p.at, ground: p.ground, SEA: p.SEA, CAST: q.CAST, plan: d.plan, Lane: d.Path }; }).catch(() => { }); } catch (e) { came = 0; console.error(e); } }
+async function people(on = () => { }) { if (came || stage.soft || navigator.connection?.saveData) return; came = 1; try { const [m, b, k] = await Promise.all([import('./road-book.js'), import('./tome.js'), import('./books.js')]); bk = b; b.source(k.piece); bui = await b.road(); if (S.page !== 'today' || S.home || S.gym || S.car || S.mode !== 'road') b.hide(true); const rb = new m.RoadBook(world, { near: q => bui.near(q), say: q => bui.say(q) }); world.book = rb; await rb.fill(breath, on); import('./land.js').then(m => m.ready()).catch(() => { }); kit = Promise.all(['cab', 'land-places', 'land-cast', 'drive'].map(k => import(`./${k}.js`))).then(([c, p, q, d]) => { cab = c; tourKit = { road: p.road, at: p.at, ground: p.ground, SEA: p.SEA, CAST: q.CAST, plan: d.plan, Lane: d.Path }; }).catch(() => { }); } catch (e) { came = 0; console.error(e); } }
 window.__bw = { openHome, closeHome, openDog, homeView: () => home?.view?.(), openGym, closeGym, world, month, S, store, go, openCar, openMonth, openPage, setX, openPart, openArt, shutReader, openSpot, gym: () => gym };

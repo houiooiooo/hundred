@@ -5,6 +5,7 @@ import { stage } from './stage.js';
 import { air, HAZE } from './land-sky.js';
 import { plan, wrap, Path as Lane } from './drive.js';
 import { soak, breath, settled } from './warm.js';
+import { trip } from './fog.js';
 
 export const LONG = 24, PW = 6.4, LAND = 59.4; // 橋多長、頁面多寬、島上的岸在 z 多少
 const smooth = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), PI = Math.PI;
@@ -62,7 +63,7 @@ export class Trip {
     if (this.fail) { this.fail = 0; this.turnBack(); } else { for (let i = 0; i < 900 && !this.swapped && this.state === 'go'; i++) w.tick(.04); const L = this.land; if (this.swapped) { for (let i = 0; i < 200 && this.u() < .53 && this.w.d.rail; i++) L.tick(.03); this.on.at?.(.97); L.paint(stage.r); await settled(); } }
     stage.hold = false; stage.draw(); this.on.uncover?.();
   }
-  async grow() { const id = this.id = (this.id || 0) + 1; this.bgT = null; try { const md = await this.on.mood(); if (this.id !== id) return; this.md = md; this.on.hue?.(md); this.bg.setRGB(...['x', 'y', 'z'].map(k => lerp(md.M[k], md.Z[k], .5)), T.LinearSRGBColorSpace); this.toned = 1; let n = 0; const land = await this.on.land(() => { this.on.at?.(.12 + .5 * Math.min(1, ++n / 60)); return breath(); }, md); this.steps = n; if (this.id !== id) { land?.free(); return; } this.land = land; this.on.at?.(.62); await this.warm(); if (this.id !== id) return; this.on.at?.(.7); await soak(land.scene, land.camera, k => this.on.at?.(.7 + .25 * k)); this.ready = true; } catch (e) { console.error(e); this.fail = 1; } }
+  async grow() { const id = this.id = (this.id || 0) + 1; this.bgT = null; try { const md = await this.on.mood(this.re?.md); if (this.id !== id) return; this.md = md; this.on.hue?.(md); this.bg.setRGB(...['x', 'y', 'z'].map(k => lerp(md.M[k], md.Z[k], .5)), T.LinearSRGBColorSpace); this.toned = 1; let n = 0; const land = await this.on.land(() => { this.on.at?.(.12 + .5 * Math.min(1, ++n / 60)); return breath(); }, md, this.re?.on && this.re.who ? { on: this.re.on, who: this.re.who } : undefined); this.steps = n; if (this.id !== id) { land?.free(); return; } this.land = land; this.on.at?.(.62); await this.warm(); if (this.id !== id) return; this.on.at?.(.7); await soak(land.scene, land.camera, k => this.on.at?.(.7 + .25 * k)); this.ready = true; } catch (e) { console.error(e); this.fail = 1; } }
   async warm() { // 先把程式編好、顏色取樣，換過去才不會頓
     const L = this.land, w = this.w, r = stage.r; L.sized = 1; L.goal.d = L.cam.d = 17; L.resize(stage.w, stage.h); L.trip = this; L.eye = 1; this.pose(); L.hero.g.visible = false; L.hero.p.set(0, 0, LAND + 12); air.hK.value = 1; L.shut(1); L.tick(.01); L.camera.updateMatrixWorld(); try { await Promise.race([r.compileAsync(L.scene, L.camera), new Promise(q => setTimeout(q, 5000))]); await Promise.race([r.compileAsync(w.car.group, L.camera, L.scene), new Promise(q => setTimeout(q, 1500))]); await Promise.race([r.compileAsync(this.book.group, L.camera, L.scene), new Promise(q => setTimeout(q, 1500))]); } catch { } await breath();
     const n = 8, rt = new T.WebGLRenderTarget(n, n); rt.isXRRenderTarget = true; rt.texture.colorSpace = T.SRGBColorSpace; const old = r.getRenderTarget(), au = r.shadowMap.autoUpdate; L.camStep(.001); L.camera.updateMatrixWorld(); r.setRenderTarget(rt); r.render(L.scene, L.camera); const b = new Uint8Array(n * n * 4); r.setRenderTarget(old); r.shadowMap.autoUpdate = au; await r.readRenderTargetPixelsAsync(rt, 0, 0, n, n, b); rt.dispose(); let c = [0, 0, 0]; for (let i = 0; i < n * n; i++) for (let k = 0; k < 3; k++) c[k] += b[i * 4 + k] / n / n / 255; this.bgT = new T.Color().setRGB(...c, T.SRGBColorSpace);
@@ -89,6 +90,14 @@ export class Trip {
   arrive() { // 停在橋頭，貓下車，車上的一起下來
     const w = this.w, L = this.land; if (!this.swapped) return; this.state = 'isle'; L.eye = 0; L.shut(0); w.home_ = 1; const [x, z] = this.pose(); this.park = [x, z]; if (!this.hotOn) { this.hotOn = 1; L.hot(w.car.group, 'car', () => { if (this.tour?.on) return this.tour.tap(); this.leave(false); return null; }); }
     this.tour = null; if (w.cab?.L.length && this.on.tour) { this.tour = this.on.tour(this); if (this.tour?.start()) { L.goal.d = 19; this.on.arrived(); return; } this.tour = null; } this.parked();
+  }
+  now() { const L = this.land, h = L?.hero; return this.state === 'isle' && h ? { md: this.md.id, on: L.deal.on, who: [...new Set(L.deal.who)], x: h.p.x, z: h.p.z } : null; } // 島上：哪一種天、來了哪些場景和角色、貓在哪裡
+  async wake(o) { // 重開後直接在島上醒來（還在霧裡）：島照同一次的蓋，查理停在橋頭，貓站在剛才的地方。蓋不起來就留在橋口
+    if (this.busy) return false; const w = this.w, d = w.d, L = this.L; Object.assign(this, { state: 'go', ready: false, swapped: false, cov: true, rate: 1, dir: -1, re: o }); d.put(L.x, this.mid + LONG / 2 + 2.6, 0); this.on.start(); await this.grow(); this.re = null; const I = this.land;
+    if (!this.ready || !I) { this.fail = 0; this.id++; this.kv = this.vk = 0; this.home = false; this.done(); w.snap(); return false; }
+    d.put(L.x, this.mid - LONG / 2 - 1.1, PI); this.kv = this.vk = 1; this.book.write(this.on.line(), -1); this.swap(); const h = I.hero, [x0, z0] = this.pose(), back = !w.cab?.L.length && [o.x, o.z].every(Number.isFinite); this.on.mist(0);
+    if (back) { const ok = (x, z) => !I.blocked(x, z, .4, true) && (Math.abs(x - x0) > 1.5 || Math.abs(z - z0) > 2.4), [x, z] = trip.near(o.x, o.z, ok) || [x0 + 1.8, z0 - 2.2]; h.ride = null; h.to = null; h.g.visible = true; h.p.set(x, 0, z); h.y = I.floor(x, z, true); I.cam.x = I.goal.x = x; I.cam.z = I.goal.z = z; }
+    this.arrive(); w.carTick(.016); w.carTick(.016); w.followCam(.016); I.cam.d = I.goal.d; for (let i = 0; i < 40; i++) I.tick(.03); return true;
   }
   parked() { // 停好了：貓下車，丸丸牠們也下來
     const L = this.land, [x, z] = this.park, aboard = L.hero.ride?.a.g === this.w.car.group; L.boxes.push(this.box = { x0: x - .66, x1: x + .66, z0: z - 1.65, z1: z + 1.65, y: 1.05 });

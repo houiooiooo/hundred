@@ -13,6 +13,7 @@ import { shade, nowHour } from './taipei.js';
 import { Maru, SEATS } from './maru.js';
 import { Trip, Book, veiled } from './bridge.js';
 import * as mound from './hall-hill.js';
+import { trip } from './fog.js';
 
 const SKY = [ // 時刻、地面、陽光色、陽光強度、天光、地光、天光強度、路燈
   [0, '#1f2838', '#9db4e6', 1.15, '#7288b8', '#3a4154', 1.5, 1],
@@ -53,7 +54,7 @@ function wordTexture(n) {
   return numTex.get(n);
 }
 // ── 每次進來重新排（主編 2026-12-26「我覺得都不該固定。除了美術館、家、書橋」）：野溪、看海、石頭路三塊一組，再一塊大的、幾塊小的，連樹和草都重撒。同一趟裡換日子、出去再回來，都還在原來的地方 ──
-const DEAL = new URLSearchParams(location.search).get('deal') || String(Math.random()); let LAST = null, dealN = 0; const SEEN = {};
+const WAS = trip.was('deal'), DEAL = new URLSearchParams(location.search).get('deal') || WAS?.id || String(Math.random()), SEEN = WAS?.S || {}; let LAST = SEEN[WAS?.d] || null, lastD = WAS?.d, dealN = 0; trip.keep('deal', () => lastD && { id: DEAL, d: lastD, S: SEEN }); // 重開後照同一次的排法
 function deal(D, last, keep, look) {
   const P = D.PZ, K = D.lake, E = D.end, rnd = () => hash(DEAL + 'q' + dealN++), box = (x, z, hx, hz, o) => ({ x, z, hx, hz, ...o }), hit = (a, b, m) => Math.abs(gap(a.x, b.x, PX)) < a.hx + b.hx + m && Math.abs(gap(a.z, b.z, P)) < a.hz + b.hz + m, wet = look.water && !stage.soft, h = D.hallAt;
   const fix = [...(K.hx ? [box(K.x, (K.z0 + K.z1) / 2, K.hx + 1.6, (K.z1 - K.z0) / 2 + 1.6), box(K.x, K.z1 + 3.4, 4.6, 3.8)] : []), box(D.cx(E + 1.5) - 1.4, E + 4, 3.6, 2.6)]; // 書橋、橋口、家
@@ -69,7 +70,7 @@ function deal(D, last, keep, look) {
   return best || { E, P, same: false, slots: [] };
 }
 class DayRoad { // 一天的路
-  constructor(date, events, { ghosts = [], nowIndex = null, keep = false, look = {} } = {}) { this.look_ = look;
+  constructor(date, events, { ghosts = [], nowIndex = null, keep = false, look = {}, dry = false } = {}) { this.look_ = look;
     this.date = date; this.root = new T.Group(); this.props = new T.Group(); this.root.add(this.props); this.spots = []; const seed = hash(date) * 20;
     const all = [...events.map(e => ({ e })), ...ghosts.map(e => ({ e, ghost: true }))]; this.tiles = [];
     { let z = 5.5; all.forEach(({ e }, i) => { z += i ? 3.05 + (e.kind.length > 1 ? .55 : 0) : 0; }); this.end = z + (all.length ? 7 : 6); const P = this.PZ = Math.ceil(Math.max(this.end + 39, 60) / 1.5) * 1.5, w = q => Math.max(1, Math.round(q * P / 6.28318)) * 6.283185307 / P, a = w(.17), b = w(.071); this.cx = z => .7 * Math.sin(z * a + seed) + .35 * Math.sin(z * b + seed * 2); } // 一圈多長；路的彎也要接得起來
@@ -91,7 +92,7 @@ class DayRoad { // 一天的路
     this.hours[0] = [0, Math.max(0, (this.hours[1]?.[1] ?? 9) - .6)];
     this.hours.push([this.end + 3, Math.max(h0 ?? 21, 21.5)]);
     this.obs = []; this.spots.forEach(p => { if (p.coins) this.obs.push({ x: p.pos.x + p.coins.position.x, z: p.pos.z + p.coins.position.z, r: .3, m: p.coins, spot: p }); this.obs.push(p.ob = { x: p.pos.x, z: p.pos.z, r: p.r > 1.5 ? 1.2 : .72, m: p.holder, spot: p }); this.tile(p.g, this.obs.filter(o => o.spot === p), (a, b) => { p.pos.x += a; p.pos.z += b; }); }); this.lake = stage.soft ? { x: 1e9, hx: 0, z0: 1e9, z1: 1e9 } : { x: 12.8, hx: 5.4, z0: this.end - 22.4, z1: this.end + 3.2 }; if (stage.soft) this.pool = []; else { const K = this.lake; this.pool = []; for (let z = K.z0 + 2.4; z < K.z1 - .6; z += 2.6) for (const s of [-1, 1]) this.pool.push({ x: K.x + s * (K.hx - 2.7), z: Math.min(z, K.z1 - 2.9), r: 2.8 }); this.tiles.push({ x: K.x, z: (K.z0 + K.z1) / 2, f: (a, b) => { K.x += a; K.z0 += b; K.z1 += b; this.pool.forEach(o => { o.x += a; o.z += b; }); this.onLake?.(); } }); } if (look.water && !stage.soft) this.lake.slim = .72; if (look.hall && !stage.soft) { const q = this.lake, z = q.z0 - (this.PZ - q.z1 + q.z0) / 2; this.hallAt = { x: this.cx(z) - PX / 2, z, r: mound.SIZE.w + 1 }; }
-    { const L = LAST = deal(this, LAST, keep, look); SEEN[date] = L; this.same = L.same; this.slots = L.slots; if (L.trail) { this.creek = L.creek; this.sea = L.sea; if (look.trail) this.trail = L.trail; } }
+    { const L = deal(this, LAST, keep, look); if (!dry) { LAST = SEEN[date] = L; lastD = date; } /* dry：等日記的時候先鋪的空路，不算數 */ this.same = L.same; this.slots = L.slots; if (L.trail) { this.creek = L.creek; this.sea = L.sea; if (look.trail) this.trail = L.trail; } }
     this.home(); this.hall(); this.road(); this.scenery(seed);
   }
   dress(spot, kinds, ghost) {
@@ -177,8 +178,17 @@ export class WorldView {
   // ── 一天 ──
   setDay(date, events, opts = {}, dir = 0) {
     if (this.day) this.fold(); const old = this.day, D = this.day = new DayRoad(date, events, { ...opts, look: this.cb.look, keep: !!opts.keep && old?.date === date }); this.scene.add(D.root); this.money(this.showMoney); this.wob.clear(); if (old) old.dispose(); this.trip.place(D.lake); D.onLake = () => this.trip.moved(); this.book?.settle(D, !!opts.keep && D.same); this.focus = null; this.finger = null; const d = this.d;
-    if (!opts.keep) { const z = D.nowZ ?? 1.2, a = opts.intro && D.nowZ ? Math.max(-9, z - 14) : opts.intro ? -7 : z; this.line = null; d.put(D.cx(a), a, D.dir(a)); this.snap(); this.trackCut(); if (a !== z) d.follow(this.lane(a, z), 1.6, () => { }); this.placeDog(z); this.hour = null; } else if (this.line != null) this.line = clamp(this.line, 0, this.max());
+    if (opts.at) { const [x, z] = this.spot(opts.at); this.line = null; d.put(x, z, opts.at[2]); this.snap(); this.trackCut(); this.placeDog(z); this.hour = null; D.spots.forEach(p => { if (p.i < opts.at[3]) { p.pop = 1; p.born = true; } }); } // 回到原來的地方
+    else if (!opts.keep) { const z = D.nowZ ?? 1.2, a = opts.intro && D.nowZ ? Math.max(-9, z - 14) : opts.intro ? -7 : z; this.line = null; d.put(D.cx(a), a, D.dir(a)); this.snap(); this.trackCut(); if (a !== z) d.follow(this.lane(a, z), 1.6, () => { }); this.placeDog(z); this.hour = null; } else if (this.line != null) this.line = clamp(this.line, 0, this.max());
     D.spots.forEach(p => { if (p.z < d.z + (opts.keep ? 11 : 7)) { p.pop = 1; p.born = true; } }); D.place(this.cam.x, this.cam.z, this.wob); stage.draw();
+  }
+  // ── 重開後回到原地（fog.js 的 trip）：位置從家算起，日記多了幾筆、路變長了也對得上 ──
+  mark(x, z) { const D = this.day, r = v => Math.round(v * 100) / 100; return [r(gap(x, 0, PX)), r(gap(z, D.end, D.PZ))]; }
+  spot(q) { return this.img(q[0], this.day.end + q[1]); }
+  here() { const t = this.trip, K = this.day.lake, d = this.d, on = t.busy; return [...this.mark(on ? K.x : d.x, on ? K.z1 + 2.6 : d.z), on ? 0 : Math.round(d.yaw * 1e3) / 1e3, this.day.spots.filter(p => p.born).length]; } // 在書橋上的，算在橋口
+  land() { // 剛好在場景裡、怪獸嘴裡、水裡：放到旁邊最近的空地
+    const D = this.day, d = this.d, K = this.day.lake, B = this.book, off = { x: 1e6, z: 1e6, yaw: 0 }, out = (x, z, m) => !(K.hx && Math.abs(gap(x, K.x, PX)) < K.hx + 1 && Math.abs(gap(z, (K.z0 + K.z1) / 2, D.PZ)) < (K.z1 - K.z0) / 2 + 1.4) && ![D.creek, D.sea].some(o => o && Math.abs(gap(x, o.x, PX)) < o.hx + (m ? .9 : -.5) && Math.abs(gap(z, o.z, D.PZ)) < o.hz + (m ? .9 : -.5)) && !B?.sets.some(s => Math.hypot(gap(x, s.x, PX), gap(z, s.z, D.PZ)) < s.r * (m ? .8 : .58) + (m ? 1.5 : .7)); // 停在旁邊看的不動，真的在裡面才挪
+    if (![d.x, d.z, d.yaw].every(Number.isFinite)) d.put(D.cx(1.2), 1.2, 0); if (out(d.x, d.z)) return false; const z0 = D.nowZ ?? 1.2, q = trip.near(d.x, d.z, (x, z) => out(x, z, 1) && !D.onHill(x, z, .5) && this.free(x, z, 1.05, off)) || [D.cx(z0), z0]; d.put(q[0], q[1], d.yaw); this.snap(); this.trackCut(); this.placeDog(q[1]); return true;
   }
   // ── 一整圈的地 ──
   shift(a, b) { // 整個世界一起挪，看起來什麼都沒動
@@ -190,7 +200,7 @@ export class WorldView {
     const D = this.day, C = this.cam, d = this.d; if (Math.abs(d.x) + Math.abs(d.z) > 3000 && !this.finger) this.fold(); D.place(C.x, C.z, this.wob); const m = this.maru; if (m && !m.gone && !m.hop && (m.mode === 'roam' || m.mode === 'stay')) { const a = off1(m.p.x, C.x, PX), b = off1(m.p.z, C.z - AHEAD, D.PZ); if (a || b) { m.p.x += a; m.p.z += b; if (m.to) { m.to[0] += a; m.to[1] += b; } } } this.book?.place(C.x, C.z - AHEAD, PX, D.PZ);
   }
   box(a, b, m = 16) { return [Math.min(a[0], b[0]) - m, Math.max(a[0], b[0]) + m, Math.min(a[1], b[1]) - m, Math.max(a[1], b[1]) + m]; } // 找路只看這一塊
-  placeDog(z) { if (!this.maru) return; const D = this.day; if (this.maru.mode === 'ride') return; const x = D.cx(z), s = [[1.7, -.6], [-1.7, .4], [1.8, 1.6], [-1.8, -1.6]].find(([a, b]) => this.free(x + a, z + b, .45)) || [1.6, 0]; this.maru.put(x + s[0], z + s[1], .3); this.maru.wait = 2.5; this.maru.idle = 9; }
+  placeDog(z) { if (!this.maru) return; const D = this.day; if (this.maru.mode === 'ride') return; const x = Math.abs(this.d.z - z) < .1 ? this.d.x : D.cx(z), s = [[1.7, -.6], [-1.7, .4], [1.8, 1.6], [-1.8, -1.6]].find(([a, b]) => this.free(x + a, z + b, .45)) || [1.6, 0]; this.maru.put(x + s[0], z + s[1], .3); this.maru.wait = 2.5; this.maru.idle = 9; }
   wake() { if (this.maru || !this.day) return; try { this.maru = new Maru({ scene: this.scene, car: this.car, drive: this.d, ...this.petWorld() }); this.placeDog(this.day.nowZ ?? 1.2); } catch (e) { console.error(e); } }
   petWorld() { return { up: (x, z) => this.isle || !this.day ? 0 : this.day.up(x, z) - (this.book?.side?.deep?.(x, z) || 0), lazy: stage.soft, scene: this.scene, car: this.car, drive: this.d, near: (x, z, r) => this.near(x, z, r), free: (x, z, r, c) => this.free(x, z, r, c), seen: (x, z) => this.seen(x, z) }; }
   get pets() { return this.maru ? [this.maru, ...this.pals] : this.pals; }

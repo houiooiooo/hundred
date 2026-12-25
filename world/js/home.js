@@ -17,6 +17,7 @@ import { wall as hangings, small, load } from './photos.js';
 import { book as reserve, calendar, free as days, soon, md } from './book.js';
 import { has } from './fine-on.js';
 import { place as nook, spot as napSpot, Wake } from './nap.js';
+import { trip } from './fog.js';
 
 const env = () => { const k = new Kit(); k.box(.3, .014, .2, '#f1e6cf', { y: .007, r: .004 }).box(.21, .003, .008, '#d9c7a4', { x: -.052, y: .0155, z: -.038, ry: -.62, r: .001 }).box(.21, .003, .008, '#d9c7a4', { x: .052, y: .0155, z: -.038, ry: .62, r: .001 }).cyl(.026, .026, .008, '#a8322a', { y: .018, z: .012, n: 18 }).cyl(.018, .018, .003, '#8e2620', { y: .0235, z: .012, n: 18 }); return meshOf(k.build()); }; // 桌上的信封：寄信給百千
 const TOP = 78, EL = 1.09, still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -156,9 +157,11 @@ let g0 = null, g0r = 0; const ptr = {
   wheel(e) { if (DR.m?.on()) return; if (V.relics?.h) return; V.zoomW = clamp(V.zoomW * Math.exp(-e.deltaY * .0012), 1, 2.6); },
 };
 export const hand = () => ptr;
+let nap0; export const now = () => V && !V.tgW.lengthSq() ? { a: V.azW, e: V.elW, z: V.zoomW } : {}; // 從哪個角度看著家。湊近看某一樣的時候，回來先看整間
+export function wake(o) { if (!V || !on || ![o?.a, o?.e, o?.z].every(Number.isFinite)) return; V.az = V.azW = clamp(o.a, -.9, .9); V.el = V.elW = clamp(o.e, .45, 1.35); V.zoom = V.zoomW = clamp(o.z, 1, 2.6); stage.draw(); }
 export async function open(host, h, date, quick) {
   hooks = h; el = host; if (!V) { el.innerHTML = '<div class="h-lb"></div><div class="h-panel"></div>'; V = new HomeView({ frame: place }); grab(); } if (!V.H) { const [L, ph] = await Promise.all([J('data/home.json'), hangings().catch(() => [])]); V.ph = ph; V.make(L); }
-  on = true; el.hidden = false; tall(false); V.lid = quick || still() ? 1 : 0; V.roof.visible = !V.lid; V.lift = 0; V.zoom = V.zoomW = 1; V.az = V.azW = 0; if (V.low) { V.low = false; V.el = V.elW = EL; } V.tgW.set(0, 0, 0); V.tg.set(0, 0, 0); await show(date); if (!quick || V.asleep === undefined) V.come(); if (V.relics) { stage.w && V.fit(); await V.relics.enter(); } stage.show(V); return V;
+  on = true; el.hidden = false; tall(false); V.lid = quick || still() ? 1 : 0; V.roof.visible = !V.lid; V.lift = 0; V.zoom = V.zoomW = 1; V.az = V.azW = 0; if (V.low) { V.low = false; V.el = V.elW = EL; } V.tgW.set(0, 0, 0); V.tg.set(0, 0, 0); await show(date); if (nap0 === undefined) { nap0 = trip.was('nap') ?? null; trip.keep('nap', () => V?.asleep); } if (nap0 != null || !quick || V.asleep === undefined) V.come(nap0 ?? undefined); nap0 = null; if (V.relics) { stage.w && V.fit(); await V.relics.enter(); } stage.show(V); return V;
 }
 export function leave() { on = false; DR.m?.gone(); if (el) el.hidden = true; if (V?.wake?.on) { V.settle(); V.wake.stop(); } V?.relics?.leave(); V?.dog.rest(); }
 // 手機把手勢收走的時候（來電、切出去），東西自己放回去

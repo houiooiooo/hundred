@@ -3,6 +3,21 @@
 // 這個檔案要最先跑，所以不碰 three.js；查理的圖是從 3D 那台拍下來的（fog/，牌照空白）。
 import { shade, nowHour } from './taipei.js';
 
+// ── 這一趟（主編 2026-12-26：重開後回到原本在的地方）──
+// 頁面被手機收掉、換新版、重新讀取，三十分鐘以內回來都算同一趟：東西照同一次的排法，人回到原來的地方。離開更久再進來，才是新的一趟，重新排。
+// 各個檔案用 keep 說自己要記什麼，用 was 拿上次記的（只給一次；新的一趟就沒有）。只存在這支手機裡。
+export const trip = (() => {
+  const KEY = 'bw.trip', AWAY = 30 * 6e4, box = () => [self.localStorage, self.sessionStorage], fns = {}, old = {}; let V = {}, tries = 0, t0 = 0;
+  const get = () => { let b = null; for (const i of [0, 1]) try { const q = JSON.parse(box()[i].getItem(KEY)); if (q?.v === 1 && q.k && q.t > (b?.t || 0)) b = q; } catch { } return b; }, put = o => { const s = JSON.stringify(o); for (const i of [0, 1]) try { box()[i].setItem(KEY, s); return; } catch { } };
+  try { const q = get(), a = q ? Date.now() - q.t : 1e12, ask = new URLSearchParams(location.search); if (a > -6e4 && a < AWAY && !ask.has('deal') && !ask.has('scene') && (q.n || 0) < 4) { V = q.k; Object.assign(old, q.k); tries = (q.n || 0) + 1; t0 = q.t; put({ ...q, n: tries }); } } catch { }
+  return {
+    back: tries > 0, shy: tries > 2, // shy：連著兩次都沒回成功（多半是手機記憶體不夠），這次先停在路上，排法不變
+    was(k) { const v = old[k]; delete old[k]; return v ?? undefined; }, keep(k, f) { fns[k] = f; },
+    save() { for (const k in fns) try { const v = fns[k](); if (v !== undefined) V[k] = v; } catch (e) { console.warn('trip', k, e); } put({ v: 1, t: Date.now(), n: tries, k: V }); }, ok() { tries = 0; },
+    near(x, z, ok, far = 16) { if (ok(x, z)) return [x, z]; for (let r = .6; r < far; r += .6) for (let i = 0, n = Math.ceil(6 + r * 3); i < n; i++) { const a = i / n * 6.28318, X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r; if (ok(X, Z)) return [X, Z]; } return null; }, // 最近的空地
+  };
+})();
+
 const SKY = [[0, 31, 40, 56, 1], [5.2, 43, 50, 71, 1], [6.4, 207, 176, 164, .35], [7.6, 239, 220, 195, 0], [10, 243, 234, 219, 0], [13, 245, 242, 237, 0], [15.6, 242, 226, 200, 0], [17.1, 230, 180, 138, .3], [18.1, 135, 120, 154, .85], [19.6, 47, 58, 86, 1], [24, 31, 40, 56, 1]]; // 時刻、地面、路燈：跟 world.js 的 SKY 同一張表
 const now = () => { const h = nowHour(), d = new Date(Date.now() + 288e5).toISOString().slice(0, 10), q = shade(d, h).q; let i = 1; while (i < SKY.length - 1 && SKY[i][0] < q) i++; const a = SKY[i - 1], b = SKY[i], t = Math.max(0, Math.min(1, (q - a[0]) / (b[0] - a[0]))); return a.map((v, k) => v + (b[k] - v) * t); };
 const rgb = (c, a = 1) => `rgba(${c.map(v => Math.round(Math.max(0, Math.min(255, v))))},${a})`, mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));

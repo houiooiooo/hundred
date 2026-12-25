@@ -6,6 +6,7 @@ import { Kit, M, mesh, make, joint, tinted, realm, rnd, clamp, lerp, damp, smoot
 import { body } from './land-skin.js';
 import { vn } from './land-cat.js';
 import { Trail } from './trail.js';
+import { trip } from './fog.js';
 import { Creek, Sea } from './shore.js';
 
 const G = () => new T.Group(), V = new T.Vector3(), Q = new T.Quaternion(), at4 = f => { for (const a of [-1, 1]) for (const b of [-1, 1]) f(a, b); };
@@ -144,7 +145,7 @@ export class Roadside {
   fill() { // 彈簧馬在路邊，每次換地方；球在家門口
     const D = this.w.day, a = this.ride0(); if (USE.horse) { const h = this.horse = new Horse(); this.add(h, ...a, a[0] > D.cx(D.end + 22) ? -.32 : .3); this.rb.W.hots.push({ g: h.g, key: 'x-pony', fn: () => h.poke(), s: { x: 1.2, y: 1.2, z: 1.2 } }); } if (!USE.ball) return; const b = this.spot(D.end + 5.4, 2.3, .5), o = this.ball = new Ball(); this.add(o, ...b); this.rb.W.hots.push(this.ballHot = { g: o.g, key: 'x-ball', s: { x: .5, y: .5, z: .5 } });
   }
-  ride0() { const D = this.w.day; this.hz ??= Math.random(); this.ho ??= 3.4 + Math.random() * 2.2; return this.spot(D.end + 9 + this.hz * (D.PZ - 14), this.ho, 1.3); }
+  ride0() { const D = this.w.day; if (this.hz == null) { [this.hz, this.ho] = trip.was('ride') || [Math.random(), 3.4 + Math.random() * 2.2]; trip.keep('ride', () => [this.hz, this.ho]); } return this.spot(D.end + 9 + this.hz * (D.PZ - 14), this.ho, 1.3); }
   spot(z, off, r) { const w = this.w, D = w.day; for (let n = 0; n < 60; n++) { const s = n % 2 ? -1 : 1, q = z + (n >> 1) * .55 * (n % 4 < 2 ? 1 : -1), u = D.canon(q), x = D.cx(u) + s * (off + (n >> 3) * .15); if (!D.obs.some(o => !o.soft && Math.hypot(o.x - x, gap(o.z, u, D.PZ)) < o.r + r + .2) && !this.rb.sets.some(k => Math.hypot(k.x - x, gap(k.z, u, D.PZ)) < k.r * this.K + r + 1) && !this.L.some(k => Math.hypot(k.x - x, gap(k.z, u, D.PZ)) < (off < 3 ? 2 : 9)) && !D.onHill(x, u, r) && !D.wet(x, u, r) && !D.slots.some(k => Math.hypot(k.x - x, gap(k.z, u, D.PZ)) < k.r - .6)) return [x, u]; } return [D.cx(z) + off, D.canon(z)]; }
   settle(keep) { if (!this.L.length) return; const D = this.w.day; for (const k of ['creek', 'sea']) if (this[k] && D[k] && !D.obs.includes(this[k].obs[0])) D.obs.push(...this[k].obs); if (keep) return; this.trail && (this.trail.let(), D.trail && this.put(this.trail, [D.trail.x, D.trail.z])); for (const k of ['creek', 'sea']) if (this[k] && D[k]) { this[k].let(); this.put(this[k], [D[k].x, D[k].z]); } this.horse && this.put(this.horse, this.ride0()); this.ball && (this.drop(), this.put(this.ball, this.spot(D.end + 5.4, 2.3, .5))); }
   put(o, [x, z]) { o.x = o.x0 = x; o.z = o.z0 = z; this.set(o); }

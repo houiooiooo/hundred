@@ -4,6 +4,8 @@ import * as T from '../vendor/three.js';
 import { S, G, inside } from './hall-out.js';
 import { sprig, dens } from './hall-bloom.js';
 import { ride, SKY, form8 as F } from './hall-hill.js';
+import { trip } from './fog.js';
+const CS = trip.was('court') ?? (Math.random() * 99 | 0); trip.keep('court', () => CS);
 const { sin, cos, hypot, atan2, PI, min, max, abs, round } = Math, TAU = PI * 2;
 const rnd = s => () => { s = s + 0x6d2b79f5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, C = new T.Color(), SAND = new T.Color('#e9d9bd');
 const geo = (p, c, ix) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); if (ix) { g.setIndex(ix); g.computeVertexNormals(); } return g; };
@@ -21,7 +23,7 @@ function blades() { const r = rnd(7), p = [], c = [], put = (x, z, y, h, w, lx, 
   for (let i = 0; i < 5200; i++) { const x = (r() * 2 - 1) * 4.6, z = (r() * 2 - 1) * 2.4, [, a, b] = F.inv(x, z); if (abs(b) < F.AW && a > F.A0 && a < F.eave(b)) continue; if (F.HOLE.some(([u, w, q]) => hypot(x - u, z - w) < q + .03)) continue; put(x, z, F.height(x, z), .08 + r() * .13, .016, (r() - .5) * .12, (r() - .5) * .12); }
   const g = geo(p, c); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(p.length), 3)); return g; }
 function flowers(m, budget) { // 長在外面長的地方：同一種、同一份疏密
-  const Q = sprig(rnd(5)), t = Q.g.attributes.position.count / 3, n = min(Q.n * .3, 420, budget / t) | 0, r = rnd(31 + (Math.random() * 99 | 0)), A = [];
+  const Q = sprig(rnd(5)), t = Q.g.attributes.position.count / 3, n = min(Q.n * .3, 420, budget / t) | 0, r = rnd(31 + CS), A = [];
   for (let i = 0; A.length < n && i < 60000; i++) { const x = (r() * 2 - 1) * 4.4, z = (r() * 2 - 1) * 2.3, [, a, b] = F.inv(x, z), low = abs(b) < F.AW && a < F.eave(b); if (r() > dens(x, z) * (low ? .5 : 1) + (low ? .05 : 0) || hypot(x / .62, z / 1.7) < 1) continue; A.push([...P3(x, z, F.height(x, z) - .01), (Q.size[0] + r() * (Q.size[1] - Q.size[0])) * S * (low ? .5 : .85), r() * TAU, r()]); }
   const M = new T.InstancedMesh(Q.g, m, max(1, A.length)), O = new T.Matrix4(), q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0), P = new T.Vector3(), Z = new T.Vector3(); A.forEach(([x, y, z, s, a, t], i) => { O.compose(P.set(x, y, z), q.setFromAxisAngle(Y, Q.wind ? (t - .5) * .9 : a), Z.setScalar(s)); M.setMatrixAt(i, O); M.setColorAt(i, C.set(Q.tone[(t * Q.tone.length) | 0]).multiplyScalar(.86 + .28 * ((t * 13) % 1))); }); M.frustumCulled = false; M.userData.n = A.length; return M; }
 const corner = g => { const p = g.attributes.position, k = g.attributes.color, d = new T.Color('#1d1f21'); for (let i = 0; i < p.count; i += 3) { let n = 0; for (let j = i; j < i + 3; j++) if (p.getZ(j) < -.7 && p.getY(j) < .42 && abs(k.getX(j) - d.r) + abs(k.getZ(j) - d.b) < .004) n++; if (n === 3) for (let j = i; j < i + 3; j++) p.setXYZ(j, 0, .3, 0); } }; // 後保桿下緣那條黑邊，轉到側面的兩小片是皺的，近看像破掉，這裡不要
