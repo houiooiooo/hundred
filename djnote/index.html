@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Djnote</title>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' data:;style-src 'self' 'unsafe-inline';connect-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#f5f2ed">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Djnote"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="disc-192.png"><link rel="apple-touch-icon" sizes="180x180" href="disc-180.png">
+<link rel="stylesheet" href="font/num.css"><link rel="stylesheet" href="font/zh.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section id="p">
+  <h1>Djnote</h1>
+  <textarea id="t" aria-label="歌單，一行一首" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  <div id="bar"><span id="ver"></span><button id="go" aria-label="放大，一次一行" hidden><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div>
+</section>
+<section id="s" aria-label="放大" hidden>
+  <div id="box"><p id="l"></p></div>
+  <button id="x" aria-label="離開"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <i id="at"></i><i id="no"></i>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
