@@ -6,7 +6,8 @@ import { MonthView } from './month.js';
 import { store, today, pad, BASE, LIVE, J } from './store.js';
 import { PARTS, XRAY } from './parts-info.js';
 import { SITE, label } from './press.js';
-import { album, fill, view } from './photos.js';
+import { album, fill, view, lean } from './photos.js';
+import { beside, rectOf, close as putAway } from './aside.js';
 import { read, isOpen as reading, close as shutReader } from './reader.js';
 import { book, calendar, free, track, md } from './book.js';
 import { tick as buzz } from './feel.js';
@@ -41,7 +42,7 @@ const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'tors
 // ── 底部面板 ──
 const sheet = $('#sheet'), sbody = sheet.querySelector('.body'); let onClose = null;
 export function openSheet(html, close) { sbody.innerHTML = html; sheet.scrollTop = 0; sheet.classList.add('on'); onClose = close || null; sbody.querySelectorAll('[data-book]').forEach(b => { b.onclick = () => book(b.dataset.book); }); swap(); const h = Math.min(sheet.offsetHeight, app.clientHeight * .56); world.sheet = innerWidth < 900 ? h * .5 + 8 : 0; stage.draw(); return sbody; }
-export function closeSheet(run = true) { if (!sheet.classList.contains('on')) return; sheet.classList.remove('on'); const f = onClose; onClose = null; if (run) f?.(); }
+export function closeSheet(run = true) { putAway(); if (!sheet.classList.contains('on')) return; sheet.classList.remove('on'); const f = onClose; onClose = null; if (run) f?.(); }
 sheet.querySelector('.x').onclick = () => closeSheet();
 // 中英切換：放在有「分享」的面板右上角（選單、每個工具的分享、合成獸的怎麼玩）。記在網站同一個地方，兩邊一起換
 function swap() { const L = self.bwLang; const g = sbody.querySelector('button[data-tl]'); if (!L || !g && !sbody.querySelector('.sh-r')) return; const z = L.get() === 'zh'; (g ? g.parentNode : sbody).insertAdjacentHTML(g ? 'beforeend' : 'afterbegin', `<button class="lt-sw bw-sw" aria-label="${z ? 'Switch to English' : '切換成中文'}">${z ? 'EN' : '中'}</button>`); sbody.querySelector('.bw-sw').onclick = () => L.set(z ? 'en' : 'zh').catch(() => toast(z ? 'It didn’t load. Tap again.' : '沒有載到，再按一次')); }
@@ -78,20 +79,24 @@ export function openIssue(id) { // 整期：翻到別期再收起來，就停在
   const L = issues(), i = L.findIndex(a => a.p.id === id); if (i < 0) return; read(L, i, a => { const d = dayOf(a.p.id); if (d === S.date) return; if (S.home) homeDay(d); else { closeSheet(); go(d); } });
 }
 const dayOf = id => `${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)}`;
+// 家以外的地方，照片浮在那樣東西旁邊；家裡照舊（主編 2026-12-26）
+const float = (L, i, g, o = {}) => beside(L.map(lean), { i, at: () => rectOf(g, world.camera), car: () => g === world.car.group ? null : rectOf(world.car.group, world.camera), ...o }), aside = g => (L, i) => { if (S.home) return view(L, i); closeSheet(); float(L, i, g); };
 function openSpot(p) {
   const e = p.e; closeSheet(false); world.focusOn({ spot: p }); const off = () => world.focusOn(null);
   if (e.art) return void setTimeout(() => openArt(e.id), quick() ? 0 : 420);
   if (e.press) return bindPress(openSheet(pressHtml(e.press), off));
-  if (e.dog) return dogSheet(() => true, off, e.pic ? null : S.date);
+  if (e.dog) return dogSheet(() => true, off, e.pic ? null : S.date, p.holder);
   if (e.pic) { const b = openSheet(`<img class="big" alt="侯百千的畫" src="${BASE}img/gallery/${e.pic[1]}"><div class="lib-top" style="margin-top:14px;padding:0"><button class="pill dark" data-try>試貼這張</button><button class="pill" data-all>看所有畫作</button></div>`, off); b.querySelector('[data-try]').onclick = () => openPage('tattoo', { work: e.pic[0] }); b.querySelector('[data-all]').onclick = () => openPage('art'); return; }
   openSheet(`<h2>${esc(e.n)}</h2><p>${esc(e.sec)}　${md(S.date)}</p>${e.url ? `<div class="lib-top" style="margin-top:14px"><a class="pill dark" href="${BASE + e.url}" target="_blank" rel="noopener">打開來聽</a></div>` : ''}`, off);
 }
-async function dogSheet(ok, close, day) { // 丸丸：照片，和幾件特別的事。日常的散步、洗澡、吃飯不放（主編 2026-12-24）
+async function dogSheet(ok, close, day, g) { // 丸丸：照片，和幾件特別的事。日常的散步、洗澡、吃飯不放（主編 2026-12-24）
   await new Promise(r => setTimeout(r, quick() || day ? 0 : 1250)); if (!ok()) return; const D = store.dog; let m = '';
   const list = D.log.map(q => { const h = q.d.slice(0, 7) !== m ? `<h3>${+q.d.slice(5, 7)} 月</h3>` : ''; m = q.d.slice(0, 7); return `${h}<div class="ln"><time>${md(q.d)}</time><span>${esc(q.x)}</span><b></b></div>`; }).join('');
-  const b = openSheet(`<h2>丸丸</h2>${album(D.pics).replace('class="album"', 'class="album row"')}<div class="dlog">${list}</div>`, close); fill(b, D.pics);
+  const b = openSheet(`<h2>丸丸</h2>${album(D.pics).replace('class="album"', 'class="album row"')}<div class="dlog">${list}</div>`, close); fill(b, D.pics, aside(g));
 }
-function openDog() { if (!world.maru) return; world.focusOn({ dog: true }); dogSheet(() => world.focus?.dog, () => world.focusOn(null)); }
+function openDog() { // 路上的丸丸：抬頭搖尾巴、坐好，照片浮在牠旁邊。特別的那幾件事在家裡點牠看
+  if (!world.maru) return; closeSheet(); const F = { dog: true }; world.focusOn(F); world.sheet = 0; const g = world.maru.g, o = { key: 'dog', name: '丸丸', car: null, at: () => rectOf(g, world.camera, { x: .62, y: .98, z: .62, only: 1 }), done: () => { if (world.focus === F) world.focusOn(null); } }; setTimeout(() => { if (world.focus === F) float(store.dog.pics, 0, world.maru.g, o); }, quick() ? 0 : 620);
+}
 $('#date').onclick = () => { if (S.gym) return shut(); if (S.mode === 'month') return closeMonth(); if (S.car) return; if (S.home) return closeHome(); openHome(); };
 
 // ── 家 ──
@@ -161,7 +166,7 @@ function facing(k) { n3.set(...N3[k]).applyQuaternion(world.car.group.quaternion
 const V4 = new T.Vector3();
 function openPart(k) {
   if (!PARTS[k]) return; world.car.highlight(k); $('#dots').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k)); const st = car?.parts?.[k], P = k === 'body' ? car?.pics || [] : [];
-  openSheet(`<h2>${PARTS[k][0]}</h2>${st ? `<div class="fold">${esc(st)}</div>` : ''}<p>${PARTS[k][1]}</p>${album(P)}`, () => { world.car.highlight(null); $('#dots').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false)); world.sheet = 40; stage.draw(); }); fill(sbody, P);
+  openSheet(`<h2>${PARTS[k][0]}</h2>${st ? `<div class="fold">${esc(st)}</div>` : ''}<p>${PARTS[k][1]}</p>${album(P)}`, () => { world.car.highlight(null); $('#dots').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false)); world.sheet = 40; stage.draw(); }); fill(sbody, P, aside(world.car.group));
 }
 
 // ── 整個月 ──

@@ -14,7 +14,8 @@ export function framed(q) { // 立在路邊的一張
   bd.castShadow = m.receiveShadow = true; bd.position.z = -.03; u.add(bd, m); u.position.set(0, .28 + (h + .16) / 2 * .92, -.12); u.rotation.x = -.42; g.add(u, meshOf(back())); load(p.u).then(i => { const t = new T.Texture(i); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; mat.color.set('#fff'); mat.map = t; mat.needsUpdate = true; stage.draw(); }).catch(() => { }); return g;
 }
 export const album = L => L.length ? `<div class="album">${L.map((p, i) => `<button data-p="${i}" aria-label="照片 ${i + 1}"><img alt="" loading="lazy" src="${pic(p).u}"></button>`).join('')}</div>` : '';
-export const fill = (el, L) => el.querySelectorAll('.album [data-p]').forEach(b => { b.onclick = () => view(L, +b.dataset.p); });
+export const lean = p => { const q = pic(p); return { src: q.u, r: q.r }; }; // 給 aside.js 的
+export const fill = (el, L, open = view) => el.querySelectorAll('.album [data-p]').forEach(b => { b.onclick = () => open(L, +b.dataset.p); });
 export function view(L, i = 0) { // 看大張：左右滑換，點一下收起
   if (!L.length) return; let el = document.querySelector('#pv'); if (!el) { el = document.createElement('div'); el.id = 'pv'; el.className = 'pv'; document.querySelector('#app').append(el); }
   el.hidden = false; el.innerHTML = `<div class="pv-s">${L.map(() => '<figure><img alt=""></figure>').join('')}</div><button class="ic" aria-label="收起照片"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>`; const s = el.firstChild, F = [...s.children], load = k => { const f = F[k]; if (!f || f.dataset.on) return; f.dataset.on = 1; f.firstChild.src = pic(L[k]).u; };
