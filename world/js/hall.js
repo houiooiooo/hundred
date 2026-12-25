@@ -100,7 +100,7 @@ class Hall {
   }
   turn(w, k, dt) { const d = wrap(w - this.yaw), z = clamp(d * (1 - Math.exp(-k * dt)), -2.6 * dt, 2.6 * dt); this.yaw = wrap(this.yaw + z); return abs(d) > .002; }
   // 繞著雕塑看：左右滑，人就沿著台座走一圈；後面貼著牆的地方自己靠近一點
-  room(p, a) { const x = sin(a), z = cos(a); let r = 2.75; for (; r > 1.05; r -= .05) { const d = hypot(p.x + x * r - D, p.z + z * r); if (d < RO - .32 && d > RI + .34) break; } return r; }
+  room(p, a) { const x = sin(a), z = cos(a); let r = 2.05; for (; r > 1.05; r -= .05) { const d = hypot(p.x + x * r - D, p.z + z * r); if (d < RO - .32 && d > RI + .34) break; } return r; }
   circle(dt, walk) {
     const O = this.orb, f = this.face?.fig ? this.face : null; if (f && O.f !== f) { if (O.w > .35 && O.f) { O.w = max(0, O.w - dt * 2.4); if (O.w > .35) return this.round(O, dt), true; } O.f = f; const d = atan2(this.x - f.p.x, this.z - f.p.z); O.x = this.x; O.z = this.z; O.w = 0; O.a = clamp(wrap(d - f.a), -.9, .9); O.to = clamp(O.a * .3, -.3, .3); O.v = 0; }
     if (!O.f) return false; let more = false; if (f) { O.w = min(1, O.w + dt * 1.15); if (O.to != null) { O.a = damp(O.a, O.to, 2.2, dt); if (abs(O.a - O.to) < .004) O.to = null; } else if (O.v) { O.a += O.v * dt; O.v *= Math.exp(-3.2 * dt); if (abs(O.v) < .01) O.v = 0; } more = O.w < 1 || O.to != null || !!O.v; } else { O.v = 0; O.to = null; const a = wrap(O.a); O.a = a; if (abs(a) > 1.15) O.a -= Math.sign(a) * min(abs(a) - 1.1, 3.4 * dt); else O.w = max(0, O.w - dt * 1.5); if (!O.w) O.f = null; more = true; } // 要走了：先繞回前面，不從雕塑中間穿過去
