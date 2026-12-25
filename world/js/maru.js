@@ -1,7 +1,7 @@
 // 路上的丸丸：全世界只有一隻。自己在查理附近走走坐坐；按住可以拎起來，放到車上、放到地上。
 import * as T from '../vendor/three.js';
 import { Kit, mats } from './kit.js';
-import { walker, WALK } from './marumaru.js';
+import { walker, WALK, fur } from './marumaru.js';
 import { quad } from './land-rig.js';
 import { wrap } from './drive.js';
 
@@ -17,7 +17,7 @@ export class Pet { // 可以拎起來、可以坐車的。W：{scene, car, drive
   put(x, z, yaw) { this.off(); this.p.set(x, this.W.up(x, z), z); if (yaw != null) this.yaw = yaw; this.to = null; this.v = 0; this.mode = 'roam'; }
   off() { if (this.g.parent !== this.W.scene) this.W.scene.attach(this.g); this.seat = null; if (this.size) this.g.scale.setScalar(this.size); }
   // ── 手 ──
-  lift() { this.off(); this.mode = 'held'; this.to = null; this.wag = 0; this.vel.set(0, 0, 0); this.from = this.yaw; this.goal = this.p.clone(); }
+  lift() { this.off(); this.lead = null; this.mode = 'held'; this.to = null; this.wag = 0; this.vel.set(0, 0, 0); this.from = this.yaw; this.goal = this.p.clone(); }
   carry(x, y, z) { this.goal?.set(x, y, z); }
   drop(seat, far) { // 放手：有位子就跳上去，沒有就放在地上，待在那裡
     if (this.mode !== 'held') return; if (seat) { this.sitOn(seat, .24); return; } this.mode = 'hop'; this.hop = { a: this.p.clone(), b: new T.Vector3(this.goal.x, 0, this.goal.z), t: 0, d: far || .2, h: far ? .45 : 0, end: () => { this.mode = 'stay'; this.idle = 0; this.sat = span(1.2, 2.5); } }; const [x, z] = this.clear(this.hop.b.x, this.hop.b.z); this.hop.b.set(x, this.W.up(x, z), z);
@@ -37,19 +37,30 @@ export class Pet { // 可以拎起來、可以坐車的。W：{scene, car, drive
     }
   }
 }
-const COAT = mats.solid;
+const EAR = `#include <common>
+attribute vec4 er;uniform vec3 eL,eR,eb,tb;uniform float tg,bk;mat3 rE(vec3 a){float c=cos(a.x),s=sin(a.x);mat3 X=mat3(1.,0.,0.,0.,c,s,0.,-s,c);c=cos(a.z);s=sin(a.z);mat3 Z=mat3(c,s,0.,-s,c,0.,0.,0.,1.);c=cos(a.y);s=sin(a.y);return Z*X*mat3(c,0.,-s,0.,1.,0.,s,0.,c);}`; // 三歲那張皮：耳朵可以往後貼、歪一邊，舌頭可以收起來，項圈可以換成黑的
+const COAT = mats.solid, melt = (m, u, k, e) => { m.onBeforeCompile = s => { s.uniforms.uY = u; if (k) { s.uniforms.fz = { value: .7 }; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vR,vN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=position;vN=normal;'); fur(s); Object.assign(s.uniforms, e); s.vertexShader = s.vertexShader.replace('#include <common>', EAR).replace('#include <color_vertex>', '#include <color_vertex>\nvColor.rgb=mix(vColor.rgb,er.w>0.?vec3(.012,.011,.011):vec3(.62,.4,.12),abs(er.w)*bk);').replace('vR=position;', 'transformed=mix(tb,transformed,1.-er.z*(1.-tg));transformed=er.x>0.?eb+rE(eL*er.x)*(transformed-eb):er.y>0.?vec3(-eb.x,eb.yz)+rE(eR*er.y)*(transformed-vec3(-eb.x,eb.yz)):transformed;vR=position;'); } s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uY;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n{vec2 q=floor(gl_FragCoord.xy);float n=fract(52.9829189*fract(dot(q,vec2(.06711056,.00583715))));if(${k ? 'n>=uY' : 'n<uY'})discard;}`); }; m.customProgramCacheKey = () => 'melt' + k; };
 export class Maru extends Pet {
   constructor(W) {
-    super(); this.init(W); const m = COAT.clone(), o = walker(Kit, mats, m); this.g = o.g; this.b = o.b; this.J = quad(o, { sit: 0, stand: WALK.stand }); this.size = .92; o.g.scale.setScalar(this.size); W.scene.add(o.g); this.p = o.g.position; this.J.tail = (st, go) => { const w = Math.min(1, this.wag + go * .22), s = Math.sin(this.t * (this.wag > .1 ? 13 : 5)); this.b.t0.rotation.set(-.2 * go, s * .42 * w, 0); this.b.t1.rotation.y = s * .32 * w; this.b.t2.rotation.y = s * .28 * w; }; this.key = 'maru';
+    super(); this.init(W); const m = COAT.clone(), o = walker(Kit, mats, m); this.g = o.g; this.b = o.b; this.J = quad(o, { sit: 0, stand: WALK.stand }); this.size = .92; this.skin = [o.m, null]; this.o = o; this.yg = 0; this.uY = { value: 0 }; melt(m, this.uY, ''); o.g.scale.setScalar(this.size); W.scene.add(o.g); this.p = o.g.position; this.J.tail = (st, go) => { const w = Math.min(1, this.wag + go * .22), s = Math.sin(this.t * (this.wag > .1 ? 13 : 5)); const u = this.tailUp || 0, c = Math.max(0, u); this.b.t0.rotation.set(-.2 * go + 1.45 * c + .62 * Math.min(0, u), s * .42 * w, 0); this.b.t1.rotation.set(.55 * c, s * .32 * w, 0); this.b.t2.rotation.set(.5 * c, s * .28 * w, 0); }; this.key = 'maru';
   }
   act(dt, k, x) { const J = this.J, c = this.W.drive; if (k === 'held') J.move(dt, 0, { air: .1, look: Math.sin(this.t * 1.7) * .4, sit: .1, stand: 1 }); else if (k === 'hop') J.move(dt, 0, { air: x.up ? .7 : 0, sit: x.sit, stand: 1 }); else { if (this.chat) { this.look = clamp(wrap(-c.yaw), -1, 1); this.ct += dt; } else this.look = Math.sin(this.t * .43) * .7 + clamp(c.st, -.4, .4); J.move(dt, 0, { sit: 1, look: this.look }); if (Math.abs(c.v) > 1) this.wag = Math.max(this.wag, .3); this.tilt(dt); } }
   // ── 打開他的紀錄：停下來，看著你，坐好 ──
   talk(on) { this.chat = on; if (on) { this.to = null; this.wag = 1; this.ct = 0; if (this.mode === 'roam') this.wait = 3; } else { this.wag = Math.min(this.wag, .5); this.wait = Math.max(this.wait, 2.5); } }
+  // ── 花蓮石頭路（trail.js）：走進那片樹林是三歲的樣子，出來又是現在。同一隻、同一副骨頭，只是換一張皮，一點一點換過去 ──
+  calmFace(dt) { const E = this.face; if (!E || E.back + E.tilt + E.black < .01 && E.tongue > .99) return; E.back = damp(E.back, 0, 4, dt); E.tilt = damp(E.tilt, 0, 4, dt); E.tongue = damp(E.tongue, 1, 4, dt); if (!this.yg) E.black = 0; }
+  ready3() { if (this.skin[1]) return; const m = COAT.clone(), u = this.uE = { eL: { value: new T.Vector3() }, eR: { value: new T.Vector3() }, tg: { value: 1 }, bk: { value: 0 } }; melt(m, this.uY, 'y', u); this.skin[1] = this.o.other('young', m); Object.assign(u, this.skin[1].geometry.userData.face); this.face = { v: [0, 0, 1, 0], get back() { return this.v[0]; }, set back(q) { this.v[0] = q; u.eL.value.x = u.eR.value.x = -1.15 * q; u.eL.value.y = .5 * q; u.eR.value.y = -.5 * q; }, get tilt() { return this.v[1]; }, set tilt(q) { this.v[1] = q; u.eL.value.z = 1.0 * q; }, get tongue() { return this.v[2]; }, set tongue(q) { this.v[2] = u.tg.value = q; }, get black() { return this.v[3]; }, set black(q) { this.v[3] = u.bk.value = q; } }; }
+  young(on, dt) { const k = this.yg, f = this.yg = on ? Math.min(1, k + dt / .7) : Math.max(0, k - dt / .7); if (f === k) return; if (f && !this.skin[1]) this.ready3(); this.uY.value = f; this.skin[0].visible = f < 1; if (this.skin[1]) this.skin[1].visible = f > 0; }
+  ahead(dt) { // 走在車子前面；停下來就回頭看
+    const L = this.lead, g = this.g, a = L.go[0] - this.p.x, b = L.go[1] - this.p.z; if (L.v > .02) this.yaw = turn(this.yaw, Math.atan2(a, b), 5, dt); this.v = damp(this.v, L.v || 0, (L.v || 0) > this.v ? 4 : L.back ? 9 : 6, dt); this.p.x += Math.sin(this.yaw) * this.v * dt; this.p.z += Math.cos(this.yaw) * this.v * dt; this.p.y = this.W.up(this.p.x, this.p.z); this.to = null; this.idle = 0; this.wait = 2; this.lost = 0;
+    const s = this.bs ||= wrap(L.face - this.yaw) < 0 ? -1 : 1; if (!L.back && this.bk < .05) this.bs = 0; this.bk = damp(this.bk || 0, L.back ? 1 : 0, L.back ? 6 : 4, dt); if (L.back) this.wag = Math.max(this.wag, .7); const y0 = L.dir > 0 ? 0 : Math.PI; if (L.back && this.v < .5) this.yaw = turn(this.yaw, y0 + s * .62, 2.4, dt); g.rotation.set(0, this.yaw, 0); this.look = damp(this.look || 0, 0, 3, dt); this.J.move(dt, this.v / this.size, { look: this.look, sit: 0, stand: 1 }); let q = wrap(L.face - this.yaw) * s; if (q < -.6) q += 6.283; this.glance(clamp(q, .2, 2.45) * s); return true;
+  }
+  glance(a) { const k = this.bk || 0, b = this.b; if (k < .01) return; b.spine.rotation.y += a * .08 * k; b.chest.rotation.y += a * .14 * k; b.neck.rotation.y += a * .4 * k; b.neck.rotation.x += .1 * k; b.head.rotation.y += a * .38 * k; b.head.rotation.x += .06 * k; b.head.rotation.z += .12 * Math.sign(a) * k; }
   near() { const c = this.W.drive; return Math.hypot(this.p.x - c.x, this.p.z - c.z); }
   spot(r0, r1) { const c = this.W.drive; for (let i = 0; i < 24; i++) { const a = span(0, 6.283), r = span(r0, r1), x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r * 1.15; if (this.W.free(x, z, .5)) return [x, z]; } return null; }
 
   step(dt) { // 回傳有沒有在動
-    this.t += dt; const g = this.g, c = this.W.drive; this.wag = Math.max(0, this.wag - dt * (this.chat ? 0 : .35)); const h = this.handled(dt); if (h) return h;
+    this.t += dt; const g = this.g, c = this.W.drive; this.wag = Math.max(0, this.wag - dt * (this.chat ? 0 : .35)); const h = this.handled(dt); if (h) return h; if (this.lead) { if (this.chat || this.mode !== 'roam') this.lead = null; else return this.lead.fn ? this.lead.fn(dt) : this.ahead(dt); } this.tailUp = damp(this.tailUp || 0, 0, 3, dt); this.calmFace(dt);
     // ── 在地上 ──
     const dx = this.p.x - c.x, dz = this.p.z - c.z, d = Math.hypot(dx, dz), sp = Math.abs(c.v), S = Math.sin(c.yaw), C = Math.cos(c.yaw), f = dx * S + dz * C, l = dx * C - dz * S, seen = this.W.seen(this.p.x, this.p.z); let run = 1;
     // 車要過來了，往旁邊讓

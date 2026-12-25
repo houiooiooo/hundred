@@ -46,6 +46,15 @@ const D = {
   '看所有畫作': 'See all paintings',
   '打開來聽': 'Listen',
   '丸丸': 'OneOne',
+  '雞': 'Chicken',
+  '吊辮子': 'Hung by the plait',
+  '恐龍': 'Dinosaur',
+  '彈簧馬': 'Spring horse',
+  '丸丸的球': 'OneOne’s ball',
+  '石頭路': 'The stony path',
+  '野溪': 'The wild creek',
+  '第一次看海': 'First time seeing the sea',
+  '照片打不開，等一下再試': 'The photo won’t open. Try again in a moment.',
   '打不開，再按一次': 'It won’t open. Tap again.',
   '家打不開，再按一次': 'The house won’t open. Tap again.',
   '身體載入中': 'Loading the body',
@@ -1518,12 +1527,13 @@ const R = [
   [/^[火水風土]$/, m => EL[m[0]]], [/^(\S+)在(\S+座)$/, X((p, s) => `${p} in ${s}`)], [/^([火水風土])元素的(根|大地)$/, m => m[2] === '根' ? `Root of ${EL[m[1]]}` : `Earth of ${EL[m[1]]}`], [/^(學的人|動的人|懂的人|做主的人)，([火水風土])裡的([火水風土])$/, X((p, a, b) => `${p}, ${low(b)} within ${low(a)}`)],
   [/^(.+)的資訊$/, (m, t) => card(m[1], t) && `About ${card(m[1], t)}`], [/^(.+)（逆位）$/, (m, t) => card(m[1], t) && `${card(m[1], t)} (reversed)`], [/^我在百千世界抽到：(.+)。$/, (m, t) => { const L = m[1].split('、').map(z => card(z, t)); return L.includes(null) ? null : `In Hundred World I drew: ${L.join(', ')}.`; }],
   // 丸丸
+  [/^(雞|野溪) (\d)$/, (m, t) => `${t(m[1])} ${m[2]}`],
   [/^([^；]+(?:；[^；]+)+)$/, (m, t) => { const L = m[1].split('；').map(t); return L.includes(null) ? null : L.join('; '); }],
 ];
 
 bwLang.en({ D, S, R,
   // 不翻的地方：他的詩、文章、書名。裡面夾的按鈕照翻
-  no: '.bk-a,.bk-l,.bk-s,.rd-a,.bq-r article,.bq-n,.lt', yes: '.bk-l time,.bk-a>time,.rd-f,.rd-w,.bk-n[data-ui],.rd-a>.busy',
+  no: '.bk-a,.bk-l,.bk-s,.rd-a,.bq-r article,.bq-n,.lt', yes: '.bq-n[data-ui],.bk-l time,.bk-a>time,.rd-f,.rd-w,.bk-n[data-ui],.rd-a>.busy',
   ink: new Set(['百千報']), // 報頭照舊
   name: /^我的蛋 \d+$/,
 });

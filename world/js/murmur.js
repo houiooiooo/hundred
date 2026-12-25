@@ -97,7 +97,7 @@ export function murmur({ S, world, stage, busy = () => false }) {
     if (n !== pv && may(.1)) pv < 0 ? paper(true) : n < 0 ? paper(false) : turn();
     if (!!C !== !!cam && may(.1)) C ? paper(true) : paper(false); else if (C && m && !dn && may(.1)) turn();
     if (w && !wet && may(0)) drip();
-    if (a !== aim && a && aim && may(.2)) touch(a === '0.00,0.00' ? .03 : .06);
+    if (a !== aim && a && aim && !V?.quiet && may(.2)) touch(a === '0.00,0.00' ? .03 : .06);
     aim = a; pg = p; pv = n; cam = C; dn = m; wet = w;
   }
   document.addEventListener('click', e => { if (where !== 'home' || S.page === 'tarot' || S.page === 'diary' || !e.target.closest?.('button,a,[data-i]') || e.target.closest('#nav,#b-mute')) return; setTimeout(() => { if (where === 'home' && may(.25)) touch(.045); }, 110); }, true); // 其他按得到的：前一天、清單、分頁。剛剛已經響過就不再響；塔羅和日記本本來就有自己的紙聲

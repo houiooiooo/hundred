@@ -61,7 +61,7 @@ export const mats = {
 export function meshOf(parts, { ghost = false, shadow = true } = {}) {
   const g = new T.Group();
   for (const k of ['solid', 'glass', 'glow']) if (parts[k]) {
-    const m = new T.Mesh(parts[k], ghost ? mats.ghost : mats[k]);
+    const m = new T.Mesh(parts[k], ghost ? mats.ghost : k === 'solid' && parts.mat || mats[k]);
     m.castShadow = shadow && k !== 'glow'; m.receiveShadow = k === 'solid';
     if (k === 'glass') m.renderOrder = 2;
     g.add(m);

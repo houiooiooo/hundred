@@ -1,6 +1,8 @@
 // 路邊的東西。每一種只做一次，之後重複使用。
 import { Kit } from './kit.js';
 import { marumaru } from './marumaru.js';
+import { Fine, FINE as ALL } from './things-fine.js'; // 做細過的（清單 objects/README.md），有同名、而且主編點過頭的用它的
+import { has, NO } from './fine-on.js';
 
 const C = {
   paper: '#f7f1e6', white: '#fffdf7', ink: '#23211f', grey: '#8d8780', lgrey: '#cfc9c0', steel: '#aab2b8', dsteel: '#5f686f',
@@ -176,10 +178,11 @@ const B = {
   bulb(k) { k.sph(.13, '#ffe3a0', { x: .56, y: 2.69, sy: .7, layer: 'glow' }); },
 };
 
+const FINE = Object.fromEntries(Object.entries(ALL).filter(([k]) => has(NO[k]))); Object.assign(B, FINE); B.chicken ||= B.steak; if (FINE.easel) B.art = FINE.art = FINE.easel; // 這邊的畫架是空白的
 const cache = new Map();
 export function parts(kind, small = false) {
   if (!B[kind]) kind = 'note';
-  const id = kind + (small ? '-s' : ''); if (!cache.has(id)) { const k = new Kit(); B[kind](k, small); cache.set(id, k.build()); }
+  const id = kind + (small ? '-s' : ''); if (!cache.has(id)) { const k = FINE[kind] ? new Fine() : new Kit(); B[kind](k, small); cache.set(id, k.build()); }
   return cache.get(id);
 }
 export const kinds = Object.keys(B);

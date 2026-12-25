@@ -18,7 +18,7 @@ export class Drive {
   get busy() { return !!(this.goal || this.rail) || abs(this.v) > .01; }
 
   step(dt) {
-    if (this.rail) return this.ride(dt); const v0 = this.v, G = this.goal; let want = 0, st = 0, brake = 15, gas = 9;
+    if (this.rail) return this.ride(dt); const x0 = this.x, z0 = this.z, y0 = this.yaw, v0 = this.v, G = this.goal; let want = 0, st = 0, brake = 15, gas = 9;
     if (G) {
       G.t += dt; const [gx, gz] = this.keep(G.x, G.z), s = sin(this.yaw), c = cos(this.yaw), dx = gx - this.x, dz = gz - this.z, d = hypot(dx, dz), f = dx * s + dz * c, l = dx * c - dz * s, fr = f + RA, al = atan2(l, fr), L2 = max(.6, l * l + fr * fr);
       // 要不要倒車：東西在車尾後面不遠、或在轉不進去的圈圈裡、或前面卡住了
@@ -33,7 +33,7 @@ export class Drive {
       // 往前看幾條弧線，挑一條不會撞、又最接近想去的方向
       const N = this.near(this.x, this.z, 8).filter(o => o.box); if (N.length) { const sp = abs(this.v), look = clamp(1.3 + sp * .5, 1.8, 5.6), lim = !G.hold && !B ? min(look, d + .4) : look; let best = 1e9, bs = st, bh = 1; for (let i = -7; i <= 7; i++) { const q = i ? clamp(st + i * .15, -LOCK, LOCK) : st, h = this.clear(q, dir, lim, N), k = abs(q - st) * (G.hold ? 1.5 : 1.05) + (1 - h) * (B ? 1 : 3.4) + abs(q - this.st) * .12; if (k < best) { best = k; bs = q; bh = h; } } st = bs; const room = bh * lim; if (bh < 1) want = sign(want) * min(abs(want), max(G.hold ? 1.6 : .9, sqrt(2 * 9 * max(0, room - .35)))); this.room = room; } else this.room = 9;
       const turn = sqrt(15 / max(.001, abs(tan(st)) / WB)); want = clamp(want, -turn, turn);
-      if (abs(want) > .8 && abs(this.v) < .55) { this.wait += dt; if (this.wait > .38) { this.wait = 0; if (B) this.back = null; else this.back = { k: 'out', t: .75, s: st || l || 1 }; G.bump = (G.bump || 0) + 1; } } else this.wait = max(0, this.wait - dt * 2);
+      if (abs(want) > .8 && (abs(this.v) < .55 || this.jam)) { this.wait += dt; if (this.wait > .38) { this.wait = 0; if (B) this.back = null; else this.back = { k: 'out', t: .75, s: st || l || 1 }; G.bump = (G.bump || 0) + 1; } } else this.wait = max(0, this.wait - dt * 2);
       if (!G.hold) { if (d < G.best - .05) { G.best = d; G.still = 0; } else G.still += dt; const near = d < .3 || (abs(f) < .3 && d < 1.15) || (d < 1 && f * dir < 0); if (near || G.still > 3.2 || G.bump > 4) { this.goal = null; this.back = null; want = 0; } }
     }
     if (want * this.v < -.05) want = 0; // 換檔前先停
@@ -41,7 +41,7 @@ export class Drive {
     const ds = st - this.st, r = (5.2 - min(2.2, abs(this.v) * .16)) * dt; this.st += clamp(ds * min(1, 14 * dt), -r, r); if (!G) this.st *= Math.exp(-(abs(this.v) > .3 ? 3 : .6) * dt);
     this.om = this.v / WB * tan(this.st); const mid = this.yaw + this.om * dt * .5; // 後輪跟著車頭走
     let rx = this.x - sin(this.yaw) * RA, rz = this.z - cos(this.yaw) * RA; rx += sin(mid) * this.v * dt; rz += cos(mid) * this.v * dt; this.yaw = wrap(this.yaw + this.om * dt); this.x = rx + sin(this.yaw) * RA; this.z = rz + cos(this.yaw) * RA;
-    this.touch(dt); const [kx, kz] = this.keep(this.x, this.z); if (kx !== this.x || kz !== this.z) { this.x = kx; this.z = kz; this.v *= Math.exp(-6 * dt); }
+    this.touch(dt); this.jam = hypot(this.x - x0, this.z - z0) < .4 * dt && abs(wrap(this.yaw - y0)) < .25 * dt; const [kx, kz] = this.keep(this.x, this.z); if (kx !== this.x || kz !== this.z) { this.x = kx; this.z = kz; this.v *= Math.exp(-6 * dt); }
     this.acc = (this.v - v0) / max(dt, 1e-3);
   }
   clear(st, dir, len, N) { // 照這個方向盤開，走多遠才會碰到（0 到 1）

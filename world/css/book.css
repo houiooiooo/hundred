@@ -9,7 +9,12 @@
 .bq-r article{max-width:620px;margin:0 auto;padding:calc(84px + env(safe-area-inset-top)) 28px calc(90px + env(safe-area-inset-bottom));font-size:18px;line-height:2;-webkit-user-select:text;user-select:text}
 .bq-r h1{font-size:30px;font-weight:600;line-height:1.35}.bq-r time{display:block;font-size:15px;color:#6d6156;margin:6px 0 0}.bq-r h1+:not(time),.bq-r time+*{margin-top:1.5em}.bq-r p{margin:0 0 1.1em}.bq-r .lines p{margin:0 0 .5em}.bq-r img{display:block;width:100%;height:auto;border-radius:6px;margin:1.2em 0 .4em}.bq-r figcaption{font-size:15px;color:#6d6156}
 
-.bq{z-index:16}.bq.read{z-index:30}.bq-h1{right:12px;display:none!important}.bq.road>.ic{display:none!important}.bq.road{--tx:var(--fg)}.bq.road .bq-n,.bq.isle .bq-n{bottom:calc(var(--nav) + 14px)}.bq.road .bq-n{right:44px}
+.bq{z-index:16}.bq.read{z-index:30}.bq-h1{right:12px;display:none!important}.bq.road>.ic{display:none!important}.bq.road{--tx:var(--fg)}.bq.road .bq-n,.bq.isle .bq-n{bottom:calc(var(--nav) + 14px)}.bq.road .bq-n{right:44px;text-shadow:0 0 2px var(--sky),0 0 4px var(--sky),0 0 7px var(--sky),0 0 12px var(--sky)}
 .bq.isle .bq-x,.bq.isle.wait .ic{display:none!important}.bq.isle .bq-h1{display:grid!important}.bq.isle.wait .bq-h1{display:none!important}.bq.isle .bq-m{right:62px}.bq.isle .bq-r,.bq.road .bq-r{bottom:0}
 .mist{position:absolute;inset:0 0 var(--nav);pointer-events:none;opacity:0;z-index:4}#app.isle .top,#app.isle .scrub,#app.isle .cloud{display:none}
 .bq-w{margin-top:3em!important;font-size:15px}.bq-w a{color:#6d6156;text-underline-offset:4px}
+/* 真的發生過的那幾樣：照片 */
+.bq-p{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:calc(64px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));box-sizing:border-box}
+.bq-s{display:flex;align-items:center;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none}.bq-s::-webkit-scrollbar{display:none}.bq-s.one{justify-content:center}
+.bq-r .bq-s img{flex:none;margin:0;width:min(calc(100vw - 64px),620px,calc(68vh * var(--r)));height:auto;scroll-snap-align:center;border-radius:4px}.bq-r .bq-s.one img{width:min(calc(100vw - 40px),680px,calc(74vh * var(--r)))}
+.bq-a{align-self:center;min-height:44px;padding:0 14px;font-size:17px;color:#221d19}
