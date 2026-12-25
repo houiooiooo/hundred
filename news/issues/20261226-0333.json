@@ -1,0 +1,273 @@
+{
+ "published": "2026-12-26T03:33:00+08:00",
+ "date": "2026-12-26",
+ "weekday": "星期六",
+ "edition": "morning",
+ "issue_no": 56,
+ "art": 82,
+ "order": [
+  "far",
+  "now",
+  "tattoo",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "opening": "挪動",
+ "far": {
+  "question": "",
+  "title": "插在藍冰上的竹竿",
+  "pre": "研究者在南極藍冰上插竹竿、用 GPS 量測冰面的變化，為尋找可能藏在淺處的百萬年冰選擇鑽探地點。",
+  "source": {
+   "title": "International Polar Foundation: FROID, searching for million-year-old ice",
+   "url": "https://www.polarfoundation.org/en/news/froid-searching-million-year-old-ice"
+  },
+  "tags": [
+   "科學",
+   "環境",
+   "時間"
+  ],
+  "body": "12 月 8 日，四位研究者和一位野外嚮導從比利時的南極站出發，拖著兩只貨櫃在冰上走了兩天。一只改裝成住處，煮飯、休息、躲風都在裡面；另一只是冷凍櫃，讓冰樣保持在零下 25 度 [1]。\n\n他們去的地方叫 Balchenfjella，離研究站約 150 公里 [2]。在那裡的藍冰區，地面呈藍色。一般的雪夾著很多空氣，看起來是白色；冰被壓得很密，空氣少，紅光被吸收得多，就透出藍色。這種藍冰只占南極洲表面大約 1% [3]。\n\n他們要找一百萬年以上的冰。這麼老的冰通常壓在冰原深處，藍冰中卻可能在淺的地方碰到：冰一直在慢慢流，流動把深處的老冰往上推，強風再把上面較新的冰一層層帶走 [4]。\n\n量這件事的工具是竹竿。隊員把竹竿直直插進藍冰，之後看它露出多少，就知道冰面少了多少。旁邊再用 GPS 記下位置，追蹤往後幾年冰走了多遠 [1]。\n\n天氣允許的話，他們會待到 1 月第一週。這一季量到的結果，會決定以後在哪裡鑽一支兩三百公尺的冰芯 [1]。百萬年的冰在不在那裡，現在還不知道。",
+  "notes": [
+   "國際極地基金會（International Polar Foundation）2026-12-21：FROID 計畫，隊員 Maaike Izeboud、Sarah Wauthy、Zoe Bosman、Abby Hudak 與嚮導 Fernando Inostroza；竹竿原文 pieces of bamboo set up vertically on the blue ice to monitor ice ablation rates；冰芯 200–300 公尺：https://www.polarfoundation.org/en/news/froid-searching-million-year-old-ice",
+   "布魯塞爾自由大學 BE COOL 計畫：距研究站 150 公里；當地隕石落地的年代，提示可能有數十萬年到超過百萬年的冰：https://hydr.vub.be/projects/be-cool",
+   "NASA Earth Observatory（2026-03-30）：藍冰氣泡較少、較多吸收紅光，約占南極洲表面 1%；https://science.nasa.gov/earth/earth-observatory/seeing-blue-during-schirmachers-summer-melt-season/ ；TanDEM-X 南極地表高程模型研究（2021）§2.3：https://tc.copernicus.org/articles/15/5241/2021/index.html",
+   "國際極地基金會 2026-12-18：the movement of the ice sheet pushes old ice up close to the surface；強風造成的消融移走表面的冰：https://www.polarfoundation.org/en/news/scientists-begin-fieldwork-pea-awaits-newcomers",
+   "Izeboud et al.（2026），Open Research Europe 6:17，2024–2025 年前季 FROID Nils Larsen 藍冰區實地研究，圖10、12：https://doi.org/10.12688/openreseurope.21562.2 （非本季考察照片，CC BY 4.0）。"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-far.webp",
+    "href": "https://ore.eu/article/download/1212/4149/26744#page=20",
+    "alt": "一片平坦的淡藍色冰面，滿布細裂紋，中間直直插著一小截竹竿，上面纏一圈黃膠帶；遠處是白色雪地和藍天。",
+    "caption": "2024–2025 年前一季，FROID 隊插在 Nils Larsen 藍冰區的竹竿，約 20 公分露出冰面。Izeboud et al.（2026），Open Research Europe 6:17，Fig. 10，CC BY 4.0。非本季 Balchenfjella 現場。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-far-2.webp",
+    "href": "https://ore.eu/article/download/1212/4149/26744#page=22",
+    "alt": "左邊是一台黃黑色的手持衛星定位儀；右邊的藍冰上，同樣的儀器平放在竹竿旁，前景有雪上摩托車，遠處一人背著背包跪在冰上。",
+    "caption": "同一前季的衛星定位（GNSS）儀器、它在冰面上的量測位置，以及遠方取樣的隊員。Izeboud et al.（2026），Fig. 12，CC BY 4.0。非本季現場。"
+   }
+  ]
+ },
+ "now": {
+  "question": "",
+  "title": "跟著月亮起伏的地面",
+  "pre": "月亮和太陽的引力讓地殼產生固體潮；日內瓦附近曾運轉的 LEP 加速器也量得這種變化對粒子束能量的影響。",
+  "source": {
+   "title": "CERN：LEP, the moon, and the TGV",
+   "url": "https://cds.cern.ch/record/43323/files/poster-2000-063.pdf"
+  },
+  "tags": [
+   "物理",
+   "科學"
+  ],
+  "body": "月亮和太陽的引力拉動海水，也拉動岩石。腳下的地殼跟著鼓起一點，再落回去，大約一天兩次，叫做固體潮 [1][2]。\n\n日內瓦附近的地下，有一圈 26.7 公里長的環形隧道，歐洲核子研究組織曾在裡面運轉一台叫 LEP 的粒子加速器。物理學家估算，那裡的地殼最多會上下 25 公分；整圈隧道的周長跟著變化約一公釐，粒子束的能量也因此改變 [2]。\n\n這種變化很慢，平常難以察覺 [3]。樓房、樹、街道和人一起升降，肉眼也很難從身邊的地景辨認。",
+  "notes": [
+   "美國地質調查所（USGS）圖說：地下水位隨固體潮一天升降兩次（water levels rise and fall twice a day）：https://www.usgs.gov/media/images/earth-tides",
+   "CERN（2000），LEP, the moon, and the TGV，25 公分、26.7 公里與約 1 公釐：https://cds.cern.ch/record/43323/files/poster-2000-063.pdf ；1993 年研究 Effects of Tidal Force on the Beam Energy in LEP（24 小時束能測量對照潮汐模型）：https://proceedings.jacow.org/p93/PDF/PAC1993_0044.PDF",
+   "USGS，Volcano Watch—Earth tides and volcano monitoring（固體地面的微小、緩慢周期性變化，需高靈敏儀器）：https://www.usgs.gov/news/volcano-watch-earth-tides-and-volcano-monitoring"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-now.webp",
+    "href": "https://www.usgs.gov/media/images/earth-tides",
+    "alt": "折線圖：一口井的水位在一天多裡先降後升再降，介於地面下 5.09 到 5.28 英尺之間，中央有 USGS 浮水印。",
+    "caption": "阿帕拉契山一口監測井的水位隨固體潮起伏，2025 年 1 月 2 日到 3 日，縱軸是地面下深度（英尺），初步資料。美國地質調查所（USGS），公有領域。不是日內瓦的地面位移測量。"
+   }
+  ],
+  "ednote": "原始資料｜CERN 官方海報（2000）與 1993 年論文，有粒子束能量的實測和潮汐模型對照。https://cds.cern.ch/record/43323/files/poster-2000-063.pdf ｜https://proceedings.jacow.org/p93/PDF/PAC1993_0044.PDF"
+ },
+ "tattoo": {
+  "topic": "製圖",
+  "question": "",
+  "title": "在影印機玻璃上拖歪的圓",
+  "pre": "Thomas Hooper 把電腦畫好的同心圓印出來，在影印機玻璃上拖動，再把變形的線條轉為 Tomm Li 背上的刺青稿。",
+  "source": {
+   "title": "Thomas Hooper: Tomm Li, a back piece",
+   "url": "https://meditationsinatrament.com/2024/06/21/tomm-li-skull-shifting-across-multiple-realities-a-back-piece/"
+  },
+  "tags": [
+   "創作",
+   "器材",
+   "工藝"
+  ],
+  "body": "Tomm Li 背上那片扭動的黑線，有一部分是在影印機上拖出來的。\n\n替他刺的是英國刺青師 Thomas Hooper，作品裡常有幾何圖樣。2024 年 6 月，他在自己的網站寫下這張背的做法：先在電腦的繪圖軟體裡畫同心圓，把圓扭歪；再印出來，放上影印機的玻璃，拖著紙走，讓線再歪一次；最後拿這些圖去做轉印稿 [1]。\n\n影印機掃描時，掃描頭逐行讀取圖像。紙若在讀取途中挪動，不同時刻讀到的線就會接在不同位置，圓因而可能被拉長、折彎 [2]。電腦裡的扭曲可以退回上一步，這次的紙張移動則無法逐步還原。\n\nHooper 說，他想要的是東西失去平衡、變了形的感覺。起點是刺青師 ROXX 的抽象黑色作品，但他不想模仿，所以另找一個長出線條的辦法 [1]。\n\n把偶然放進製圖，他早就在做。2017 年他說過，會用手機從奇怪的角度拍自己的畫，再修整、轉成向量、重複排列，得到自己原本想不到的圖樣 [3]。\n\nLi 自己也是刺青師，香港出身，在英國里茲工作。他連續被刺了兩天。那篇紀錄貼出時，背的主要部分已經完成，兩腿後側到小腿還只有描線 [1]。",
+  "notes": [
+   "Thomas Hooper，2024-06-21，Tomm Li, skull shifting across multiple realities (A Back Piece)：concentric circles in illustrator；dragged them on the flatbed of a photocopier；representative of things being off balance and warped：https://meditationsinatrament.com/2024/06/21/tomm-li-skull-shifting-across-multiple-realities-a-back-piece/",
+   "Canon Science Lab，Two Types of Scanner Mechanism：https://global.canon/en/technology/s_labo/light/003/07.html 。掃描原理解釋是本報的說明，Hooper 的紀錄沒有寫影印機型號，也沒有寫拖動的方向與速度。",
+   "Hypebeast，2017 年 4 月訪談：I like the idea of chance where I will do one drawing and photograph it in a funny angle on my phone；vectorize it and repeat it：https://hypebeast.com/2017/4/thomas-hooper-tattoo-artist-hypebeast-magazine-interview"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Waving_goodbye_(Fluzwup).jpg",
+    "alt": "掃描出來的一隻手掌，中間三根手指像波浪一樣左右彎曲，背景是一道道黃色與黑色的條紋。",
+    "caption": "移動的手指經平板掃描形成波紋。Fluzwup《Waving goodbye》（2008），公有領域。非 Hooper 作品。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-tattoo-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Epson_V850_scanner_open_20230920.jpg",
+    "alt": "一台打開上蓋的黑色平板掃描器，看得到玻璃檯面和底下的機件，正面標著 Epson Perfection V850 Pro。",
+    "caption": "Epson V850 平板掃描器開蓋。Santeri Viinamäki（2023），CC BY-SA 4.0。非 Hooper 使用的機型。"
+   }
+  ],
+  "ednote": "作品原頁｜Hooper 本人的紀錄與成品照。https://meditationsinatrament.com/2024/06/21/tomm-li-skull-shifting-across-multiple-realities-a-back-piece/"
+ },
+ "music": {
+  "topic": "配器",
+  "question": "",
+  "title": "〈The Astounding Eyes of Rita〉之前的兩人排練",
+  "pre": "Anouar Brahem 先與低音單簧管手 Klaus Gesing 排練，四位樂手在錄製《The Astounding Eyes of Rita》時才真正成為樂團。",
+  "source": {
+   "title": "Spotify: Anouar Brahem — The Astounding Eyes of Rita",
+   "url": "https://open.spotify.com/track/6NAXW6IwUyswJk9bHe4y9S"
+  },
+  "tags": [
+   "創作",
+   "非洲",
+   "人物"
+  ],
+  "body": "〈The Astounding Eyes of Rita〉錄音之前，義大利北部的烏迪內先有過兩人的排練：突尼西亞的 Anouar Brahem 彈烏德琴，德國的 Klaus Gesing 吹低音單簧管。鼓和貝斯都還沒來 [1]。\n\n烏德琴是阿拉伯音樂裡的撥弦樂器，短頸、梨形琴身。Brahem 2021 年受訪時說，它是室內樂的樂器，「不是和所有音色都合得來」；低音單簧管的音色很打動他，和烏德琴特別相配 [2]。唱片廠牌 ECM 的製作人 Manfred Eicher 知道他這個偏好，就先安排兩人碰面，試試合不合 [1]。\n\nBrahem 作曲時先只想旋律，用什麼樂器是後來的事 [1]。Brahem 先與各位樂手分別合作，另外兩位是瑞典的 Björn Meyer 彈貝斯，以及黎巴嫩的 Khaled Yassine 打杯狀的 darbuka 和框鼓 bendir。2008 年 10 月，四個人在烏迪內的 Artesuono 錄音室錄完同名專輯，隔年 9 月發行。Brahem 說，他們是在錄音的時候才真正成為一個樂團 [1]。\n\n他在 2021 年談演奏時說，曲子都是寫好的，但他常留一塊給即興。那也不是完全的自由，因為每一首都有自己的世界 [2]。\n\n這首曲子排在專輯第四，8 分 41 秒。整張唱片題獻給巴勒斯坦詩人達爾維什（Mahmoud Darwish），他在錄音那一年過世 [1]。",
+  "notes": [
+   "ECM 2075 專輯頁與背景訪談：Manfred helped to set up rehearsals, with just Klaus and myself, in Udine；Ideas for instrumentation come later；But we really came together as a band during the record production；題獻 Mahmoud Darwish（1941–2008）：https://ecmrecords.com/product/the-astounding-eyes-of-rita-anouar-brahem/ 。可聽：Spotify https://open.spotify.com/track/6NAXW6IwUyswJk9bHe4y9S",
+   "第戎歌劇院 2021 年訪談（Camille Prost）：Le oud est un instrument de musique de chambre qui ne s'accorde pas avec tous les timbres；Toutes les compositions sont écrites, oui, mais je laisse souvent une part à l'improvisation：https://opera-dijon.fr/fichier/rte/ITW-Anouar-Brahem_2911.pdf"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-music.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:05.10.2017_Anouar_Brahem_Quartett_in_K%C3%B6ln.jpg",
+    "alt": "教堂祭壇前，一排點燃的長蠟燭下，四位黑衣樂手由左到右站著吹低音單簧管、坐著彈烏德琴、彈電貝斯、打杯狀鼓；前景是觀眾的背影。",
+    "caption": "同一陣容的四位樂手，2017 年 10 月 5 日在科隆 Trinitatiskirche 演出。Hajowi-man，CC BY-SA 4.0。非 2008 年錄音現場。"
+   }
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/6NAXW6IwUyswJk9bHe4y9S",
+    "title": "Anouar Brahem〈The Astounding Eyes of Rita〉",
+    "caption": "Anouar Brahem〈The Astounding Eyes of Rita〉"
+   }
+  ]
+ },
+ "news": {
+  "question": "",
+  "title": "印尼法院替「企業」兩個字畫了界線",
+  "pre": "印尼憲法法院裁定，民間企業不得代政府使用國家戰略計畫的公共利益用地取得程序；既有計畫的影響仍不清楚。",
+  "source": {
+   "title": "印尼憲法法院：國家戰略計畫不是絕對權限，須服從憲法",
+   "url": "https://www.mkri.id/berita/proyek-strategis-nasional-bukanlah-kewenangan-absolut%2C-harus-tunduk-pada-konstitusi-26402"
+  },
+  "tags": [
+   "土地",
+   "原住民",
+   "法律",
+   "環境"
+  ],
+  "body": "12 月 22 日，印尼憲法法院裁定：中央或地方政府無法自行辦理國家戰略計畫的公共利益用地取得、交由「企業」辦理時，這兩個字只能指國營或地方公營企業 [1]。民間公司不能再走這套替公共利益徵地的程序，只能在開發階段加入 [2]。\n\n「國家戰略計畫」是印尼政府給大型建設的一種身分，掛上它，用地和審查可以加速。蘇拉威西的鎳加工區、巴布亞的糧食農場都在內 [2]。提告的是 8 個民間團體和 13 位個人，其中有住在計畫區裡的居民 [1][3]。\n\n2025 年 9 月 22 日，利博里烏斯・莫伊文德（Liborius Kodai Moiwend）到庭作證，他是南巴布亞馬老奇一個氏族的族長。他說，計畫開始前沒有人來和地主坐下談，「他們像小偷一樣進來」；約三百輛挖土機運進來，族人設路障也沒擋住，那片沼澤和森林裡再也找不到食物和水 [4]。同一天，政府找來的證人住在倫邦島，他說自己搬遷後拿到了房子、土地和權狀 [4]。\n\n法院沒有取消這個制度。它要求加速時仍要顧到公眾參與和環境；變更農地用途要備妥同等替代農地；涉及國家戰略利益的林地用途變更，須取得國會的審議意見 [1]。\n\n提告的法律扶助會要求幾個計畫立刻暫停，包括糧食農場 [2]。隔天，經濟統籌部長艾朗卡（Airlangga Hartarto）說，計畫「不會停」，往後民間公司得自己去買地 [5]。裁定對已經動工的計畫有什麼影響，路透社寫的是還不清楚 [2]。",
+  "notes": [
+   "印尼憲法法院 2026-12-22 新聞稿，第 112/PUU-XXIII/2025 號判決，部分准許。「企業」（Badan Usaha）須解作「國營企業及／或地方公營企業」，否則違憲；聲請人為 YLBHI、WALHI 等 8 個團體與 13 位個人。新聞稿內文把宣判日誤植為「星期二（21/12）」，12 月 22 日才是星期二，官方庭訊逐字稿亦載22日：https://www.mkri.id/berita/proyek-strategis-nasional-bukanlah-kewenangan-absolut%2C-harus-tunduk-pada-konstitusi-26402 ；宣判主文第四至七項：https://s.mkri.id/public/content/persidangan/risalah/15468_Risalah-pdf_Putusan%20112.143.168.189.197.203.213.238.441.PUU-XXIII.2025%20tgl%2022%20Desember%202026%20.pdf#page=28",
+   "路透社 2026-12-22 報導（Kitco 轉載），法院原話英譯：「Private companies may only be involved at the development stage.」報導也寫明，對既有計畫的影響仍不清楚：https://www.kitco.com/news/off-the-wire/2026-12-22/indonesia-court-bars-private-firms-acquiring-land-strategic-projects",
+   "印尼法律扶助基金會聯盟（YLBHI）2026-04-06 聲明：12位居民（含倫邦島、南巴布亞、北加里曼丹等地）與1位倡議者、8個團體：https://ylbhi.or.id/informasi/siaran-pers/berlarutnya-pembacaan-putusan-permohonan-jr-psn-merupakan-bentuk-pembiaran-mk-atas-pelanggaran-hak-korban/",
+   "憲法法院 2025-09-22 庭訊紀錄報導。莫伊文德原話：「Mereka masuk seperti pencuri.」挖土機數量與土地現況是他的證詞；他也說清除森林時有軍人在場。政府方證人是 Syamsuddin：https://www.mkri.id/berita/nilai-rusak-sumber-penghidupan,-warga-merauke-keluhkan-psn-program-%E2%80%9Cfood-estate%E2%80%9D--23800",
+   "安塔拉通訊社 2026-12-23，艾朗卡原話：「Tidak akan, tidak akan diberhentikan.」https://www.antaranews.com/berita/5935061/menko-airlangga-pastikan-psn-tidak-dihentikan-usai-putusan-mk"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-news.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Lokasi_Papua_Selatan_Kabupaten_Merauke.svg",
+    "alt": "南巴布亞省的行政區圖，最南邊靠海、緊鄰東側國界的一大片塗成紅色，其他行政區是淡黃色。",
+    "caption": "馬老奇行政區的位置。紅色是行政區，不是實際徵地範圍。Envapid（2023），CC BY-SA 4.0。"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/okUuoiE30sY",
+   "href": "https://www.youtube.com/watch?v=okUuoiE30sY",
+   "title": "印尼憲法法院宣判，第 112/PUU-XXIII/2025 號",
+   "caption": "影片｜印尼憲法法院 2026 年 12 月 22 日宣判，案號 112/PUU-XXIII/2025（印尼語）。"
+  }
+ },
+ "astro": {
+  "domain": "塔羅",
+  "question": "",
+  "title": "石椅上的四個羊頭",
+  "pre": "皇帝牌的石椅、羊頭、鎧甲、權杖與金球，呈現權力、執行與保護，也可與十五世紀的 Cary-Yale 皇帝牌對照。",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: IV. The Emperor",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar04.htm"
+  },
+  "tags": [
+   "塔羅",
+   "藝術史",
+   "符號"
+  ],
+  "body": "偉特塔羅（Rider-Waite-Smith，1909 年）大阿爾克那第四號是皇帝，牌頂印 IV，牌底印 THE EMPEROR [1]。\n\n一個白色長鬚的老人，正面坐在厚重的灰色石椅上，戴金冠，穿紅袍。袍子下面露出金屬護腿：他坐在王座上，還穿著鎧甲。右手（畫面左側）的權杖頂端是一個環，Waite 叫它 crux ansata，也就是古埃及的安卡，代表生命；左手托著一顆金球，代表他管的世界 [2][3]。石椅上有四個羊頭，椅背兩角各一個，扶手前端各一個。背後是光禿的岩山，山腳一道窄窄的水，天空是橙色的 [1][3]。\n\nWaite 的解釋很直接：皇帝是執行與實現，是這個世界的權力 [2]。羊頭是公羊，現在的讀法把它連到白羊座和守護白羊的火星 [3]。白羊是火象，也是開創星座，說的是起頭和先動手；火星管行動和衝勁。合起來，是一個把事情定下來、也守得住的人。\n\n正位，Waite 列的包括穩定、力量、保護、實現、理性、信念、權威、意志。逆位不是只有專制：他也寫了仁慈、同情、信用，還有阻礙和不成熟 [4]。常聽到的「控制過頭」「不肯變通」，是現代的整理 [3]。同樣一副鎧甲，可以讀成保護，也可以讀成脫不下來。\n\n前一張女皇靠著軟墊，坐在麥田前面；皇帝坐的是石頭，四周幾乎不長東西。\n\n更早的皇帝身邊有人。十五世紀的 Visconti di Modrone 塔羅（又稱 Cary-Yale，耶魯大學藏）裡，皇帝也正面坐著，拿細杖和金球，身旁圍著四個人，其中一人雙手捧著一頂冠冕 [5]。到了 1909 年這張，侍從都不見了，留下羊頭、石椅和山。",
+  "notes": [
+   "Pamela Colman Smith，The Emperor，1909 年原牌掃描，公有領域：https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
+   "Waite《The Pictorial Key to the Tarot》IV. The Emperor：He is a crowned monarch … the arms of which are fronted by rams' heads；executive and realization；Crux ansata for his sceptre and a globe in his left hand：https://sacred-texts.com/tarot/pkt/pktar04.htm",
+   "現代讀法（紅袍、鎧甲、安卡代表生命、球代表世界、四個羊頭與白羊座、火星、山腳的河）：https://biddytarot.com/tarot-card-meanings/major-arcana/emperor/",
+   "Waite 占卜義：正位 Stability, power, protection, realization … reason, conviction; also authority and will；逆位 Benevolence, compassion, credit … obstruction, immaturity：https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings",
+   "Cary-Yale 塔羅的皇帝，耶魯大學拜內克圖書館藏，公有領域圖檔。Smith 是否看過這張，沒有資料：https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_The_Emperor.jpg"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
+    "alt": "偉特塔羅的皇帝：白色長鬚、戴金冠的老人穿紅袍坐在灰色石椅上，右手拿頂端有環的權杖，左手托金球，袍下露出鎧甲護腿；石椅上四個羊頭，背後是岩山和橙色天空。",
+    "caption": "Pamela Colman Smith，偉特塔羅〈皇帝〉（1909），公有領域。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_The_Emperor.jpg",
+    "alt": "十五世紀的手繪皇帝牌：金色花紋底上，穿深色鎧甲的皇帝正面坐著，拿細杖和金球；身旁圍著四個人，右下一人捧著一頂冠冕。",
+    "caption": "Cary-Yale 塔羅〈皇帝〉，十五世紀，耶魯大學拜內克圖書館藏，公有領域。"
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "title": "貼錯名字的抽象畫",
+  "pre": "研究讓大學生在正確、錯誤或沒有作者標籤的畫作間選擇。即使標籤貼錯，仍較常選畫家的作品，但這不證明其客觀上較好。",
+  "tags": [
+   "心理學",
+   "繪畫",
+   "藝術"
+  ],
+  "body": "站在抽象畫前面，很多人說過「小孩也畫得出來」。2011 年，心理學家 Angelina Hawley-Dolan 和 Ellen Winner 發表了一個實驗，真的把畫家的畫和小孩、動物的畫擺在一起 [1]。\n\n一共 30 組，一組兩幅。一幅出自抽象表現主義畫家，像羅斯科（Mark Rothko）；另一幅出自幼兒園孩子，或是黑猩猩、大猩猩、猴子、大象 [2]。兩幅特地配對，顏色、線條質感、筆觸、媒材之中至少有兩項相似 [1]。\n\n看畫的是 72 個大學生，40 人主修心理學，32 人主修美術。每一組都問兩題：比較喜歡哪一幅？哪一幅是比較好的作品 [4]？\n\n前 10 組沒有標籤。後 20 組貼了標籤，寫著「藝術家」「小孩」「猴子」或「大象」，其中一半是故意貼錯的 [4]。畫家的畫底下，可能寫著小孩或動物的名字；小孩的畫底下，寫著藝術家。\n\n標籤貼對的時候，非美術系學生平均有 79.25% 的選擇把畫家的作品評為較好的那一幅。標籤貼錯時是 62.5%，仍超過一半 [4]。正確的名字會影響他們的評價；但錯標與無標籤相比，評價並未顯著下降。\n\n喜歡和覺得好也不一樣。沒有標籤時，這群學生平均有 56.25% 的選擇偏好畫家那幅；問哪一幅比較好，是 65.5%。美術系學生在「比較好」這題是 67.53%，兩組的品質評價整體沒有顯著差異 [4]。\n\n有人說選那一幅，是因為它「看起來比較有安排」[3]。\n\n這批學生即使沒主修美術、即使畫作貼錯名字，仍比較常選畫家的那一幅。這不等於孩子畫不出好作品，也不代表畫家的作品客觀上一定比較好。",
+  "notes": [
+   "Hawley-Dolan、Winner（2011）Seeing the Mind Behind the Art，Psychological Science 22(4): 435–441；摘要寫明 even when the labels were reversed，兩組學生選畫家作品仍高於隨機。高於隨機不等於每次都選對，也不能證明畫家的畫客觀上比較好：https://journals.sagepub.com/doi/10.1177/0956797611400915 ；作者公開的原始論文 PDF：https://www.ellenwinner.com/uploads/7/0/0/0/7000655/seeing_the_mind_behind_the_art_psych_sci_2011.pdf",
+   "對照作品的來源與畫家名單，National Geographic：https://www.nationalgeographic.com/science/article/a-child-couldnt-paint-that-can-people-tell-abstract-art-from-a-childs-or-chimps-work",
+   "《哈佛公報》2019 年 4 月訪 Winner：superficially similar in color and composition and kinds of brush strokes；It looks more planned。她也說，有些畫家的作品常被認成小孩或動物畫的，那些畫正好被評為比較看不出意圖和結構：https://news.harvard.edu/gazette/story/2019/04/harvard-researcher-on-psychology-of-art/",
+   "Hawley-Dolan、Winner（2011）原論文 Methods、Results、Table 2（PDF第5頁）。百分比是各條件下平均選擇次數占比，非受試者人數比例；正標提高非美術系品質評價（p<.001），整體標籤對偏好主效應不顯著（p=.30）。原始論文全文：https://www.ellenwinner.com/uploads/7/0/0/0/7000655/seeing_the_mind_behind_the_art_psych_sci_2011.pdf#page=5 。作者訪談 APA Speaking of Psychology 2022年4月第188集：https://www.apa.org/news/podcasts/speaking-of-psychology/art"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261226-0333-main.webp",
+    "href": "https://www.ellenwinner.com/uploads/7/0/0/0/7000655/seeing_the_mind_behind_the_art_psych_sci_2011.pdf#page=5",
+    "alt": "橫條圖，三組各兩條：無標籤時偏好 56.25%、評為較好 65.50%；正確標籤 57.75%、79.25%；錯誤標籤 60.25%、62.50%；中間一條虛線標出 50% 隨機基準。",
+    "caption": "本報依 Hawley-Dolan & Winner（2011）Table 2 重繪：40 名非美術系受試者在三種標籤條件下，偏好與品質評價的平均選擇占比；50% 為隨機選擇基準。"
+   }
+  ],
+  "ednote": "音訊｜APA《Speaking of Psychology》第 188 集，作者 Ellen Winner 訪談（2022 年 4 月）。https://playlist.megaphone.fm/?artwork=false&e=AMERICANPSYCHOLOGICALASSOCIATION7581902704&light=true ｜逐字稿 https://www.apa.org/news/podcasts/speaking-of-psychology/art"
+ },
+ "own": {
+  "kind": "散文",
+  "public": true,
+  "question": "",
+  "title": "材料・溫柔",
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-53.html"
+  },
+  "tags": [
+   "散文",
+   "材料"
+  ],
+  "body": "在日與夜的交界，太陽與月亮同時流動於天空的角落風景。\n\n在轉動的行星上，我沒有忘記自己不過是一個視線，在不知道數字但同時確切的角度，觀察著眼神的變化。\n\n在那個無法預期的生日派對上，遙遠同時在身邊的，巨蟹座的溫柔，正在漸漸承接著獅子座的熱情（在超越語言的隱喻之中）與在星星與心之間的排列組合，不停變動著。\n\n於是當我走在，熟悉同時完全不一樣的和平東路，中山北路，林森北路與信義路時，才發現，各式各樣的，無法忽視的數字，透露著，刻意的，浪漫的，連續的想像。\n\n在車牌，招牌，電話號碼，時刻表與新的追蹤數裡。\n\n引導著自然而然，片刻接著片刻裡的時間點，想起關於力量卡牌的解釋。\n\n無限的水流，帶著冷靜與憐憫，溫柔著對待著火焰的燦爛與不可控制的熱。\n\n說著，不要害怕選擇，那是一種需要練習的力量。然後再接著說，溫柔是結果，無論選擇。"
+ },
+ "alt": {
+  "id": "20261226-0333-en",
+  "label": "English"
+ }
+}
