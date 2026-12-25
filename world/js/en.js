@@ -1528,7 +1528,7 @@ const R = [
   [/^[火水風土]$/, m => EL[m[0]]], [/^(\S+)在(\S+座)$/, X((p, s) => `${p} in ${s}`)], [/^([火水風土])元素的(根|大地)$/, m => m[2] === '根' ? `Root of ${EL[m[1]]}` : `Earth of ${EL[m[1]]}`], [/^(學的人|動的人|懂的人|做主的人)，([火水風土])裡的([火水風土])$/, X((p, a, b) => `${p}, ${low(b)} within ${low(a)}`)],
   [/^(.+)的資訊$/, (m, t) => card(m[1], t) && `About ${card(m[1], t)}`], [/^(.+)（逆位）$/, (m, t) => card(m[1], t) && `${card(m[1], t)} (reversed)`], [/^我在百千世界抽到：(.+)。$/, (m, t) => { const L = m[1].split('、').map(z => card(z, t)); return L.includes(null) ? null : `In Hundred World I drew: ${L.join(', ')}.`; }],
   // 丸丸
-  [/^(雞|野溪) (\d)$/, (m, t) => `${t(m[1])} ${m[2]}`],
+  [/^(雞) (\d)$/, (m, t) => `${t(m[1])} ${m[2]}`],
   [/^([^；]+(?:；[^；]+)+)$/, (m, t) => { const L = m[1].split('；').map(t); return L.includes(null) ? null : L.join('; '); }],
 ];
 
