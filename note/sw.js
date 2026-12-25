@@ -1,6 +1,6 @@
 // 筆記本的離線版。放在 note/ 裡，只管 note/，不碰網站其他頁和別的離線版（合成獸、塔羅、星盤各有各的）。
 // 版本、清單由 build.py 填。新版整包存好才算數，開著的時候不換，下次打開才換。
-const VER = '12/25 16:29', C = 'note-2d52ac76011c', FONT = 'note-font', FILES = ["index.html", "app.css", "app.js", "parse.js", "food.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "font/num.css", "font/zh.css", "font/files.json", "font/num-500.woff2", "font/num-600.woff2", "font/ui-600.woff2"], HOME = new URL('./', self.location).href;
+const VER = '12/25 17:26', C = 'note-0e1d27a5b5eb', FONT = 'note-font', FILES = ["index.html", "app.css", "app.js", "parse.js", "food.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "font/num.css", "font/zh.css", "font/files.json", "font/num-500.woff2", "font/num-600.woff2", "font/ui-600.woff2"], HOME = new URL('./', self.location).href;
 self.addEventListener('install', e => e.waitUntil((async () => { const c = await caches.open(C); await c.addAll(FILES.map(f => new Request(HOME + f, { cache: 'reload' }))); if (self.registration.active) for (const w of await self.clients.matchAll()) w.postMessage({ ver: VER }); })()));
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('note-') && k !== C && k !== FONT) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('message', e => { if (e.data === 'go') self.skipWaiting(); });

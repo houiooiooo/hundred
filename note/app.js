@@ -1,7 +1,7 @@
 // 筆記本：一頁一頁空白，寫什麼就原樣留著，全部存在這支手機裡，沒有任何往外傳的程式。交出去＝複製全文、分享照片，由本人按。
 // e 紀錄（文字，開機一次讀進來）、p 照片小圖與資料、b 照片大圖、m 雜項（開頭的話、交過的幾批、刪掉但交過的）
 {
-  const VER = '12/25 16:29', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
+  const VER = '12/25 17:26', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
   const key = t => { const d = new Date(t); return `${d.getFullYear()}-${P2(d.getMonth() + 1)}-${P2(d.getDate())}`; }, hm = t => { const d = new Date(t); return `${P2(d.getHours())}:${P2(d.getMinutes())}`; }, noon = k => new Date(k + 'T12:00').getTime();
   const full = k => `${k}（${WK[new Date(noon(k)).getDay()]}）`, md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`, fmt = n => (Math.round(n * 10) / 10).toLocaleString('en-US'), clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600); return (h ? h + ':' + P2(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + P2(s % 60); }, dur = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `${m} 分`; };
   const OPEN = '下面每一頁都是我的原話，一個字沒動。先把全文原樣存進「原文紀錄」，再整理：錯字、語音輸入的贅字修好，修過的才進生活紀錄；有錢的記帳，有吃的估熱量和蛋白質，抓高不抓低。是日記、散文、小說還是平常的紀錄由你判斷，分不清就先當紀錄，不用硬分，平常的紀錄以後也可能變成素材。看起來是創作的不要改字。照片另外傳，順序照最後的清單，請存檔。ID 記過的跳過；標「更正」的是我改過的新版，原文紀錄兩版都留。';
@@ -182,14 +182,16 @@ ${past.slice(0, 5).map((p, i) => `<div class="row"><span>${md(key(p.t))} ${hm(p.
     reg?.update().catch(() => { }); } }); addEventListener('online', () => draw(null)); addEventListener('offline', () => draw(null)); setInterval(() => { if (!document.hidden) tick(); }, 1000);
 
   // ── 離線：整頁先存進手機；新版在背後存好，下次打開才換。字型一塊一塊補，沒補完也能用 ──
-  let reg = null, next = '', base = '', fresh = false, ft; /* 第一次裝的時候，空白頁上面會說存好了沒 */ const alone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches, note = t => { base = t; ready = next ? `ver ${VER} → ${next}　下次打開換上` : t; for (const v of document.querySelectorAll('.ver')) v.textContent = ready; if (fresh && !W?.back) { $('#w-day').textContent = t.split('　')[0]; clearTimeout(ft); if (/^沒網路也能開$/.test(t.split('　')[0])) ft = setTimeout(() => { fresh = false; if (!W?.back) $('#w-day').textContent = ''; }, 6000); } };
+  let reg = null, next = '', base = '', fresh = false; /* 第一次裝、還沒存好的時候，空白頁上面會說 */ const alone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches, note = t => { base = t; ready = next ? `ver ${VER} → ${next}　下次打開換上` : t; for (const v of document.querySelectorAll('.ver')) v.textContent = ready; if (fresh) { const [a, b] = t.split('　'); if (!W?.back) $('#w-day').textContent = b ? a : ''; if (!b) fresh = false; } };
   async function offline() {
     if (self !== top || !('serviceWorker' in navigator) || !self.caches) return note(VER.includes('_') ? '' : `ver ${VER}`);
     navigator.serviceWorker.addEventListener('message', e => { if (e.data?.ver) { next = e.data.ver; note(base); } });
     fresh = !navigator.serviceWorker.controller; reg = await navigator.serviceWorker.register('sw.js'); if (reg.waiting && navigator.serviceWorker.controller && !(W && (WT.value || W.ph.length))) { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); reg.waiting.postMessage('go'); }
-    if (!reg.active) note(`正在存進手機，先別關　ver ${VER}`); await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sw')), 45000))]); navigator.storage?.persist?.().catch(() => { }); note(`沒網路也能開　ver ${VER}`);
-    const c = await caches.open('note-font'), L = await (await fetch('font/files.json')).json(), have = new Set((await c.keys()).map(r => new URL(r.url).pathname.split('/').pop())), Q = L.filter(f => !have.has(f)); if (!Q.length) return; let left = Q.length;
-    const lane = async () => { for (let f; f = Q.shift();) { const r = await fetch('font/' + f); if (!r.ok) throw new Error(f); await c.put(new URL('font/' + f, location.href).href, r); note(`沒網路也能開，字型還差 ${--left}　ver ${VER}`); } }; await Promise.all([0, 1, 2, 3].map(lane)); note(`沒網路也能開　ver ${VER}`);
+    if (!reg.active) note(`正在存進手機，先別關　ver ${VER}`); await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sw')), 45000))]); navigator.storage?.persist?.().catch(() => { }); note(`ver ${VER}`);
+    try { // 字型在背後補，補不到不吵他，下次連網再補；看得到版本就是能用
+      const c = await caches.open('note-font'), L = await (await fetch('font/files.json')).json(), have = new Set((await c.keys()).map(r => new URL(r.url).pathname.split('/').pop())), Q = L.filter(f => !have.has(f));
+      const lane = async () => { for (let f; f = Q.shift();) { const r = await fetch('font/' + f); if (!r.ok) throw new Error(f); await c.put(new URL('font/' + f, location.href).href, r); } }; await Promise.all([0, 1, 2, 3].map(lane));
+    } catch (e) { console.warn('font', e); }
   }
   (async () => {
     try { for (const e of await all('e')) { e.num ||= tally(e.text || ''); E.set(e.id, e); } for (const p of await all('p')) INFO.set(p.id, { shot: p.shot, n: p.n }); gone = await getm('gone') || []; past = await getm('past') || []; hello = await getm('hello') || OPEN; } catch (e) { console.warn(e); mem = { e: new Map(), p: new Map(), b: new Map(), m: new Map() }; }
