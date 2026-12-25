@@ -47,6 +47,7 @@ const D = {
   '打開來聽': 'Listen',
   '丸丸': 'OneOne',
   '雞': 'Chicken',
+  '陳志明': 'Chen Chih-ming',
   '吊辮子': 'Hung by the plait',
   '恐龍': 'Dinosaur',
   '彈簧馬': 'Spring horse',

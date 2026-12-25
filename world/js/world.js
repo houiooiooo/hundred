@@ -272,7 +272,7 @@ export class WorldView {
     if (this.focus?.car) { const L = []; this.car.group.traverse(o => { if (o.isMesh && o.userData.part) L.push(o); }); const H = this.ray.intersectObjects(L, false).filter(h => this.xr < .5 || !['body', 'windshield'].includes(h.object.userData.part)); return H.length ? { part: H[0].object.userData.part } : null; }
     { const q = this.petAt(px, py); if (q) return q === this.maru ? { dog: true, pet: q } : { pet: q }; } { const b = this.book?.pick(px, py); if (b) return { being: b }; } const L = [this.carHit, this.day.homeHit, this.day.gymHit, ...(this.day.hallHit || []), ...this.day.spots.filter(p => p.born).map(p => p.hit)]; const H = this.ray.intersectObjects(L, false); if (!H.length) return null; const u = H[0].object.userData; return u.car ? { car: true } : u.gym || (u.home && H.some(h => h.object.userData.gym)) ? { gym: true } : u.home ? { home: true } : u.hall ? { hall: u.hall } : { spot: u.spot };
   }
-  focusOn(f) { this.lift(); this.d.goal = null; if (this.focus?.dog && !f?.dog) this.maru?.talk(false); this.focus = f; if (f?.dog) this.maru?.talk(true); this.orbit.a = f?.car ? .55 : 0; this.orbit.e = f?.car ? -.12 : 0; this.orbitV = 0; stage.draw(); }
+  focusOn(f) { this.lift(); this.d.goal = null; if (f && !f.dog && this.sheet < 0) this.sheet = 0; if (this.focus?.dog && !f?.dog) this.maru?.talk(false); this.focus = f; if (f?.dog) this.maru?.talk(true); this.orbit.a = f?.car ? .55 : 0; this.orbit.e = f?.car ? -.12 : 0; this.orbitV = 0; stage.draw(); }
   homeFar() { return Math.hypot(this.d.x - this.day.park[0], this.d.z - this.day.park[1]) > 9; }
   snap() { const d = this.d; Object.assign(this.cam, { x: d.x, z: d.z, lx: 0, lz: 0, k: 1 }); }
   enter() { this.still = 0; this.low = this.pinch = 0; Object.assign(this.dip, { w: 0, a: 0, e: 0, aw: 0, ew: 0, x: 0, z: 0 }); } // 從別頁回來，鏡頭在高處
@@ -332,7 +332,7 @@ export class WorldView {
     }
     if (this.lastF && this.lastF !== this.focus?.spot) this.lastF.holder.rotation.y = 0; this.lastF = this.focus?.spot || null;
     this.camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * dist, tgt.y + Math.sin(el) * dist, tgt.z + Math.cos(az) * Math.cos(el) * dist); this.camera.lookAt(tgt); this.camera.updateMatrixWorld(); if (this.walk) (this.walkAt ||= new T.Vector3()).copy(tgt);
-    const off = this.f * (this.sheet || 0); if (off > .5) this.camera.setViewOffset(stage.w, stage.h, 0, off, stage.w, stage.h); else this.camera.clearViewOffset(); if (this.walk) { this.walkCam(dt, tgt); more = true; } D.thin(this.camera, this);
+    const off = this.f * (this.sheet || 0); if (Math.abs(off) > .5) this.camera.setViewOffset(stage.w, stage.h, 0, off, stage.w, stage.h); else this.camera.clearViewOffset(); if (this.walk) { this.walkCam(dt, tgt); more = true; } D.thin(this.camera, this);
     this.cb.hud?.(h, D.canon(d.z) / this.max(), S); this.slow = !more && dog === 2 ? 2 : 0; if (stage.soft && dog === 2) return more || !!this.finger || !!this.holding; return more || dog === 2 || !!this.finger || !!this.holding || !!this.trip.busy;
   }
 }

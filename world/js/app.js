@@ -7,7 +7,7 @@ import { store, today, pad, BASE, LIVE, J } from './store.js';
 import { PARTS, XRAY } from './parts-info.js';
 import { SITE, label } from './press.js';
 import { album, fill, view, lean } from './photos.js';
-import { beside, rectOf, close as putAway } from './aside.js';
+import { beside, rectOf, CAR, close as putAway } from './aside.js';
 import { read, isOpen as reading, close as shutReader } from './reader.js';
 import { book, calendar, free, track, md } from './book.js';
 import { tick as buzz } from './feel.js';
@@ -80,7 +80,7 @@ export function openIssue(id) { // 整期：翻到別期再收起來，就停在
 }
 const dayOf = id => `${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)}`;
 // 家以外的地方，照片浮在那樣東西旁邊；家裡照舊（主編 2026-12-26）
-const float = (L, i, g, o = {}) => beside(L.map(lean), { i, at: () => rectOf(g, world.camera), car: () => g === world.car.group ? null : rectOf(world.car.group, world.camera), ...o }), aside = g => (L, i) => { if (S.home) return view(L, i); closeSheet(); float(L, i, g); };
+const float = (L, i, g, o = {}) => beside(L.map(lean), { i, at: () => rectOf(g, world.camera), car: () => g === world.car.group ? null : rectOf(world.car.group, world.camera, CAR), ...o }), aside = g => (L, i) => { if (S.home) return view(L, i); closeSheet(); float(L, i, g); };
 function openSpot(p) {
   const e = p.e; closeSheet(false); world.focusOn({ spot: p }); const off = () => world.focusOn(null);
   if (e.art) return void setTimeout(() => openArt(e.id), quick() ? 0 : 420);
@@ -95,7 +95,7 @@ async function dogSheet(ok, close, day, g) { // 丸丸：照片，和幾件特�
   const b = openSheet(`<h2>丸丸</h2>${album(D.pics).replace('class="album"', 'class="album row"')}<div class="dlog">${list}</div>`, close); fill(b, D.pics, aside(g));
 }
 function openDog() { // 路上的丸丸：抬頭搖尾巴、坐好，照片浮在牠旁邊。特別的那幾件事在家裡點牠看
-  if (!world.maru) return; closeSheet(); const F = { dog: true }; world.focusOn(F); world.sheet = 0; const g = world.maru.g, o = { key: 'dog', name: '丸丸', car: null, at: () => rectOf(g, world.camera, { x: .5, y: 1.08, z: .72, only: 1 }), done: () => { if (world.focus === F) world.focusOn(null); } }; setTimeout(() => { if (world.focus === F) float(store.dog.pics, 0, world.maru.g, o); }, quick() ? 0 : 620);
+  if (!world.maru) return; closeSheet(); const F = { dog: true }; world.focusOn(F); world.sheet = innerWidth < 900 ? -Math.round(innerHeight * .13) : 0; /* 牠往下挪一點，上面留給照片 */ const g = world.maru.g, o = { key: 'dog', name: '丸丸', car: null, at: () => rectOf(g, world.camera, { x: .5, y: 1.08, z: .72, only: 1 }), done: () => { if (world.focus === F) world.focusOn(null); } }; setTimeout(() => { if (world.focus === F) float(store.dog.pics, 0, world.maru.g, o); }, quick() ? 0 : 620);
 }
 $('#date').onclick = () => { if (S.gym) return shut(); if (S.mode === 'month') return closeMonth(); if (S.car) return; if (S.home) return closeHome(); openHome(); };
 

@@ -5,7 +5,7 @@ import { handlers, esc } from './app.js';
 import * as fog from './fog.js';
 import { soak, breath, settled } from './warm.js';
 import { PICS } from './real.js';
-import { beside, rectOf, close as putAway, open_ } from './aside.js';
+import { beside, rectOf, CAR, close as putAway, open_ } from './aside.js';
 
 const HOME = '<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg>', X = '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>', ALL = '<svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', NEAR = '<svg viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>', J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
 let el, card, rd, D, view, app, shutCb, shelf, over = null, goHome = null, now = null, hideT, slow = 0, last = 0, raf = 0;
@@ -56,7 +56,7 @@ async function read(id) {
 async function look(a, id) {
   if (open_() === id) return putAway(); tick(); paper(.4, 2000, .12); const v = stage.view, n = D.a[a.a]; let L; try { L = a.im ||= a.few ? (await J('real/p-few.json'))[a.p] : await J(`real/p-${a.p}.json`); } catch { return L = null, wink('照片打不開，等一下再試'); } if (stage.view !== v || el.hidden) return;
   const R = v.book, H = (R?.W || v).hots?.filter(h => h.key === id && h.g.parent) || [], d = v.d || v.hero?.p, h = R?.nearH?.key === id ? R.nearH : H.sort((p, q) => far(p.g, d, v) - far(q.g, d, v))[0]; hush();
-  beside(L.map(([w, h, b, v], i) => ({ v, src: 'data:image/webp;base64,' + b, r: w / h, alt: `${a.t}${L.length > 1 ? ' ' + (i + 1) : ''}` })), { key: id, name: a.t, at: () => { const w = R?.side?.[id.slice(2)], z = WIDE[id]; return z && w?.g ? rectOf(w.g, v.camera, z) : rectOf(h?.g, v.camera, h?.s); }, car: v.car?.group && (() => rectOf(v.car.group, v.camera)), more: n && { t: `讀〈${n.t}〉`, go: () => read(a.a) }, done: q => { if (!q) paper(.3, 1300, .1); } });
+  beside(L.map(([w, h, b, v], i) => ({ v, src: 'data:image/webp;base64,' + b, r: w / h, alt: `${a.t}${L.length > 1 ? ' ' + (i + 1) : ''}` })), { key: id, name: a.t, at: () => { const w = R?.side?.[id.slice(2)], z = WIDE[id]; return z && w?.g ? rectOf(w.g, v.camera, z) : rectOf(h?.g, v.camera, h?.s); }, car: v.car?.group && (() => rectOf(v.car.group, v.camera, CAR)), more: n && { t: `讀〈${n.t}〉`, go: () => read(a.a) }, done: q => { if (!q) paper(.3, 1300, .1); } });
 }
 const WIDE = { 'x-creek': { x: 6, y: .5, z: 3.4, dz: -.7, only: 1 }, 'x-sea': { x: 6, y: .5, z: 3.4, dz: -.7, only: 1 } }; // 野溪和海邊：整個場景都不擋
 const far = (g, d, v) => { const e = g.matrixWorld.elements; return d ? Math.hypot(e[12] - d.x, e[14] - (d.z ?? 0)) : 0; }, wink = t => { card.textContent = t; card.hidden = false; now = null; clearTimeout(hideT); hideT = setTimeout(hush, 2400); };
