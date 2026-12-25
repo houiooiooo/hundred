@@ -86,3 +86,4 @@
 /* DJ IOO（混音）：查理的外觀、透視旁邊，和家裡的牌子。只放三角形，不放字（主編 2026-12-24：「覺得越少字越好」） */
 .play svg{fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}#b-mix svg{width:20px;height:20px}.h-lb .play{align-items:center;padding:0 12px}.h-lb .play svg{position:static;width:16px;height:16px}.h-lb .play::after{inset:-8px -3px}
 #xray{left:calc(50% - 27px)}#xray #b-mix{position:absolute;left:calc(100% + 8px);top:0;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 2px 14px rgba(30,20,10,.16)}
+html[data-fog] .boot:not([data-no]){visibility:hidden} /* 地圖的讀取畫面是 js/fog.js：霧裡查理一直開 */

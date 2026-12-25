@@ -2,6 +2,8 @@
 import { stage } from './stage.js';
 import { tick, paper } from './feel.js';
 import { handlers, esc } from './app.js';
+import * as fog from './fog.js';
+import { soak, breath, settled } from './warm.js';
 
 const HOME = '<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg>', X = '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>', ALL = '<svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', NEAR = '<svg viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>', J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
 let el, card, rd, D, view, app, shutCb, shelf, over = null, goHome = null, now = null, hideT, slow = 0, last = 0, raf = 0;
@@ -10,8 +12,10 @@ const css = new Promise(r => { const l = document.createElement('link'); l.rel =
 export async function open(root, from, onShut) {
   shutCb = onShut; shelf = root; make(); el.className = 'bq'; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, bk = root.querySelector('.bk'), [d, m] = await Promise.all([D || J('books/book.json'), import('./land.js').then(async m => { await m.ready(); return m; }), css]); D = d; app.classList.add('walk'); el.hidden = false; el.classList.add('dark');
   if (from && !calm) { const r = from.getBoundingClientRect(); bk.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`; bk.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(5)', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.5,0,.3,1)' }); await new Promise(r => setTimeout(r, 540)); } bk.style.visibility = 'hidden'; await document.fonts?.load('600 40px "Noto Serif TC"', '有間鎖店豆腐乳之戀故障便利商店').catch(() => { });
-  try { sharp(2); const md = m.mood(); dress(md); view = new m.Land({ word: say, near, ground: () => { },  drag: () => { }, wide }, { md }); } catch (e) { shut(); throw e; }
-  handlers.books = { down: (e, P) => view?.down(e, P), move: (e, P) => view?.move(e, P), up: (e, P) => view?.up_(e, P), wheel: e => view?.wheel(e) }; stage.show(view); slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('dark')));
+  try { // 查理先在書頁上開，整個世界讀完、每樣東西都先畫過一次，才進去
+    const md = m.mood(), up = fog.show('page', { soft: 1, bg: hue(md), night: md.dark ? 1 : 0 }); await up; stage.show(null); stage.hold = true; sharp(2); dress(md); fog.at(.1); await breath(); view = await m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md }, breath); fog.at(.6); view.resize(stage.w, stage.h); view.tick(.01); await soak(view.scene, view.camera, k => fog.at(.6 + .35 * k)); view.paint(stage.r); await settled(); fog.at(1);
+  } catch (e) { stage.hold = false; fog.lift(); shut(); throw e; }
+  handlers.books = { down: (e, P) => view?.down(e, P), move: (e, P) => view?.move(e, P), up: (e, P) => view?.up_(e, P), wheel: e => view?.wheel(e) }; stage.show(view); slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); stage.hold = false; el.classList.remove('dark'); fog.lift();
 }
 function make() {
   if (el) return; app = document.getElementById('app'); el = document.createElement('div'); el.className = 'bq'; el.hidden = true; el.innerHTML = `<button class="ic bq-x" aria-label="放回書櫃">${X}</button><button class="ic bq-m" aria-label="看整個世界">${ALL}</button><button class="ic bq-h1" aria-label="回家">${HOME}</button><button class="bq-n" hidden></button><div class="bq-r" tabindex="-1" hidden></div>`; app.append(el); card = el.querySelector('.bq-n'); rd = el.querySelector('.bq-r');
@@ -34,7 +38,8 @@ export const hide = on => { if (!el || !/road|isle/.test(el.className)) return; 
 function watch(t) { raf = requestAnimationFrame(watch); if (last && !document.hidden) { const d = t - last; if (d > 27 && d < 300) slow++; else if (slow > 0) slow -= .5; if (slow > 60) { slow = -300; const p = stage.r.getPixelRatio(); const w = view?.water; if (w && !w.lazy) w.lazy = true; else if (p > 1.5) { sharp(1.5); stage.resize(); } else if (w?.on) w.on = false; else if (p > 1) { sharp(1); stage.resize(); } } } last = t; } // 手機跟不上：倒影先畫慢一點，再把畫面調粗
 
 // 走近、或碰到了什麼，右下角亮出那篇的篇名；想讀再點
-const dress = m => { const q = v => { const c = [v.x, v.y, v.z].map(x => Math.round(255 * Math.min(1, x <= .0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - .055))); return `rgb(${c})`; }; el.style.setProperty('--sky', q(m.H)); el.classList.toggle('lt', !m.dark && m.k !== 'dusk'); }; // 字的顏色跟著天色
+export const hue = m => [m.H.x, m.H.y, m.H.z].map(x => Math.round(255 * Math.min(1, x <= .0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - .055))); // 那座島的天是什麼顏色
+const dress = m => { el.style.setProperty('--sky', `rgb(${hue(m)})`); el.classList.toggle('lt', !m.dark && m.k !== 'dusk'); }; // 字的顏色跟著天色
 function title(k, ms) { const w = D.w[k]; if (!w) return; const id = w[0]; clearTimeout(hideT); if (ms) hideT = setTimeout(hush, ms); if (now === id && !card.hidden) return; now = id; card.textContent = `〈${D.a[id].t}〉`; card.hidden = false; card.getAnimations?.().forEach(a => a.cancel()); card.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
 const gone = () => { now = null; if (card) card.hidden = true; }; let nearK = null, held = 0;
 function say(k) { if (!D.w[k]) return hush(); tick(); held = 1; title(k, 6500); } // 碰到的，停久一點

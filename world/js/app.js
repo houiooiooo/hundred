@@ -1,7 +1,7 @@
 import * as T from '../vendor/three.js';
 import { stage, clamp } from './stage.js';
 import { WorldView, skyAt } from './world.js';
-import { hang, seat } from './hall-hill.js';
+import { hang, seat, grown } from './hall-hill.js';
 import { MonthView } from './month.js';
 import { store, today, pad, BASE, LIVE, J } from './store.js';
 import { PARTS, XRAY } from './parts-info.js';
@@ -11,6 +11,8 @@ import { read, isOpen as reading, close as shutReader } from './reader.js';
 import { book, calendar, free, track, md } from './book.js';
 import { tick as buzz } from './feel.js';
 import { shade } from './taipei.js';
+import * as fog from './fog.js';
+import { soak, sip, breath, settled, later } from './warm.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), en = self.bwLang?.get() === 'en'; // en：打開的時候是英文
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,6 +28,7 @@ if (!$('#p-hall')) $('#sheet').insertAdjacentHTML('beforebegin', '<section id="p
 // ── 書橋和路上的角色 ──
 let bk = null, bui = null, mistEl = null; const BOOK = { // 書橋問的事
   line: () => bui?.text() || [], async mood() { if (!bui) { bk = await import('./tome.js'); bk.source((await import('./books.js')).piece); bui = await bk.road(); } return bk.mood(); }, land: (breath, md) => bk.grow(['maru', ...(world.book?.away || [])], md, breath),
+  cover: () => { const c = world.scene.background, n = world.sky.lamp || 0; return fog.show('page', { soft: 1, bg: [c.r, c.g, c.b].map(x => 255 * (x <= .0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - .055)), night: n }); }, hue: md => { fog.tint(bk.hue(md)); fog.at(.12); }, at: fog.at, uncover: fog.lift,
   start() { closeSheet(); bui?.hush(); app.classList.add('isle'); chrome(false); $('#b-close').hidden = true; }, mist(k, c) { mistEl ||= app.insertBefore(Object.assign(document.createElement('div'), { className: 'mist' }), $('#p-today')); mistEl.style.opacity = (k * .55).toFixed(3); if (c && k) mistEl.style.background = '#' + c.getHexString(); },
   isle(L) { S.isle = L; stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); bk.hide(false); bk.isle(L, () => world.trip.leave(true)); }, arrived() { bk.landed(true); track('world_island'); }, leaving() { bk.landed(false); },
   async out(L, [x, z]) { const { CAST } = await import('./land-cast.js'), land = (a, i) => { a.pop = 1; a.put?.(x - 1.5 - i * .5, z - .9 - i * .9); a.wait = 3; a.yaw = -2.6; a.pop = .6; }; let i = 0; for (const m of world.pets.filter(q => q.mode === 'ride')) { if (m === world.maru) { m.off(); m.gone = true; m.g.visible = false; L.scene.add(m.g); land(CAST.maru(L), i++); } else { const k = m.key, n = L.cast.length; world.book.take(m); m.mode = 'gone'; CAST[k](L, 1, m.white); L.cast.slice(n).forEach(a => land(a, i++)); } } },
@@ -33,7 +36,7 @@ let bk = null, bui = null, mistEl = null; const BOOK = { // 書橋問的事
   road() { S.isle = null; stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); bk.back(); hud.x = null; lastFg = null; }, end(home) { app.classList.remove('isle'); if (S.page === 'today') chrome(true); if (home) goHome(); }, fail() { toast('島打不開，等一下再試'); },
 };
 const S = { page: 'today', date: today(), mode: 'road', events: [] };
-const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'torso', sign: 'sec', hall: !stage.soft }, hall: () => openHall(), hallNear: () => import('./hall.js').then(m => m.peek().then(L => { hang(L); stage.draw(); return m.guests(); })).then(L => { seat(L); stage.draw(); }).catch(() => { }) }), month = new MonthView({ labels });
+const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'torso', sign: 'sec', hall: !stage.soft }, hall: () => openHall(), hallNear: () => hallReady(null, true).catch(() => { }) }), month = new MonthView({ labels });
 
 // ── 底部面板 ──
 const sheet = $('#sheet'), sbody = sheet.querySelector('.body'); let onClose = null;
@@ -98,7 +101,7 @@ const homeHooks = { dog: dogSheet, arts, page(p, o) { openPage(p, o).then(() => 
   tone(n, bg) { const d = n > .45; app.style.setProperty('--fg', d ? '#f7f2e8' : '#1a1a1a'); app.style.setProperty('--fg2', d ? 'rgba(247,242,232,.7)' : 'rgba(26,26,26,.6)'); app.style.setProperty('--sky', bg); hud.x = null; lastFg = null; } };
 async function openHome(quick_, tap) {
   if (S.home || S.homeBusy || S.mode === 'month') return; S.homeBusy = true; closeSheet(); world.drop(true); const far = quick_ || world.homeFar(); if (!far) world.focusOn({ home: true });
-  try { const [m] = await Promise.all([home || import('./home.js'), new Promise(r => setTimeout(r, far ? 0 : 620))]); home = m; if (S.page !== 'today' || S.car || S.gym) return; await fade(async () => { await home.open($('#home'), homeHooks, S.date, quick_); S.home = true; homeH = home.hand(); chrome('home'); head(); }); track('world_home'); if (tap) home.tap(tap); } catch (e) { console.error(e); $('#home').hidden = true; world.focusOn(null); toast('家打不開，再按一次'); } finally { S.homeBusy = false; }
+  try { const [m] = await Promise.all([home || import('./home.js'), new Promise(r => setTimeout(r, far ? 0 : 620))]); home = m; if (S.page !== 'today' || S.car || S.gym) return; await fade(async () => { await home.open($('#home'), homeHooks, S.date, quick_); { const v = home.view(); stage.hold = true; try { await soak(v.scene, v.camera); } finally { stage.hold = false; } } S.home = true; homeH = home.hand(); chrome('home'); head(); }); track('world_home'); if (tap) home.tap(tap); } catch (e) { console.error(e); $('#home').hidden = true; world.focusOn(null); toast('家打不開，再按一次'); } finally { S.homeBusy = false; }
 }
 function closeHome(show = true) { if (!S.home) return; S.home = false; homeH = null; closeSheet(); home.leave(); chrome(true); hud.x = null; lastFg = null; if (show) fade(() => { stage.show(world); if (S.stale) go(S.date); else world.focusOn(null); S.stale = false; }); head(); }
 async function homeDay(d) { if (d === S.date) return; closeSheet(); S.date = d; S.events = store.day(d); S.stale = true; head(); await home.show(d); }
@@ -108,6 +111,7 @@ function goHome() { if (S.hallBusy) return; if (world.trip.busy) return world.tr
 $('#b-home').onclick = goHome;
 
 // ── 美術館：查理停在草丘中央，點左邊走下去看畫、點右邊看雕塑；出來走原路，回到車旁邊 ──
+let hallJob = null; const hallReady = (on, quiet) => hallJob ||= (async () => { const m = await import('./hall.js'), out = () => { const o = m.outside(); hang(o.pics); seat(o.figs); stage.draw(); }; m.onTurn(out); await m.prepare(on || undefined, quiet); await grown(breath); quiet ? await later(out) : out(); return m; })().catch(e => { hallJob = null; throw e; }); // 美術館：進門前就全部備好，走進走出都不用再準備
 const PALE = '#ece8df', strolling = on => { app.classList.toggle('stroll', on); stage.resize(); if (stage.view === world) stage.r.render(world.scene, world.camera); }; // 走路的時候整個畫面都是路
 async function openHall(side) { // 還沒上去：先開上去停好。停著的時候再點一次才走下去，所以只是路過不會被帶進去
   if (S.hallBusy || S.page !== 'today' || S.home || S.homeBusy || S.car || S.gym || S.mode === 'month' || world.trip.busy) return; closeSheet(); world.drop(true); world.focusOn(null); if (!world.parked()) return world.goHall();
@@ -238,7 +242,7 @@ export async function openPage(p, opt) {
   if (p === 'today') { if (S.page === 'today') { S.from = null; if (S.home) closeHome(); else if (S.gym) closeGym(); else if (S.car) closeCar(); else if (S.mode === 'month') closeMonth(store.last()); else if (S.date !== store.last()) go(store.last(), 1); else if (world.trip.busy) world.trip.leave(false); else world.toNow(); closeSheet(); return; } }
   else if (!mods[p]) { const tm = setTimeout(() => toast('載入中', 8000), 500); try { const m = p === 'art' || p === 'ink' ? (await import('./gallery.js')).page(p === 'art' ? 'p' : 't') : await import({ tattoo: './tattoo.js', hear: './hear.js', sound: './sound.js', creature: './creature.js', tarot: './tarot.js', stars: './stars.js', books: './books.js', wall: './wall.js', hall: './hall.js' }[p]); await m.init?.($('#p-' + p)); mods[p] = m; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); } }
   if (p !== 'today') { world.trip.quit(); bk?.hide(true); } S.from = null; if (S.home) { const st = S.stale; closeHome(false); if (st) { S.stale = false; S.late = true; } else world.focusOn(null); } closeGym(false); closeCar(); closeSheet(); if (S.page !== p) { mods[S.page]?.leave?.(); track('world_page', { page: p }); } S.page = p; document.querySelectorAll('.page').forEach(q => { q.hidden = q.dataset.page !== p; }); document.querySelectorAll('#nav button').forEach(b => b.dataset.go === (p === 'sound' || p === 'creature' ? 'hear' : p) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  if (p === 'today') { if (S.mode !== 'month') bk?.hide(false); stage.show(S.mode === 'month' ? month : world); if (S.late) { S.late = false; go(S.date, 0, { intro: true }); } world.wake(); people(); } else mods[p].enter?.(opt);
+  if (p === 'today') { if (S.mode !== 'month') bk?.hide(false); stage.show(S.mode === 'month' ? month : world); if (!S.out) { S.late = false; fog.show('map', { soft: 1 }).then(() => { stage.hold = true; return setOut(() => go(S.date, 0, { intro: true }), stage.soft || navigator.connection?.saveData); }); } else if (S.late) { S.late = false; go(S.date, 0, { intro: true }); } } else mods[p].enter?.(opt);
 }
 document.querySelectorAll('#nav button').forEach(b => { b.onclick = () => { S.hear = false; openPage(b.dataset.go).catch(e => { console.error(e); toast('這一頁打不開，再按一次'); }); }; });
 export const hear = k => openPage(k).then(() => { S.hear = true; }); // 從「聲音」那張桌子點進去的，離開就回到桌子前面
@@ -248,21 +252,30 @@ const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () 
 store.on(async w => {
   if (w === 'ready') {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
-    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); if (a) { const id = a[1].replace('-en', ''); a[1] = store.issues.find(p => p.id.replace('-en', '') === id)?.id || a[1]; } S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); };
+    const h = location.hash.slice(1), a = h.match(/^(\d{8}-\d{4}(?:-en)?)(?:-([a-z0-9]+))?$/); if (a) { const id = a[1].replace('-en', ''); a[1] = store.issues.find(p => p.id.replace('-en', '') === id)?.id || a[1]; } S.date = a ? dayOf(a[1]) : store.last(); if (!store.by[S.date]) S.date = store.last(); const boot = () => { $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700); }, plain = stage.soft || navigator.connection?.saveData;
     const wk = h.match(/^(?:tattoo-)?(P\d{3})$/i), st = self.START || (wk ? 'tattoo' : NAMES[h] ? h : null); // 單獨的工具頁（/try/、/dj/、/beast/、/draw/、/stars/），或網址指定某一頁、某一張圖
-    if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : st === 'tattoo' && /(^|-)lay$/.test(h) ? { lay: 1 } : undefined); return boot(); } catch (e) { console.error(e); S.late = false; } }
-    boot(); free(); S.seen = true; stage.show(world); const at = a ? store.day(S.date).findIndex(e => e.id === 'press-' + a[1]) : -1; await go(S.date, 0, { intro: true, nowIndex: at >= 0 ? at : null }); world.wake(); setTimeout(people, 1500);
+    if (st) { S.late = true; head(); try { await openPage(st, wk ? { work: wk[1].toUpperCase() } : st === 'tattoo' && /(^|-)lay$/.test(h) ? { lay: 1 } : undefined); stage.hold = false; fog.lift(); return boot(); } catch (e) { console.error(e); S.late = false; } }
+    free(); S.seen = true; const at = a ? store.day(S.date).findIndex(e => e.id === 'press-' + a[1]) : -1; await setOut(() => go(S.date, 0, { intro: true, nowIndex: at >= 0 ? at : null }), plain); boot();
     if (a?.[2]) openArt(`${a[1]}-${a[2]}`); else if (a) { // 從百千報來的：開到那一期旁邊停下，打開目錄
       const q = world.day.spots.find(s => s.e.id === 'press-' + a[1]); if (q) { setTimeout(() => { if (S.page === 'today' && !S.home && !S.car && S.date === dayOf(a[1]) && !sheet.classList.contains('on')) openSpot(q); }, quick() ? 0 : 1500); }
     } else if (HASH[h]) HASH[h](); else if (!mem.get('drive')) hint();
   }
   if (w === 'day' && !S.home && !world.trip.busy && S.mode === 'road' && !S.car && !S.gym && S.page === 'today' && !reading() && store.issues.length !== S.n) { const L = store.last(); if (L > S.date && world.day.canon(world.d.z) < 4) go(L); }
 });
-S.date = today(); world.setDay(S.date, [], {}); stage.show(world); store.init();
+S.date = today(); stage.hold = true; world.setDay(S.date, [], {}); stage.show(world); stage.base = world.scene; fog.at(.08); store.init(); if (!self.START && !stage.soft && !navigator.connection?.saveData) import('./land.js').then(m => m.ready()).catch(() => { }); // 先讀不用等的
+// ── 出門以前：路、丸丸、草丘、路上的角色、美術館，全部讀完、每一樣都先畫過一次，霧才散開 ──
+async function setOut(go_, plain) { if (S.out) return; S.out = 1; // 從單獨的工具頁走到路上的，也是這時候才準備
+  const t = performance.now(), late = ms => new Promise(r => setTimeout(r, Math.max(0, ms - (performance.now() - t))));
+  try {
+    fog.at(.16); await breath(); world.wake(); fog.at(.24); await breath(); await go_(); fog.at(.3);
+    if (!plain) { const p = [0, 0, 0], see = () => fog.at(.3 + .22 * p[0] + .2 * p[1] + .2 * p[2]), hall = hallReady(k => { p[1] = k; see(); }); hall.catch(() => { }); await grown(breath); p[0] = .3; see(); await Promise.race([people(k => { p[0] = .3 + .7 * k; see(); }), late(20000)]); await Promise.race([hall.catch(() => { }), late(25000)]); world.hung = !!hallJob; world.tick(.001); await soak(world.scene, world.camera, k => { p[2] = k; see(); }); } // 網路很慢就先出門，剩下的路上再補
+  } catch (e) { console.error(e); }
+  world.tick(.001); if (!plain) { stage.r.render(world.scene, world.camera); await settled(); } fog.at(1); stage.hold = false; stage.draw(); fog.lift();
+}
 function hint() { // 第一次來：一行字，車子開動就收起來
   const el = $('#hint'); el.hidden = false; const t = setInterval(() => { if (S.page !== 'today' || S.home || S.mode !== 'road' || Math.abs(world.d.v) < .6 || world.d.rail) return; clearInterval(t); el.classList.add('off'); setTimeout(() => { el.hidden = true; }, 400); mem.set('drive', '1'); }, 120);
 }
 // 路先出來，角色和場景在背後慢慢放上去。單獨的工具頁沒走到路上就不載；沒有 3D 加速、開了省流量的也不載
-const idle = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 24))); let came = 0;
-async function people() { if (came || stage.soft || navigator.connection?.saveData) return; came = 1; try { const [m, b, k] = await Promise.all([import('./road-book.js'), import('./tome.js'), import('./books.js')]); bk = b; b.source(k.piece); bui = await b.road(); if (S.page !== 'today' || S.home || S.gym || S.car || S.mode !== 'road') b.hide(true); const rb = new m.RoadBook(world, { near: q => bui.near(q), say: q => bui.say(q) }); world.book = rb; await rb.fill(idle); await idle(); import('./land.js').then(m => m.ready()).catch(() => { }); } catch (e) { came = 0; console.error(e); } }
+let came = 0;
+async function people(on = () => { }) { if (came || stage.soft || navigator.connection?.saveData) return; came = 1; try { const [m, b, k] = await Promise.all([import('./road-book.js'), import('./tome.js'), import('./books.js')]); bk = b; b.source(k.piece); bui = await b.road(); if (S.page !== 'today' || S.home || S.gym || S.car || S.mode !== 'road') b.hide(true); const rb = new m.RoadBook(world, { near: q => bui.near(q), say: q => bui.say(q) }); world.book = rb; await rb.fill(breath, on); import('./land.js').then(m => m.ready()).catch(() => { }); } catch (e) { came = 0; console.error(e); } }
 window.__bw = { openHome, closeHome, openDog, homeView: () => home?.view?.(), openGym, closeGym, world, month, S, store, go, openCar, openMonth, openPage, setX, openPart, openArt, shutReader, openSpot, gym: () => gym };

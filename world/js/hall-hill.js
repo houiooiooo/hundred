@@ -2,8 +2,8 @@
 // 從上面看是躺著的 8，兩池水一大一小。腰上是十字的草谷：前後給查理，開上去停在正中央；左右給人，往下走到草簷底下，過了玻璃就在裡面。
 // height(x, z) 是草丘多高，車輪、丸丸、輪胎印都問它。座標都以草丘中央為準，單位跟地圖一樣（1 公尺約 .61）。
 import * as T from '../vendor/three.js';
-import { bloom, under, dens, full, sway, pace } from './hall-bloom.js';
-export { sway as press };
+import { bloom, under, dens, full, sway, pace, peep } from './hall-bloom.js';
+export { sway as press, peep };
 
 // 兩座小丘、兩池水（大的在畫那圈上面，小的在雕塑那圈上面）。中間低處是十字：前後給查理，左右給人往下走
 const LOBE = [[-4.35, -.42, 4.1, 2.1], [3.95, .1, 3.35, 1.85]], HOLE = [[-5.02, -.78, 1.55], [4.62, .5, .78]], TOP = .66;
@@ -28,8 +28,9 @@ const eave = b => AE - .6 * (b / AW) ** 2, run = (s, a, b) => { const [x, z] = a
 const roof = (s, a, b) => { const [x, z] = arm(s, a, b); return base(x, z) + .2 * Math.max(0, 1 - (b / AW) ** 2) ** 2 * (1 - sm(AE - .1, A1, a)) * sm(1.4, AE, a); }; // 蓋過頭頂的草簷
 for (const s of [-1, 1]) for (let i = 0; i < 17; i++) { const b = (i / 8 - 1) * AW; U.top.value.push(Math.min(GL, roof(s, AG, b) - .06)); }
 // 裡面只有隔著玻璃才看得到，從小丘上面、後面看都不畫
-let gid = 0; const gate = (m, not = '') => { const o = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { o?.call(m, s, r); s.uniforms.uAt = U.at; s.uniforms.uTop = U.top; s.uniforms.uIn = U.in; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ;').replace('#include <project_vertex>', '#include <project_vertex>\nvQ = (modelMatrix * vec4(transformed, 1.)).xyz;').replace('/*vQ*/', 'vQ = (modelMatrix * iw).xyz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uAt; uniform float uIn, uTop[34]; varying vec3 vQ;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-  { vec3 q = vQ - uAt, c = cameraPosition - uAt; float s = q.x < 0. ? -1. : 1., C = ${Math.cos(TH).toFixed(5)}, S = ${Math.sin(TH).toFixed(5)}, qa = s * q.x * C - q.z * S, ca = s * c.x * C - c.z * S, t = (${AG.toFixed(3)} - ca) / (qa - ca); vec3 h = mix(c, q, t); float k = clamp(((h.x * S + s * h.z * C) / ${AW.toFixed(3)} * .5 + .5) * 16., 0., 15.99) + (s > 0. ? 17. : 0.); if (qa > ${AG.toFixed(3)}) if (${not}(uIn * s < .5 && (ca > ${AG.toFixed(3)} || abs(h.x * S + s * h.z * C) > ${AW.toFixed(3)} || h.y > mix(uTop[int(k)], uTop[int(k) + 1], fract(k)) + .01))) discard; }`); }; const key = 'gate' + ++gid; m.customProgramCacheKey = () => key; };
+const gate = (m, not = '') => { const o = m.onBeforeCompile, k0 = m.customProgramCacheKey(); // 同一種寫法共用一份編好的程式；每次都給新鑰匙的話，走出美術館要重編一遍
+  m.onBeforeCompile = (s, r) => { o?.call(m, s, r); s.uniforms.uAt = U.at; s.uniforms.uTop = U.top; s.uniforms.uIn = U.in; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ;').replace('#include <project_vertex>', '#include <project_vertex>\nvQ = (modelMatrix * vec4(transformed, 1.)).xyz;').replace('/*vQ*/', 'vQ = (modelMatrix * iw).xyz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uAt; uniform float uIn, uTop[34]; varying vec3 vQ;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+  { vec3 q = vQ - uAt, c = cameraPosition - uAt; float s = q.x < 0. ? -1. : 1., C = ${Math.cos(TH).toFixed(5)}, S = ${Math.sin(TH).toFixed(5)}, qa = s * q.x * C - q.z * S, ca = s * c.x * C - c.z * S, t = (${AG.toFixed(3)} - ca) / (qa - ca); vec3 h = mix(c, q, t); float k = clamp(((h.x * S + s * h.z * C) / ${AW.toFixed(3)} * .5 + .5) * 16., 0., 15.99) + (s > 0. ? 17. : 0.); if (qa > ${AG.toFixed(3)}) if (${not}(uIn * s < .5 && (ca > ${AG.toFixed(3)} || abs(h.x * S + s * h.z * C) > ${AW.toFixed(3)} || h.y > mix(uTop[int(k)], uTop[int(k) + 1], fract(k)) + .01))) discard; }`); }; const key = 'gate' + not + k0; m.customProgramCacheKey = () => key; };
 export const height = (x, z) => { const [s, a, b] = inv(x, z); return Math.abs(b) < AW && a > A0 && a < A1 ? a < eave(b) ? run(s, a, b) : roof(s, a, b) : base(x, z); };
 const lamp = (m, day, k = .04, call = '0.', ni = '1.') => { m.onBeforeCompile = s => { s.uniforms.uN = U.n; s.uniforms.uW = U.warm; s.uniforms.uC = U.call; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float gl; varying float vG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG = gl;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uN, uC; uniform vec3 uW; varying float vG;').replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance += mix(vec3(.95, .97, 1.), uW, uN) * vG * (mix(${day}, ${ni}, uN) + uC * ${call}) * (diffuseColor.rgb * 1.2 + ${k});`); }; m.customProgramCacheKey = () => 'hill' + day + k + ni; return m; };
 const buf = (g, o) => { for (const k in o) g.setAttribute(k, new T.Float32BufferAttribute(o[k][0], o[k][1])); return g; };
@@ -96,15 +97,16 @@ function* build(g) {
 export function hill(done) { // 回傳一個空的群組，長好了自己放進去
   if (made) return made.g; const g = new T.Group(); made = { g, green: null, room: null }; job = build(g); const step = () => { if (!job) return; const t = performance.now(); while (performance.now() - t < 5) if (job.next().done) { job = null; done?.(); return; } setTimeout(step, 20); }; setTimeout(step, 1800); return g;
 }
+export async function grown(breath) { while (job) { const t = performance.now(); while (job && performance.now() - t < 14) if (job.next().done) job = null; await breath(); } } // 進門前：分段長好
 export function rush() { if (!job) return false; while (!job.next().done); job = null; return true; }
 let on_ = false, less = 1; export function near(on) { on_ = on; full(on); if (grass) { const n = on ? grass.geometry.attributes.position.count : grass.geometry.userData.far; grass.geometry.setDrawRange(0, Math.round(n * less / 3) * 3); } } // 走近才畫全部的草
 export const slow = ms => { if (pace(ms)) { less *= .7; near(on_); return true; } return false; }; // 畫不動的手機，草和花都少一點
 export const glow = v => { U.call.value = v; }, inside = s => { U.in.value = s || 0; }; // 停好以後兩邊的草亮起來；人在哪一邊的玻璃裡面往外看，另一邊照樣是草丘
 export function hang(L) { // 隔著玻璃看到的三張，跟進去以後掛的是同一批
-  pics.forEach((m, i) => { const im = L[i]; m.material.map?.dispose(); if (!im) { m.material.map = null; m.material.needsUpdate = true; return; } const t = new T.Texture(im), r = im.naturalWidth / im.naturalHeight; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; m.material.map = t; m.material.color.set('#fffdf9'); m.material.needsUpdate = true; m.scale.set(Math.min(1, r), Math.min(1, 1 / r), 1); m.userData.f.scale.copy(m.scale); });
+  pics.forEach((m, i) => { const { im, t } = L[i] || {}; if (!im) { m.material.map = null; m.material.needsUpdate = true; return; } const r = im.naturalWidth / im.naturalHeight; m.material.map = t; m.material.color.set('#fffdf9'); m.material.needsUpdate = true; m.scale.set(Math.min(1, r), Math.min(1, 1 / r), 1); m.userData.f.scale.copy(m.scale); });
 }
-let sat = []; export function seat(L) { // 隔著右邊的玻璃看到的兩尊，跟進去以後最前面的是同一批
-  if (!made) return; sat.forEach(q => { made.g.remove(q); q.traverse(m => m.material?.dispose()); }); const [dx, dz] = arm(1, AG - 1.4, 0);
+let sat = [], bin = []; export function seat(L) { // 隔著右邊的玻璃看到的兩尊，跟進去以後最前面的是同一批
+  if (!made) return; bin.forEach(q => q.traverse(m => m.material?.dispose())); bin = sat; sat.forEach(q => made.g.remove(q)); /* 換下來的先留著，下次才丟：編好的程式要有人用才不會被收走 */ const [dx, dz] = arm(1, AG - 1.4, 0);
   sat = L.map((F, i) => { const [a, b] = BASE[i], [x, z] = arm(1, AG + a, b), q = F.out(); q.scale.setScalar(KS); q.position.set(x, .012 + SH, z); q.rotation.y = Math.atan2(dx - x, dz - z) - F.vi + (i ? -.35 : .45); q.traverse(m => { if (m.material) gate(m.material); }); made.g.add(q); return q; }); tone();
 }
 const tone = () => sat.forEach(q => q.children.forEach((m, i) => { if (i < 2) m.material.color.setRGB(1 - .06 * U.n.value, 1 - .13 * U.n.value, 1 - .27 * U.n.value); })); // 晚上裡面的燈偏暖

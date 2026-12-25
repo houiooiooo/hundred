@@ -1,9 +1,10 @@
 // 書橋：一本攤開的大書橫在水上，通往《百千的書》那座島。輪子壓過的地方浮出他的字。
-// 過橋的時候，路上的東西沉下去、天慢慢變成島上的天，島趁這幾秒蓋好；過書脊的那一下換場景。
+// 開上書頁，書頁就一張一張往前翻，查理一直開；島在這時候整座讀完、每樣東西都先畫過一次，讀完才接回來過書脊（讀取畫面在 fog.js）。
 import * as T from '../vendor/three.js';
 import { stage } from './stage.js';
 import { air, HAZE } from './land-sky.js';
 import { plan, wrap, Path as Lane } from './drive.js';
+import { soak, breath, settled } from './warm.js';
 
 export const LONG = 24, PW = 6.4, LAND = 59.4; // 橋多長、頁面多寬、島上的岸在 z 多少
 const smooth = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), PI = Math.PI;
@@ -41,7 +42,7 @@ void main(){vec2 q=abs(p)-hs+2.6;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-
   place(L) { this.L = L; this.mesh.geometry.dispose(); this.mesh.geometry = new T.PlaneGeometry(L.hx * 2 + 2, L.z1 - L.z0 + 2).rotateX(-PI / 2); this.u.hs.value.set(L.hx, (L.z1 - L.z0) / 2); this.group.position.set(L.x, 0, (L.z0 + L.z1) / 2); }
   tick(t, bg, up, night, k) { const u = this.u; u.t.value = t; u.bg.value.copy(bg); u.up.value.copy(up); u.n.value = night; u.k.value = k; const z = -(this.L.z1 - this.L.z0) / 2; this.fog.forEach(s => { const [x, y, q, i] = s.userData.o; s.position.set(x + Math.sin(t * .13 + i * 1.7) * .9, y + Math.sin(t * .2 + i) * .12, z + q); s.material.color.copy(bg).lerp(W1, lerp(.16, .006, night)); s.material.opacity = .82 * (1 - k); s.visible = k < .98; }); }
 }
-const W1 = new T.Color('#fff'), V = new T.Vector3(), breath = () => new Promise(r => requestAnimationFrame(r));
+const W1 = new T.Color('#fff'), V = new T.Vector3();
 
 // ── 過去、待在島上、回來 ──
 export class Trip {
@@ -52,9 +53,14 @@ export class Trip {
   moved() { const L = this.L; this.lake.group.position.set(L.x, 0, (L.z0 + L.z1) / 2); this.mid = (L.z0 + L.z1) / 2; this.book.group.position.set(L.x, 0, this.mid); this.off = [-L.x, LAND - (this.mid - LONG / 2)]; }
   y(x, z) { return this.L && Math.abs(x - this.L.x) < PW / 2 + .3 ? deck(z - this.mid) : 0; }
   start(line) { // 開上橋
-    if (this.busy) return; const w = this.w, d = w.d, L = this.L, foot = this.mid + LONG / 2, far = this.mid - LONG / 2; this.state = 'go'; this.ready = false; this.swapped = false; this.rate = 1; const A = plan([d.x, d.z, d.yaw], [L.x, foot + 1.7, PI], [], w.box([d.x, d.z], [L.x, foot])), pts = [...A.P.map(p => [p.x, p.z])], n = 60; const seg = []; { let cur = null; for (const p of A.P) { if (!cur || cur.dir !== p.dir) { cur = { pts: cur ? [cur.pts[cur.pts.length - 1]] : [], dir: p.dir }; seg.push(cur); } cur.pts.push([p.x, p.z]); } for (let i = 1; i <= n; i++) seg[seg.length - 1].pts.push([L.x, lerp(foot + 1.7, far - 1.1, i / n)]); } const P = new Lane(seg); d.follow(P, A.len / 7 + 6.2, () => this.arrive()); this.book.write(line, -1); this.dir = -1; this.on.start(); this.grow(); stage.draw();
+    if (this.busy) return; const w = this.w, d = w.d, L = this.L, foot = this.mid + LONG / 2, far = this.mid - LONG / 2; this.state = 'go'; this.ready = false; this.swapped = false; this.rate = 1; const A = plan([d.x, d.z, d.yaw], [L.x, foot + 1.7, PI], [], w.box([d.x, d.z], [L.x, foot])), pts = [...A.P.map(p => [p.x, p.z])], n = 60; const seg = []; { let cur = null; for (const p of A.P) { if (!cur || cur.dir !== p.dir) { cur = { pts: cur ? [cur.pts[cur.pts.length - 1]] : [], dir: p.dir }; seg.push(cur); } cur.pts.push([p.x, p.z]); } for (let i = 1; i <= n; i++) seg[seg.length - 1].pts.push([L.x, lerp(foot + 1.7, far - 1.1, i / n)]); } const P = new Lane(seg); d.follow(P, A.len / 7 + 6.2, () => this.arrive()); this.book.write(line, -1); this.dir = -1; this.cov = false; this.on.start(); stage.draw();
   }
-  async grow() { const id = this.id = (this.id || 0) + 1; this.bgT = null; try { const md = await this.on.mood(); if (this.id !== id) return; this.md = md; this.bg.setRGB(...['x', 'y', 'z'].map(k => lerp(md.M[k], md.Z[k], .5)), T.LinearSRGBColorSpace); this.toned = 1; const land = await this.on.land(breath, md); if (this.id !== id) { land?.free(); return; } this.land = land; await this.warm(); if (this.id !== id) return; this.ready = true; } catch (e) { console.error(e); this.fail = 1; } }
+  async cover() { // 上了書頁：讀取畫面蓋上來，島在底下一口氣蓋好。開車的那一套照樣走，只是不畫，走過書脊再把畫面還回來
+    this.cov = true; const w = this.w; await this.on.cover?.(); if (this.state !== 'go') return this.on.uncover?.(); stage.hold = true; const id = (this.id || 0) + 1; await this.grow(); if (this.id !== id || this.state !== 'go') { stage.hold = false; return this.on.uncover?.(); }
+    if (this.fail) { this.fail = 0; this.turnBack(); } else { for (let i = 0; i < 900 && !this.swapped && this.state === 'go'; i++) w.tick(.04); const L = this.land; if (this.swapped) { for (let i = 0; i < 200 && this.u() < .53 && this.w.d.rail; i++) L.tick(.03); this.on.at?.(.97); L.paint(stage.r); await settled(); } }
+    stage.hold = false; stage.draw(); this.on.uncover?.();
+  }
+  async grow() { const id = this.id = (this.id || 0) + 1; this.bgT = null; try { const md = await this.on.mood(); if (this.id !== id) return; this.md = md; this.on.hue?.(md); this.bg.setRGB(...['x', 'y', 'z'].map(k => lerp(md.M[k], md.Z[k], .5)), T.LinearSRGBColorSpace); this.toned = 1; let n = 0; const land = await this.on.land(() => { this.on.at?.(.12 + .5 * Math.min(1, ++n / 60)); return breath(); }, md); this.steps = n; if (this.id !== id) { land?.free(); return; } this.land = land; this.on.at?.(.62); await this.warm(); if (this.id !== id) return; this.on.at?.(.7); await soak(land.scene, land.camera, k => this.on.at?.(.7 + .25 * k)); this.ready = true; } catch (e) { console.error(e); this.fail = 1; } }
   async warm() { // 先把程式編好、顏色取樣，換過去才不會頓
     const L = this.land, w = this.w, r = stage.r; L.sized = 1; L.goal.d = L.cam.d = 17; L.resize(stage.w, stage.h); L.trip = this; L.eye = 1; this.pose(); L.hero.g.visible = false; L.hero.p.set(0, 0, LAND + 12); air.hK.value = 1; L.shut(1); L.tick(.01); L.camera.updateMatrixWorld(); try { await Promise.race([r.compileAsync(L.scene, L.camera), new Promise(q => setTimeout(q, 5000))]); await Promise.race([r.compileAsync(w.car.group, L.camera, L.scene), new Promise(q => setTimeout(q, 1500))]); await Promise.race([r.compileAsync(this.book.group, L.camera, L.scene), new Promise(q => setTimeout(q, 1500))]); } catch { } await breath();
     const n = 8, rt = new T.WebGLRenderTarget(n, n); rt.isXRRenderTarget = true; rt.texture.colorSpace = T.SRGBColorSpace; const old = r.getRenderTarget(), au = r.shadowMap.autoUpdate; L.camStep(.001); L.camera.updateMatrixWorld(); r.setRenderTarget(rt); r.render(L.scene, L.camera); const b = new Uint8Array(n * n * 4); r.setRenderTarget(old); r.shadowMap.autoUpdate = au; await r.readRenderTargetPixelsAsync(rt, 0, 0, n, n, b); rt.dispose(); let c = [0, 0, 0]; for (let i = 0; i < n * n; i++) for (let k = 0; k < 3; k++) c[k] += b[i * 4 + k] / n / n / 255; this.bgT = new T.Color().setRGB(...c, T.SRGBColorSpace);
@@ -63,7 +69,7 @@ export class Trip {
   u() { return ((this.mid + LONG / 2) - this.w.d.z) / LONG; }
   // 路上每一格：東西沉下去、顏色換過去
   road(dt) {
-    const d = this.w.d, u = this.u(); if (this.bgT) this.bg.lerp(this.bgT, 1 - Math.exp(-3 * dt)); if (this.state === 'go') { this.vk = this.toned ? smooth(.02, .34, u) : 0; this.kv = damp(this.kv || 0, this.vk, 3.2, dt); const ok = this.ready && this.kv > .93; this.rate = damp(this.rate, ok ? 1 : u > .3 ? clamp((.46 - u) / .16, .02, 1) : 1, 4, dt); if (d.rail) d.rail.rate = this.rate; this.on.mist(smooth(.4, .49, u), this.bg); if (ok && u >= .492) this.swap(); else if (this.fail && u > .4) { this.fail = 0; this.turnBack(); } }
+    const d = this.w.d, u = this.u(); if (this.bgT) this.bg.lerp(this.bgT, 1 - Math.exp(-3 * dt)); if (this.state === 'go') { if (!this.cov && !this.swapped && u > .15 && Math.abs(wrap(d.yaw - PI)) < .12) this.cover(); this.vk = this.toned ? smooth(.02, .34, u) : 0; this.kv = damp(this.kv || 0, this.vk, 3.2, dt); const ok = this.ready && this.kv > .93; this.rate = damp(this.rate, ok ? 1 : u > .3 ? clamp((.46 - u) / .16, .02, 1) : 1, 4, dt); if (d.rail) d.rail.rate = this.rate; this.on.mist(smooth(.4, .49, u), this.bg); if (ok && u >= .492) this.swap(); else if (this.fail && u > .4) { this.fail = 0; this.turnBack(); } }
     else if (this.state === 'back') { this.kv = smooth(.04, .44, u); this.on.mist(smooth(.38, .5, u), this.bg); if (u < .02 && !d.rail) this.done(); }
     else this.kv = damp(this.kv || 0, 0, 3, dt); { const c = this.busy ? this.kv : 0; rv.value.set(d.x, d.z, this.busy ? smooth(.36, .49, u) : 0, c); rb.value.copy(this.bg); } const on = this.busy && u > -.12 && u < 1.12; this.book.wheels(d.x - this.L.x, d.z - this.mid, this.dir || -1, on ? 1 : 0); return this.busy || this.kv > .002;
   }
@@ -89,7 +95,7 @@ export class Trip {
   }
   go2() { clearTimeout(this.guard); if (this.off_) return; this.off_ = true; const w = this.w, d = w.d, L = this.L, foot = this.mid + LONG / 2, far = this.mid - LONG / 2; w.home_ = null; const A = plan([d.x, d.z, d.yaw], [L.x, far - 1.4, 0], [], [L.x - 12, L.x + 12, far - 14, far + 2]), seg = []; let cur = null; for (const p of A.P) { if (!cur || cur.dir !== p.dir) { cur = { pts: cur ? [cur.pts[cur.pts.length - 1]] : [], dir: p.dir }; seg.push(cur); } cur.pts.push([p.x, p.z]); } for (let i = 1; i <= 60; i++) seg[seg.length - 1].pts.push([L.x, lerp(far - 1.4, foot + 2.4, i / 60)]); d.follow(new Lane(seg), A.len / 5 + 6, () => { }); this.dir = 1; this.book.write(this.on.line(), 1); }
   unswap() { const w = this.w, [ox, oz] = this.off; w.isle = null; veil.value = 0; w.scene.add(w.car.group); w.car.group.add(w.head); this.book.group.position.x -= ox; this.book.group.position.z -= oz; w.scene.add(this.book.group); this.kv = 1; w.hour = null; w.snap(); this.on.road(); stage.show(w); }
-  done() { this.state = 'idle'; this.swapped = this.toned = this.ready = false; const L = this.land; this.land = null; this.hotOn = 0; air.hK.value = 0; setTimeout(() => L?.free(), 300); this.on.mist(0); this.on.end(this.home); }
+  done() { this.state = 'idle'; this.swapped = this.toned = this.ready = false; const L = this.land; this.land = null; this.hotOn = 0; air.hK.value = 0; setTimeout(() => L?.free(true), 600); this.on.mist(0); this.on.end(this.home); }
   turnBack() { const w = this.w, d = w.d; this.state = 'back'; this.off_ = true; this.dir = 1; this.home = false; const foot = this.mid + LONG / 2; d.follow(new Lane([{ pts: Array.from({ length: 30 }, (_, i) => [d.x, lerp(d.z, foot + 2.4, i / 29)]), dir: -1 }]), 3, () => { }); this.on.fail(); }
   quit() { // 換頁：直接收掉，查理停在橋頭這一邊
     if (!this.busy) return; this.id++; clearTimeout(this.guard); if (this.swapped && this.w.isle) this.unswap(); const w = this.w; w.d.put(this.L.x, this.mid + LONG / 2 + 2.6, 0); w.snap(); this.kv = 0; this.home = false; this.on.aboard?.(this.land); this.done(); w.home_ = null;

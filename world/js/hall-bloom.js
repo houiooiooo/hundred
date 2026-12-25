@@ -55,6 +55,7 @@ vec4 iw = instanceMatrix * vec4(transformed * gr, 1.); float ih = max(0., iw.y -
 }
 function count() { const n = Math.round(B.n * B.cut), h = Math.round(n / 2); U.half.value = h; B.M.count = B.on || U.more.value > .01 ? n : h; }
 export function full(on) { if (B) { B.on = on; count(); } } // 走近才全部畫
+const BOX = new T.Box3(), LO = new T.Vector3(-8.9, -.2, -4.9), HI = new T.Vector3(8.9, 2.2, 4.9); export function peep(fr, at) { if (B) { BOX.min.copy(LO).add(at); BOX.max.copy(HI).add(at); B.M.visible = fr.intersectsBox(BOX); } } // 草丘不在畫面裡，花就不送去畫
 export const info = () => B;
 // 每一格：查理壓到的往旁邊倒，走了慢慢站起來。x、z 是查理離草丘中央多遠。回傳還有沒有在動
 export function sway(x, z, yaw, dt) {
