@@ -22,13 +22,14 @@ function dip(list, scene, cam) { // 真的畫一次，只畫這幾樣
 }
 // 開門以前用：一口氣備好，中間讓一讓，回報做了幾分之幾
 export async function soak(scene, cam, on = () => { }, root = scene) {
+  if (stage.soft) return 0; // 沒有顯示卡、自己算畫面的，不用備
   const B = batches(root, scene); cam.updateMatrixWorld(); if (B.length > 3) await Promise.race([stage.r.compileAsync(scene, cam).catch(() => { }), new Promise(r => setTimeout(r, 4000))]); // 編譯可以同時好幾個一起來，先發出去
   for (let i = 0; i < B.length; i++) { dip(B[i], scene, cam); on((i + 1) / B.length); await breath(); } return B.length;
 }
 // 已經在裡面逛的時候用：一格做一小件，做完再輪到下一件
 export const later = f => new Promise((ok, no) => { (stage.jobs ||= []).push(() => { try { ok(f()); } catch (e) { no(e); } }); });
-export async function sip(root, scene, cam) { for (const b of batches(root, scene)) for (const o of b) await later(() => dip([o], scene, cam)); }
-export const load = t => later(() => { stage.r.initTexture(t); return t; });
+export async function sip(root, scene, cam) { if (!stage.soft) for (const b of batches(root, scene)) for (const o of b) await later(() => dip([o], scene, cam)); }
+export const load = t => later(() => { stage.r.initTexture?.(t); return t; });
 export function settled(ms = 1500) { // 等顯示卡真的做完
-  const g = stage.r.getContext(), s = g.fenceSync?.(g.SYNC_GPU_COMMANDS_COMPLETE, 0); if (!s) return breath(); g.flush(); const t = performance.now(); return new Promise(r => { const k = () => { const q = g.clientWaitSync(s, 0, 0); if (q === g.TIMEOUT_EXPIRED && performance.now() - t < ms) return setTimeout(k, 8); g.deleteSync(s); r(); }; k(); });
+  const g = stage.r.getContext?.(), s = g?.fenceSync?.(g.SYNC_GPU_COMMANDS_COMPLETE, 0); if (!s) return breath(); g.flush(); const t = performance.now(); return new Promise(r => { const k = () => { const q = g.clientWaitSync(s, 0, 0); if (q === g.TIMEOUT_EXPIRED && performance.now() - t < ms) return setTimeout(k, 8); g.deleteSync(s); r(); }; k(); });
 }
