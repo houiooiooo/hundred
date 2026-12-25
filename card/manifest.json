@@ -1,0 +1,1 @@
+{"name": "侯百千 名片", "short_name": "名片", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f5f2ed", "theme_color": "#f5f2ed", "lang": "zh-Hant", "icons": [{"src": "card-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "card-512.png", "sizes": "512x512", "type": "image/png"}]}

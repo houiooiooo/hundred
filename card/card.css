@@ -1,0 +1,15 @@
+/* 跟網站、筆記本同一張紙。QR code 要深色在淺底才好掃，所以晚上也不變黑 */
+@font-face{font-family:card;src:url(card.woff2) format('woff2');font-display:block}
+:root{color-scheme:light;--bg:#f5f2ed;--ink:#1a1a1a;--mid:#6f6962;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--qr:min(50vw,27vh,240px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{font:16px/1.9 card,'Noto Serif TC','Songti TC',serif;color:var(--ink);-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+#art{position:fixed;left:50%;top:calc(var(--t) + (100% - var(--t) - var(--b) - var(--qr) - 118px)/2);transform:translate(-50%,-50%);width:min(72vw,440px);height:min(40vh,440px);object-fit:contain;pointer-events:none}
+#row{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}
+#row::-webkit-scrollbar{display:none}
+#row section{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(var(--b) + 86px)}
+#row svg{width:var(--qr);height:var(--qr);display:block;fill:var(--ink);shape-rendering:crispEdges}
+#nav{position:fixed;left:0;right:0;bottom:calc(var(--b) + 24px);display:flex;justify-content:center;gap:6px}
+#nav button{font:inherit;color:var(--mid);background:none;border:0;border-radius:0;min-height:44px;padding:0 12px;letter-spacing:.12em;cursor:pointer;touch-action:manipulation;opacity:.75;transition:opacity .3s,color .3s}
+#nav button[aria-current=true]{color:var(--ink);opacity:1}
+@media(orientation:landscape) and (max-height:520px){:root{--qr:min(52vh,240px)}#art{left:27%;top:50%;width:40vw;height:80vh}#row{left:50%}#nav{left:50%;bottom:calc(var(--b) + 6px)}#row section{padding-bottom:calc(var(--b) + 64px)}}
