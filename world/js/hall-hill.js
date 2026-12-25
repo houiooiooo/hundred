@@ -8,8 +8,9 @@ export { sway as press };
 // 兩座小丘、兩池水（大的在畫那圈上面，小的在雕塑那圈上面）。中間低處是十字：前後給查理，左右給人往下走
 const LOBE = [[-4.35, -.42, 4.1, 2.1], [3.95, .1, 3.35, 1.85]], HOLE = [[-5.02, -.78, 1.55], [4.62, .5, .78]], TOP = .66;
 const U = { n: { value: 0 }, warm: { value: new T.Color('#ffeccb') }, sky: { value: new T.Color() }, call: { value: 0 }, in: { value: 0 }, at: { value: new T.Vector3() }, top: { value: [] } };
-const W = { uTop: { value: new T.Color() }, uLow: { value: new T.Color() }, uDeep: { value: new T.Color() }, uEdge: { value: new T.Color() }, uGlint: { value: new T.Color() }, uDir: { value: new T.Vector2(.2, -.4) }, uN: U.n };
+const W = { uTop: { value: new T.Color() }, uLow: { value: new T.Color() }, uDeep: { value: new T.Color() }, uEdge: { value: new T.Color() }, uGlint: { value: new T.Color() }, uDir: { value: new T.Vector2(.2, -.4) }, uBg: { value: new T.Color('#efe3cd') }, uN: U.n };
 export const SKY = W; // 裡面的水和天用同一份
+export const ride = { car: null, x: 0, z: 0, yaw: 0 }; // 停在上面的查理：美術館正中央看到的就是這一台
 let UND = null; const rnd = s => () => { s = s + 0x6d2b79f5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, C0 = new T.Color(), C1 = new T.Color();
 const wob = (x, z) => 1 + .03 * Math.sin(x * .8 + z * 1.2 + 1) + .02 * Math.sin(x * 1.6 - z * .8);
@@ -114,5 +115,6 @@ export const within = (s, w) => { const p = way(s).getPointAt(Math.min(1, Math.m
 export function window_(s, pos, look) { const [x, z] = arm(s, AG + .62, 0); pos.set(x, EYE, z); look.set(0, base(0, 0) + .46, .1); } // 從玻璃裡面往外看：草坡上面是查理
 const a = new T.Color();
 export function light(night, S, dir) {
-  { const day = 1 - night, c = C1; W.uTop.value.copy(S.up).lerp(c.set('#8fa9b6'), .62 * day).multiplyScalar(.92 - .76 * sm(.5, 1, night)); W.uTop.value.lerp(c.setScalar(W.uTop.value.g), .35 * sm(.6, 1, night)); W.uLow.value.copy(S.sun).lerp(S.up, .45).lerp(c.set('#dfe5e4'), .5 * day).multiplyScalar(.95 - .73 * sm(.5, 1, night)); W.uDeep.value.copy(S.bg).multiplyScalar(.2).lerp(c.set('#20332f'), .5); W.uEdge.value.set('#76805c').multiplyScalar(1 - .72 * night); W.uGlint.value.copy(S.sun).multiplyScalar(.34 - .02 * night); if (dir) W.uDir.value.set(dir.x, dir.z).normalize(); }
+  { const day = 1 - night, c = C1; W.uBg.value.copy(S.bg); W.uTop.value.copy(S.up).lerp(c.set('#8fa9b6'), .62 * day).multiplyScalar(.92 - .76 * sm(.5, 1, night)); W.uTop.value.lerp(c.setScalar(W.uTop.value.g), .35 * sm(.6, 1, night)); W.uLow.value.copy(S.sun).lerp(S.up, .45).lerp(c.set('#dfe5e4'), .5 * day).multiplyScalar(.95 - .73 * sm(.5, 1, night)); W.uDeep.value.copy(S.bg).multiplyScalar(.2).lerp(c.set('#20332f'), .5); W.uEdge.value.set('#76805c').multiplyScalar(1 - .72 * night); W.uGlint.value.copy(S.sun).multiplyScalar(.34 - .02 * night); if (dir) W.uDir.value.set(dir.x, dir.z).normalize(); }
   U.n.value = night; U.sky.value.copy(S.bg).lerp(S.up, .35).lerp(a.set('#c3d6df'), .7 * (1 - night)); if (!made?.green) return; made.green.forEach(m => m.color.setRGB(1 - .56 * night, 1 - .5 * night, 1 - .4 * night)); made.room.color.setScalar(1 - .45 * night); tone(); } // 跟著天色走
+export const form8 = { LOBE, HOLE, AW, A0, AG, A1, arm, inv, base, run, roof, eave, height, tint }; // 給 hall-out.js、hall-court.js：裡面的屋頂就是這座草丘的底面
