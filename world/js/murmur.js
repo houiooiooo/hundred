@@ -52,7 +52,7 @@ export function murmur({ S, world, stage, busy = () => false }) {
   const may = (gap = .07) => { if (!ready() || T - tap < gap) return false; tap = T; return true; };
 
   // ── 在哪裡 ──
-  function spot() { const v = stage.view; if (busy()) return 'off'; if (v?.md && v.hero) return 'isle'; if (S.page !== 'today') return SOFT.includes(S.page) ? inn ? 'home' : 'page' : 'off'; return (inn = !!(S.home || S.homeBusy)) ? 'home' : S.gym ? 'gym' : S.mode === 'month' ? 'month' : 'road'; }
+  function spot() { const v = stage.view; if (busy()) return 'off'; if (v?.md && v.hero) return 'isle'; if (S.page === 'hall') return 'home'; if (S.page !== 'today') return SOFT.includes(S.page) ? inn ? 'home' : 'page' : 'off'; return (inn = !!(S.home || S.homeBusy)) ? 'home' : S.gym ? 'gym' : S.mode === 'month' ? 'month' : 'road'; }
 
   function frame(ms) {
     requestAnimationFrame(frame); const dt = Math.min(.4, (ms - last) / 1000); last = ms; T += dt; const w = spot(); if (w !== where) moved(w);

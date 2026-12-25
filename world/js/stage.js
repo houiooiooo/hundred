@@ -11,7 +11,7 @@ export const stage = {
     this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5));
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = T.PCFShadowMap;
     this.clock = performance.now(); this.need = true; this.view = null;
-    new ResizeObserver(() => this.resize()).observe(canvas);
+    new ResizeObserver(() => { if (canvas.clientWidth !== this.w || canvas.clientHeight !== this.h) this.resize(); }).observe(canvas);
     const loop = now => {
       requestAnimationFrame(loop);
       const dt = Math.min(this.soft ? .12 : .05, (now - this.clock) / 1000); this.clock = now;

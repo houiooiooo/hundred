@@ -126,6 +126,7 @@ const D = {
   '一間藝術家公寓的觀察日記，寫成小說。': 'A diary of watching an artists’ flat, written as a novel.',
   '百千的書': 'Hundred’s book',
   '回到家裡': 'Back to the house',
+  '回到查理': 'Back to Charlie', '走不進去，再點一次': 'Couldn’t get in. Tap again.',
   '這本書打不開，再按一次': 'This book won’t open. Tap again.',
   '放回書櫃': 'Put it back on the shelf',
   '回目錄': 'Back to the contents',

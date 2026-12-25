@@ -1,6 +1,7 @@
 import * as T from '../vendor/three.js';
 import { stage, clamp } from './stage.js';
 import { WorldView, skyAt } from './world.js';
+import { hang } from './hall-hill.js';
 import { MonthView } from './month.js';
 import { store, today, pad, BASE, LIVE, J } from './store.js';
 import { PARTS, XRAY } from './parts-info.js';
@@ -21,6 +22,7 @@ export async function share(title, url) { track('world_share', { url }); if (nav
 stage.init($('#gl'));
 if (!$('#b-home')) $('.tools').insertAdjacentHTML('beforeend', '<button id="b-home" class="ic" aria-label="回家"><svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg></button>'); // 瀏覽器還留著舊頁面的那幾分鐘
 if (!$('#p-wall')) $('#sheet').insertAdjacentHTML('beforebegin', '<section id="p-wall" class="page" data-page="wall" hidden></section>'); // 同上；合成獸那一頁也沒有這一格
+if (!$('#p-hall')) $('#sheet').insertAdjacentHTML('beforebegin', '<section id="p-hall" class="page" data-page="hall" hidden></section>'); // 同上
 // ── 書橋和路上的角色 ──
 let bk = null, bui = null, mistEl = null; const BOOK = { // 書橋問的事
   line: () => bui?.text() || [], async mood() { if (!bui) { bk = await import('./tome.js'); bk.source((await import('./books.js')).piece); bui = await bk.road(); } return bk.mood(); }, land: (breath, md) => bk.grow(['maru', ...(world.book?.away || [])], md, breath),
@@ -31,7 +33,7 @@ let bk = null, bui = null, mistEl = null; const BOOK = { // 書橋問的事
   road() { S.isle = null; stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); bk.back(); hud.x = null; lastFg = null; }, end(home) { app.classList.remove('isle'); if (S.page === 'today') chrome(true); if (home) goHome(); }, fail() { toast('島打不開，等一下再試'); },
 };
 const S = { page: 'today', date: today(), mode: 'road', events: [] };
-const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'torso', sign: 'sec' } }), month = new MonthView({ labels });
+const world = new WorldView(stage.r, { hud: hud, trip: BOOK, look: { gate: 'torso', sign: 'sec', hall: !stage.soft }, hall: () => openHall(), hallNear: () => import('./hall.js').then(m => m.peek()).then(L => { hang(L); stage.draw(); }).catch(() => { }) }), month = new MonthView({ labels });
 
 // ── 底部面板 ──
 const sheet = $('#sheet'), sbody = sheet.querySelector('.body'); let onClose = null;
@@ -102,8 +104,19 @@ function closeHome(show = true) { if (!S.home) return; S.home = false; homeH = n
 async function homeDay(d) { if (d === S.date) return; closeSheet(); S.date = d; S.events = store.day(d); S.stale = true; head(); await home.show(d); }
 
 // ── 回家鍵：查理自己開回去，熄火收天線，車上的跳下來，屋頂掀開 ──
-function goHome() { if (world.trip.busy) return world.trip.leave(true); if (S.home || S.homeBusy || S.car || S.gym || S.mode === 'month') return; buzz(); closeSheet(); world.drop(true); world.focusOn(null); const ok = () => world.home_ && S.page === 'today' && !S.car && !S.gym && !S.home && S.mode === 'road'; world.goHome(() => { const n = world.unload(); setTimeout(() => { if (ok()) openHome(); }, n ? 1050 : 480); }); }
+function goHome() { if (S.hallBusy) return; if (world.trip.busy) return world.trip.leave(true); if (S.home || S.homeBusy || S.car || S.gym || S.mode === 'month') return; buzz(); closeSheet(); world.drop(true); world.focusOn(null); const ok = () => world.home_ && S.page === 'today' && !S.car && !S.gym && !S.home && S.mode === 'road'; world.goHome(() => { const n = world.unload(); setTimeout(() => { if (ok()) openHome(); }, n ? 1050 : 480); }); }
 $('#b-home').onclick = goHome;
+
+// ── 美術館：查理停在草丘中央，點左邊走下去看畫、點右邊看雕塑；出來走原路，回到車旁邊 ──
+const PALE = '#ece8df', strolling = on => { app.classList.toggle('stroll', on); stage.resize(); if (stage.view === world) stage.r.render(world.scene, world.camera); }; // 走路的時候整個畫面都是路
+async function openHall(side) { // 還沒上去：先開上去停好。停著的時候再點一次才走下去，所以只是路過不會被帶進去
+  if (S.hallBusy || S.page !== 'today' || S.home || S.homeBusy || S.car || S.gym || S.mode === 'month' || world.trip.busy) return; closeSheet(); world.drop(true); world.focusOn(null); if (!world.parked()) return world.goHall();
+  S.hallBusy = true; strolling(true); const m = import('./hall.js').then(async q => { await q.ready(); return q; }); m.catch(() => { });
+  try { if (!quick()) await Promise.race([world.stroll(side, 1, m), new Promise((_, no) => m.catch(no))]); const q = await m, seen = world.doorway(side); app.style.setProperty('--sky', PALE); await fade(async () => { q.from(side); q.outside(seen); await openPage('hall'); world.still_(); strolling(false); }); } catch (e) { console.error(e); world.still_(); strolling(false); hud.x = null; toast('走不進去，再點一次'); } finally { S.hallBusy = false; }
+}
+export async function climb(side) { // 從裡面走上來
+  S.hallBusy = true; strolling(true); app.style.setProperty('--sky', PALE); let up = Promise.resolve(); try { await fade(async () => { await openPage('today'); if (!quick()) up = world.stroll(side, -1); }); await up; } catch (e) { console.error(e); world.still_(); } finally { strolling(false); hud.x = null; lastFg = null; world.hung = false; S.hallBusy = false; stage.draw(); }
+}
 
 // ── 刺青部位 ──
 let gym = null, gymH = null;
@@ -184,7 +197,7 @@ const gl = $('#gl'), P = new Map(); let g0 = null;
 export const handlers = {}; // 試貼、塔羅、星盤、書裡的島接手畫布手勢
 const DOWN = { t: 0 }, xy = e => { const r = gl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 function drive(x, y) { if (sheet.classList.contains('on')) closeSheet(); world.press(x, y); }
-function road(e, x, y) { if (world.trip.busy) return; // 路上：按住地上就開；按住丸丸三分之一秒拎起來；點到東西就打開
+function road(e, x, y) { if (world.trip.busy || S.hallBusy) return; // 路上：按住地上就開；按住丸丸三分之一秒拎起來；點到東西就打開
   const open = sheet.classList.contains('on'), h = open ? { sheet: true } : world.pick(x, y); g0 = { x, y, t: e.timeStamp, h, m: 0 }; clearTimeout(DOWN.t); if (!h) { g0.on = 1; return drive(x, y); }
   if (h.pet) world.calm(h.pet); const g = g0; DOWN.t = setTimeout(() => { if (g0 !== g || g.m > 9 || P.size !== 1) return; if (h.pet) { g.grab = 1; world.grab(g.cx ?? x, g.cy ?? y, h.pet); buzz(); } else if (!h.car) { g.on = 1; drive(g.cx ?? x, g.cy ?? y); } }, h.pet ? 330 : 280);
 }
@@ -207,14 +220,14 @@ const up = e => {
 };
 const gone = () => { clearTimeout(DOWN.t); if (g0?.grab) world.drop(true); else world.lift(); g0 = null; world.held = month.held = false; };
 gl.addEventListener('pointerup', up); gl.addEventListener('pointercancel', e => { P.delete(e.pointerId); if (!P.size) { gone(); handlers[S.page]?.up?.(e, P); } }); addEventListener('blur', () => { world.keys = null; }); addEventListener('visibilitychange', () => { if (document.hidden && S.page === 'today') { P.clear(); gone(); } });
-gl.addEventListener('wheel', e => { e.preventDefault(); if (S.gym) return gymH.wheel(e); if (S.home) return homeH?.wheel(e); if (S.page !== 'today') return handlers[S.page]?.wheel?.(e); if (S.isle) return S.isle.wheel(e); if (S.car || world.trip.busy) return; if (S.mode === 'month') month.drag(e.deltaY); else { closeSheet(); world.drag(e.deltaY * .9); } }, { passive: false });
+gl.addEventListener('wheel', e => { e.preventDefault(); if (S.gym) return gymH.wheel(e); if (S.home) return homeH?.wheel(e); if (S.page !== 'today') return handlers[S.page]?.wheel?.(e); if (S.isle) return S.isle.wheel(e); if (S.car || S.hallBusy || world.trip.busy) return; if (S.mode === 'month') month.drag(e.deltaY); else { closeSheet(); world.drag(e.deltaY * .9); } }, { passive: false });
 function tap(x, y) {
   if (S.mode === 'month') { const h = month.pick(x, y); if (h && store.by[h.date]) closeMonth(h.date); return; }
   const h = world.pick(x, y); if (S.car) { if (h?.part) openPart(h.part); else if (sheet.classList.contains('on')) closeSheet(); else closeCar(); return; }
-  if (!h || sheet.classList.contains('on')) return closeSheet(); if (h.car) return openCar(); if (h.dog) return openDog(); if (h.pet) { const q = world.book.W.hots.find(b => b.g === h.pet.g); return q && world.book.touch(q); } if (h.being) return world.book.touch(h.being); if (h.gym) return openGym(); if (h.home) return openHome(); openSpot(h.spot);
+  if (!h || sheet.classList.contains('on')) return closeSheet(); if (h.car) return openCar(); if (h.dog) return openDog(); if (h.pet) { const q = world.book.W.hots.find(b => b.g === h.pet.g); return q && world.book.touch(q); } if (h.being) return world.book.touch(h.being); if (h.gym) return openGym(); if (h.home) return openHome(); if (h.hall) return openHall(h.hall); openSpot(h.spot);
 }
 const sc = $('#scrub'); const scr = e => { const r = sc.getBoundingClientRect(); closeSheet(); world.scrub(clamp((e.clientY - r.top) / r.height, 0, 1) * world.max()); }; sc.addEventListener('pointerdown', e => { sc.setPointerCapture(e.pointerId); scr(e); }); sc.addEventListener('pointermove', e => { if (e.buttons) scr(e); });
-addEventListener('keydown', e => { if (reading() || S.page !== 'today' || e.target.matches?.('input,textarea')) return; const k = e.key; if (S.home) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : closeHome(); if (k === 'ArrowLeft') homeHooks.shift(-1); if (k === 'ArrowRight') homeHooks.shift(1); return; } if (S.gym) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : shut(); return; } if (k === 'Escape') { S.car ? closeCar() : S.mode === 'month' ? closeMonth() : closeSheet(); } else if (S.mode === 'month') { if (k === 'ArrowLeft') shiftMonth(-1); if (k === 'ArrowRight') shiftMonth(1); } else if (!S.car && KEY[k]) { e.preventDefault(); keys.add(k); steer(); } });
+addEventListener('keydown', e => { if (reading() || S.hallBusy || S.page !== 'today' || e.target.matches?.('input,textarea')) return; const k = e.key; if (S.home) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : closeHome(); if (k === 'ArrowLeft') homeHooks.shift(-1); if (k === 'ArrowRight') homeHooks.shift(1); return; } if (S.gym) { if (k === 'Escape') sheet.classList.contains('on') ? closeSheet() : shut(); return; } if (k === 'Escape') { S.car ? closeCar() : S.mode === 'month' ? closeMonth() : closeSheet(); } else if (S.mode === 'month') { if (k === 'ArrowLeft') shiftMonth(-1); if (k === 'ArrowRight') shiftMonth(1); } else if (!S.car && KEY[k]) { e.preventDefault(); keys.add(k); steer(); } });
 const KEY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, keys = new Set(), steer = () => { let x = 0, z = 0; keys.forEach(k => { x += KEY[k][0]; z += KEY[k][1]; }); if (x || z) { closeSheet(); world.keys = [x, z]; stage.draw(); } else { world.keys = null; world.lift(); } }; addEventListener('keyup', e => { if (keys.delete(e.key)) steer(); });
 
 // ── 換頁 ──
@@ -223,7 +236,7 @@ export async function openPage(p, opt) {
   if (p === 'today' && S.dirty) { history.replaceState(null, '', location.pathname + location.search); return self.START ? location.assign(BASE + 'world/') : location.reload(); } if (p === 'today') S.seen = true;
   if (p === 'today' && S.deck) { S.deck = false; await openPage('today'); return openHome(true); } S.deck = false; if (p === 'today' && S.hear) { S.hear = false; return openPage('hear'); } S.hear = false; // 從家裡進去的，離開就回家裡
   if (p === 'today') { if (S.page === 'today') { S.from = null; if (S.home) closeHome(); else if (S.gym) closeGym(); else if (S.car) closeCar(); else if (S.mode === 'month') closeMonth(store.last()); else if (S.date !== store.last()) go(store.last(), 1); else if (world.trip.busy) world.trip.leave(false); else world.toNow(); closeSheet(); return; } }
-  else if (!mods[p]) { const tm = setTimeout(() => toast('載入中', 8000), 500); try { const m = p === 'art' || p === 'ink' ? (await import('./gallery.js')).page(p === 'art' ? 'p' : 't') : await import({ tattoo: './tattoo.js', hear: './hear.js', sound: './sound.js', creature: './creature.js', tarot: './tarot.js', stars: './stars.js', books: './books.js', wall: './wall.js' }[p]); await m.init?.($('#p-' + p)); mods[p] = m; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); } }
+  else if (!mods[p]) { const tm = setTimeout(() => toast('載入中', 8000), 500); try { const m = p === 'art' || p === 'ink' ? (await import('./gallery.js')).page(p === 'art' ? 'p' : 't') : await import({ tattoo: './tattoo.js', hear: './hear.js', sound: './sound.js', creature: './creature.js', tarot: './tarot.js', stars: './stars.js', books: './books.js', wall: './wall.js', hall: './hall.js' }[p]); await m.init?.($('#p-' + p)); mods[p] = m; } finally { clearTimeout(tm); $('#toast').classList.remove('on'); } }
   if (p !== 'today') { world.trip.quit(); bk?.hide(true); } S.from = null; if (S.home) { const st = S.stale; closeHome(false); if (st) { S.stale = false; S.late = true; } else world.focusOn(null); } closeGym(false); closeCar(); closeSheet(); if (S.page !== p) { mods[S.page]?.leave?.(); track('world_page', { page: p }); } S.page = p; document.querySelectorAll('.page').forEach(q => { q.hidden = q.dataset.page !== p; }); document.querySelectorAll('#nav button').forEach(b => b.dataset.go === (p === 'sound' || p === 'creature' ? 'hear' : p) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   if (p === 'today') { if (S.mode !== 'month') bk?.hide(false); stage.show(S.mode === 'month' ? month : world); if (S.late) { S.late = false; go(S.date, 0, { intro: true }); } world.wake(); people(); } else mods[p].enter?.(opt);
 }

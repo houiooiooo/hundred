@@ -31,6 +31,10 @@ os.makedirs(f'{R}/world/art/w', exist_ok=True); w = {'p': [q for q in g['p'] if 
 for pid, f, _ in w['p'] + w['t']:
     if not os.path.exists(o := f'{R}/world/art/w/{pid}.webp'): ImageOps.fit(ImageOps.exif_transpose(Image.open(f'{R}/img/gallery/{f}')).convert('RGB'), (332, 360), Image.LANCZOS).save(o, quality=74, method=6)
 json.dump({k: [q[0] for q in L] for k, L in w.items()}, open(f'{R}/world/art/w/index.json', 'w'), separators=(',', ':'))
+# 美術館牆上掛的：每張畫一個小檔，長邊 720（world/js/hall.js）
+os.makedirs(f'{R}/world/art/h', exist_ok=True)
+for pid, f, _ in g['p']:
+    if not os.path.exists(o := f'{R}/world/art/h/{pid}.webp'): im = ImageOps.exif_transpose(Image.open(f'{R}/img/gallery/{f}')).convert('RGB'); im.thumbnail((720, 720), Image.LANCZOS); im.save(o, quality=62, method=5)
 
 print(len(out), '期', sum(len(o['it']) for o in out), '篇；畫', len(g['p']), '刺青', len(g['t']), os.path.getsize(f'{W}/press.json'))
 

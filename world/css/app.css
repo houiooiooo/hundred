@@ -229,6 +229,7 @@ img.big{display:block;width:100%;border-radius:10px;margin-bottom:14px;-webkit-t
 
 /* 家 */
 #gl{transition:opacity .17s}
+#app.stroll #p-today,#app.stroll #nav,#app.stroll .bq.road{opacity:0;pointer-events:none}#p-today,#nav{transition:opacity .3s}#app.inhall #gl,#app.stroll #gl{height:100%}#app.inhall #nav{display:none}#app.inhall #p-hall .wk-x{top:calc(12px + env(safe-area-inset-top));color:#4a4038;background:rgba(255,253,247,.72)}#app.inhall .wk-v .wk-x{color:#f7f2e8;background:rgba(23,20,18,.55)}
 .home{position:absolute;inset:0;pointer-events:none!important}.home>*{pointer-events:auto}
 .h-lb{position:absolute;inset:0;pointer-events:none!important;transition:opacity .25s;overflow:hidden}
 .h-lb svg{position:absolute;inset:0;width:100%;height:100%;fill:none}.h-lb .li{stroke:var(--fg);stroke-width:.7;opacity:.5}.h-lb .lo{stroke:var(--card);stroke-width:1.7;opacity:.3}.h-lb .li circle{fill:var(--fg);stroke:none}.h-lb .lo circle{fill:var(--card);stroke:none}
