@@ -95,7 +95,7 @@ async function dogSheet(ok, close, day, g) { // 丸丸：照片，和幾件特�
   const b = openSheet(`<h2>丸丸</h2>${album(D.pics).replace('class="album"', 'class="album row"')}<div class="dlog">${list}</div>`, close); fill(b, D.pics, aside(g));
 }
 function openDog() { // 路上的丸丸：抬頭搖尾巴、坐好，照片浮在牠旁邊。特別的那幾件事在家裡點牠看
-  if (!world.maru) return; closeSheet(); const F = { dog: true }; world.focusOn(F); world.sheet = 0; const g = world.maru.g, o = { key: 'dog', name: '丸丸', car: null, at: () => rectOf(g, world.camera, { x: .62, y: .98, z: .62, only: 1 }), done: () => { if (world.focus === F) world.focusOn(null); } }; setTimeout(() => { if (world.focus === F) float(store.dog.pics, 0, world.maru.g, o); }, quick() ? 0 : 620);
+  if (!world.maru) return; closeSheet(); const F = { dog: true }; world.focusOn(F); world.sheet = 0; const g = world.maru.g, o = { key: 'dog', name: '丸丸', car: null, at: () => rectOf(g, world.camera, { x: .5, y: 1.08, z: .72, only: 1 }), done: () => { if (world.focus === F) world.focusOn(null); } }; setTimeout(() => { if (world.focus === F) float(store.dog.pics, 0, world.maru.g, o); }, quick() ? 0 : 620);
 }
 $('#date').onclick = () => { if (S.gym) return shut(); if (S.mode === 'month') return closeMonth(); if (S.car) return; if (S.home) return closeHome(); openHome(); };
 
