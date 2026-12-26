@@ -5,10 +5,10 @@ import { handlers, esc } from './app.js';
 import * as fog from './fog.js';
 import { soak, breath, settled } from './warm.js';
 import { PICS } from './real.js';
-import { beside, rectOf, CAR, close as putAway, open_ } from './aside.js';
+import { beside, rectOf, CAR, close as putAway, open_, leaf } from './aside.js';
 
 const HOME = '<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg>', X = '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>', ALL = '<svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', NEAR = '<svg viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>', J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
-let el, card, rd, D, view, app, shutCb, shelf, over = null, goHome = null, now = null, hideT, slow = 0, last = 0, raf = 0;
+let el, card, D, view, app, shutCb, shelf, goHome = null, now = null, hideT, slow = 0, last = 0, raf = 0;
 const css = new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/book.css'; l.onload = l.onerror = r; document.head.append(l); }), sharp = n => stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, n)); // 場景不用太細，省電；離開書就還原
 
 export async function open(root, from, onShut) {
@@ -20,9 +20,9 @@ export async function open(root, from, onShut) {
   handlers.books = { down: (e, P) => view?.down(e, P), move: (e, P) => view?.move(e, P), up: (e, P) => view?.up_(e, P), wheel: e => view?.wheel(e) }; stage.show(view); slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); stage.hold = false; el.classList.remove('dark'); fog.lift();
 }
 function make() {
-  if (el) return; app = document.getElementById('app'); el = document.createElement('div'); el.className = 'bq'; el.hidden = true; el.innerHTML = `<button class="ic bq-x" aria-label="放回書櫃">${X}</button><button class="ic bq-m" aria-label="看整個世界">${ALL}</button><button class="ic bq-h1" aria-label="回家">${HOME}</button><button class="bq-n" hidden></button><div class="bq-r" tabindex="-1" hidden></div>`; app.append(el); card = el.querySelector('.bq-n'); rd = el.querySelector('.bq-r'); app.addEventListener('scroll', e => { if (e.target === app) app.scrollTop = 0; }); // 整個畫面本來就不捲：翻開文章時被核心推上去 40 點，馬上放回來
+  if (el) return; app = document.getElementById('app'); el = document.createElement('div'); el.className = 'bq'; el.hidden = true; el.innerHTML = `<button class="ic bq-x" aria-label="放回書櫃">${X}</button><button class="ic bq-m" aria-label="看整個世界">${ALL}</button><button class="ic bq-h1" aria-label="回家">${HOME}</button><button class="bq-n" hidden></button>`; app.append(el); card = el.querySelector('.bq-n'); app.addEventListener('scroll', e => { if (e.target === app) app.scrollTop = 0; }); // 整個畫面本來就不捲：翻開文章時被核心推上去 40 點，馬上放回來
   el.querySelector('.bq-x').onclick = shut; el.querySelector('.bq-m').onclick = () => { tick(); hush(); view?.overview(); }; el.querySelector('.bq-h1').onclick = () => { tick(); goHome?.(); }; card.onclick = () => read(now); stage.canvas.addEventListener('contextmenu', e => { if (!el.hidden) e.preventDefault(); });
-  addEventListener('keydown', e => { if (el.hidden || e.key !== 'Escape') return; if (!rd.hidden) unread(); else if (el.className === 'bq') shut(); });
+  addEventListener('keydown', e => { if (el.hidden || e.key !== 'Escape') return; if (el.className === 'bq') shut(); });
 }
 function shut() { if (!el || el.hidden) return; unread(true); nearK = null; hush(); delete handlers.books; cancelAnimationFrame(raf); stage.show(null); view?.free(); view = null; sharp(2.5); el.hidden = true; if (onRoad) { el.className = 'bq road'; el.style.removeProperty('--sky'); } app.classList.remove('walk'); const bk = shelf.querySelector('.bk'); bk.style.visibility = ''; bk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); paper(.4, 1300, .1); shutCb?.(); }
 export const leave = shut;
@@ -45,20 +45,24 @@ export const hue = m => [m.H.x, m.H.y, m.H.z].map(x => Math.round(255 * Math.min
 const dress = m => { el.style.setProperty('--sky', `rgb(${hue(m)})`); el.classList.toggle('lt', !m.dark && m.k !== 'dusk'); }; // 字的顏色跟著天色
 function title(k, ms) { const w = D.w[k]; if (!w) return; const id = w[0]; clearTimeout(hideT); if (ms) hideT = setTimeout(hush, ms); if (now === id && !card.hidden) return; now = id; card.toggleAttribute('data-ui', !!D.a[id].p && !D.a[id].w); /* 照片的名字有英文，篇名沒有 */ card.textContent = D.a[id].p && !D.a[id].w ? D.a[id].t : `〈${D.a[id].t}〉`; card.hidden = false; card.getAnimations?.().forEach(a => a.cancel()); card.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
 const gone = () => { now = null; if (card) card.hidden = true; }; let nearK = null, held = 0;
-function say(k) { if (!D.w[k]) return hush(); tick(); held = 1; title(k, 6500); } // 碰到的，停久一點
-function near(k) { nearK = k; if (held) return; k ? title(k) : gone(); }
+let last_ = null; function say(k) { if (!D.w[k]) return hush(); tick(); held = 1; last_ = k; title(k, 6500); } // 碰到的，停久一點
+function near(k) { nearK = k; if (k) last_ = k; if (held) return; k ? title(k) : gone(); }
 function hush() { clearTimeout(hideT); held = 0; view?.mute(); nearK ? title(nearK) : gone(); }
-async function read(id) {
-  const a = D.a[id]; if (!a) return; if (a.p) return look(a, id); tick(); paper(.4, 2000, .12); hush(); const m = id.match(/^(reportage-2026)-0*(\d+)$/); let h = a.h, live = false, ex = null; if (full) { ex = await Promise.race([full(id).catch(() => null), new Promise(r => setTimeout(r, 2500))]); if (ex?.h) h = ex.h; } else if (m) try { h = (await J(`books/${m[1]}.json`)).p[m[2] - 1].h; live = true; } catch { } rd.innerHTML = `<div class="bq-h"><button class="ic" aria-label="回到世界">${X}</button></div><article><h1>${esc(a.t)}</h1>${a.d ? `<time>${esc(a.d)}</time>` : ''}${h}${ex?.u ? `<p class="bq-w"><a href="${ex.u}" target="_blank" rel="noopener">在網站上看</a></p>` : ''}</article>`; rd.hidden = false; rd.scrollTop = 0; rd.querySelector('button').onclick = () => unread(); rd.animate([{ transform: 'translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' }); rd.focus({ preventScroll: true }); el.classList.add('read'); over = stage.view; stage.show(null);
+let reading = false;
+function spot(id) { // 那篇的場景或角色現在在畫面哪裡：剛才走近、碰到的那一樣，不然找最近的；找不到就看貓和查理
+  const v = stage.view; if (!v) return null; const R = v.book, d = v.d || v.hero?.p, hero = v.hero ? { g: v.hero.g } : { g: v.car?.group, s: CAR }, ok = h => h?.g?.parent && D.w[h.key]?.[0] === id, L = (R?.W || v).hots?.filter(ok) || [], h = ok(R?.nearH) ? R.nearH : L.sort((p, q) => (q.key === last_) - (p.key === last_) || far(p.g, d, v) - far(q.g, d, v))[0]; return () => (h?.g.parent && rectOf(h.g, v.camera, h.s)) || rectOf(hero.g, v.camera, hero.s);
+}
+async function read(id, from) {
+  const a = D.a[id]; if (!a) return; if (a.p) return look(a, id); tick(); paper(.4, 2000, .12); const at = from || spot(id), v0 = stage.view; if (v0?.d?.stop) { v0.finger = v0.keys = null; v0.d.stop(); } /* 開到一半點下去：查理停下來，才不會開走 */ hush(); const m = id.match(/^(reportage-2026)-0*(\d+)$/); let h = a.h, live = false, ex = null; if (full) { ex = await Promise.race([full(id).catch(() => null), new Promise(r => setTimeout(r, 2500))]); if (ex?.h) h = ex.h; } else if (m) try { h = (await J(`books/${m[1]}.json`)).p[m[2] - 1].h; live = true; } catch { } if (stage.view !== v0 || el.hidden) return; reading = true; const rd = leaf.open(`<article><h1>${esc(a.t)}</h1>${a.d ? `<time>${esc(a.d)}</time>` : ''}${h}${ex?.u ? `<p class="bq-w"><a href="${ex.u}" target="_blank" rel="noopener">在網站上看</a></p>` : ''}</article>`, { cls: 'bq-r', name: a.t, at, done: q => { reading = false; if (!q) paper(.3, 1300, .1); } });
   const I = live ? rd.querySelectorAll('img[data-i]') : []; if (I.length) { const o = await J(`books/${m[1]}-img.json`).catch(() => null); if (o) I.forEach(q => { if (o[q.dataset.i]) q.src = 'data:image/webp;base64,' + o[q.dataset.i]; }); }
 }
 // 真的發生過的那幾樣：照片浮在那樣東西旁邊，場景照樣看得到、照樣在動（aside.js）；好幾張就左右滑；書裡本來就有那篇的，下面可以接過去讀。照片點開才讀
 async function look(a, id) {
   if (open_() === id) return putAway(); tick(); paper(.4, 2000, .12); const v = stage.view, n = D.a[a.a]; let L; try { L = a.im ||= a.few ? (await J('real/p-few.json'))[a.p] : await J(`real/p-${a.p}.json`); } catch { return L = null, wink('照片打不開，等一下再試'); } if (stage.view !== v || el.hidden) return;
-  const R = v.book, H = (R?.W || v).hots?.filter(h => h.key === id && h.g.parent) || [], d = v.d || v.hero?.p, h = R?.nearH?.key === id ? R.nearH : H.sort((p, q) => far(p.g, d, v) - far(q.g, d, v))[0]; hush();
-  beside(L.map(([w, h, b, v], i) => ({ v, src: 'data:image/webp;base64,' + b, r: w / h, alt: `${a.t}${L.length > 1 ? ' ' + (i + 1) : ''}` })), { key: id, name: a.t, at: () => { const w = R?.side?.[id.slice(2)], z = WIDE[id]; return z && w?.g ? rectOf(w.g, v.camera, z) : rectOf(h?.g, v.camera, h?.s); }, car: v.car?.group && (() => rectOf(v.car.group, v.camera, CAR)), more: n && { t: `讀〈${n.t}〉`, go: () => read(a.a) }, done: q => { if (!q) paper(.3, 1300, .1); } });
+  const R = v.book, H = (R?.W || v).hots?.filter(h => h.key === id && h.g.parent) || [], d = v.d || v.hero?.p, h = R?.nearH?.key === id ? R.nearH : H.sort((p, q) => far(p.g, d, v) - far(q.g, d, v))[0], at = () => { const w = R?.side?.[id.slice(2)], z = WIDE[id]; return z && w?.g ? rectOf(w.g, v.camera, z) : rectOf(h?.g, v.camera, h?.s); }; hush();
+  beside(L.map(([w, h, b, v], i) => ({ v, src: 'data:image/webp;base64,' + b, r: w / h, alt: `${a.t}${L.length > 1 ? ' ' + (i + 1) : ''}` })), { key: id, name: a.t, at, car: v.car?.group && (() => rectOf(v.car.group, v.camera, CAR)), more: n && { t: `讀〈${n.t}〉`, go: () => read(a.a, at) }, done: q => { if (!q) paper(.3, 1300, .1); } });
 }
 const WIDE = { 'x-creek': { x: 6, y: .5, z: 3.4, dz: -.7, only: 1 }, 'x-sea': { x: 6, y: .5, z: 3.4, dz: -.7, only: 1 } }; // 野溪和海邊：整個場景都不擋
 const far = (g, d, v) => { const e = g.matrixWorld.elements; return d ? Math.hypot(e[12] - d.x, e[14] - (d.z ?? 0)) : 0; }, wink = t => { card.textContent = t; card.hidden = false; now = null; clearTimeout(hideT); hideT = setTimeout(hush, 2400); };
-function unread(quiet) { if (!rd || rd.hidden) return; rd.hidden = true; rd.innerHTML = ''; el.classList.remove('read'); if (!quiet) { paper(.3, 1300, .1); stage.show(over); } over = null; }
+const unread = quiet => { if (reading) leaf.close(quiet); };
 if (location.search.includes('dev')) window.__bk = { get view() { return view; }, say, read };

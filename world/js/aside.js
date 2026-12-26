@@ -72,3 +72,53 @@ export function beside(L, { i = 0, key = '', at, car, more, done, name = '' }) {
   el.hidden = false; place(q, true); el.style.transform = `translate3d(${q.x}px,${q.y}px,0)`; q.x_.onclick = () => close(); q.track.onclick = () => { if (many) step(1); }; if (more) { const a = el.querySelector('a'); a.textContent = more.t; a.onclick = () => { close(true); more.go(); }; a.onkeydown = e => { if (e.key === 'Enter') a.click(); }; }
   q.track.onscroll = () => { if (!q.skip) { q.mv = performance.now(); sync(q); } }; mark(q); load(q, i); load(q, i + 1); requestAnimationFrame(() => { el.classList.add('on'); }); requestAnimationFrame(run); return q;
 }
+
+// ── 文章浮在旁邊讀（主編 2026-12-26：「文章不要把整個畫面都佔了，浮現在旁邊。但要好閱讀、可以閱讀」）──
+// 所有會打開文章的地方都走 leaf.open()：書裡的場景和角色（book.js／tome.js）、書櫃（books.js）、公開版的百千報（reader.js）。說明在 README「文章浮在旁邊」。
+// 直拿：從下面浮上來一半，抓著上緣往上拉高、往下拉收起。橫拿和電腦：右邊一欄。點的那樣東西一直看得到，世界在後面照樣活著。
+// 三種手勢各管各的：上緣那一條管高低，字的地方只管滑文章，世界那一半點一下是收起（滑到不算）。
+const quick = () => matchMedia('(prefers-reduced-motion:reduce)').matches, SIDE = '(min-width:900px),(orientation:landscape) and (min-width:560px)', DOWN = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+const half = H => Math.max(H * .54, Math.min(330, H - 130)); // 一半是多高（跟下面樣式同一個算法）
+let lf = null, veil, pan, scr, bar, cutT = 0;
+function sew() {
+  if (veil) return; app = document.getElementById('app'); const l = document.createElement('style'); l.textContent = `
+.lf{position:absolute;inset:0;z-index:30;touch-action:none;pointer-events:none}.lf[hidden]{display:none}.lf.on{pointer-events:auto}
+.lf-p{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:680px;height:max(54%,min(330px,100% - 130px));display:flex;flex-direction:column;overflow:hidden;background:var(--pp,#fbf7ee);color:#221d19;border-radius:18px 18px 0 0;box-shadow:0 -5px 26px rgba(20,14,8,.3),0 -1px 3px rgba(20,14,8,.16);transform:translateY(calc(100% + 30px));transition:transform .34s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1)}
+.lf.on .lf-p{transform:none}.lf.tall .lf-p{height:calc(87% - env(safe-area-inset-top))}.lf.pull .lf-p{transition:none}
+.lf-h{position:relative;flex:none;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;touch-action:none;cursor:grab}.lf-h::before{content:'';position:absolute;left:50%;top:8px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:#cfc5b4}.lf-h::after{content:'';position:absolute;left:0;right:14px;top:100%;height:14px;z-index:1;background:linear-gradient(var(--pp,#fbf7ee),transparent);pointer-events:none}.lf-h .ic{color:inherit;cursor:pointer}.lf-h b{flex:1}
+.lf-s{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;outline:0;-webkit-user-select:text;user-select:text;overflow-wrap:break-word;padding-bottom:env(safe-area-inset-bottom)}
+#app.lfon :is(.top,.scrub,.cap,.cloud,.hint,.dots,.odo,#xray,#sheet,.bq-n,.bq>.ic,.h-panel,.h-lb,.bk-x){opacity:0!important}
+@media ${SIDE}{.lf.lf .lf-p{left:auto;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));bottom:max(10px,env(safe-area-inset-bottom));margin:0;width:clamp(330px,46%,480px);height:auto;border-radius:16px;box-shadow:0 6px 30px rgba(20,14,8,.34),0 1px 4px rgba(20,14,8,.2);transform:translateX(calc(100% + 40px))}.lf.on .lf-p{transform:none}.lf-h{cursor:default}.lf-h::before{display:none}}
+@media (min-width:900px) and (min-height:620px){.lf.lf .lf-p{top:20px;right:20px;bottom:calc(var(--nav) + 20px)}}
+@media(prefers-reduced-motion:reduce){.lf .lf-p{transition:none}}`; document.head.append(l);
+  veil = document.createElement('div'); veil.className = 'lf'; veil.hidden = true; veil.innerHTML = '<section class="lf-p" role="dialog"><div class="lf-h"></div><div class="lf-s" tabindex="-1"></div></section>'; app.append(veil); [pan, bar, scr] = ['.lf-p', '.lf-h', '.lf-s'].map(s => veil.querySelector(s));
+  let p0 = null; veil.addEventListener('pointerdown', e => { p0 = e.target === veil && lf ? { x: e.clientX, y: e.clientY, ok: performance.now() - lf.t0 > 300 } : null; }); veil.addEventListener('click', e => { if (e.target === veil && p0?.ok && Math.hypot(e.clientX - p0.x, e.clientY - p0.y) < 12) leaf.close(); p0 = null; }); veil.addEventListener('wheel', e => { if (e.target === veil) e.preventDefault(); }, { passive: false });
+  // 上緣：跟著手指走，放手停在一半或拉高；往下拉過頭就收起；點一下換高低
+  let g = null; const col = () => matchMedia(SIDE).matches;
+  bar.addEventListener('pointerdown', e => { if (!lf || g || col() || e.target.closest('button')) return; try { bar.setPointerCapture(e.pointerId); } catch { } const h = pan.offsetHeight; g = { id: e.pointerId, y: e.clientY, h, at: h, L: [[e.timeStamp, e.clientY]], m: 0 }; });
+  bar.addEventListener('pointermove', e => { if (g?.id !== e.pointerId) return; const d = g.y - e.clientY; if (!g.m && Math.abs(d) < 6) return; g.m = 1; veil.classList.add('pull'); g.L.push([e.timeStamp, e.clientY]); if (g.L.length > 6) g.L.shift(); g.at = clamp(g.h + d, 60, veil.clientHeight * .93); pan.style.height = g.at + 'px'; });
+  const let_ = e => { if (g?.id !== e.pointerId) return; const q = g, [a, b] = [q.L[0], q.L.at(-1)], v = e.type === 'pointerup' && e.timeStamp - b[0] < 90 && b[0] > a[0] ? (a[1] - b[1]) / (b[0] - a[0]) : 0, low = half(veil.clientHeight), to = q.at + v * 190, top = veil.clientHeight * .87; g = null; veil.classList.remove('pull'); void pan.offsetHeight; if (!lf) return; if (!q.m) { if (e.type === 'pointerup') tall(!veil.classList.contains('tall')); return; } if (to < low * .62) return leaf.close(); tall(to > (low + top) / 2); }; bar.addEventListener('pointerup', let_); bar.addEventListener('pointercancel', let_);
+  scr.addEventListener('scroll', () => { if (lf) lf.sc = performance.now(); }, { passive: true }); new ResizeObserver(cut).observe(pan);
+  addEventListener('keydown', e => { if (!lf) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); lf.back ? lf.back() : leaf.close(); } else lf.key?.(e); }, true);
+}
+const tall = on => { pan.style.height = ''; veil.classList.toggle('tall', on); };
+function cut() { // 直拿的時候，文章蓋住的那一塊不用畫，手機省一半力氣。高度還在變的時候先整張畫。旁邊那一欄四周都看得到世界，照樣整張畫
+  const r = stage.r; if (!r?.setScissorTest || stage.soft) return; clearTimeout(cutT); r.setScissorTest(false); stage.draw(); if (!lf) return;
+  cutT = setTimeout(() => { if (!lf || veil.classList.contains('pull') || matchMedia(SIDE).matches) return; const a = pan.getBoundingClientRect(), c = stage.canvas.getBoundingClientRect(), h = Math.min(stage.h, a.top - c.top + 24); if (h < 1 || a.width < c.width - 2) return; r.setScissor(0, stage.h - h, stage.w, h); r.setScissorTest(true); stage.draw(); }, 420);
+}
+// 鏡頭輕輕移一下，讓那樣東西落在沒被蓋住的那一塊中間；已經看得到就不動。收起來就移回去。只移畫面，不動查理和貓
+function look(dt) {
+  const q = lf, z = stage.tilt; let x = 0, y = 0; if (q?.at && stage.view === q.view) { let r = null; try { r = q.at(); } catch { } if (r) { const a = veil.getBoundingClientRect(), side = matchMedia(SIDE).matches, W = side ? pan.offsetLeft : stage.w, H = side ? stage.h : a.height - half(a.height), fit = (lo, hi, L) => { const m = L * .16, c = (lo + hi) / 2; return hi - lo > L - m * 2 ? c - L / 2 : lo < m ? lo - m : hi > L - m ? hi - L + m : 0; }; x = clamp(fit(r.x0 + z.x, r.x1 + z.x, W), -stage.w * .42, stage.w * .42); y = clamp(fit(r.y0 + z.y, r.y1 + z.y, H), -stage.h * .4, stage.h * .4); q.to = [x, y]; } else if (q.to) [x, y] = q.to; }
+  const k = quick() ? 1 : 1 - Math.exp(-3.6 * dt); z.x += (x - z.x) * k; z.y += (y - z.y) * k; const off = Math.abs(x - z.x) + Math.abs(y - z.y); if (off < .3) { z.x = x; z.y = y; } else stage.need = true;
+  if (!q) { stage.lazy = 0; if (off < .3) stage.aim = null; return; } const t = performance.now(); stage.lazy = t - q.t0 < 1000 || off > 1.5 ? 0 : t - (q.sc || 0) < 180 ? 90 : veil.classList.contains('tall') ? 80 : 30; // 一秒畫幾張：平常三十，正在滑文章或拉高了就少畫，把力氣讓給文章
+}
+export const leaf = {
+  get on() { return !!lf; }, get s() { return scr; },
+  // html：內容；cls：捲動那一塊的類別；at()：點的那樣東西現在在畫面哪裡；back：左上角退一層；share：分享；done：收起來以後；key：其他按鍵；y：從哪裡開始讀。已經開著就換內容，高低不變
+  open(html, { cls = '', name = '', at, back, share, done, key, y = 0 } = {}) {
+    sew(); if (now) close(true); const o = lf; clearTimeout(veil.T); lf = { t0: o?.t0 ?? performance.now(), at: at || o?.at, view: o?.view ?? stage.view, to: o?.to, done, back, key }; scr.className = 'lf-s ' + cls; scr.innerHTML = html; pan.setAttribute('aria-label', name); pan.className = 'lf-p' + (cls ? ' p-' + cls : '');
+    bar.innerHTML = `${back ? `<button class="ic" data-b aria-label="回上一頁">${DOWN}</button>` : ''}<b></b>${share ? '<button class="ic" data-s aria-label="分享這篇"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 4l4 3.500M5 13v6h14v-6"/></svg></button>' : ''}<button class="ic" data-x aria-label="收起">${X}</button>`; bar.querySelector('[data-x]').onclick = () => leaf.close(); if (back) bar.querySelector('[data-b]').onclick = back; if (share) bar.querySelector('[data-s]').onclick = share;
+    if (!o) { tall(false); veil.classList.remove('on'); veil.hidden = false; app.classList.add('lfon'); void pan.offsetHeight; veil.classList.add('on'); stage.aim = look; } scr.scrollTop = y; scr.focus({ preventScroll: true }); cut(); return scr;
+  },
+  close(quiet) { const q = lf; if (!q) return; lf = null; cut(); veil.classList.remove('on', 'pull'); app.classList.remove('lfon'); clearTimeout(veil.T); veil.T = setTimeout(() => { if (lf) return; veil.hidden = true; scr.innerHTML = ''; tall(false); }, quick() ? 0 : 340); if (document.activeElement === scr) scr.blur(); stage.draw(); q.done?.(quiet); },
+};

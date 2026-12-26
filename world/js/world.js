@@ -359,7 +359,7 @@ export class WorldView {
     }
     if (this.lastF && this.lastF !== this.focus?.spot) this.lastF.holder.rotation.y = 0; this.lastF = this.focus?.spot || null;
     this.camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * dist, tgt.y + Math.sin(el) * dist, tgt.z + Math.cos(az) * Math.cos(el) * dist); this.camera.lookAt(tgt); this.camera.updateMatrixWorld(); if (this.walk) (this.walkAt ||= new T.Vector3()).copy(tgt);
-    const off = this.f * (this.sheet || 0); if (Math.abs(off) > .5) this.camera.setViewOffset(stage.w, stage.h, 0, off, stage.w, stage.h); else this.camera.clearViewOffset(); if (this.walk) { this.walkCam(dt, tgt); more = true; } else if (this.book?.eat) { this.book.eatCam(this.camera, tgt, dt); more = true; } D.thin(this.camera, this);
+    const off = this.f * (this.sheet || 0); if (Math.abs(off) > .5) this.camera.setViewOffset(stage.w, stage.h, 0, off, stage.w, stage.h); else this.camera.clearViewOffset(); if (this.walk) { this.walkCam(dt, tgt); more = true; } else if (this.book?.eat) { this.book.eatCam(this.camera, tgt, dt); more = true; } stage.nudge(this.camera); D.thin(this.camera, this);
     this.cb.hud?.(h, D.canon(d.z) / this.max(), S); this.slow = !more && dog === 2 ? 2 : 0; if (stage.soft && dog === 2) return more || !!this.finger || !!this.holding; return more || dog === 2 || !!this.finger || !!this.holding || !!this.trip.busy;
   }
 }
