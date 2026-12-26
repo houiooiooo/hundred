@@ -16,6 +16,7 @@
 百千世界的書用代號找文章（world/js/books.js 的 piece()），順序怎麼變都不影響。
 data json 有 "order"（"date" 或 "group-date"）的合集，這支程式會照日期排好、寫回 data；沒有的照 data 裡的順序。
 沒有日期的文章，"date" 留空、用 "sort"（例如 "5月25日"）排位置，頁面上不印。
+"date" 裡有字型畫不出來的字（DJ 的花體名字）時，用 "og_date" 指定分享縮圖上印什麼，留空就不印；頁面照印 "date"。
 找不到中文字型（fonts-noto-cjk）時不產生圖片、印警告；頁面照樣產生。
 """
 import glob, html, json, re
@@ -425,7 +426,7 @@ def main():
         for i, p in enumerate(col["pieces"]):
             (OUT / f"{p['slug']}.html").write_text(piece_page(col, i, p), "utf-8")
             keep.add(p["slug"])
-            jobs.append((p["slug"], html.unescape(p["title"]), col["name"], p["date"], first_img(p["body"])))
+            jobs.append((p["slug"], html.unescape(p["title"]), col["name"], p.get("og_date", p["date"]), first_img(p["body"])))
         update_list_page(col)
     for fname, slug, title, where, date in EXTRA:
         update_extra(fname, slug, title, where, date)
