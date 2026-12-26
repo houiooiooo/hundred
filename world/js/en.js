@@ -132,6 +132,7 @@ const D = {
   '還不知道是什麼的。或者已經知道，只是還沒變成別的東西。': 'Things that don’t know what they are yet. Or do, and haven’t turned into anything else.',
   '20 歲前後的作品集。鎖匠、榴槤、雞、辮子，和一個灌滿石膏的箱子。': 'Work from around the age of twenty. A locksmith, a durian, a chicken, a plait, and a box filled with plaster.',
   '2022 年「百千畫作與散文展」裡的文字，一篇寫一位 DJ。': 'Texts from his 2022 show of paintings and prose. One for each DJ.',
+  '2019 年 5 月到 2020 年 6 月，用 Google 文件記的日記，也有一些創作。': 'A diary kept in a Google Doc from May 2019 to June 2020, with some pieces of writing in between.',
   '2014 到 2020 年的舊文字。議場、作業、觀後感、散步和夢。': 'Older writing, 2014 to 2020. A legislature, homework, notes on performances, walks and dreams.',
   '劇場作品': '劇場作品',
   '《初》與《關於一齣叫做《初》的戲再次演出》，劇本全文與劇照。': 'Two plays: the full scripts, with photographs.',

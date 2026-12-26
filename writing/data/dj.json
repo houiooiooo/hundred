@@ -2,6 +2,7 @@
  "page": "archive-dj.html",
  "name": "houiooiooo 與他的 DJ 朋友",
  "name_en": "houiooiooo and his DJ friends",
+ "css": ".back{text-transform:none}\n",
  "pieces": [
   {
    "slug": "dj-01",
