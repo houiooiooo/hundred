@@ -7,3 +7,10 @@ export function paper(v = .5, f = 2400, d = .07) {
     const s = ctx.createBufferSource(), q = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = .7; g.gain.value = v * .22; s.connect(q).connect(g).connect(ctx.destination); s.start();
   } catch { }
 }
+// 小石頭掉進水裡：撲通，小小聲
+export function plop(v = .16) {
+  try {
+    ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); const t = ctx.currentTime, g = ctx.createGain(); g.connect(ctx.destination); g.gain.value = v;
+    for (const [d, f0, f1, l, a] of [[0, 210, 620, .11, 1], [.075, 330, 900, .08, .5], [.15, 420, 1050, .06, .25]]) { const o = ctx.createOscillator(), e = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f0, t + d); o.frequency.exponentialRampToValueAtTime(f1, t + d + l); e.gain.setValueAtTime(0, t + d); e.gain.linearRampToValueAtTime(a, t + d + .008); e.gain.exponentialRampToValueAtTime(.001, t + d + l); o.connect(e).connect(g); o.start(t + d); o.stop(t + d + l + .02); }
+  } catch { }
+}
