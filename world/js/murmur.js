@@ -116,4 +116,5 @@ export function murmur({ S, world, stage, busy = () => false }) {
 }
 
 // 自己接上去：index.html 在 app.js 後面多一行 <script type="module" src="js/murmur.js">，app.js 和合成獸用到的檔案都不用改
-{ const B = window.__bw; let eng = null, ask = false; if (B?.S && B.world) B.sound = murmur({ S: B.S, world: B.world, stage, busy: () => { if (!ask && B.S.page === 'sound') { ask = true; import('./audio.js').then(m => { eng = m.eng; }).catch(() => { ask = false; }); } return !!eng?.decks.some(d => d.playing); } }); } // 轉盤還在轉的時候讓給它
+// app.js 會等圖（things-fine.js），比這裡晚跑完，所以要等到 __bw 有了再接，最多等五分鐘；不能只看一次，不然聲音和喇叭鍵都不見（2026-12-26 修）
+{ let eng = null, ask = false; const go = B => { B.sound = murmur({ S: B.S, world: B.world, stage, busy: () => { if (!ask && B.S.page === 'sound') { ask = true; import('./audio.js').then(m => { eng = m.eng; }).catch(() => { ask = false; }); } return !!eng?.decks.some(d => d.playing); } }); }, hook = n => { const B = window.__bw; if (B?.S && B.world) { if (!B.sound) go(B); } else if (n < 3000) setTimeout(hook, 100, n + 1); }; hook(0); } // 轉盤還在轉的時候讓給它
