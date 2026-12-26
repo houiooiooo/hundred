@@ -268,6 +268,9 @@ export async function openPage(p, opt) {
   if (p === 'today') { if (S.mode !== 'month') bk?.hide(false); stage.show(S.mode === 'month' ? month : world); if (!S.out) { S.late = false; fog.show('map', { soft: 1 }).then(() => { stage.hold = true; return setOut(() => go(S.date, 0, { intro: true }), stage.soft || navigator.connection?.saveData); }); } else if (S.late) { S.late = false; go(S.date, 0, { intro: true }); } } else mods[p].enter?.(opt);
 }
 document.querySelectorAll('#nav button').forEach(b => { b.onclick = () => { S.hear = false; openPage(b.dataset.go).catch(e => { console.error(e); toast('這一頁打不開，再按一次'); }); }; });
+export async function toRoad(k) { // 小冊點了只在路上的那幾段（野溪、海、石頭路）：查理停在旁邊，之後自己開
+  for (let i = 0; i < 200 && !(S.ready && world.book?.side); i++) await new Promise(r => setTimeout(r, 100)); const t = world.book?.side?.[k.slice(2)]; if (!t) return; const [x, z] = trip.near(t.x, t.z + 3.4, (x, z) => world.free(x, z, 1.05) && !world.day.wet(x, z, .2) && !world.day.onHill(x, z, .5)) || [t.x, t.z + 5]; world.d.stop(); world.line = null; world.d.put(x, z, Math.PI - .5); world.snap(); world.trackCut(); world.placeDog(z); stage.draw();
+}
 export const hear = k => openPage(k).then(() => { S.hear = true; }); // 從「聲音」那張桌子點進去的，離開就回到桌子前面
 
 // ── 開場 ──

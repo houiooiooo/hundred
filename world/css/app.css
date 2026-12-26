@@ -342,3 +342,6 @@ img.big{display:block;width:100%;border-radius:10px;margin-bottom:14px;-webkit-t
 @media(max-height:560px) and (min-width:600px) and (max-width:899px){.z-k.open .z-kb{max-height:34vh}}
 /* 錄一段：錄音的時候蓋住整個畫面，按哪裡都是停 */
 .mic{position:absolute;inset:0;z-index:60;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(18,15,20,.86);color:#f3eee6;touch-action:none}.mic i{display:block;width:104px;height:104px;margin-bottom:58px;border-radius:50%;background:var(--red);will-change:transform}.mic b{font:500 54px/1 var(--num);font-variant-numeric:lining-nums tabular-nums}.mic span{font-size:16px;line-height:1.5}
+
+/* 遇見過的：書櫃裡最薄的一本（js/met.js） */
+.bk-s.mt-s{flex:0 0 30px!important;padding-top:20px;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.16) 22%,transparent 45% 72%,rgba(0,0,0,.34)),linear-gradient(#2a211c 0 11px,transparent 11px),var(--c)}.bk-s.mt-s::before,.bk-s.mt-s::after{display:none}.bk-s.mt-s b{font-size:14px;letter-spacing:.06em}

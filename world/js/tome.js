@@ -5,17 +5,24 @@ import { handlers, esc } from './app.js';
 import * as fog from './fog.js';
 import { soak, breath, settled } from './warm.js';
 import { PICS } from './real.js';
+import { meet } from './met.js';
 import { beside, spread, rectOf, CAR, close as putAway, open_, leaf } from './aside.js';
 
 const HOME = '<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg>', X = '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>', ALL = '<svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', NEAR = '<svg viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>', J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
 let el, card, D, view, app, shutCb, shelf, goHome = null, now = null, hideT, slow = 0, last = 0, raf = 0;
+// ── 遇見過的（met.js）：一頁是一篇，或一樣真的發生過的；同一篇的場景和角色算同一頁 ──
+const pageOf = k => { const q = PICS[k]; return q?.w && q.a ? q.a : D?.w[k]?.[0]; }; let mt = 0;
+const hotOf = k => { const v = stage.view, R = v?.book, d = v?.d || v?.hero?.p; if (R?.nearH?.key === k) return R.nearH; return ((R?.W || v)?.hots || []).filter(h => h.key === k && h.g.parent).sort((p, q) => far(p.g, d, v) - far(q.g, d, v))[0]; };
+function met(k, now) { clearTimeout(mt); const id = k && pageOf(k); if (!id) return; if (now && meet(id, k, hotOf(k) || { g: stage.view?.hero?.g, key: k }) !== false) return; mt = setTimeout(() => { if (nearK === k && meet(id, k, hotOf(k)) === false) met(k); }, 700); } // 停在旁邊七成秒才算，開過去一閃的不算
+export async function pages() { D = D || await J('books/book.json'); real(); const o = new Map(); for (const k in D.w) { const id = pageOf(k), a = D.a[id]; if (!a || REST[id] || o.has(id)) continue; o.set(id, { id, name: a.p && !a.w ? a.t : `〈${a.t}〉` }); } return [...o.values()]; }
+const real = () => { for (const k in PICS) { D.w[k] = [k, []]; D.a[k] = PICS[k]; } };
 const css = new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/book.css'; l.onload = l.onerror = r; document.head.append(l); }), sharp = n => stage.r.setPixelRatio(Math.min(devicePixelRatio || 1, n)); // 場景不用太細，省電；離開書就還原
 
-export async function open(root, from, onShut) {
+export async function open(root, from, onShut, go) { // go：小冊點的那一頁 { k, s, w }，直接到牠旁邊
   shutCb = onShut; shelf = root; make(); el.className = 'bq'; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, bk = root.querySelector('.bk'), [d, m] = await Promise.all([D || J('books/book.json'), import('./land.js').then(async m => { await m.ready(); return m; }), css]); D = d; app.classList.add('walk'); el.hidden = false; el.classList.add('dark');
   if (from && !calm) { const r = from.getBoundingClientRect(); bk.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`; bk.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(5)', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.5,0,.3,1)' }); await new Promise(r => setTimeout(r, 540)); } bk.style.visibility = 'hidden'; await document.fonts?.load('600 40px "Noto Serif TC"', '有間鎖店豆腐乳之戀故障便利商店').catch(() => { });
   try { // 查理先在書頁上開，整個世界讀完、每樣東西都先畫過一次，才進去
-    const md = m.mood(), up = fog.show('page', { soft: 1, bg: hue(md), night: md.dark ? 1 : 0 }); await up; stage.show(null); stage.hold = true; sharp(2); dress(md); fog.at(.1); await breath(); view = await m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md }, breath); fog.at(.6); view.resize(stage.w, stage.h); view.tick(.01); await soak(view.scene, view.camera, k => fog.at(.6 + .35 * k)); view.paint(stage.r); await settled(); fog.at(1);
+    const md = m.mood(), up = fog.show('page', { soft: 1, bg: hue(md), night: md.dark ? 1 : 0 }); await up; stage.show(null); stage.hold = true; sharp(2); dress(md); fog.at(.1); await breath(); view = await m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md, ...(go && { need: go.s ? [go.s] : [], call: go.w ? [go.w] : [] }) }, breath); if (go) await view.visit(go); fog.at(.6); view.resize(stage.w, stage.h); view.tick(.01); await soak(view.scene, view.camera, k => fog.at(.6 + .35 * k)); view.paint(stage.r); await settled(); fog.at(1);
   } catch (e) { stage.hold = false; fog.lift(); shut(); throw e; }
   handlers.books = { down: (e, P) => view?.down(e, P), move: (e, P) => view?.move(e, P), up: (e, P) => view?.up_(e, P), wheel: e => view?.wheel(e) }; stage.show(view); slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); stage.hold = false; el.classList.remove('dark'); fog.lift();
 }
@@ -25,13 +32,14 @@ function make() {
   addEventListener('keydown', e => { if (el.hidden || e.key !== 'Escape') return; if (el.className === 'bq') shut(); });
 }
 function shut() { if (!el || el.hidden) return; unread(true); nearK = null; hush(); delete handlers.books; cancelAnimationFrame(raf); stage.show(null); view?.free(); view = null; sharp(2.5); el.hidden = true; if (onRoad) { el.className = 'bq road'; el.style.removeProperty('--sky'); } app.classList.remove('walk'); const bk = shelf.querySelector('.bk'); bk.style.visibility = ''; bk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); paper(.4, 1300, .1); shutCb?.(); }
-export const leave = shut;
+export const leave = shut; // 從小冊點篇名：不用進世界，文章就浮在本子旁邊
+export async function readPage(id) { D = D || await J('books/book.json'); real(); const a = D.a[id]; let h = a.h, u; if (a.p) { const L = a.few ? (await J('real/p-few.json'))[a.p] : await J(`real/p-${a.p}.json`); h = L.map(([w, h, b]) => `<img alt="" style="aspect-ratio:${w}/${h}" src="data:image/webp;base64,${b}">`).join(''); } else if (full) { const ex = await Promise.race([full(id).catch(() => null), new Promise(r => setTimeout(r, 2500))]); if (ex?.h) { h = ex.h; u = ex.u; } } tick(); paper(.4, 2000, .12); await css; leaf.open(`<article><h1>${esc(a.t)}</h1>${a.d ? `<time>${esc(a.d)}</time>` : ''}${h}${u ? `<p class="bq-w"><a href="${u}" target="_blank" rel="noopener">在網站上看</a></p>` : ''}</article>`, { cls: 'bq-r', name: a.t, at: () => null, done: q => { if (!q) paper(.3, 1300, .1); } }); }
 
 // ── 首頁道路：右下角的篇名，和過橋以後的島 ──
 const wide = w => { const b = el.querySelector('.bq-m'); b.innerHTML = w ? NEAR : ALL; b.setAttribute('aria-label', w ? '回到貓身邊' : '看整個世界'); };
 let full = null; export const source = f => { full = f; }; // 公開版：全文（連照片）直接讀網站上的
 const REST = { 'bairi-03': 1 }; // 場景收起來的那篇，書頁上的句子也不抽（land-places.js 的 rest）
-let onRoad = false; export async function road() { make(); onRoad = true; D = D || await J('books/book.json'); for (const k in PICS) { D.w[k] = [k, []]; D.a[k] = PICS[k]; } await css; if (el.hidden) { el.className = 'bq road'; el.hidden = false; } return { near, say, hush, text: () => { const L = Object.values(D.w).filter(([id]) => !REST[id]).flatMap(([id, t]) => t.filter(q => [...q].length < 31).map(t => ({ id, t }))), one = a => a[Math.floor(Math.random() * a.length)], a = one(L), rest = L.filter(q => q.t !== a.t), same = rest.filter(q => q.id === a.id); return [a.t, one(same.length ? same : rest).t]; } }; }
+let onRoad = false; export async function road() { make(); onRoad = true; D = D || await J('books/book.json'); real(); await css; if (el.hidden) { el.className = 'bq road'; el.hidden = false; } return { near, say, hush, text: () => { const L = Object.values(D.w).filter(([id]) => !REST[id]).flatMap(([id, t]) => t.filter(q => [...q].length < 31).map(t => ({ id, t }))), one = a => a[Math.floor(Math.random() * a.length)], a = one(L), rest = L.filter(q => q.t !== a.t), same = rest.filter(q => q.id === a.id); return [a.t, one(same.length ? same : rest).t]; } }; }
 export async function mood(id) { const m = await import('./land.js'); await m.ready(); return m.mood(id); }
 export async function grow(away, md, breath, need, deal) { const m = await import('./land.js'); return m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md, away, need, deal }, breath); }
 export function isle(L, home) { nearK = null; hush(); view = L; goHome = home; dress(L.md); wide(false); el.className = `bq isle wait${!L.md.dark && L.md.k !== 'dusk' ? ' lt' : ''}`; slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); }
@@ -45,8 +53,8 @@ export const hue = m => [m.H.x, m.H.y, m.H.z].map(x => Math.round(255 * Math.min
 const dress = m => { el.style.setProperty('--sky', `rgb(${hue(m)})`); el.classList.toggle('lt', !m.dark && m.k !== 'dusk'); }; // 字的顏色跟著天色
 function title(k, ms) { const w = D.w[k]; if (!w) return; const id = w[0]; clearTimeout(hideT); if (ms) hideT = setTimeout(hush, ms); if (now === id && !card.hidden) return; now = id; card.toggleAttribute('data-ui', !!D.a[id].p && !D.a[id].w); /* 照片的名字有英文，篇名沒有 */ card.textContent = D.a[id].p && !D.a[id].w ? D.a[id].t : `〈${D.a[id].t}〉`; card.hidden = false; card.getAnimations?.().forEach(a => a.cancel()); card.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
 const gone = () => { now = null; if (card) card.hidden = true; }; let nearK = null, held = 0;
-let last_ = null; function say(k) { const m = /^(x-[a-z]+)([#>])(.+)$/.exec(k || ''); if (m) { last_ = m[1]; return m[2] === '>' ? void doors[m[3]]?.() : void look(D.a[m[1]], m[1], m[3]).then(() => { if (open_()) { held = 1; title(m[1], 6500); } }); } if (!D.w[k]) return hush(); tick(); held = 1; last_ = k; title(k, 6500); } // 碰到的，停久一點
-function near(k) { nearK = k; if (k) last_ = k; if (held) return; k ? title(k) : gone(); }
+let last_ = null; function say(k) { const m = /^(x-[a-z]+)([#>])(.+)$/.exec(k || ''); if (m) { last_ = m[1]; return m[2] === '>' ? void doors[m[3]]?.() : void look(D.a[m[1]], m[1], m[3]).then(() => { if (open_()) { held = 1; title(m[1], 6500); } }), met(m[1], 1); } if (!D.w[k]) return hush(); tick(); held = 1; last_ = k; title(k, 6500); met(k, 1); } // 碰到的，停久一點
+function near(k) { nearK = k; if (k) last_ = k; met(k); if (held) return; k ? title(k) : gone(); }
 function hush() { clearTimeout(hideT); held = 0; view?.mute(); nearK ? title(nearK) : gone(); }
 let reading = false;
 function spot(id) { // 那篇的場景或角色現在在畫面哪裡：剛才走近、碰到的那一樣，不然找最近的；找不到就看貓和查理
