@@ -71,6 +71,17 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   breathe: { w: 4.4, d: 3.7, g: '' },
   scenery: { w: 4.6, d: 3.5, g: 'sand' },
   pool: { w: 4.5, d: 3.4, g: 'stone' },
+  // 81 到 90（land-far-b.js）
+  spring: { w: 4.4, d: 3.3, g: 'grass' },
+  green: { w: 4.5, d: 3.5, g: 'grass' },
+  meteor: { w: 4.3, d: 3.2, g: 'grass' },
+  summer: { w: 4.4, d: 3.2, g: 'sand' },
+  fly: { w: 3.6, d: 3.0, g: '' },
+  detail: { w: 4.6, d: 3.6, g: 'grass' },
+  solo: { w: 4.6, d: 4.3, g: '' },
+  alone: { w: 4.6, d: 3.4, g: 'stone' },
+  paper: { w: 3.3, d: 2.7, g: '' },
+  tender: { w: 4.5, d: 3.4, g: 'grass' },
   // 91 到 100（land-far-c.js）
   micro: { w: 4.3, d: 3.0, g: 'stone' },
   hollow: { w: 4.3, d: 3.5, g: 'grass' },
