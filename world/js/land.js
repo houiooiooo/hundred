@@ -191,7 +191,7 @@ export class Land {
     if (best) return this.touch(best); if (gp) { this.ringAt(gp.x, gp.z, 1, gp.y + .06); this.on.ground?.(); this.send(gp.x, gp.z); }
   }
   touch(H) {
-    const k = H.fn?.() ?? null, key = typeof k === 'string' ? k : H.key || this.hero.J.o.w; H.g.getWorldPosition(V); const h = this.hero; if (H.key === 'pole') { const q = [V.x, V.z]; this.send(q[0] + .5, q[1], () => { h.px = q; h.pole = 3.4; }); } else if (H.g !== h.g && !h.ride && !['moon', 'whale', 'dolphin', 'cloud', 'birds', 'pigeon'].includes(H.key)) { const d = Math.hypot(V.x - h.p.x, V.z - h.p.z), r = Math.min(3, Math.max(1.5, (H.c ||= size(H.g)).x * .5 + .8)); if (d > r + 1) this.send(V.x + (h.p.x - V.x) / d * r, V.z + (h.p.z - V.z) / d * r); } this.show = H.key; this.spot = H.g.userData.soft || ['moon', 'whale'].includes(H.key) ? null : H.g; this.on.word?.(key);
+    const k = H.fn?.() ?? null, key = typeof k === 'string' ? k : H.key || this.hero.J.o.w; H.g.getWorldPosition(V); const h = this.hero; if (H.key === 'pole') { const q = [V.x, V.z]; this.send(q[0] + .5, q[1], () => { h.px = q; h.pole = 3.4; }); } else if (H.g !== h.g && !h.ride && !['moon', 'whale', 'dolphin', 'cloud', 'birds', 'pigeon'].includes(H.key)) { const d = Math.hypot(V.x - h.p.x, V.z - h.p.z), r = Math.min(3, Math.max(1.5, (H.c ||= size(H.g)).x * .5 + .8)); if (d > r + 1) this.send(V.x + (h.p.x - V.x) / d * r, V.z + (h.p.z - V.z) / d * r); } this.show = H.key; this.spot = H.g.userData.soft || ['moon', 'whale'].includes(H.key) ? null : H.g; this.on.word?.(key, H);
   }
 
   approach(dt) { // 貓走近了什麼，右下角亮出那篇的篇名
