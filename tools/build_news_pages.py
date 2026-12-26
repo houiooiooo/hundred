@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
+import own_en
 from build_og import story_spec, issue_story_spec, ABOUT_STORY  # 限動圖改手機現做（主編 2026-12-24「照這樣改」）
 STORY = {}  # news/story.json：滑卡（news/index.html）的限動鍵用，代號 → 畫圖資料，圖片路徑相對於網站根目錄
 
@@ -1015,6 +1016,7 @@ def sync_night_art(issues):
 
 
 def main():
+    own_en.main()  # 英文版的百千欄先換成書櫃的英文（主編 2026-12-26「也換掉」）
     issues = json.loads((ISSUES / "index.json").read_text("utf-8"))["issues"]
     raw = list(issues)  # 寫回 index.json 時維持原來的順序
     issues.sort(key=lambda i: str(i.get("published")))
