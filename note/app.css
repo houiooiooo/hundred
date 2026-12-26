@@ -61,7 +61,7 @@ main{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolli
 .sheet h2{font-size:21px;font-weight:300;line-height:1.5;letter-spacing:.2em;padding-right:44px;margin-bottom:12px}
 .sheet .wide{display:block;width:100%;min-height:56px;text-align:left;font-size:17px;letter-spacing:.12em;border-bottom:1px solid var(--line)}.sheet .wide.dark{border-color:var(--ink)}.sheet .wide:disabled{color:var(--mid)}
 .pre{margin-top:14px;padding:12px 0;max-height:230px;overflow:auto;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
-.go2{display:flex;gap:28px;margin-top:6px}.go2 a{min-height:52px;display:flex;align-items:center;color:inherit;text-decoration:none;font:500 18px/1 var(--num);letter-spacing:.08em}
+.go2{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:6px}.go2 a,.go2 button{min-height:52px;display:flex;align-items:center;color:inherit;text-decoration:none;font:500 18px/1 var(--num);letter-spacing:.08em}.go2 button{font:inherit;font-size:17px;letter-spacing:.12em}.go2 button:disabled{color:var(--mid)}
 /* 挑幾頁：前面一個小圈，交過的字淡一點 */
 #s-send .body{flex:1 1 auto}#s-send h3{margin:22px 0 2px;font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--mid)}
 .k{display:grid;grid-template-columns:22px 42px minmax(0,1fr);gap:0 12px;padding:12px 0;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}.k u{width:20px;height:20px;margin-top:5px;border:1px solid var(--mid);border-radius:50%}.k[aria-checked=true] u{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 4px var(--bg)}.k:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
