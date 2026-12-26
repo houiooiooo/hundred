@@ -17,7 +17,7 @@ const WOOD = [440, 493.9, 554.4, 659.3, 740, 880, 987.8]; // 路邊的東西，�
 const HUM = .016; // 查理多大聲
 
 export function murmur({ S, world, stage, busy = () => false }) {
-  let N = null, mute = mem.get(), where = '', T = 0, last = 0, gone = 0, gust = .4, gustTo = .5, gustAt = 0, bird = 9, hush = 1, seen = new WeakSet(), tap = -9, holding = null, hops = new Map(), pace = 0, near = 0, ant = null, lid = 1, isle = null, swapped = false, bell = 0, inn = false;
+  let N = null, mute = mem.get(), where = '', T = 0, last = 0, gone = 0, gust = .4, gustTo = .5, gustAt = 0, bird = 9, hush = 1, seen = new WeakSet(), tap = -9, holding = null, hops = new Map(), pace = 0, near = 0, ant = null, lid = 1, isle = null, swapped = false, bell = 0, inn = false, ride = 0;
 
   // ── 一直在的 ──
   function loop(sec, f) { const c = R.c, sr = c.sampleRate, n = sec * sr | 0, b = c.createBuffer(1, n, sr); f(b.getChannelData(0), sr, n); const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.start(0, Math.random() * sec); return s; }
@@ -34,7 +34,9 @@ export function murmur({ S, world, stage, busy = () => false }) {
     { const g = put('snow', G(0)), a = noise(true, .45), f = F('lowpass', 700, .2); a.connect(f).connect(g); }
     // 查理：不寫實，是一團柔柔的低鳴，跟詩神那些音同一個調。只有正弦波，沒有雜訊（主編：「引擎聲還是沙沙的」「有點夢幻的空間或許有一些些就好了」）
     const car = { mot: G(0), up: G(.3), o: [], turn: null }, warm = F('lowpass', 620, .3), sway = G(.86); { for (const [q, a, up] of [[82.4, .5, 0], [164.8, .85, 0], [247.2, .6, 1], [329.6, .42, 1], [494.4, .09, 1]]) for (const k of [-1, 1]) { const o = R.osc('sine', q), g = G(a * .5), p = P(k * .4); o.q = q * (1 + k * .0011); o.connect(g).connect(p).connect(up ? car.up : warm); lfo(rnd(.07, .19), a * .2, g.gain); car.o.push(o); } car.up.connect(warm); car.turn = lfo(3, .1, sway.gain); warm.connect(sway).connect(car.mot); send(car.mot, .8); }
-    N = { bed, door, L, car, sky };
+    // 貓的機車：比查理小聲、高一點，一樣只有柔柔的正弦波；騎著才有（主編 2026-12-26：貓「好像可以騎機車」）
+    const moto = { g: G(0), o: [], put: null, up: G(.25) }, mw = F('lowpass', 760, .3), ms = G(.72); { for (const [q, a, up] of [[110, .7, 0], [220, .8, 0], [330, .4, 1], [440, .24, 1]]) for (const k of [-1, 1]) { const o = R.osc('sine', q), g = G(a * .5); o.q = q * (1 + k * .0016); o.connect(g).connect(up ? moto.up : mw); moto.o.push(o); } moto.up.connect(mw); moto.put = lfo(8, .24, ms.gain); mw.connect(ms).connect(moto.g); send(moto.g, .45); }
+    N = { bed, door, L, car, sky, moto };
   }
 
   // ── 一下就過的 ──
@@ -71,6 +73,7 @@ export function murmur({ S, world, stage, busy = () => false }) {
     // 查理
     const drive = (where === 'road' || world.isle && where === 'isle') && !S.car, sp = drive ? Math.min(13, Math.abs(d.v)) : 0; // 起步慢慢浮上來、音滑到準；越快越亮一點；停下來滑下去、淡掉
     pace = damp(pace, sp, sp > pace ? 1.5 : 1, dt); near = damp(near, sp > .3 ? .4 + .6 * clamp(sp / 9) : 0, sp > .3 ? 1.6 : 1.1, dt); const tune = (isle_ ? .891 : 1) * 2 ** (-3 * (1 - on(0, 5, pace)) / 12); for (const o of car.o) to(o.frequency, o.q * tune, .15); to(car.up.gain, .3 + .7 * clamp(pace / 11), .3); to(car.turn.frequency, 1.6 + pace * .22, .4); if (still) near = 0; to(car.mot.gain, near * hush * HUM, .25);
+    { const m = isle_ ? stage.view.moto : null, v = m?.on ? Math.min(12, m.v) : 0, o = N.moto; ride = damp(ride, v, v > ride ? 3 : 2, dt); for (const q of o.o) to(q.frequency, q.q * (.8 + .055 * ride), .12); to(o.put.frequency, 7 + ride * 1.5, .2); to(o.up.gain, .2 + .5 * clamp(ride / 12), .2); to(o.g.gain, (m?.on ? .3 + .7 * clamp(ride / 7) : 0) * hush * HUM * .7, m?.on ? .3 : .5); }
     if (out && dark < .15 && (bird -= dt) < 0) { bird = rnd(14, 46); if (where === 'road' || where === 'month') chirp(); }
   }
   function events() { // 這一格發生了什麼

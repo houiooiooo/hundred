@@ -7,6 +7,7 @@ const V = new T.Vector3(), IM = new T.Matrix4(), frac = x => x - Math.floor(x);
 function ik(L, ay, az, ty, tz) { let dy = ty - ay, dz = tz - az, d = Math.hypot(dy, dz); const m = (L.a + L.b) * .9985; if (d > m) { dy *= m / d; dz *= m / d; d = m; } d = Math.max(d, Math.abs(L.a - L.b) * 1.02 + 1e-4); const base = Math.atan2(dz, -dy), c = clamp((L.a * L.a + d * d - L.b * L.b) / (2 * L.a * d), -1, 1), u = base + L.s * Math.acos(c), by = ay - Math.cos(u) * L.a, bz = az + Math.sin(u) * L.a, l = Math.atan2(az + dz - bz, -(ay + dy - by)); return [L.u0 - u, L.l0 - l, u, l]; }
 const seg = (p, q) => [Math.hypot(q[1] - p[1], q[2] - p[2]), Math.atan2(q[2] - p[2], -(q[1] - p[1]))];
 const limb = (R, a, b, c, s) => { const [A, u0] = seg(R[a], R[b]), [B, l0] = seg(R[b], R[c]); return { a: A, b: B, u0, l0, s, n: [a, b, c], p: R[a] }; };
+export const limb2 = (R, a, b, c, s) => { const L = limb(R, a, b, c, s); L.to = (y, z) => ik(L, 0, 0, y, z); return L; }; // 給騎車的貓用
 const rest = o => Object.fromEntries(o.rest.map(([n, p, x, y, z]) => [n, [x, y, z, p]]));
 
 // ── 四隻腳 ──
