@@ -29,7 +29,7 @@ export const realm = { z: zones, l: lamps, a: air }; export function realmNew() 
 export function inside(R, fn) { const o = { ...realm }, m = { ...M }; Object.assign(realm, { z: R.z, l: R.l, a: R.a }); if (R.M) Object.assign(M, R.M); try { return fn(); } finally { R.M = { ...M }; Object.assign(realm, o); Object.assign(M, m); } }
 const LAMP = `uniform vec4 lP[${NL}];uniform vec3 lC[${NL}];uniform float amb,sat;uniform vec3 sp;vec3 gSp;vec3 lampAt(vec3 p,vec3 n,vec3 e,float gl){vec3 s=vec3(0.);gSp=vec3(0.);for(int i=0;i<${NL};i++){vec3 d=lP[i].xyz-p;float q=dot(d,d)/(lP[i].w*lP[i].w),k=max(0.,1.-q);if(k<=0.)continue;d=normalize(d);vec3 c=lC[i]*k*k/(1.+q*7.);s+=c*(.2+.8*max(0.,dot(n,d)));if(gl>.01)gSp+=c*gl*pow(max(0.,dot(n,normalize(d+e))),mix(12.,90.,gl));}return s;}`;
 // ── 質地：近看才看得到的那一層。木紋、水泥、布、毛、鏽、烤漆，全部用算的，不用貼圖
-export const TY = { '-': 0, f: 1, h: 2, g: 3, u: 4, m: 5, w: 6, s: 7, b: 8, l: 9, r: 10, k: 11, c: 12, a: 13, q: 14 }; // 素 布 髮 烤漆 毛 金屬 木 石 磚 葉 皮革 皮膚 瓷 柏油 象皮
+export const TY = { '-': 0, f: 1, h: 2, g: 3, u: 4, m: 5, w: 6, s: 7, b: 8, l: 9, r: 10, k: 11, c: 12, a: 13, q: 14, x: 15 }; // 素 布 髮 烤漆 毛 金屬 木 石 磚 葉 皮革 皮膚 瓷 柏油 象皮 碳纖維
 const FINE = `varying vec4 vDt;float hh(vec3 p){p=fract(p*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fd(vec3 q){vec3 w=fwidth(q);return 1.-smoothstep(.35,1.1,max(w.x,max(w.y,w.z)));}float vf(vec3 q){float k=fd(q);return k>.01?mix(.5,vn(q),k):.5;}
 void fine(vec3 p,float ty,inout vec3 c,out float h,out float gl){h=0.;gl=0.;int t=int(ty+.5);float n=vf(p*3.1),m=vf(p*17.);
@@ -46,6 +46,7 @@ else if(t==9){float s=vf(p*31.),v=vf(p*vec3(140.,140.,140.));c*=.62+.5*n+.3*s*.6
 else if(t==10){float s=vf(p*70.);float w=smoothstep(.44,.5,vf(p*vec3(11.,17.,13.)));c*=.78+.24*n+.16*s;h=s*.0014+w*.0015;gl=.3*(.6+.6*n);}
 else if(t==11){c*=.93+.1*n+.06*m;h=vf(p*150.)*.0003;gl=.1;}
 else if(t==12){c*=.94+.08*n;gl=.85;}
+else if(t==15){vec2 q=vec2(p.x-p.y*.35,p.z+p.y)*210.;vec2 w=fwidth(q);float k=1.-smoothstep(.4,1.2,max(w.x,w.y)),e=mod(floor(q.x)+floor(q.y),4.)<2.?1.:-1.;c*=1.+.42*e*k+.1*(n-.5);gl=.7+.2*e*k;}
 else if(t==14){vec3 q=p+(vf(p*13.)-.5)*.03,z=vec3(1.);if(p.y<.76){float u=max(smoothstep(.86,.92,p.z),smoothstep(.42,.3,p.y)*.6)*smoothstep(.76,.62,p.y);z=mix(z,vec3(.42,1.7,.42),u);}float a=abs(vf(q*z*31.)-.5),b=abs(vf(q*z*vec3(64.,56.,64.)+7.)-.5),e=abs(vf(q*z*vec3(128.,112.,128.)+3.)-.5),k=(1.-smoothstep(0.,.055,a))*.36+(1.-smoothstep(0.,.1,b))*.42+(1.-smoothstep(0.,.15,e))*.34;c*=1.1-.36*k;c*=.93+.14*n;h=-k*.0062+vf(p*230.)*.0012;gl=.05;}
 else if(t==13){float s=vf(p*46.),w=smoothstep(.40,.66,vf(p*.55+vec3(3.,0.,9.))*.65+vf(p*2.3)*.4);c*=.72+.5*s*.8;c*=mix(1.,.5,w);h=s*.004*(1.-w);gl=mix(.1,.95,w);h+=w*vf(p*7.)*.004;}
 }`;
@@ -70,3 +71,34 @@ export const sign = (t, w, h, o = {}) => { const px = Math.round(w / h * 160), m
 const halo = (() => { let t; return () => t ||= word((c, w) => { const q = c.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.18, 'rgba(255,255,255,.62)'); q.addColorStop(.5, 'rgba(255,255,255,.16)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, w, w); }, 128, 128); })();
 export function glow(c, s, a = .8) { const q = new T.Sprite(mine(new T.SpriteMaterial({ map: halo(), color: c, transparent: true, opacity: a, depthWrite: false, blending: T.AdditiveBlending, fog: false }))); q.scale.setScalar(s); q.userData.air = true; return q; }
 export function pool(c, s, a = .5) { const q = new T.Mesh(new T.PlaneGeometry(1, 1), mine(new T.MeshBasicMaterial({ map: halo(), color: c, transparent: true, opacity: a, depthWrite: false, blending: T.AdditiveBlending, fog: false }))); q.rotation.x = -Math.PI / 2; q.scale.setScalar(s); q.userData.air = true; return q; } // 地上的光
+// ── 沒有盡頭的地（主編 2026-12-26：「和大地圖一樣」「走到邊緣會走到另一邊」）──
+// 整塊地是一圈一圈接起來的：左右每 px、前後每 pz 就回到原地。東西的座標一直都是原本那一份（在正中間那一圈裡），只有「畫在哪」跟著鏡頭走：
+// 每樣東西挑離鏡頭最近的那一份來畫，超過半圈就搬到另一邊。搬的那一刻不是在背後，就是已經化在霧裡；退得很遠、同一樣東西兩份都看得到的時候，copies() 再多畫一份，不會有空的。
+// 怎麼用：場景裡 rd = new Round(px, pz, 中心 x, 中心 z)；每一格最後 rd.place(scene, 鏡頭看的地方)；算兩點多遠一律 rd.gx(a.x - b.x)、rd.gz(a.z - b.z)；查地面、查牆之前先 rd.x()、rd.z() 收回正中間那一圈。
+const FR = new T.Frustum(), PM = new T.Matrix4(), BX = new T.Box3(), SP = new T.Sphere();
+export class Round {
+  constructor(px, pz, x0 = 0, z0 = 0) { Object.assign(this, { px, pz, x0, z0, cx: x0, cz: z0 }); }
+  gx(d) { return d - Math.round(d / this.px) * this.px; } gz(d) { return d - Math.round(d / this.pz) * this.pz; } // 差多少，走近的那一邊
+  x(x) { return this.x0 + this.gx(x - this.x0); } z(z) { return this.z0 + this.gz(z - this.z0); } // 收回正中間那一圈
+  nx(x, to) { return to + this.gx(x - to); } nz(z, to) { return to + this.gz(z - to); } // 離 to 最近的那一份
+  far(ax, az, bx, bz) { return Math.hypot(this.gx(ax - bx), this.gz(az - bz)); }
+  home(p) { p.x = this.x(p.x); p.z = this.z(p.z); return p; }
+  join(o, S) { // 這樣東西的中心在哪、多大。天、海、燈不算；自己在 shader 裡算位置的（鳥群），給 userData.at 和 userData.shift
+    const u = o.userData; if (o.isLight || u.sky || u.sea || u.air && !u.at) return null; const q = { x: 0, z: 0, r: u.r || 0, y: 1.5, on: undefined }; let b = null; if (!q.r || !u.at && !o.position.x && !o.position.z) { o.updateMatrixWorld(true); b = BX.setFromObject(o); if (b.isEmpty()) b = null; }
+    if (u.at) q.at = u.at; else if (!o.position.x && !o.position.z && b) q.at = [(b.min.x + b.max.x) / 2, (b.min.z + b.max.z) / 2]; const [x, z] = q.at || [o.position.x, o.position.z]; if (!q.r) q.r = b ? Math.min(18, Math.max(b.max.x - x, x - b.min.x, b.max.z - z, z - b.min.z) + 1) : 2; if (b) q.y = (b.min.y + b.max.y) / 2; q.h = b ? (b.max.y - b.min.y) / 2 : 2;
+    if (!u.shift) { const up = Object.getPrototypeOf(o).updateMatrix; o.updateMatrix = function () { up.call(this); if (this.parent === S) { const e = this.matrix.elements; e[12] += q.x; e[14] += q.z; } }; } return q;
+  }
+  place(S, cx, cz) { // 每一格：每樣東西畫在離這裡最近的那一份
+    this.S = S; this.cx = cx; this.cz = cz; const hx = this.px / 2 + 1, hz = this.pz / 2 + 1; for (const o of S.children) { const q = o.rd === undefined ? o.rd = this.join(o, S) : o.rd; if (!q) continue; const x = q.at ? q.at[0] : o.position.x, z = q.at ? q.at[1] : o.position.z; let k = 0; if (Math.abs(x + q.x - cx) > hx) { q.x = -Math.round((x - cx) / this.px) * this.px; k = 1; } if (Math.abs(z + q.z - cz) > hz) { q.z = -Math.round((z - cz) / this.pz) * this.pz; k = 1; } if (k) { o.matrixWorldNeedsUpdate = true; o.userData.shift?.(q.x, q.z); } }
+  }
+  flat() { for (const o of this.S?.children || []) if (o.rd && (o.rd.x || o.rd.z)) { o.rd.x = o.rd.z = 0; o.matrixWorldNeedsUpdate = true; o.userData.shift?.(0, 0); } } // 全部擺回原本那一份
+  at(o) { const q = o.rd; return [(q.at ? q.at[0] : o.position.x) + q.x, (q.at ? q.at[1] : o.position.z) + q.z]; }
+  copies(C, hx, hz, far, small = C.position.y > 90 ? 2.7 : 0) { // 還看得到第二份的有哪些；退得很遠的時候，小動物的第二份不畫
+    const out = [], { px, pz, cx, cz } = this; C.updateMatrixWorld(); FR.setFromProjectionMatrix(PM.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse)); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { if (!i && !j) continue; const X = i * px, Z = j * pz, x0 = cx + X - px / 2 - 6, x1 = x0 + px + 12, z0 = cz + Z - pz / 2 - 6, z1 = z0 + pz + 12; if (Math.hypot(Math.max(x0 - hx, 0, hx - x1), Math.max(z0 - hz, 0, hz - z1)) > far) continue; BX.min.set(x0, -1, z0); BX.max.set(x1, 14, z1); if (!FR.intersectsBox(BX)) continue;
+      const L = new Set(); for (const o of this.S.children) { const q = o.rd; if (!q || !o.visible || q.r < small) continue; const [x, z] = this.at(o); if (Math.hypot(x + X - hx, z + Z - hz) > far + q.r) continue; SP.center.set(x + X, q.y, z + Z); SP.radius = q.r + q.h * .5; if (FR.intersectsSphere(SP)) L.add(o); } if (L.size) out.push([X, Z, L]); } return out;
+  }
+  paint(r, S, C, hP, far = hP.w) { // 先畫遠處的第二份（鏡頭往回搬一圈去看，光和影子就都是對的），再照平常畫
+    const L = this.S === S ? this.copies(C, hP.x, hP.y, far) : []; this.n = L.length; if (!L.length) return r.render(S, C); S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; const A = r.shadowMap.autoUpdate, K = r.autoClear, x = C.position.x, z = C.position.z, hx = hP.x, hy = hP.y, v = S.children.map(o => o.visible); r.shadowMap.autoUpdate = false; r.autoClear = false; r.clear();
+    for (const [X, Z, on] of L) { S.children.forEach((o, i) => { o.visible = v[i] && (o.isLight || on.has(o)); }); C.position.x = x - X; C.position.z = z - Z; hP.x = hx - X; hP.y = hy - Z; r.render(S, C); } S.children.forEach((o, i) => { o.visible = v[i]; }); C.position.x = x; C.position.z = z; hP.x = hx; hP.y = hy; r.shadowMap.autoUpdate = A; r.render(S, C); r.autoClear = K; S.matrixWorldAutoUpdate = true;
+  }
+}

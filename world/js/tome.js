@@ -171,6 +171,6 @@ async function look(a, id, part = a.all ? '*' : '') { // part：只看其中一�
   beside(L.map(([w, h, b, v], i) => ({ v, src: 'data:image/webp;base64,' + b, r: w / h, alt: `${a.t}${L.length > 1 ? ' ' + (i + 1) : ''}` })), { key: id, name: a.t, at, car: v.car?.group && (() => rectOf(v.car.group, v.camera, CAR)), more: n && { t: full?.en?.(a.a) ? `Read ${nm(a.a)}` : `讀〈${n.t}〉`, go: () => read(a.a, at) }, done: q => { if (!q) paper(.3, 1300, .1); } });
 }
 const WIDE = { 'x-creek': { x: 6, y: .5, z: 3.4, dz: -.7, only: 1 }, 'x-sea': { x: 6, y: .5, z: 3.4, dz: -.7, only: 1 } }; // 野溪和海邊：整個場景都不擋
-const far = (g, d, v) => { const e = g.matrixWorld.elements; return d ? Math.hypot(e[12] - d.x, e[14] - (d.z ?? 0)) : 0; }, wink = t => { card.textContent = t; card.hidden = false; now = null; clearTimeout(hideT); hideT = setTimeout(hush, 2400); };
+const far = (g, d, v) => { const e = g.matrixWorld.elements; return d ? v?.rd ? v.rd.far(e[12], e[14], d.x, d.z) : Math.hypot(e[12] - d.x, e[14] - (d.z ?? 0)) : 0; }, wink = t => { card.textContent = t; card.hidden = false; now = null; clearTimeout(hideT); hideT = setTimeout(hush, 2400); };
 const unread = quiet => { if (reading) leaf.close(quiet); };
 if (location.search.includes('dev')) window.__bk = { get view() { return view; }, say, read };
