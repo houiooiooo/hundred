@@ -41,6 +41,13 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   flowers: { w: 4.2, d: 3.4, g: 'grass' },
   button: { w: 4.4, d: 3.8, g: 'grass', lamp: [[.1, 1.9, .4, 5, [2.1, 1.6, .95]]] },
   toys: { w: 4.6, d: 3.8, g: 'grass', tree: [[-3.5, -2.1, 'camphor']] },
+  maze: { w: 4.1, d: 3.8, g: 'stone' },
+  moonsea: { w: 4.1, d: 3.5, g: '', lamp: [[-.2, 2.6, -.8, 6, [1.5, 1.45, 1.3]]] },
+  dolphin: { w: 3.8, d: 3.4, g: '', lamp: [[1.1, 2.3, .4, 4, [.5, 1.2, 1.35]]] },
+  cliff: { w: 3.9, d: 3.7, g: 'grass' },
+  ghost: { w: 3.9, d: 3.5, g: '' },
+  dustbath: { w: 4, d: 3.3, g: 'grass' },
+  aries: { w: 4.1, d: 3.5, g: 'stone', lamp: [[0, 2.1, -.7, 4.5, [2.2, 1.6, .9]]] },
   dust: { w: 3.9, d: 3.1, g: 'stone', lamp: [[1.2, 2.2, .6, 4, [1.9, 1.5, .9]]] },
   carn: { w: 2.4, d: 2.1, g: 'sand', lamp: [[.4, 1.9, .5, 4, [1.0, .95, 1.3]]] },
 };

@@ -160,6 +160,6 @@ function carn(W, A) {
 }
 
 // 43 起的場景：抽到了才讀程式和動物的皮。[哪個檔, 要哪幾隻]；加新的就加在這裡、land-places.js 的 SETS、land-scenes.js 的 NEAR
-const wild = () => import('./land-wild.js'), toy = () => import('./land-toys.js'), poem = () => import('./land-poem.js'); const NEW = { elephant: [wild, ['elephant']], flowers: [wild], dust: [wild], toys: [toy], button: [poem] }, GOT = {};
-export async function ensure(L) { const bad = []; await Promise.all(L.filter(k => NEW[k]).map(async k => { const [f, sk] = NEW[k]; try { const [m] = await Promise.all([f(), sk && some('beast/wild.json', sk)]); GOT[k] = m.PUT[k]; if (k === 'toys') await m.prep(breath); } catch (e) { bad.push(k); } })); return bad; } // 回傳沒讀到的（這次就不放）
+const wild = () => import('./land-wild.js'), toy = () => import('./land-toys.js'), poem = () => import('./land-poem.js'); const NEW = { elephant: [wild, ['elephant']], flowers: [wild], dust: [wild], toys: [toy], button: [poem], maze: [poem, ['tiger', 'shiro']], moonsea: [poem, ['swim']], dolphin: [poem, ['dolph']], cliff: [poem, ['tux']], ghost: [poem, ['ghost']], dustbath: [poem, ['sparrow', 'sparfly']], aries: [poem] }, GOT = {};
+export async function ensure(L) { const bad = []; await Promise.all(L.filter(k => NEW[k]).map(async k => { const [f, sk] = NEW[k]; try { const [m] = await Promise.all([f(), sk && some('beast/wild.json', sk, 'w:')]); GOT[k] = m.PUT[k]; if (k === 'toys') await m.prep(breath); } catch (e) { bad.push(k); } })); return bad; } // 回傳沒讀到的（這次就不放）
 export const MORE = { suan, aqua, lake, graff, studio, brick: REAL.space, valley, view, blank, carn, wall: REAL.wall, dino: REAL.dino, bank, years, monster, ...Object.fromEntries(Object.keys(NEW).map(k => [k, (W, A, ...r) => GOT[k]?.(W, A, ...r)])) }; // brick 換成照照片做的那座；wall、dino 只在首頁道路

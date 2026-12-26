@@ -1,7 +1,8 @@
 // 43 起的場景（主編 2026-12-26「全部放」「要放了表裏世界都要放」）。抽到了才讀這個檔（land-more.js 的 NEW）。最下面的 PUT 是接進世界的樣子。動物照真的比例捏（tools/wild-shapes.mjs → beast/wild.json），沒有穿衣服。
 import * as T from '../vendor/three.js';
 import { Kit, M, make, joint, mesh, tinted, sign, glow, pool, mine, rnd, clamp, lerp, smooth, TAU } from './land-kit.js';
-import { load, body, raw } from './land-skin.js';
+import { load, body as BD, raw as RW } from './land-skin.js';
+const nm = k => RW('w:' + k) ? 'w:' + k : k, body = (k, ...a) => BD(nm(k), ...a); export const raw = k => RW(nm(k)); // 跟書裡同名的（麻雀、鬣狗）分開記
 import { eye, vn } from './land-cat.js';
 import { cell } from './land-beast.js';
 import { tree, plants } from './land-flora.js';
@@ -369,7 +370,7 @@ export function still(g) {
   return g;
 }
 // 擺一個場景：s 縮多少，q 細不細。回傳 [外面那層（會被世界縮放、沉下去）, 場景, 場景自己回傳的東西]
-export function stand(W, A, f, { s = 1, q = .45, ry = 0 } = {}) { const o = A.at(new T.Group(), 0, 0, ry), g = new T.Group(); g.scale.setScalar(s); o.add(g); let r; LITE.k = q; try { r = f(W, g); } finally { LITE.k = 1; } still(g); W.S(o); return [o, g, r]; }
+export function stand(W, A, f, { s = 1, q = .45, ry = 0, low = false } = {}) { W.windU ||= { value: 0 }; const o = A.at(new T.Group(), 0, 0, ry), g = new T.Group(); g.scale.setScalar(s); o.add(g); let r; LITE.k = q; Kit.low = low; try { r = f(W, g); } finally { LITE.k = 1; Kit.low = false; } still(g); W.S(o); return [o, g, r]; }
 const P0 = new T.Vector3(); export const near = (W, o) => { o.getWorldPosition(P0); const k = W.road ? .8 : 1; return Math.hypot(P0.x / k - W.hero.p.x, P0.z / k - W.hero.p.z); }; // 查理（或主角的貓）離多遠
 export const PUT = {
   // 43 大象：好好地站著，呼吸、搧耳朵、甩尾巴、鼻子慢慢晃。碰牠，牠把鼻子抬起來

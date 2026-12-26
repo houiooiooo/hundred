@@ -8,8 +8,8 @@ async function unpack(o) { const z = new Uint8Array(await new Response(new Blob(
 export function drop(g) { for (const k of Object.keys(g.attributes)) if (g.attributes[k].shared) g.deleteAttribute(k); if (g.index?.shared) g.setIndex(null); g.dispose(); } // 只丟自己的，大家共用的留著
 export async function load(url) { return D[url] ||= fetch(url).then(r => { if (!r.ok) throw 0; return r.json(); }).then(async d => { await Promise.all(Object.entries(d).map(async ([k, o]) => { G[k] = { b: o.b, m: o.m || {}, hi: await unpack(o.hi), lo: await unpack(o.lo) }; })); return G; }); }
 const F = {}, SAME = { tux: 'shiro', ape: 'gorilla' }; // 同一個形狀、不同花色
-export async function some(url, L) { // 只打開這次要的幾隻
-  const N = [...new Set(L.map(k => SAME[k] || k))].filter(k => !G[k]); if (N.length) { const d = await (F[url] ||= fetch(url).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete F[url]; throw e; })); await Promise.all(N.map(async k => { const o = d[k]; if (o && !G[k]) G[k] = { b: o.b, m: o.m || {}, hi: await unpack(o.hi), lo: await unpack(o.lo) }; })); setTimeout(() => { delete F[url]; }, 9e3); } for (const k of L) if (SAME[k]) G[k] = G[SAME[k]]; return G;
+export async function some(url, L, pre = '') { // 只打開這次要的幾隻。pre：另一套同名的動物（書裡也有麻雀），名字前面加字，不要搞混
+  const N = [...new Set(L.map(k => SAME[k] || k))].filter(k => !G[pre + k]); if (N.length) { const d = await (F[url] ||= fetch(url).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete F[url]; throw e; })); await Promise.all(N.map(async k => { const o = d[k]; if (o && !G[pre + k]) G[pre + k] = { b: o.b, m: o.m || {}, hi: await unpack(o.hi), lo: await unpack(o.lo) }; })); setTimeout(() => { delete F[url]; }, 9e3); } for (const k of L) if (SAME[k]) G[pre + k] = G[pre + SAME[k]]; return G;
 }
 const C = new T.Color(); export const raw = k => G[k];
 // 上色：pal 是每一格的顏色（前面加字母是質地），或給一個函式 (x,y,z,格,亮度,第幾點)→[r,g,b]
