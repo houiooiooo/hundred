@@ -15,6 +15,7 @@
 搬一篇到別的合集：python3 tools/move_piece.py <代號> <合集> [小標]，不要手動改。
 百千世界的書用代號找文章（world/js/books.js 的 piece()），順序怎麼變都不影響。
 data json 有 "order"（"date" 或 "group-date"）的合集，這支程式會照日期排好、寫回 data；沒有的照 data 裡的順序。
+沒有日期的文章，"date" 留空、用 "sort"（例如 "5月25日"）排位置，頁面上不印。
 找不到中文字型（fonts-noto-cjk）時不產生圖片、印警告；頁面照樣產生。
 """
 import glob, html, json, re
@@ -415,7 +416,7 @@ def main():
         if col.get("order"):  # date：照日期；group-date：小標的順序不動，各小標裡照日期。同一天的照 data 裡的先後
             before = list(col["pieces"])
             groups = list(dict.fromkeys(p.get("group") for p in col["pieces"])) if col["order"] == "group-date" else []
-            col["pieces"].sort(key=lambda p: ((groups.index(p.get("group")) if groups else 0),) + month_day(p["date"]))
+            col["pieces"].sort(key=lambda p: ((groups.index(p.get("group")) if groups else 0),) + month_day(p.get("sort") or p["date"]))
             if col["pieces"] != before:
                 f.write_text(json.dumps(col, ensure_ascii=False, indent=1), "utf-8")
     (OUT / "og").mkdir(parents=True, exist_ok=True)
