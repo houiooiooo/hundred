@@ -49,6 +49,15 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   dustbath: { w: 4, d: 3.3, g: 'grass' },
   aries: { w: 4.1, d: 3.5, g: 'stone', lamp: [[0, 2.1, -.7, 4.5, [2.2, 1.6, .9]]] },
   dust: { w: 3.9, d: 3.1, g: 'stone', lamp: [[1.2, 2.2, .6, 4, [1.9, 1.5, .9]]] },
+  // 55 到 62（land-prose.js）
+  room: { w: 4.1, d: 3.5, g: 'grass' },
+  rail: { w: 6.5, d: 4.6, g: 'grass' },
+  ideal: { w: 4.4, d: 3.3, g: 'grass' },
+  goats: { w: 4.4, d: 4, g: 'grass' },
+  stain: { w: 4.4, d: 2.8, g: 'grass' },
+  bakery: { w: 4.4, d: 3.2, g: 'grass', lamp: [[-1.26, 1.7, -1.05, 2.4, [.85, .55, .28]], [.35, 1.7, -1.05, 2.1, [.8, .5, .25]]] },
+  lingo: { w: 4.4, d: 3.8, g: 'sand' },
+  squirrel: { w: 3.7, d: 3.2, g: 'grass' },
   carn: { w: 2.4, d: 2.1, g: 'sand', lamp: [[.4, 1.9, .5, 4, [1.0, .95, 1.3]]] },
 };
 // 地的位置，從來不動：[x, z, 名字]。最後兩個在水裡
