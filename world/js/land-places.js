@@ -71,6 +71,17 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   breathe: { w: 4.4, d: 3.7, g: '' },
   scenery: { w: 4.6, d: 3.5, g: 'sand' },
   pool: { w: 4.5, d: 3.4, g: 'stone' },
+  // 91 到 100（land-far-c.js）
+  micro: { w: 4.3, d: 3.0, g: 'stone' },
+  hollow: { w: 4.3, d: 3.5, g: 'grass' },
+  mirror: { w: 4.4, d: 3.4, g: '' },
+  quanta: { w: 4.0, d: 3.2, g: 'sand' },
+  await: { w: 4.1, d: 3.1, g: 'grass' },
+  orange: { w: 3.9, d: 3.2, g: 'grass' },
+  fire: { w: 4.4, d: 2.9, g: 'stone' },
+  dance: { w: 4.2, d: 3.3, g: 'grass' },
+  love: { w: 4.5, d: 3.3, g: 'stone' },
+  rolls: { w: 4.4, d: 3.5, g: 'sand' },
   carn: { w: 2.4, d: 2.1, g: 'sand', lamp: [[.4, 1.9, .5, 4, [1.0, .95, 1.3]]] },
 };
 // 地的位置，從來不動：[x, z, 名字]。最後兩個在水裡

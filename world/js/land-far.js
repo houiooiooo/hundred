@@ -343,6 +343,7 @@ const lay = (W, A, k, s, dy = 0, dz = 0, o = {}) => { const r = stand(W, A, (W, 
 const far1 = e => { if (e.lod || !e.B?.hi) return e; const eyes_ = [], fur = []; e.g.traverse(m => { if (m.isMesh && m !== e.B.hi && m !== e.B.lo) (m.isSkinnedMesh ? fur : eyes_).push(m); }); e.lod = l => { if (e.lv === l) return; e.lv = l; e.B.far(l > 0); for (const m of fur) m.visible = l < 1; for (const m of eyes_) m.visible = l < 2; }; return e; }; // 走遠了就換粗的身體
 const herd = (E, a) => E.map(far1).map((e, i) => ({ e, r: keepPose(e), n: i * 1.7 + 1, a }));
 const flock = (W, o, H, t, up = 0, r = 6) => { const l = step(W, o, r); for (const { e, r, n, a } of H) { e.lod?.(l); if (l < 2) alive(e, r, t, n, { up, ...a }); } return l; };
+export { herd, flock }; // 91 到 100（land-far-c.js）也用
 export const PUT = {
   taishan(W, A) {
     const [o, , m] = lay(W, A, 'taishan', .74, -.06); let busy = 0, n0 = 0, wait = null; A.hot(o, 'taishan', () => { if (busy) return; busy = 1; n0 = (n0 + 1 + (Math.random() * 3 | 0)) % 5; pickArt(8).then(async L => { await Promise.all(L.map(q => art(q).catch(() => 0))); next = [[L[0], L[1]], [L[2]], [L[3], L[4]], [L[5], L[6]], [L[7]]]; wait = [0, 1, 2, 3, 4]; if (INK.size > 40) for (const q of [...INK.keys()].slice(0, INK.size - 24)) if (!next.flat().includes(q)) INK.delete(q); }).catch(() => { busy = 0; }); });
