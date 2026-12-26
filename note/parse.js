@@ -1,4 +1,4 @@
-// 只做一件事：從他寫的字裡認出金額、熱量和健身的那一行，算給他看。不分類、不拆、不改原文；是日記、創作還是紀錄，由收到的 Claude 或 GPT 判斷。
+// 只做一件事：從他寫的字裡認出寫了單位的金額、熱量和健身的那一行，算給他看。不分類、不拆、不改原文；是日記、創作還是紀錄，由收到的 Claude 或 GPT 判斷。
 {
   const CN = { 半: .5, 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 }, num = s => CN[s] ?? +s;
   const U = '顆|個|根|杯|瓶|罐|片|碗|份|盒|包|條|塊|隻|支|串|粒|球|匙|盤|張|貫|組|下|次|趟|頁|期|章|篇|段|行|字|幅|首|件|雙|本|集|人|位|樓|號|點|分|秒|小時|分鐘|天|日|週|周|月|年|歲|度|公里|公尺|公分|公升|公斤|公克|克|倍|成|折|格|步|圈|場|班|台|輛|坪|層|排|歳|kg|km|cm|mm|ml|cc|l|g|k|gb|mb|%|％|am|pm|x|×|\\*';
@@ -10,25 +10,27 @@
   const INCOME = /收入|入帳|進帳|薪水|薪資|工資|日薪|領(錢|薪|到)|尾款|收(到|了)?(訂金|現金|款)|退款|稿費|講師費|中獎/, PAY = /付|繳|買|還(款|了|他|她|錢)|刷卡/;
   const EXN = '器械胸推|機械式胸推|機械胸推|啞鈴平胸推|平胸推|上胸推|胸推|上斜臥推|下斜臥推|啞鈴臥推|臥推|平推|肩推|軍事推舉|推舉|側平舉|前平舉|反向飛鳥|飛鳥|夾胸|蝴蝶機|雙槓|伏地挺身|三頭肌?下壓|三頭|引體向上|引體|滑輪下拉|下拉|划船|硬舉|二頭彎舉|槌式彎舉|腿彎舉|彎舉|面拉|聳肩|深蹲|腿推|推蹬|腿部伸展|腿伸屈|腿屈伸|腿後勾|髖內收|髖外展|臀推|後踢|弓箭步|分腿蹲|提踵|捲腹|仰臥起坐|棒式|壺鈴|早安運動';
   const EX = new RegExp(EXN), BW = /引體|伏地挺身|雙槓|捲腹|仰臥起坐|棒式/, CARDIO = /跑步|慢跑|跑步機|飛輪|滑步機|游泳|健走|登山機|樓梯機/, BODY = /體重|體脂|骨骼肌|inbody/i;
-  function money(s) { // 回傳 { amt, kcal, prot, name }；name 是拿掉金額和熱量之後的字
-    let amt = null, total = null, kcal = null, prot = null; const cut = [], long = s.length > 60;
-    for (const m of s.matchAll(/(NT\$?|\$)?\s*([+＋])?\s*(\d[\d,]*(?:\.\d+)?)/gi)) {
+  // 花費只認寫了單位的數字：120 元、120 塊、$120、NT$120（主編 2026-12-26「除非我特別說幾元不然不要計算」）。塊也是份量，十以上才當錢。其他數字（36.15、10k15下、45）不算錢
+  const YUAN = /^\s*(元(?![素件氣])|圓(?![形盤圈弧])|塊錢|塊(?=$|[\s,，、。．.;；+＋)）]))/, isCash = (nt, before, after, v) => nt ? !(/^n/i.test(nt) && /[a-z]$/i.test(before)) : YUAN.test(after) ? v >= 10 || !/^\s*塊(?!錢)/.test(after) : v >= 10 && /^\s*塊/.test(after);
+  function money(s) { // 回傳 { amt, num, kcal, prot, name }；num 是有沒有看起來像價錢的數字（沒寫單位的也算），只拿來判斷這行是不是紀錄；name 是拿掉數字之後的字，拿去認食物
+    let amt = null, total = null, num = false, kcal = null, prot = null; const cut = [], long = s.length > 60;
+    for (const m of s.matchAll(/(NT[$＄]?|[$＄])?\s*([+＋])?\s*(\d[\d,]*(?:\.\d+)?)/gi)) {
       const i = m.index + m[0].length, a = s.slice(i), b = s.slice(0, m.index + m[0].length - m[3].length), v = +m[3].replace(/,/g, ''); let r;
       const from = m.index + m[0].match(/^\s*/)[0].length;
       if (r = a.match(/^\s*(大卡|千卡|kcal|cal\b|卡(?!片|住|通|車|拉))/i)) { kcal = (kcal || 0) + v; cut.push([from, i + r[0].length]); continue; }
       if (r = b.match(/蛋白質?\s*$/)) { prot = (prot || 0) + v; const g = a.match(/^\s*(克|g)/i); cut.push([from - r[0].length, i + (g ? g[0].length : 0)]); continue; }
       if (r = a.match(/^\s*(克|g)\s*(的)?蛋白質?/i)) { prot = (prot || 0) + v; cut.push([from, i + r[0].length]); continue; }
-      const e = m[1] ? [''] : a.match(/^\s*(元|圓|塊錢|塊(?=$|[\s,，、。．.;；+＋)）]))/);
+      const cash = isCash(m[1], s.slice(0, m.index), a, v), e = m[1] ? [''] : a.match(YUAN) || cash && a.match(/^\s*塊/);
       if (!e) {
         if (/[:：\/\-~–.a-z×*]$/i.test(b) || /^[:：\/\-~–]\s*\d/.test(a) || isU.test(a) || /^[^\s,，、。;；+＋)）]/.test(a) || long || !/\D/.test(s.replace(/[\d\s,.]/g, 'x').replace(/x/g, ''))) { if (!/^[\s\d,.+＋$]+$/.test(s)) continue; }
         if (v < 1 || /(里程|電話|編號|統編|第|密碼|序號|溫度|血壓|心跳)\s*$/.test(b)) continue;
       }
-      if (/(共|總共|合計|總計|實付)\s*(NT\$?|\$)?\s*$/i.test(s.slice(0, m.index + 0) + (m[1] ? '' : ''))) total = v; else amt = (amt || 0) + v;
+      num = true; if (cash) { if (/(共|總共|合計|總計|實付)\s*$/.test(s.slice(0, m.index))) total = v; else amt = (amt || 0) + v; }
       cut.push([from, i + (e ? e[0].length : 0)]);
     }
     let name = s; for (const [a, b] of cut.sort((x, y) => y[0] - x[0])) name = name.slice(0, a) + ' ' + name.slice(b);
     name = name.replace(/^\s*(共|總共|合計|總計|實付)\s+/, '').replace(/\s*(共|總共|合計|總計|實付)\s*(?=$|[,，、。])/g, ' ').replace(/[(（]\s*[)）]/g, ' ').replace(/\s+([,，、。])/g, '$1').replace(/([,，、]){2,}/g, '$1').replace(/\s{2,}/g, ' ').replace(/^[\s,，、+＋]+|[\s,，、+＋]+$/g, '');
-    return { amt: total ?? amt, kcal, prot, name };
+    return { amt: total ?? amt, num, kcal, prot, name };
   }
   function foods(s) {
     let t = s.toLowerCase().replace(NOTFOOD, m => '□'.repeat(m.length)); const hit = [], used = new Uint8Array(t.length);
@@ -65,9 +67,10 @@
   self.timerOf = s => { const m = s.match(/^\s*(?:開始)?計時[\s:：,，]*(?=\S)/) || s.match(/[\s,，]*(?:開始)?計時\s*$/); return !m || /\n/.test(s) ? null : (s.slice(0, m.index) + s.slice(m.index + m[0].length)).trim() || '計時'; };
   self.stopWord = s => /^\s*(計時)?(結束|停止|停)(計時)?[。.]?\s*$/.test(s);
   const read = s => { // 一行：{ log 是不是紀錄, eat, amt, io, kcal, prot, est }
-    const o = { log: false, eat: false, amt: null, io: 'out', kcal: null, prot: null, est: false }; if (BODY.test(s) && /\d/.test(s) || gym(s) || CARDIO.test(s) && /\d/.test(s) && !/元|塊/.test(s)) return { ...o, log: true };
-    const m = money(s), give = GIVE.test(s), f = give ? null : foods(m.name); Object.assign(o, { amt: m.amt, kcal: m.kcal, prot: m.prot, log: m.amt != null || m.kcal != null }); if (f && m.kcal == null) { o.kcal = f.kcal; o.prot ??= f.prot; o.est = true; } o.eat = !give && !!(f || m.kcal != null || MEAL.test(s));
-    if (m.amt != null && (/^\s*[+＋]\s*\d|\s[+＋]\s*\d/.test(s) || INCOME.test(s) && !PAY.test(s))) { o.io = 'in'; o.kcal = o.prot = null; o.eat = false; } return o;
+    const o = { log: false, eat: false, amt: null, io: 'out', kcal: null, prot: null, est: false }, m = money(s), earn = INCOME.test(s) && !PAY.test(s); o.amt = m.amt; if (m.amt != null && (earn || /(^|\s)[+＋]\s*((NT)?[$＄]\s*\d|\d[\d,.]*\s*[元圓塊])/i.test(s))) o.io = 'in';
+    if (BODY.test(s) && /\d/.test(s) || gym(s) || CARDIO.test(s) && /\d/.test(s) && !/元|塊/.test(s)) return { ...o, log: true };
+    const give = GIVE.test(s), f = give ? null : foods(m.name); Object.assign(o, { kcal: m.kcal, prot: m.prot, log: m.num || m.kcal != null }); if (f && m.kcal == null) { o.kcal = f.kcal; o.prot ??= f.prot; o.est = true; } o.eat = !give && !!(f || m.kcal != null || MEAL.test(s));
+    if (m.num && (/(^|\s)[+＋]\s*\d/.test(s) || earn)) { o.kcal = o.prot = null; o.eat = false; } return o;
   };
   // 一頁：短的行裡有錢、組數、體重，或每行都是吃的，才算數字；文章、日記、詩不算
   self.tally = text => {
