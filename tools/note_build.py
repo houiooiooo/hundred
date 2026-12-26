@@ -3,7 +3,7 @@
 # 內容有改才換版本時間和離線清單，寫回 note/app.js、note/sw.js。沒跑的話，主畫面上那本會一直是舊版。--check 只查不寫。
 import os, re, sys, json, hashlib, datetime, pathlib
 N = pathlib.Path(__file__).resolve().parent.parent / 'note'
-core = ['index.html', 'app.css', 'app.js', 'mode.js', 'parse.js', 'food.js', 'manifest.json', 'font/num.css', 'font/zh.css', 'font/files.json', 'font/num-400.woff2', 'font/num-500.woff2', 'font/ui-300.woff2']
+core = ['index.html', 'app.css', 'app.js', 'mode.js', 'parse.js', 'manifest.json', 'font/num.css', 'font/zh.css', 'font/files.json', 'font/num-400.woff2', 'font/num-500.woff2', 'font/ui-300.woff2']
 VER, HASH, LIST = r"(const VER = ')[^']*(')", r"(C = 'note-)[^']*(')", r"(FILES = )(?:\[[^\]]*\]|\{[^}]*\})()"
 def fill(s, v='', h='', files=core): s = re.sub(VER, rf'\g<1>{v}\2', s, count=1); s = re.sub(HASH, rf'\g<1>{h}\2', s, count=1); return re.sub(LIST, lambda m: m[1] + json.dumps(files), s, count=1)
 h = hashlib.sha256()

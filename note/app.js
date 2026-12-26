@@ -1,7 +1,7 @@
 // 筆記本：一頁一頁空白，寫什麼就原樣留著，全部存在這支手機裡，沒有任何往外傳的程式。交出去＝複製全文、分享照片，由本人按。
 // e 紀錄（文字，開機一次讀進來）、p 照片小圖與資料、b 照片大圖、m 雜項（開頭的話、交過的幾批、刪掉但交過的）
 {
-  const VER = '12/26 13:57', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
+  const VER = '12/26 14:12', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
   const key = t => { const d = new Date(t); return `${d.getFullYear()}-${P2(d.getMonth() + 1)}-${P2(d.getDate())}`; }, hm = t => { const d = new Date(t); return `${P2(d.getHours())}:${P2(d.getMinutes())}`; }, noon = k => new Date(k + 'T12:00').getTime();
   const full = k => `${k}（${WK[new Date(noon(k)).getDay()]}）`, md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`, fmt = n => (Math.round(n * 10) / 10).toLocaleString('en-US'), clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600); return (h ? h + ':' + P2(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + P2(s % 60); }, dur = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `${m} 分`; };
   const RULE = 'life/NOTEBOOK.md'; // 收到的 AI 照這份做，做法不寫在複製的文字裡（主編 2026-12-25）
@@ -39,7 +39,7 @@
     if (!old) { const r = [...E.values()].filter(e => e.run); if (r.length && stopWord(s)) { await stop(r.at(-1).id); return r.at(-1).id; } }
     const c = !tm && s.length <= 40 && clockOf(s); if (c) { const d = new Date(noon(key(t)) - (old || back ? 0 : c[0]) * 864e5); d.setHours(c[1], c[2], 0, 0); if (d.getTime() <= t0 + 3e5) { t = d.getTime(); mt = true; } } // 還沒到的時間是預定，不拿來用
     else if (!old && s.length <= 40 && !/\n/.test(s)) { const x = w.ph.map(i => INFO.get(i)?.shot).find(x => x && key(x) === key(t) && x <= t0); if (x) t = x; } // 當天拍的照片用拍照的時間
-    const e = { ...(old || { id: uid(t), c: t0 }), t, mt, u: t0, text: s, ph: w.ph, lt: w.lt, num: tally(s) }; if (tm || run) e.run = true; if (old) { e.was = !!(old.sent || old.was); e.sent = null; }
+    const e = { ...(old || { id: uid(t), c: t0 }), t, mt, u: t0, text: s, ph: w.ph, lt: w.lt }; if (tm || run) e.run = true; if (old) { e.was = !!(old.sent || old.was); e.sent = null; }
     await put('e', e); E.set(e.id, e); const d = key(t), moved = d !== day; day = d; if (old && old.text.length > 20 && s.length < old.text.length / 2) say('少了很多字', () => keep({ ...old, u: Date.now() })); else if (moved) say(`記在 ${wk(d)}`); return e.id;
   }
   async function shut(next, run) { // 收起；next：存好接著開下一頁，鍵盤不收
@@ -86,16 +86,14 @@
 
   // ── 一天 ──
   const label = e => { const l = (e.text || '').split('\n').find(x => x.trim())?.trim() || '（照片）'; return l.length > 18 ? l.slice(0, 18) + '…' : l; }, of = k => [...E.values()].filter(e => key(e.t) === k).sort((a, b) => a.t - b.t || a.c - b.c), count = () => [...E.values()].filter(e => !e.sent && !e.run).length + gone.length;
-  function total(L) { const o = { kcal: 0, prot: 0, out: 0, in: 0, eat: 0 }; for (const { num: n } of L) if (n) { if (n.kcal != null) { o.kcal += n.kcal; o.eat = 1; } o.prot += n.prot; o.out += n.out; o.in += n.in; } return o; }
-  function row(e) { // 原文照寫，下面一小行是算出來的數字
-    const b = [], n = e.num || {}; if (e.end) b.push(`${hm(e.t)}–${hm(e.end)}，${dur(e.end - e.t)}`); if (e.run) b.push('計時中'); if (n.out) b.push(`<b>${fmt(n.out)}</b> 元`); if (n.in) b.push(`收 <b>${fmt(n.in)}</b> 元`); if (n.kcal != null) b.push(`${n.est ? '約 ' : ''}<b>${fmt(n.kcal)}</b> 大卡`); if (n.prot) b.push(`蛋白質 <b>${fmt(n.prot)}</b>`);
+  function row(e) { // 原文照寫，計過時的下面多一小行
+    const b = []; if (e.end) b.push(`${hm(e.t)}–${hm(e.end)}，${dur(e.end - e.t)}`); if (e.run) b.push('計時中');
     return `<div class="e${e.sent ? '' : ' new'}" data-id="${e.id}" role="button" tabindex="0"><time>${hm(e.t)}</time><div>${e.text ? `<p>${esc(e.text)}</p>` : ''}${b.length ? `<small>${b.join('　')}</small>` : ''}${e.ph.length ? `<div class="ph">${e.ph.map(i => `<img data-p="${i}" alt="照片">`).join('')}</div>` : ''}</div></div>`;
   }
   function tick() { const d = key(Date.now()); if (d !== today) { const was = day === today; today = d; if (was) day = d; draw(); return; } const b = $('#rest2'); if (b) b.textContent = W?.set ? `休息 ${clock(Date.now() - W.set)}` : ''; for (const x of document.querySelectorAll('#run b')) x.textContent = clock(Date.now() - x.dataset.t); }
   const TIP = { preview: '試用版，這裡寫的不會帶到正式版。', web: '按分享，選「加入主畫面」，再從主畫面打開寫。這裡寫的不會帶過去。', mem: '這裡存不住東西（可能是無痕模式），關掉就不見。' }; let ready = '';
   function draw(to) {
-    const L = of(day), s = total(L), d = new Date(noon(day)); $('#h-num').textContent = d.getDate(); $('#h-txt').textContent = `${day.slice(0, 4) === today.slice(0, 4) ? '' : day.slice(0, 4) + ' 年 '}${d.getMonth() + 1} 月\n星期${WK[d.getDay()]}`;
-    const u = []; if (s.eat) u.push([s.kcal, '大卡'], [s.prot, '蛋白質']); if (s.out) u.push([s.out, '花']); if (s.in) u.push([s.in, '收']); $('#sum').innerHTML = u.map(([n, t]) => `<div><b>${fmt(n)}</b>${t}</div>`).join('');
+    const L = of(day), d = new Date(noon(day)); $('#h-num').textContent = d.getDate(); $('#h-txt').textContent = `${day.slice(0, 4) === today.slice(0, 4) ? '' : day.slice(0, 4) + ' 年 '}${d.getMonth() + 1} 月\n星期${WK[d.getDay()]}`;
     const n = count(); $('#n-send').textContent = n || ''; $('#b-send').classList.toggle('on', !!n); stock();
     $('#run').innerHTML = [...E.values()].filter(e => e.run).map(e => `<div><span>${esc(label(e))}</span><b data-t="${e.t}"></b><button data-stop="${e.id}">結束</button></div>`).join('');
     const back = day === today ? '' : `<button class="back" data-today>回到今天</button>`;
@@ -169,7 +167,7 @@ ${past.slice(old ? 1 : S.done ? 1 : 0, 5).map(p => `<div class="row"><span>${md(
   async function restore(file) {
     let n = 0, m = 0, buf = '', first = true; const rd = file.stream().getReader(), dec = new TextDecoder(), one = async l => {
       if (!l.trim()) return; const o = JSON.parse(l); if (first) { first = false; if (!o.note) throw new Error('not a backup'); return; }
-      if (o.e) { const h = E.get(o.e.id); if (!h || h.u < o.e.u) { o.e.num = tally(o.e.text || ''); await put('e', o.e); E.set(o.e.id, o.e); n++; } } if (o.p && !INFO.has(o.p.id)) { await put('p', { ...o.p, s: unb(o.p.s) }); if (o.b) await put('b', { id: o.p.id, b: unb(o.b) }); INFO.set(o.p.id, { shot: o.p.shot, n: o.b ? o.p.n : 0 }); m++; }
+      if (o.e) { const h = E.get(o.e.id); if (!h || h.u < o.e.u) { await put('e', o.e); E.set(o.e.id, o.e); n++; } } if (o.p && !INFO.has(o.p.id)) { await put('p', { ...o.p, s: unb(o.p.s) }); if (o.b) await put('b', { id: o.p.id, b: unb(o.b) }); INFO.set(o.p.id, { shot: o.p.shot, n: o.b ? o.p.n : 0 }); m++; }
     };
     try { for (; ;) { const { value, done } = await rd.read(); buf += done ? dec.decode() : dec.decode(value, { stream: true }); let i; while ((i = buf.indexOf('\n')) >= 0) { await one(buf.slice(0, i)); buf = buf.slice(i + 1); } if (done) break; } await one(buf); say(`放回 ${n} 頁、照片 ${m} 張`); } catch (e) { console.warn(e); say(n || m ? `放回 ${n} 頁、照片 ${m} 張，後面讀不到了` : '這個檔讀不懂，要選「筆記本備份」'); } draw(null); hand('new');
   }
@@ -219,7 +217,7 @@ ${past.slice(old ? 1 : S.done ? 1 : 0, 5).map(p => `<div class="row"><span>${md(
     } catch (e) { console.warn('font', e); }
   }
   (async () => {
-    try { for (const e of await all('e')) { e.num = tally(e.text || ''); /* 每次打開都重算，舊頁才會跟著新算法；存著的不動 */ E.set(e.id, e); } for (const p of await all('p')) INFO.set(p.id, { shot: p.shot, n: p.n }); gone = await getm('gone') || []; past = (await getm('past') || []).map(p => ({ ...p, text: p.text.replace(/^【筆記本】[^\n]*\n下面每[\s\S]*?\n(?=\n━━)/, `【筆記本】${p.n} 頁，照 ${RULE}（共筆或 Google 雲端都有）\n`) })); /* 早一版複製的文字前面有一大段說明，再拿一次時也換短 */ } catch (e) { console.warn(e); mem = { e: new Map(), p: new Map(), b: new Map(), m: new Map() }; }
+    try { for (const e of await all('e')) { E.set(e.id, e); } for (const p of await all('p')) INFO.set(p.id, { shot: p.shot, n: p.n }); gone = await getm('gone') || []; past = (await getm('past') || []).map(p => ({ ...p, text: p.text.replace(/^【筆記本】[^\n]*\n下面每[\s\S]*?\n(?=\n━━)/, `【筆記本】${p.n} 頁，照 ${RULE}（共筆或 Google 雲端都有）\n`) })); /* 早一版複製的文字前面有一大段說明，再拿一次時也換短 */ } catch (e) { console.warn(e); mem = { e: new Map(), p: new Map(), b: new Map(), m: new Map() }; }
     const w = [ls.get('note.w'), await Promise.resolve(getm('w')).catch(() => null)].filter(Boolean).sort((a, b) => (b.u || 0) - (a.u || 0))[0], on = w && !w.done && (w.s?.trim() || w.ph?.length) && (!w.id || E.has(w.id)); if (on) { w.ph = (w.ph || []).filter(i => INFO.has(i)); w.lt ||= []; if (w.id) day = key(E.get(w.id).t); }
     const used = new Set([...E.values()].flatMap(e => e.ph).concat(on ? w.ph : [])), lost = [...INFO.keys()].filter(i => !used.has(i)); if (lost.length && !mem) { del('p', ...lost).catch(() => { }); del('b', ...lost).catch(() => { }); lost.forEach(i => INFO.delete(i)); } // 沒人用的照片（刪掉的紀錄留下的）
     const tip = mem ? 'mem' : self !== top ? 'preview' : alone ? '' : 'web'; if (tip) { $('#tip').textContent = TIP[tip]; $('#tip').hidden = false; }
