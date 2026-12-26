@@ -173,3 +173,10 @@ export class Roadside {
   pick(o) { o.poke?.(); }
 }
 const MOUTH = [0, -.1, .235], gap = (a, b, P) => { const d = a - b; return d - P * Math.round(d / P); };
+
+// 從「遇見過的」去找牠的時候，路邊的這幾樣也搬得到書世界的島上（land.js 的 visit）
+export const bring = {
+  'x-cock': (W, Walker) => rooster(W, Walker),
+  'x-pony': W => { const h = new Horse(), far = { l: 9, f: 9, S: 0, C: 1, v: 0 }; W.scene.add(h.g); W.hot(h.g, 'x-pony', () => { h.poke(); }); const a = { g: h.g, key: 'x-pony', size: 1.4, step(dt) { h.tick(dt, far); }, put(x, z) { h.g.position.set(x, W.floor(x, z), z); h.g.rotation.y = -.32; } }; W.cast.push(a); return a; },
+  'x-ball': W => { const b = new Ball(); W.scene.add(b.g); W.hot(b.g, 'x-ball'); const a = { g: b.g, key: 'x-ball', size: .5, step() { }, put(x, z) { b.g.position.set(x, W.floor(x, z), z); } }; W.cast.push(a); return a; },
+};

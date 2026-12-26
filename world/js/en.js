@@ -143,6 +143,7 @@ const D = {
   '回到查理': 'Back to Charlie', '走不進去，再點一次': 'Couldn’t get in. Tap again.',
   '這本書打不開，再按一次': 'This book won’t open. Tap again.',
   '放回書櫃': 'Put it back on the shelf',
+  '遇見過的': 'Met along the way', '去那裡': 'Go there', '這座島打不開，再按一次': 'The island won’t open. Try again.',
   '回目錄': 'Back to the contents',
   '看整個世界': 'See the whole island',
   '回到貓身邊': 'Back to the cat',
