@@ -5,7 +5,7 @@ import { HAZE } from './land-sky.js';
 import { stage } from './stage.js';
 import { RGB, beast as folk } from './land-beast.js';
 import { vn } from './land-cat.js';
-import { COAT, beast, see, fuzz, grass, rock, limb, LITE, stand, near, still } from './land-wild.js';
+import { COAT, furry, beast, see, fuzz, grass, rock, limb, LITE, stand, near, still } from './land-wild.js';
 import { raw } from './land-skin.js';
 import { tree, plants as sow, kind } from './land-flora.js';
 import { land as soil, blob, loft, put } from './land-poem.js';
@@ -70,7 +70,7 @@ function veilMesh(g, q, { a0 = .16, a1 = .85, pw = 1.6, gl = .7, order = 3, side
 // 55 之後的新動物：狐狸、山羊、赤腹松鼠……花色和毛。形狀在 tools/wild2-shapes.mjs，烤成 beast/wild2.json
 const n3 = (x, y, z, f) => vn(x * f, y * f, z * f), two = (a, b) => { const p = RGB(a), q = RGB(b); return v => mx(p, q, clamp(.5 + v * .6, 0, 1)); }, hd = S => S.b.find(q => q[0] === 'head').slice(2);
 const FUR2 = {}; // n 最多 21800：一撮三個點，超過 65535 會牽絲
-const def = (k, c, f) => { COAT[k] = c; FUR2[k] = f; };
+const def = (k, c, f) => { COAT[k] = c; FUR2[k] = furry[k] = f; };
 // ── 狐狸
 def('fox', { ey: '#b5761f', lid: '#20130d', lo: { slit: [.34, .85], up: .72, dn: .66 }, set: S => { const [, hy, hz] = hd(S), u = .047, a = two('#a8501c', '#cf7430'), bk = RGB('#1b1412'), wh = RGB('#f1e8da'), gy = RGB('#8a5a3c'); return (x, y, z, s) => { if (s === 2) return [...RGB('#0f0c0b'), 12]; const v = n3(x, y, z, 46), X = Math.abs(x) / u; if (s === 3) return [...mx(wh, RGB('#caa58a'), .35), 4]; const Y = (y - hy) / u, Z = (z - hz) / u; let c = a(v);
   if (Z > -1.2 && Y > -1.15) { const w = smooth(-1.1, -.35, Z) * Math.max(smooth(-.18, -.42, Y + Math.max(0, Z - .9) * .16) * smooth(-.6, -.1, Z), smooth(.42, .62, X) * smooth(-.05, -.3, Y) * smooth(-.4, .1, Z)); c = mx(c, wh, w); c = mx(c, bk, smooth(.17, .07, Math.abs(X - .27 - (Z - 1) * -.12)) * smooth(.85, 1.1, Z) * smooth(1.9, 1.5, Z) * smooth(-.5, -.3, Y) * .55); if (Y > .82) c = mx(c, bk, smooth(.95, 1.3, Y) * (Z < -.16 ? .92 : .25)); return [...c, 4]; }

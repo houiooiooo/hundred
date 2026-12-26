@@ -47,6 +47,7 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   ghost: { w: 3.9, d: 3.5, g: '' },
   dustbath: { w: 4, d: 3.3, g: 'grass' },
   aries: { w: 4.1, d: 3.5, g: 'stone', lamp: [[0, 2.1, -.7, 4.5, [2.2, 1.6, .9]]] },
+  zoo: { w: 4.2, d: 3.8, g: 'grass' },
   dust: { w: 3.9, d: 3.1, g: 'stone', lamp: [[1.2, 2.2, .6, 4, [1.9, 1.5, .9]]] },
   // 首頁道路才有的；從「遇見過的」去找牠的時候，書世界才為牠多一座島（call）
   wall: { call: 1, w: 3.2, d: 2.2, g: 'stone' }, dino: { call: 1, w: 3.6, d: 3.6, g: 'stone', lamp: [[-.6, 3.2, 2.6, 5.5, [2.2, 2, 1.4]]] },
