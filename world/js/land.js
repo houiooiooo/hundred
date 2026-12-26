@@ -7,7 +7,7 @@ import { load, drop } from './land-skin.js';
 import { anyCat, cat, catMove, HERO } from './land-cat.js';
 import { build } from './land-scenes.js';
 import { ensure } from './land-more.js';
-import { terrain, sea, ground, onLand, inWorld, road, SEA, HILL, ISLES, SETS, MV, lay, at, wave } from './land-places.js';
+import { terrain, sea, ground, onLand, inWorld, road, SEA, DEEP, HILL, ISLES, SETS, MV, lay, at, wave } from './land-places.js';
 import { PLOTS, FIXED } from './land-places.js';
 import { CAST } from './land-cast.js';
 import { raw } from './land-skin.js';
@@ -109,19 +109,21 @@ export class Land {
   // ── 從「遇見過的」那本小冊來的：貓就站在牠旁邊，鏡頭不自己動（主編 2026-12-26：「點下去就前往書世界」「然後島會有那個物件」）──
   sceneOf(g) { g.getWorldPosition(V); let b = null, bd = 1.35; for (const k in at) { const s = SETS[k], e = Math.max(Math.abs(V.x - at[k][0]) / s.w, Math.abs(V.z - at[k][1]) / s.d); if (e < bd) { bd = e; b = k; } } return b; }
   async visit({ k, s, w, o }) {
-    const h = this.hero, free = (x, z) => !this.blocked(x, z, .35) && inWorld(x, z); let x, z, r = 1, a = null; if (w && w !== 'cat') { if (/^x-(cock|pony|ball)$/.test(k)) { await load('real/real.json'); (await import('./real.js')).bring[k](this, Walker); } a = this.cast.find(q => q.key === k || q.key === w); }
+    if (/^moon2?$/.test(k)) return; // 月亮一直都在，跟著人走：照平常那樣進去，抬頭就看得到
+    const h = this.hero, free = (x, z) => !this.blocked(x, z, .35) && inWorld(x, z); let x, z, r = 1, a = null; if (w && w !== 'cat') { if (/^x-(cock|pony|ball)$/.test(k)) { await load('real/real.json'); (await import('./real.js')).bring[k](this, Walker); } a = this.cast.find(q => q.key === k || q.key === w) || this.cast.find(q => q.g && this.hots.some(c => c.g === q.g && c.key === k)); }
     if (w === 'cat') { this.scene.remove(h.J.g); const J = cat({ ...(o || anyCat()), hero: 1 }), H = this.hots.find(q => q.g === h.g); h.J = J; h.g = H.g = J.g; J.g.userData.hot = H; this.scene.add(J.g); s = Object.keys(at)[0]; }
-    this.scene.updateMatrixWorld(true); if (a) { // 角色：找一小塊空的岸，讓牠先待在那裡；同一種的都在旁邊。會跑來跑去的車就去牠現在的地方
+    for (const c of this.cast) c.step(.02); if (a && k === 'whale') { let b = null; for (let i = 0; i < 400; i++) { const X = -36 + Math.random() * 60, Z = -70 + Math.random() * 110; let n = 0; if (inWorld(X - 4, Z)) for (let q = -4; q < 26 && [-1.8, 0, 1.8].every(e => ground(X + q, Z + e) < DEEP + .12); q += 1.5) n = q; if (n > (b?.[2] || 0)) b = [X, Z, n]; } if (b) { a.x = b[0]; a.z = b[1]; a.t = 70 + Math.max(9.5, 40 - Math.max(0, b[2] - 4) / .8); a.step(.02); } } /* 找一段夠長的深水，讓牠慢慢游過去 */ /* 先讓大家就位：車開上路、鯨魚浮上來，才知道在哪 */ this.scene.updateMatrixWorld(true); if (a) { // 角色：找一小塊空的岸，讓牠先待在那裡；同一種的都在旁邊。會跑來跑去的車就去牠現在的地方
       const T_ = this.cast.filter(q => q.key === a.key && q.put).slice(0, 6), H = this.hots.filter(q => q.g.parent && !this.cast.some(c => c.g === q.g)).map(q => { q.g.getWorldPosition(V); return [V.x, V.z]; }); const C_ = []; let b = null;
       if (a.put && !/^(bus|truck|scooter|runner)$/.test(k)) { for (const q of ISLES) { if (q[5] === 'land') continue; for (let i = 0; i < 14; i++) { const t = i * .449, f = .3 + .42 * (i % 3) / 2, X = q[0] + Math.sin(t) * q[2] * f, Z = q[1] + Math.cos(t) * q[3] * f; if (!onLand(X, Z) || !free(X, Z) || this.boxes.some(c => X > c.x0 - .9 && X < c.x1 + .9 && Z > c.z0 - .9 && Z < c.z1 + 2.4)) continue; const e = Math.min(4, ...H.map(p => Math.hypot(p[0] - X, p[1] - Z))) + (Z > q[1] ? .8 : 0) + (q[4] === 'grass' ? .6 : 0) + Math.random() * .4; C_.push([e, X, Z]); } }
         // 從好的開始挑，前面沒有東西擋住（向日葵、房子、樹）的才算
         C_.sort((p, q) => q[0] - p[0]); const O_ = [...this.hots.filter(q => q.g !== h.g && !this.cast.some(c => c.g === q.g)).map(q => q.g), ...(this.trees || []).map(q => q.g)], see = (X, Z) => { const e = .2, y = ground(X, Z); for (const [dx, dy] of [[0, .35], [-.5, .3], [.5, .3], [0, .9]]) { ray.set(new T.Vector3(X + dx, y + dy, Z + .3), new T.Vector3(0, Math.sin(e), Math.cos(e))); ray.far = 9; ray.camera = this.camera; const n = ray.intersectObjects(O_, true).some(q => { for (let o = q.object; o; o = o.parent) if (!o.visible) return false; return true; }); ray.far = Infinity; if (n) return false; } return true; };
         b = (C_.slice(0, 40).find(c => see(c[1], c[2])) || C_[0])?.slice(1) || null;
         if (b) T_.forEach((q, i) => { q.at = null; q.sit = null; q.put(b[0] + (i ? Math.sin(i * 1.3) * .8 : 0), b[1] + (i ? .12 * i - .2 : 0)); q.pop = 1; q.wait = 9 + i * 2; q.yaw = i ? i * 1.7 : .55; }); }
-      const p = a.g ? a.g.position : a.p; x = p.x; z = p.z; r = .5 + Math.min(1.4, (a.size || 1) * .25); }
+      const p = a.g ? a.g.position : a.p; x = p.x; z = p.z; if (/^(bus|truck|runner)$/.test(k)) { a.step(.05); const e = p.x - x, f = p.z - z, l = Math.hypot(e, f); if (l > 1e-4) { x += e / l * 6; z += f / l * 6; } } /* 站在牠前面一點，看牠過來 */ r = .5 + Math.min(1.4, (a.size || 1) * .25); }
     else { const L = this.hots.filter(q => q.key === k && q.g !== h.g && (!s || this.sceneOf(q.g) === s)), H = L[0]; if (H) { const c = H.c ||= size(H.g); H.g.updateWorldMatrix(true, false); H.g.localToWorld(V.copy(c.mid)); x = V.x; z = V.z; r = Math.min(3.2, Math.max(c.x, c.z) * .5); } else if (at[s]) { [x, z] = at[s]; r = SETS[s].d * .6; } else return; }
     let b = null; for (let i = 0; i < 60 && !b; i++) { const q = r + 1 + (i / 12 | 0) * .5, t = .62 + (i % 12) * .26 * (i % 2 ? 1 : -1), X = x + Math.sin(t) * q, Z = z + Math.cos(t) * q; if (free(X, Z)) b = [X, Z]; } b ||= [x, z + r + 1.2]; h.p.set(b[0], 0, b[1]); h.y = h.p.y = this.floor(...b, true); h.yaw = Math.atan2(x - b[0], z - b[1]); h.to = null; h.lit = 1;
-    const d = Math.min(24, Math.max(a ? 8.5 : 12, (r + 2.2) / (Math.tan(20 * Math.PI / 180) * Math.min(1, stage.w / stage.h)) * .82)); this.eyes = [(x - b[0]) * .55, Math.min(0, (z - b[1]) * .45)]; Object.assign(this.goal, { x: b[0] + this.eyes[0], z: b[1] - .4 + this.eyes[1], d, w: 0 }); Object.assign(this.cam, this.goal, { y: h.y }); this.intro = 9; this.sized = 1; this.follow = true; air.hP.value.x = b[0]; air.hP.value.y = b[1]; // 霧以貓為中心，一到就看得清楚
+    const d = Math.min(24, Math.max(k === 'whale' ? 17 : a ? 8.5 : 12, (r + 2.2) / (Math.tan(20 * Math.PI / 180) * Math.min(1, stage.w / stage.h)) * .82)); this.eyes = [(x - b[0]) * .55, Math.min(0, (z - b[1]) * .45)]; Object.assign(this.goal, { x: b[0] + this.eyes[0], z: b[1] - .4 + this.eyes[1], d, w: 0 }); Object.assign(this.cam, this.goal, { y: h.y }); this.intro = 9; this.sized = 1; this.follow = true; air.hP.value.x = b[0]; air.hP.value.y = b[1]; // 霧以貓為中心，一到就看得清楚
+    const q = a ? a.g : this.hots.find(q => q.key === k && q.g !== h.g && (!s || this.sceneOf(q.g) === s))?.g; if (q) { this.resize(stage.w, stage.h); for (let i = 0; i < 9; i++) { this.camStep(.001); this.camera.updateMatrixWorld(); const y = q.getWorldPosition(V).project(this.camera).y; if (Math.abs(y) < .72) break; this.goal.d = this.cam.d = Math.min(30, this.cam.d * 1.14); } } // 飛著的、很高的：退遠一點，讓牠在畫面裡
   }
 
   // ── 主角：一千個名字的貓 ──
