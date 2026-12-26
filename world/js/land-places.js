@@ -59,6 +59,17 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   bakery: { w: 4.4, d: 3.2, g: 'grass', lamp: [[-1.26, 1.7, -1.05, 2.4, [.85, .55, .28]], [.35, 1.7, -1.05, 2.1, [.8, .5, .25]]] },
   lingo: { w: 4.4, d: 3.8, g: 'sand' },
   squirrel: { w: 3.7, d: 3.2, g: 'grass' },
+  // 71 到 80（land-far.js）
+  taishan: { w: 5.1, d: 2.6, g: 'grass' },
+  nianhuo: { w: 3.9, d: 5.2, g: 'stone' },
+  angel: { w: 3.6, d: 3.1, g: 'grass' },
+  tower: { w: 4.4, d: 3.8, g: 'stone' },
+  river: { w: 5.2, d: 3.4, g: 'stone' },
+  soup: { w: 4.7, d: 3.5, g: 'sand' },
+  busstop: { w: 4.6, d: 3.6, g: '' },
+  breathe: { w: 4.4, d: 3.7, g: '' },
+  scenery: { w: 4.6, d: 3.5, g: 'sand' },
+  pool: { w: 4.5, d: 3.4, g: 'stone' },
   carn: { w: 2.4, d: 2.1, g: 'sand', lamp: [[.4, 1.9, .5, 4, [1.0, .95, 1.3]]] },
 };
 // 地的位置，從來不動：[x, z, 名字]。最後兩個在水裡
