@@ -17,7 +17,7 @@ const TIME = {
   morning: { t: [.94, .94, .9], Z: '#7fa9c9', M: '#b2cdd8', H: '#d3dfd9', G: '#ffdca8', s: 2.2, h: 1.45, sc: '#fff0d6', d: [11, 14, 10], star: 0, body: 0, n: 0 },
   noon: { t: [.98, .98, .95], Z: '#5f9ccb', M: '#9cc7dc', H: '#c6e0e4', G: '#fff4dc', s: 2.6, h: 1.4, sc: '#fff6e4', d: [5, 19, 9], star: 0, body: 0, n: 0 },
   after: { t: [.94, .9, .82], Z: '#7ba0bd', M: '#b9c6c6', H: '#dfc9a2', G: '#ffd9a0', s: 2.2, h: 1.35, sc: '#ffe6bf', d: [-9, 13, 10], star: 0, body: 0, n: 0 },
-  dusk: { t: [.98, .74, .58], Z: '#566a9c', M: '#c08f9c', H: '#ee9a5c', G: '#ff9a50', s: 2.3, h: 1.05, sc: '#ffbe82', d: [-14, 8.5, 6], star: .1, body: 1, n: .16 },
+  dusk: { t: [1.02, .8, .66], Z: '#566a9c', M: '#c08f9c', H: '#ee9a5c', G: '#ff9a50', s: 2.3, h: 1.5, sc: '#ffbe82', d: [-14, 8.5, 6], star: .1, body: 1, n: .16 },
   eve: { t: [.62, .66, .86], Z: '#33467c', M: '#6a78a8', H: '#c0a9bd', G: '#d99a9a', s: 1.2, h: 1.5, sc: '#c8d0f0', d: [-10, 13, 9], star: .45, body: .2, n: .55 },
   night: { t: [.42, .5, .76], Z: '#0f1c3f', M: '#24386a', H: '#51679c', G: '#5e76b4', s: 1.35, h: 1.45, sc: '#bfd0ff', d: [-6, 15, 11], star: 1, body: 2, n: 1 },
 };
