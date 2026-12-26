@@ -269,7 +269,7 @@ export async function openPage(p, opt) {
 }
 document.querySelectorAll('#nav button').forEach(b => { b.onclick = () => { S.hear = false; openPage(b.dataset.go).catch(e => { console.error(e); toast('這一頁打不開，再按一次'); }); }; });
 export async function toRoad(k) { // 小冊點了只在路上的那幾段（野溪、海、石頭路）：查理停在旁邊，之後自己開
-  for (let i = 0; i < 200 && !(S.ready && world.book?.side); i++) await new Promise(r => setTimeout(r, 100)); const t = world.book?.side?.[k.slice(2)]; if (!t) return; const [x, z] = trip.near(t.x, t.z + 3.4, (x, z) => world.free(x, z, 1.05) && !world.day.wet(x, z, .2) && !world.day.onHill(x, z, .5)) || [t.x, t.z + 5]; world.d.stop(); world.line = null; world.d.put(x, z, Math.PI - .5); world.snap(); world.trackCut(); world.placeDog(z); stage.draw();
+  for (let i = 0; i < 200 && !(S.ready && world.book?.side); i++) await new Promise(r => setTimeout(r, 100)); const t = world.book?.side?.[k.slice(2)]; if (!t) return; const p = t.at?.(3.2), q = t.at?.(2.2); /* 石頭路兩邊是樹，停在路中間、順著路 */ const [x, z] = p || trip.near(t.x, t.z + 3.4, (x, z) => world.free(x, z, 1.05) && !world.day.wet(x, z, .2) && !world.day.onHill(x, z, .5)) || [t.x, t.z + 5]; world.d.stop(); world.line = null; world.d.put(x, z, p ? Math.atan2(q[0] - p[0], q[1] - p[1]) : Math.PI - .5); world.snap(); world.trackCut(); world.placeDog(z); stage.draw();
 }
 export const hear = k => openPage(k).then(() => { S.hear = true; }); // 從「聲音」那張桌子點進去的，離開就回到桌子前面
 
