@@ -8,7 +8,7 @@ import { wrap } from './drive.js';
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), clamp = (v, a, b) => v < a ? a : v > b ? b : v, span = (a, b) => a + Math.random() * (b - a), V = new T.Vector3(), Q = new T.Quaternion(), E = new T.Euler();
 const turn = (a, b, k, dt) => a + wrap(b - a) * (1 - Math.exp(-k * dt));
 // 車上的三個位子：在車身座標裡的位置、臉朝哪邊
-export const SEATS = { roof: { p: [0, 1.06, -.14], r: 0 }, hood: { p: [0, .672, 1.12], r: 0 }, hatch: { p: [0, .52, -.3], r: 0 } };
+export const SEATS = { roof: { p: [0, 1.06, -.14], r: 0, t: .06 }, hood: { p: [0, .628, 1.2], r: 0, t: .2 }, hatch: { p: [0, .52, -.3], r: 0 } };
 
 export class Pet { // 可以拎起來、可以坐車的。W：{scene, car, drive, near(x,z,r), seen(x,z), free(x,z,r), taken(位子)}
   init(W) { this.W = W; this.sw = { x: 0, z: 0, vx: 0, vz: 0 }; this.vel = new T.Vector3(); this.mode = 'roam'; this.yaw = 0; this.v = 0; this.wait = 1.5; this.to = null; this.t = 0; this.wag = 0; }
@@ -31,9 +31,9 @@ export class Pet { // 可以拎起來、可以坐車的。W：{scene, car, drive
     if (this.mode === 'held') { // 拎著：身體垂下來，跟著手晃
       const k = 16, px = this.p.x, pz = this.p.z; this.p.x = damp(this.p.x, this.goal.x, k, dt); this.p.y = damp(this.p.y, this.goal.y, 11, dt); this.p.z = damp(this.p.z, this.goal.z, k, dt); const ax = clamp((this.p.x - px) / dt * .085, -.8, .8), az = clamp((this.p.z - pz) / dt * .085, -.8, .8), s = this.sw; { const h = Math.min(dt, .035); s.vx += (ax - s.x) * 130 * h - s.vx * 9 * h; s.vz += (az - s.z) * 130 * h - s.vz * 9 * h; s.x += s.vx * h; s.z += s.vz * h; } this.yaw = turn(this.yaw, .5, 5, dt); g.rotation.set(-s.z, this.yaw, s.x, 'XZY'); this.act(dt, 'held'); return true;
     }
-    if (this.hop) { const h = this.hop, f = (h.t = Math.min(1, h.t + dt / h.d)), e = f * f * (3 - 2 * f); this.p.lerpVectors(h.a, h.b, e); this.p.y += Math.sin(f * Math.PI) * h.h; if (h.q) { const s = this.seatAt(this.seat); g.quaternion.slerpQuaternions(h.q, Q.setFromEuler(E.set(0, s.r, 0)), e); } else { g.rotation.set(0, this.yaw, 0); this.sw.x = this.sw.z = this.sw.vx = this.sw.vz = 0; } this.act(dt, 'hop', { up: h.h > .2, sit: h.q ? e : 0 }); if (f >= 1) { const q = h.end; this.hop = null; this.bump = 1; q?.(); } return true; }
+    if (this.hop) { const h = this.hop, f = (h.t = Math.min(1, h.t + dt / h.d)), e = f * f * (3 - 2 * f); this.p.lerpVectors(h.a, h.b, e); this.p.y += Math.sin(f * Math.PI) * h.h; if (h.q) { const s = this.seatAt(this.seat); g.quaternion.slerpQuaternions(h.q, Q.setFromEuler(E.set(s.t || 0, s.r, 0)), e); } else { g.rotation.set(0, this.yaw, 0); this.sw.x = this.sw.z = this.sw.vx = this.sw.vz = 0; } this.act(dt, 'hop', { up: h.h > .2, sit: h.q ? e : 0 }); if (f >= 1) { const q = h.end; this.hop = null; this.bump = 1; q?.(); } return true; }
     if (this.mode === 'ride') { // 坐在車上：轉彎往外倒一點，煞車往前點
-      const s = this.sw, k = 90, z0 = clamp(c.om * c.v * .014, -.3, .3), x0 = clamp(-c.acc * .011, -.3, .3); { const h = Math.min(dt, .035); s.vx += (x0 - s.x) * k * h - s.vx * 8 * h; s.vz += (z0 - s.z) * k * h - s.vz * 8 * h; s.x += s.vx * h; s.z += s.vz * h; } const q = this.seatAt(this.seat); this.p.set(...q.p); g.rotation.set(s.x, q.r, s.z); this.act(dt, 'ride'); return Math.abs(s.vx) + Math.abs(s.vz) > .02 || this.chat || this.wag > .02 ? true : 2;
+      const s = this.sw, k = 90, z0 = clamp(c.om * c.v * .014, -.3, .3), x0 = clamp(-c.acc * .011, -.3, .3); { const h = Math.min(dt, .035); s.vx += (x0 - s.x) * k * h - s.vx * 8 * h; s.vz += (z0 - s.z) * k * h - s.vz * 8 * h; s.x += s.vx * h; s.z += s.vz * h; } const q = this.seatAt(this.seat); this.p.set(...q.p); g.rotation.set(s.x + (q.t || 0), q.r, s.z); this.act(dt, 'ride'); return Math.abs(s.vx) + Math.abs(s.vz) > .02 || this.chat || this.wag > .02 ? true : 2;
     }
   }
 }
