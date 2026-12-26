@@ -1,7 +1,7 @@
 // 筆記本：一頁一頁空白，寫什麼就原樣留著，全部存在這支手機裡，沒有任何往外傳的程式。交出去＝複製全文、分享照片，由本人按。
 // e 紀錄（文字，開機一次讀進來）、p 照片小圖與資料、b 照片大圖、m 雜項（開頭的話、交過的幾批、刪掉但交過的）
 {
-  const VER = '12/26 14:12', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
+  const VER = '12/26 15:23', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
   const key = t => { const d = new Date(t); return `${d.getFullYear()}-${P2(d.getMonth() + 1)}-${P2(d.getDate())}`; }, hm = t => { const d = new Date(t); return `${P2(d.getHours())}:${P2(d.getMinutes())}`; }, noon = k => new Date(k + 'T12:00').getTime();
   const full = k => `${k}（${WK[new Date(noon(k)).getDay()]}）`, md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`, fmt = n => (Math.round(n * 10) / 10).toLocaleString('en-US'), clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600); return (h ? h + ':' + P2(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + P2(s % 60); }, dur = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `${m} 分`; };
   const RULE = 'life/NOTEBOOK.md'; // 收到的 AI 照這份做，做法不寫在複製的文字裡（主編 2026-12-25）
@@ -39,7 +39,7 @@
     if (!old) { const r = [...E.values()].filter(e => e.run); if (r.length && stopWord(s)) { await stop(r.at(-1).id); return r.at(-1).id; } }
     const c = !tm && s.length <= 40 && clockOf(s); if (c) { const d = new Date(noon(key(t)) - (old || back ? 0 : c[0]) * 864e5); d.setHours(c[1], c[2], 0, 0); if (d.getTime() <= t0 + 3e5) { t = d.getTime(); mt = true; } } // 還沒到的時間是預定，不拿來用
     else if (!old && s.length <= 40 && !/\n/.test(s)) { const x = w.ph.map(i => INFO.get(i)?.shot).find(x => x && key(x) === key(t) && x <= t0); if (x) t = x; } // 當天拍的照片用拍照的時間
-    const e = { ...(old || { id: uid(t), c: t0 }), t, mt, u: t0, text: s, ph: w.ph, lt: w.lt }; if (tm || run) e.run = true; if (old) { e.was = !!(old.sent || old.was); e.sent = null; }
+    const e = { ...(old || { id: uid(t), c: t0 }), t, mt, u: t0, text: s, ph: w.ph, lt: w.lt }; if (tm || run) e.run = true; if (old) { e.was = given(old); e.sent = null; delete e.hm; delete e.had; }
     await put('e', e); E.set(e.id, e); const d = key(t), moved = d !== day; day = d; if (old && old.text.length > 20 && s.length < old.text.length / 2) say('少了很多字', () => keep({ ...old, u: Date.now() })); else if (moved) say(`記在 ${wk(d)}`); return e.id;
   }
   async function shut(next, run) { // 收起；next：存好接著開下一頁，鍵盤不收
@@ -53,9 +53,11 @@
   }
   function menu() { const m = $('#w-menu'), e = W.id && E.get(W.id), s = WT.value.trim(), t = e ? `${wk(key(e.t))} ${hm(e.t)}` : `${wk(W.day)} ${hm(W.lt[0] || Date.now())}`, now = !W.back && (!e || key(e.t) === today); m.innerHTML = `<p>${t}　${fmt(s.replace(/\s/g, '').length)} 字</p>${s ? '<button data-all>複製全文</button>' : ''}${s && now && !e?.end && !e?.run ? '<button data-run>開始計時</button>' : ''}${s && now && lastGym(s) ? `<button data-gym>${W.gym ? '收起再一組' : '再一組'}</button>` : ''}<button data-del class="red">刪掉</button>`; m.hidden = !m.hidden; $('#w-more').setAttribute('aria-expanded', String(!m.hidden)); }
   async function keep(e) { try { await put('e', e); } catch (x) { oops(x); return false; } E.set(e.id, e); draw(e.id); return true; }
-  async function stop(id) { const e = E.get(id); if (!e?.run) return; const n = { ...e, end: Date.now(), u: Date.now(), was: !!(e.sent || e.was), sent: null }; delete n.run; if (await keep(n)) say(`${label(n)}，${dur(n.end - n.t)}`); }
+  // sent 交過的時間；hm 是他自己標的，不是從這裡交的；had 交過、後來他標回還沒交；was 交過以後又改過
+  const given = e => !!(e.sent && !e.hm || e.was || e.had);
+  async function stop(id) { const e = E.get(id); if (!e?.run) return; const n = { ...e, end: Date.now(), u: Date.now(), was: given(e), sent: null }; delete n.run; delete n.hm; delete n.had; if (await keep(n)) say(`${label(n)}，${dur(n.end - n.t)}`); }
   async function kill(id) {
-    const e = E.get(id), g = gone; if (!e) return; try { await del('e', id); if (e.sent || e.was) { gone = [...gone, { id, t: e.t, n: label(e) }]; await setm('gone', gone); } } catch (x) { return oops(x); }
+    const e = E.get(id), g = gone; if (!e) return; try { await del('e', id); if (given(e)) { gone = [...gone, { id, t: e.t, n: label(e) }]; await setm('gone', gone); } } catch (x) { return oops(x); }
     E.delete(id); draw(null); say('刪掉了', async () => { try { await put('e', e); gone = g; await setm('gone', g); E.set(id, e); draw(id); } catch (x) { oops(x); } });
   }
 
@@ -86,14 +88,15 @@
 
   // ── 一天 ──
   const label = e => { const l = (e.text || '').split('\n').find(x => x.trim())?.trim() || '（照片）'; return l.length > 18 ? l.slice(0, 18) + '…' : l; }, of = k => [...E.values()].filter(e => key(e.t) === k).sort((a, b) => a.t - b.t || a.c - b.c), count = () => [...E.values()].filter(e => !e.sent && !e.run).length + gone.length;
+  const tag = e => e.sent ? ' class="ok" aria-label="' + hm(e.t) + ' 交過"' : '', whole = L => L.length > 0 && L.every(e => e.sent); // 交過的，時間下面一個小勾；改過就沒有了
   function row(e) { // 原文照寫，計過時的下面多一小行
     const b = []; if (e.end) b.push(`${hm(e.t)}–${hm(e.end)}，${dur(e.end - e.t)}`); if (e.run) b.push('計時中');
-    return `<div class="e${e.sent ? '' : ' new'}" data-id="${e.id}" role="button" tabindex="0"><time>${hm(e.t)}</time><div>${e.text ? `<p>${esc(e.text)}</p>` : ''}${b.length ? `<small>${b.join('　')}</small>` : ''}${e.ph.length ? `<div class="ph">${e.ph.map(i => `<img data-p="${i}" alt="照片">`).join('')}</div>` : ''}</div></div>`;
+    return `<div class="e${e.sent ? '' : ' new'}" data-id="${e.id}" role="button" tabindex="0"><time${tag(e)}>${hm(e.t)}</time><div>${e.text ? `<p>${esc(e.text)}</p>` : ''}${b.length ? `<small>${b.join('　')}</small>` : ''}${e.ph.length ? `<div class="ph">${e.ph.map(i => `<img data-p="${i}" alt="照片">`).join('')}</div>` : ''}</div></div>`;
   }
   function tick() { const d = key(Date.now()); if (d !== today) { const was = day === today; today = d; if (was) day = d; draw(); return; } const b = $('#rest2'); if (b) b.textContent = W?.set ? `休息 ${clock(Date.now() - W.set)}` : ''; for (const x of document.querySelectorAll('#run b')) x.textContent = clock(Date.now() - x.dataset.t); }
   const TIP = { preview: '試用版，這裡寫的不會帶到正式版。', web: '按分享，選「加入主畫面」，再從主畫面打開寫。這裡寫的不會帶過去。', mem: '這裡存不住東西（可能是無痕模式），關掉就不見。' }; let ready = '';
   function draw(to) {
-    const L = of(day), d = new Date(noon(day)); $('#h-num').textContent = d.getDate(); $('#h-txt').textContent = `${day.slice(0, 4) === today.slice(0, 4) ? '' : day.slice(0, 4) + ' 年 '}${d.getMonth() + 1} 月\n星期${WK[d.getDay()]}`;
+    const L = of(day), d = new Date(noon(day)); $('#h-num').textContent = d.getDate(); $('#h-txt').textContent = `${day.slice(0, 4) === today.slice(0, 4) ? '' : day.slice(0, 4) + ' 年 '}${d.getMonth() + 1} 月\n星期${WK[d.getDay()]}`; $('#h-txt').classList.toggle('ok', whole(L));
     const n = count(); $('#n-send').textContent = n || ''; $('#b-send').classList.toggle('on', !!n); stock();
     $('#run').innerHTML = [...E.values()].filter(e => e.run).map(e => `<div><span>${esc(label(e))}</span><b data-t="${e.t}"></b><button data-stop="${e.id}">結束</button></div>`).join('');
     const back = day === today ? '' : `<button class="back" data-today>回到今天</button>`;
@@ -111,36 +114,50 @@
       const m = []; let last = e.lt?.[0] || e.t; if (!e.mt) e.text.split('\n').forEach((x, i) => { const t = e.lt?.[i], y = x.trim(); if (i && y && t - last >= 3e5) { m.push(`${key(t) === k ? '' : md(key(t)) + ' '}${hm(t)} ${cap(y, 6)}`); last = t; } }); if (m.length) out.push(`〔${m.join('｜')}〕`);
     }
     if (dead?.length) out.push('', '── 刪掉', ...dead.map(g => `${no(g.id)} ${g.n}`));
-    const used = {}, pics = ph.map(([id, e]) => { const t = INFO.get(id)?.shot || e.t, x = (e.text ? label(e) : '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 16).trim(); let n = `${key(t)} ${hm(t).replace(':', '')}${x ? ' ' + x : ''}`; used[n] = (used[n] || 0) + 1; if (used[n] > 1) n += ' ' + used[n]; return { id, name: n + '.jpg' }; });
+    const used = {}, pics = ph.map(([id, e]) => { const t = INFO.get(id)?.shot || e.t, x = (e.text ? label(e) : '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 16).trim(); let n = `${key(t)} ${hm(t).replace(':', '')}${x ? ' ' + x : ''}`; used[n] = (used[n] || 0) + 1; if (used[n] > 1) n += ' ' + used[n]; return { id, name: n + '.jpg', tag: no(e.id) }; });
     if (pics.length) out.push('', '── 照片', ...pics.map((p, i) => `${i + 1}. ${p.name}`));
     return { text: [`【筆記本】${L.length} 頁${pics.length ? `、照片 ${pics.length} 張` : ''}${tz === 8 ? '' : `，時間是 UTC${tz < 0 ? '' : '+'}${tz}`}，照 ${RULE}（共筆或 Google 雲端都有）`, ...out].join('\n'), pics, ids: L.map(e => e.id), n: L.length + (dead?.length || 0) };
   }
-  // 還沒交的照片先備好放著，按「交」的那一下才來得及一起分享（iPhone 只認按下去的那一刻）
-  const STOCK = new Map(); let loading = false; const fresh_ = () => [...E.values()].filter(e => !e.sent && !e.run);
-  async function stock() { const want = new Set(fresh_().flatMap(e => e.ph)); for (const k of STOCK.keys()) if (!want.has(k)) STOCK.delete(k); if (loading) return; loading = true; try { for (const id of want) if (!STOCK.has(id)) { const b = await get('b', id) || await get('p', id); if (b) STOCK.set(id, b.b || b.s); } } catch (e) { console.warn(e); } loading = false; }
-  const pack = L => L.map(p => STOCK.has(p.id) ? new File([STOCK.get(p.id)], p.name, { type: 'image/jpeg' }) : null);
+  // 交出去的照片下面加一條白邊，印「編號　#代號」，跟文字對得起來，檔名不見、順序亂了也不怕（主編 2026-12-26「加編號」）。存著的原圖不動。白邊高是照片長邊的 4%
+  const fresh_ = () => [...E.values()].filter(e => !e.sent && !e.run), COVER = document.createElement('canvas');
+  async function stamp(buf, word) {
+    const u = URL.createObjectURL(new Blob([buf], { type: 'image/jpeg' })), im = new Image(), c = COVER; try {
+      im.src = u; await im.decode(); const w = im.naturalWidth, h = im.naturalHeight, z = Math.max(24, Math.round(Math.max(w, h) * .04)), f = Math.min(z * .66, w / 8); c.width = w; c.height = h + z; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h + z); g.drawImage(im, 0, 0, w, h); g.fillStyle = '#c8c8c8'; g.fillRect(0, h, w, Math.max(1, Math.round(z / 50)));
+      g.fillStyle = '#111'; g.font = `500 ${f}px ui-monospace,Menlo,monospace`; g.textBaseline = 'middle'; g.fillText(word, z * .5, h + z * .54); return await new Promise((ok, no) => c.toBlob(x => x ? ok(x) : no(new Error('blob')), 'image/jpeg', .9));
+    } finally { URL.revokeObjectURL(u); c.width = c.height = 0; }
+  }
+  // 照片先印好放著，按「交」的那一下才來得及一起分享（iPhone 只認按下去的那一刻）。MADE：哪張照片、第幾號、哪一頁 → 印好的；編號變了就重做，正在挑的先做
+  const MADE = new Map(), seal = (p, i) => `${p.id} ${i + 1} ${p.tag || ''}`; let making = false;
+  function wants() { const A = [], add = L => L.forEach((p, i) => A.push([seal(p, i), p, i])); if (S?.pick?.on.size) add(build([...S.pick.on], []).pics); if (S && !S.pick && !S.files) add(S.pics || []); add(build(fresh_().map(e => e.id), []).pics); return A; }
+  async function stock() {
+    if (making) return; making = true; try {
+      for (; ;) {
+        const A = wants(), K = new Set(A.map(a => a[0])); for (const k of MADE.keys()) if (!K.has(k)) MADE.delete(k); if (S && !S.pick && !S.files && S.pics && S.n) { const f = pack(S.pics); if (f) { S.files = f; paper(); } }
+        const x = A.find(a => !MADE.has(a[0])); if (!x) break; const [k, p, i] = x; let o = false; const b = await get('b', p.id) || await get('p', p.id); if (b) try { o = await stamp(b.b || b.s, `${i + 1}　${p.tag || ''}`); } catch (e) { console.warn(e); o = b.b || b.s; } MADE.set(k, o);
+      }
+    } catch (e) { console.warn(e); } making = false;
+  }
+  const pack = L => { const f = []; for (const [i, p] of L.entries()) { const b = MADE.get(seal(p, i)); if (b == null) return null; if (b) f.push(new File([b], p.name, { type: 'image/jpeg' })); } return f; }; // 還有沒印好的就先不給
   async function hand(range) { // 按「交」：文字直接複製好；有照片就同時叫出分享，選 GPT 或 Claude，把文字貼上去就好
     if (W && (WT.value.trim() || W.ph.length)) await shut();
-    if (range === 'new') { const L = fresh_(); if (!L.length && !gone.length) { S = past[0] ? { range: 'old', ...past[0], files: null } : { range: 'new', n: 0, pics: [] }; if (past[0]) prep(S); sheet('send'); return paper(); }
-      S = { range, ...build(L.map(e => e.id), gone), files: null }; const f = pack(S.pics); S.files = f.every(Boolean) ? f : null; const c = copy(), h = S.files?.length ? share(S.files) : null; if (!S.files) prep(S); sheet('send'); paper(); await c; await h; return; }
-    const w = noon(today) - 6 * 864e5; S = { range, ...build([...E.values()].filter(e => !e.run && noon(key(e.t)) >= w).map(e => e.id), []), files: null }; prep(S); paper();
+    if (range === 'new') { const L = fresh_(); if (!L.length && !gone.length) { S = past[0] ? { range: 'old', ...past[0], files: null } : { range: 'new', n: 0, pics: [] }; if (past[0]) old(S); sheet('send'); return paper(); }
+      S = { range, ...build(L.map(e => e.id), gone), files: null }; S.files = pack(S.pics); const c = copy(), h = S.files?.length ? share(S.files) : null; if (!S.files) stock(); const s = S; sheet('send'); paper(); await c; if (await h === 'no') await unmark(s); return; }
+    const w = noon(today) - 6 * 864e5; S = { range, ...build([...E.values()].filter(e => !e.run && noon(key(e.t)) >= w).map(e => e.id), []), files: null }; paper(); stock();
   }
-  // 挑幾頁：新的舊的都能勾，照片一勾就先備好，按「交出去」才來得及一起分享。S.pick 有東西就是正在挑：on 勾了哪些、buf 照片、n 列到第幾頁
+  // 挑幾頁：新的舊的都能勾，照片一勾就先備好，按「交出去」才來得及一起分享。S.pick 有東西就是正在挑：on 勾了哪些、n 列到第幾頁
   const canPick = () => [...E.values()].filter(e => !e.run).sort((a, b) => b.t - a.t || b.c - a.c);
-  function pickRow(e) { const on = S.pick.on.has(e.id), n = e.ph.length; return `<div class="k${e.sent ? ' old' : ''}" data-k="${e.id}" role="checkbox" aria-checked="${on}" tabindex="0"><u></u><time>${hm(e.t)}</time><div>${e.text ? `<p>${esc(e.text)}</p>` : ''}${n ? `<div class="ph">${e.ph.slice(0, 4).map(i => `<img data-p="${i}" alt="照片">`).join('')}${n > 4 ? `<span>＋${n - 4}</span>` : ''}</div>` : ''}</div></div>`; }
+  function pickRow(e) { const on = S.pick.on.has(e.id), n = e.ph.length; return `<div class="k${e.sent ? ' old' : ''}" data-k="${e.id}" role="checkbox" aria-checked="${on}" tabindex="0"><u></u><time${tag(e)}>${hm(e.t)}</time><div>${e.text ? `<p>${esc(e.text)}</p>` : ''}${n ? `<div class="ph">${e.ph.slice(0, 4).map(i => `<img data-p="${i}" alt="照片">`).join('')}${n > 4 ? `<span>＋${n - 4}</span>` : ''}</div>` : ''}</div></div>`; }
   function picker() {
     const L = canPick(); let d = ''; $('#s-send .body').innerHTML = `<h2>挑幾頁</h2>${L.slice(0, S.pick.n).map(e => { const k = key(e.t); return (k === d ? '' : `<h3>${full(d = k)}</h3>`) + pickRow(e); }).join('')}${L.length > S.pick.n ? '<button class="wide" data-older>更早的</button>' : ''}`; thumbs($('#s-send .body')); foot();
   }
-  function foot() { const f = $('#s-send .foot'), n = S?.pick?.on.size; f.hidden = !S?.pick; $('#s-send').classList.toggle('full', !!S?.pick); f.innerHTML = S?.pick ? `<button data-nopick>取消</button><button data-hand ${n ? '' : 'disabled'}>交出去${n ? ` ${n} 頁` : ''}</button>` : ''; }
-  async function tickPage(el) {
-    const k = S.pick, id = el.dataset.k, e = E.get(id), on = !k.on.has(id); if (!e) return; if (on) k.on.add(id); else { k.on.delete(id); e.ph.forEach(i => k.buf.delete(i)); } el.setAttribute('aria-checked', String(on)); foot(); if (!on) return;
-    for (const i of e.ph) try { const b = await get('b', i) || await get('p', i); if (b && k.on.has(id)) k.buf.set(i, b.b || b.s); } catch (x) { console.warn(x); }
-  }
+  function foot() { const f = $('#s-send .foot'), n = S?.pick?.on.size; f.hidden = !S?.pick; $('#s-send').classList.toggle('full', !!S?.pick); f.innerHTML = S?.pick ? `<button data-nopick>取消</button><button data-mark ${n ? '' : 'disabled'}>${n && [...S.pick.on].every(i => E.get(i)?.sent) ? '標回還沒交' : '標成交過'}</button><button data-hand ${n ? '' : 'disabled'}>交出去${n ? ` ${n} 頁` : ''}</button>` : ''; }
+  function pickNew(from) { S = { ...(S && !from ? S : { range: 'new', n: 0, pics: [] }), from, pick: { on: new Set(fresh_().map(e => e.id)), n: 60 } }; picker(); $('#s-send .body').scrollTop = 0; stock(); }
+  function tickPage(el) { const k = S.pick, id = el.dataset.k, on = !k.on.has(id); if (!E.has(id)) return; if (on) k.on.add(id); else k.on.delete(id); el.setAttribute('aria-checked', String(on)); foot(); stock(); }
   async function handPick() {
-    const k = S.pick; if (!k?.on.size) return; const s = S = { range: 'pick', ...build([...k.on], []), files: null }; if (!s.n) return hand('new'); const f = s.pics.map(p => k.buf.has(p.id) ? new File([k.buf.get(p.id)], p.name, { type: 'image/jpeg' }) : null); s.files = f.every(Boolean) ? f : null;
-    const c = copy(), h = s.files?.length ? share(s.files) : null; await c; if (!s.files) prep(s); $('#s-send .body').scrollTop = 0; await h;
+    const k = S.pick; if (!k?.on.size) return; const s = S = { range: 'pick', ...build([...k.on], []), files: null }; if (!s.n) return hand('new'); s.files = pack(s.pics);
+    const c = copy(), h = s.files?.length ? share(s.files) : null; await c; if (!s.files) stock(); $('#s-send .body').scrollTop = 0; if (await h === 'no') await unmark(s);
   }
-  async function prep(s) { const f = []; for (const p of s.pics) { const b = await get('b', p.id) || await get('p', p.id); if (b) f.push(new File([b.b || b.s], p.name, { type: 'image/jpeg' })); } s.files = f; if (S === s) paper(); }
+  function old(s) { const m = {}; for (const [, a, t] of s.text.matchAll(/^── .*?照片 ([\d、]+)　(#\w+)$/gm)) for (const n of a.split('、')) m[n] ??= t; s.pics = s.pics.map((p, i) => ({ ...p, tag: p.tag || m[i + 1] || '' })); stock(); } // 更早那幾批沒存代號，從文字裡找
   function paper() {
     if (S.pick) return; foot(); /* 正在挑的時候，背後備好照片也不要把清單蓋掉 */ const b = $('#s-send .body'), y = b.scrollTop, k = S.pics.length, big = [...INFO.values()].reduce((a, p) => a + (p.n || 0), 0), old = S.range === 'old', h = S.raw ? '長按字，自己選' : S.done ? '複製好了' : old ? `${md(key(S.t))} ${hm(S.t)} 交的` : S.n ? `最近七天，${S.n} 頁` : '還沒有東西';
     b.innerHTML = `<h2>${h}</h2>${S.raw ? `<div class="pre">${esc(S.text)}</div>` : ''}${S.n ? `${S.done ? '' : `<button class="wide" data-copy>${old ? '再複製一次' : '複製'}</button>`}${k ? `<button class="wide" data-share ${S.files ? '' : 'disabled'}>照片 ${k} 張</button>` : ''}<div class="go2"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div>` : ''}${canPick().length ? '<button class="wide" data-pick>挑幾頁</button>' : ''}
@@ -151,11 +168,23 @@ ${past.slice(old ? 1 : S.done ? 1 : 0, 5).map(p => `<div class="row"><span>${md(
 <p>刪掉圖示，裡面的東西就沒了。</p></details>`; b.scrollTop = y; b.querySelector('details').ontoggle = e => { S.open = e.target.open; };
   }
   async function copy() {
-    const s = S; let ok = false; try { await navigator.clipboard.writeText(s.text); ok = true; } catch { const a = document.createElement('textarea'); a.value = S.text; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, 1e7); try { ok = document.execCommand('copy'); } catch { } a.remove(); }
-    if (!ok) { S.raw = true; paper(); return say('複製不了，長按字自己選'); } if (S.range === 'old' || S.done) { S.done = true; return paper(); }
-    const t = Date.now(), L = S.ids.map(i => E.get(i)).filter(e => e && !(S.range === 'pick' && e.sent)).map(e => ({ ...e, sent: t })); /* 挑到交過的，原本的紀錄不動 */ S.done = true; try { if (L.length) await put('e', ...L); L.forEach(e => E.set(e.id, e)); if (S.range === 'new') { gone = []; await setm('gone', gone); } past = [{ t, n: S.n, text: S.text, pics: S.pics }, ...past].slice(0, 12); await setm('past', past); } catch (e) { console.warn(e); } draw(null); paper();
+    const s = S; let ok = false; try { await navigator.clipboard.writeText(s.text); ok = true; } catch { const a = document.createElement('textarea'); a.value = s.text; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, 1e7); try { ok = document.execCommand('copy'); } catch { } a.remove(); }
+    if (!ok) { s.raw = true; paper(); return say('複製不了，長按字自己選'); } const again = s.range === 'old' || s.done; s.done = true; if (!again) { await mark(s); draw(null); } paper();
   }
-  async function share(files, title) { const d = { files }; if (!navigator.canShare?.(d)) return false; try { await navigator.share(d); } catch (e) { if (e?.name !== 'AbortError') { console.warn(e); return false; } } return true; }
+  async function mark(s) { // 標成交過。挑到早就交過的，原本的紀錄不動
+    const t = Date.now(), L = s.ids.map(i => E.get(i)).filter(e => e && !(s.range === 'pick' && e.sent)); s.back = { t, L, gone }; try { await swap(L.map(e => ({ ...e, sent: t, hm: undefined }))); if (s.range === 'new') { gone = []; await setm('gone', gone); } past = [{ t, n: s.n, text: s.text, pics: s.pics }, ...past].slice(0, 12); await setm('past', past); } catch (e) { console.warn(e); }
+  }
+  async function unmark(s) { // 分享按了取消：剛剛標的拿掉。字已經複製好了，他可能照樣貼過去，所以留一個按的
+    const k = s.back; if (!k) return; s.back = null; try { await swap(k.L.filter(e => E.get(e.id)?.sent === k.t)); if (s.range === 'new') { gone = [...k.gone, ...gone]; await setm('gone', gone); } past = past.filter(p => p.t !== k.t); await setm('past', past); } catch (e) { console.warn(e); } draw(null);
+    say('取消了，還沒標', async () => { if (!s.back) { await mark(s); draw(null); } }, '照樣標');
+  }
+  const swap = async L => { L = L.map(e => { const n = { ...e }; for (const k of ['hm', 'had']) if (!n[k]) delete n[k]; return n; }); if (L.length) await put('e', ...L); L.forEach(e => E.set(e.id, e)); };
+  async function flip() { // 挑幾頁裡自己標：有還沒交的就全標成交過；勾的都交過，就標回還沒交
+    const L = [...S.pick.on].map(i => E.get(i)).filter(Boolean), up = L.some(e => !e.sent), t = Date.now(), A = L.filter(e => up ? !e.sent : true); if (!A.length) return;
+    const N = A.map(e => up ? { ...e, sent: t, hm: !given(e) } : { ...e, sent: null, hm: false, had: !!(e.had || e.sent && !e.hm) }), on = new Set(S.pick.on), show = o => { draw(null); if (S?.pick) { S.pick.on = o; const y = $('#s-send .body').scrollTop; picker(); $('#s-send .body').scrollTop = y; stock(); } };
+    try { await swap(N); } catch (e) { return oops(e); } show(new Set()); say(up ? `${A.length} 頁標成交過` : `${A.length} 頁標回還沒交`, async () => { try { await swap(A.filter((e, i) => E.get(e.id)?.sent === N[i].sent)); } catch (e) { return oops(e); } show(on); });
+  }
+  async function share(files, title) { const d = { files }; if (!navigator.canShare?.(d)) return false; try { await navigator.share(d); } catch (e) { if (e?.name === 'AbortError') return 'no'; console.warn(e); return false; } return true; }
 
   // ── 備份：一行一筆，照片也在裡面 ──
   const b64 = buf => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(new Blob([buf])); }), unb = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
@@ -171,12 +200,12 @@ ${past.slice(old ? 1 : S.done ? 1 : 0, 5).map(p => `<div class="row"><span>${md(
     };
     try { for (; ;) { const { value, done } = await rd.read(); buf += done ? dec.decode() : dec.decode(value, { stream: true }); let i; while ((i = buf.indexOf('\n')) >= 0) { await one(buf.slice(0, i)); buf = buf.slice(i + 1); } if (done) break; } await one(buf); say(`放回 ${n} 頁、照片 ${m} 張`); } catch (e) { console.warn(e); say(n || m ? `放回 ${n} 頁、照片 ${m} 張，後面讀不到了` : '這個檔讀不懂，要選「筆記本備份」'); } draw(null); hand('new');
   }
-  async function slim() { if (!S.sure) { S.sure = true; return paper(); } const keep = new Set([...E.values()].filter(e => !e.sent).flatMap(e => e.ph).concat(W?.ph || [])), L = [...INFO.keys()].filter(i => !keep.has(i) && INFO.get(i).n); try { await del('b', ...L); for (const i of L) { const p = await get('p', i); await put('p', { ...p, n: 0 }); INFO.set(i, { ...INFO.get(i), n: 0 }); } } catch (e) { return oops(e); } S.sure = false; paper(); say(`${L.length} 張只留小圖了`); }
+  async function slim() { if (!S.sure) { S.sure = true; return paper(); } const keep = new Set([...E.values()].filter(e => !e.sent || e.hm).flatMap(e => e.ph).concat(W?.ph || [])), L = [...INFO.keys()].filter(i => !keep.has(i) && INFO.get(i).n); try { await del('b', ...L); for (const i of L) { const p = await get('p', i); await put('p', { ...p, n: 0 }); INFO.set(i, { ...INFO.get(i), n: 0 }); } } catch (e) { return oops(e); } S.sure = false; paper(); say(`${L.length} 張只留小圖了`); }
 
   // ── 整個月、找 ──
   let mon = day.slice(0, 7); const sheet = id => { for (const s of document.querySelectorAll('.sheet')) s.classList.toggle('on', s.id === 's-' + id); $('#shade').classList.toggle('on', !!id); };
-  function month(m) { mon = m; const [y, k] = m.split('-').map(Number), a = new Date(y, k - 1, 1).getDay(), n = new Date(y, k, 0).getDate(), H = {}; for (const e of E.values()) H[key(e.t)] = true; const A = r => `<svg viewBox="0 0 24 24"><path d="${r ? 'm9 5 7 7-7 7' : 'm15 5-7 7 7 7'}"/></svg>`;
-    $('#s-cal .body').innerHTML = `<div class="mon"><b>${k}</b><span>${y} 年</span><button class="ic" data-m="-1" aria-label="上個月">${A(0)}</button><button class="ic" data-m="1" aria-label="下個月">${A(1)}</button></div><div class="grid">${[...WK].map(w => `<em>${w}</em>`).join('')}${'<span></span>'.repeat(a)}${Array.from({ length: n }, (_, i) => { const d = `${m}-${P2(i + 1)}`, h = H[d]; return `<button data-d="${d}" class="${h ? 'has' : ''}${d === day ? ' sel' : ''}${d === today ? ' today' : ''}">${i + 1}<i>${h ? '<u></u>' : ''}</i></button>`; }).join('')}</div>`; }
+  function month(m) { mon = m; const [y, k] = m.split('-').map(Number), a = new Date(y, k - 1, 1).getDay(), n = new Date(y, k, 0).getDate(), H = {}; for (const e of E.values()) (H[key(e.t)] ||= []).push(e); const f = fresh_().length; const A = r => `<svg viewBox="0 0 24 24"><path d="${r ? 'm9 5 7 7-7 7' : 'm15 5-7 7 7 7'}"/></svg>`;
+    $('#s-cal .body').innerHTML = `<div class="mon"><b>${k}</b><span>${y} 年</span><button class="ic" data-m="-1" aria-label="上個月">${A(0)}</button><button class="ic" data-m="1" aria-label="下個月">${A(1)}</button></div><div class="grid">${[...WK].map(w => `<em>${w}</em>`).join('')}${'<span></span>'.repeat(a)}${Array.from({ length: n }, (_, i) => { const d = `${m}-${P2(i + 1)}`, h = H[d]; return `<button data-d="${d}" class="${h ? 'has' : ''}${d === day ? ' sel' : ''}${d === today ? ' today' : ''}">${i + 1}<i${h && whole(h) ? ' class="ok"' : ''}></i></button>`; }).join('')}</div>${f ? `<button class="wide" data-new>還沒交 ${f} 頁</button>` : ''}`; }
   function find() { const q = $('#q').value.trim().toLowerCase(), W = q.split(/\s+/).filter(Boolean), R = W.length ? [...E.values()].filter(e => { const s = e.text.toLowerCase(); return W.every(w => s.includes(w)); }).sort((a, b) => b.t - a.t).slice(0, 80) : []; let d = ''; $('#found').innerHTML = R.map(e => { const k = key(e.t), h = k === d ? '' : `<h3>${full(d = k)}</h3>`; return h + row(e); }).join('') || (q ? '<p>找不到。</p>' : ''); thumbs($('#found')); }
 
   // ── 按 ──
@@ -189,8 +218,8 @@ ${past.slice(old ? 1 : S.done ? 1 : 0, 5).map(p => `<div class="row"><span>${md(
   const tapE = e => { const b = e.target.closest('button'), d = b?.dataset || {}, r = e.target.closest('.e'), im = e.target.closest('.ph img'); if ('today' in d) go(today); else if (im) { const L = E.get(r.dataset.id).ph; look(L, L.indexOf(im.dataset.p)); } else if (r) return r.dataset.id; }, turn = async id => { if (W && (WT.value.trim() || W.ph.length) && W.id !== id) await shut(); page(id); };
   $('#list').addEventListener('click', e => { const id = tapE(e); if (id) turn(id); }); $('#found').addEventListener('click', e => { const id = tapE(e); if (id) { sheet(); go(key(E.get(id).t)); draw(id); } }); $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('e')) turn(e.target.dataset.id); });
   $('#b-date').onclick = () => { month(day.slice(0, 7)); sheet('cal'); }; $('#b-send').onclick = () => hand('new'); $('#b-find').onclick = () => { sheet('find'); $('#q').focus(); find(); }; $('#q').addEventListener('input', find); $('#shade').onclick = () => sheet(); for (const b of document.querySelectorAll('.sheet>.x')) b.onclick = () => { document.activeElement?.blur(); sheet(); };
-  $('#s-cal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { const [y, m] = mon.split('-').map(Number), d = new Date(y, m - 1 + +b.dataset.m, 1); month(`${d.getFullYear()}-${P2(d.getMonth() + 1)}`); } else if (b.dataset.d) { sheet(); go(b.dataset.d); } });
-  $('#s-send').addEventListener('click', async e => { const k = S?.pick && e.target.closest('.k'); if (k) return tickPage(k); const b = e.target.closest('button'), d = b?.dataset; if (!d) return; if ('pick' in d) { S.pick = { on: new Set(), buf: new Map(), n: 60 }; picker(); $('#s-send .body').scrollTop = 0; } else if ('nopick' in d) { S.pick = null; paper(); } else if ('older' in d) { const y = $('#s-send .body').scrollTop; S.pick.n += 60; picker(); $('#s-send .body').scrollTop = y; } else if ('hand' in d) handPick(); else if (d.range) hand(d.range); else if ('copy' in d) copy(); else if ('share' in d) { if (!await share(S.files)) say('這裡不能直接分享照片，加到主畫面以後可以'); } else if (d.old) { const p = past[d.old]; S = { range: 'old', ...p, files: null }; prep(S); copy(); } else if ('back' in d) backup().catch(oops); else if ('slim' in d) slim(); });
+  $('#s-cal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { const [y, m] = mon.split('-').map(Number), d = new Date(y, m - 1 + +b.dataset.m, 1); month(`${d.getFullYear()}-${P2(d.getMonth() + 1)}`); } else if (b.dataset.d) { sheet(); go(b.dataset.d); } else if ('new' in b.dataset) { sheet('send'); pickNew(true); } });
+  $('#s-send').addEventListener('click', async e => { const k = S?.pick && e.target.closest('.k'); if (k) return tickPage(k); const b = e.target.closest('button'), d = b?.dataset; if (!d) return; if ('pick' in d) pickNew(); else if ('mark' in d) flip(); else if ('nopick' in d) { S.pick = null; if (S.from) sheet(); else paper(); } else if ('older' in d) { const y = $('#s-send .body').scrollTop; S.pick.n += 60; picker(); $('#s-send .body').scrollTop = y; } else if ('hand' in d) handPick(); else if (d.range) hand(d.range); else if ('copy' in d) copy(); else if ('share' in d) { const s = S, h = await share(s.files); if (!h) say('這裡不能直接分享照片，加到主畫面以後可以'); else if (h === true && s.done && s.back === null) { await mark(s); draw(null); } } else if (d.old) { const p = past[d.old]; S = { range: 'old', ...p, files: null }; old(S); copy(); } else if ('back' in d) backup().catch(oops); else if ('slim' in d) slim(); });
   $('#s-send').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('k')) { e.preventDefault(); tickPage(e.target); } });
   $('#s-send').addEventListener('change', e => { if (e.target.id === 'i-back' && e.target.files[0]) restore(e.target.files[0]); });
   { let x, y; const m = $('#list'); m.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, { passive: true }); m.addEventListener('touchend', e => { if (x == null) return; const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 70 && Math.abs(dy) < 45) step(dx > 0 ? -1 : 1); }, { passive: true }); }
