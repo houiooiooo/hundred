@@ -16,7 +16,9 @@
 百千世界的書用代號找文章（world/js/books.js 的 piece()），順序怎麼變都不影響。
 data json 有 "order"（"date" 或 "group-date"）的合集，這支程式會照日期排好、寫回 data；沒有的照 data 裡的順序。
 沒有日期的文章，"date" 留空、用 "sort"（例如 "5月25日"）排位置，頁面上不印。
-"date" 裡有字型畫不出來的字（DJ 的花體名字）時，用 "og_date" 指定分享縮圖上印什麼，留空就不印；頁面照印 "date"。
+"date" 裡有字型畫不出來的字時，用 "og_date" 指定分享縮圖上印什麼，留空就不印；頁面照印 "date"。
+「houiooiooo 與他的 DJ 朋友」（dj-*）的 "date" 一律留空，不寫是哪位 DJ（主編 2026-12-26「這些dj名表世界都不要顯示」「網站也拿掉」）；
+名字只留在私人 repo 的 research/hou-baician/archive/dj-names.json。這裡或 world/books/works-en.json 又出現名字，這支程式會停下來。
 找不到中文字型（fonts-noto-cjk）時不產生圖片、印警告；頁面照樣產生。
 """
 import glob, html, json, re
@@ -420,6 +422,10 @@ def main():
             col["pieces"].sort(key=lambda p: ((groups.index(p.get("group")) if groups else 0),) + month_day(p.get("sort") or p["date"]))
             if col["pieces"] != before:
                 f.write_text(json.dumps(col, ensure_ascii=False, indent=1), "utf-8")
+    named = [p["slug"] for col in cols for p in col["pieces"] if p["slug"].startswith("dj-") and (p["date"] or p.get("og_date"))]
+    named += [f"{k}（英文）" for k, v in json.loads((ROOT / "world/books/works-en.json").read_text("utf-8"))["p"].items() if k.startswith("dj-") and v.get("d")]
+    if named:
+        raise SystemExit(f"DJ 的名字不上網站，date 要留空：{'、'.join(named)}")
     (OUT / "og").mkdir(parents=True, exist_ok=True)
     jobs, keep = [], set()
     for col in cols:
