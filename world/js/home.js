@@ -126,7 +126,7 @@ function panel() {
   el.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => hooks.shift(+b.dataset.go); }); el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => openArt(b.dataset.a); }); el.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => b.dataset.k === 'cal' ? tap('door') : reserve(b.dataset.k); });
 }
 export const view = () => V;
-export async function show(date) { D = await gather(date); const n = V.light(); hooks.tone(n, '#' + V.scene.background.getHexString()); chips(); panel(); V.day(D); if (V.H.pack) { V.H.pack.refresh(); V.H.at.tarot.full = V.H.pack.full; } size(); fresh(); }
+export async function show(date) { D = await gather(date); const n = V.light(); hooks.tone(n, '#' + V.scene.background.getHexString()); chips(); panel(); V.day(D); size(); fresh(); }
 function size() { // 房子要看得清楚，剩下的高度才給清單
   const p = $('.h-panel'), wide = innerWidth > 900, H = document.querySelector('#app').clientHeight, h = wide ? 0 : clamp(H - 64 - TOP - 88 - innerWidth * .69, 168, H * .46); p.style.setProperty('--h', h.toFixed(0) + 'px'); p.style.setProperty('--t', (H - 64 - 92).toFixed(0) + 'px'); V.panel = h; V.fit(); D.chips?.forEach(q => { q.w = 0; }); stage.draw(); }
 const tall = on => { const p = $('.h-panel'); p.classList.toggle('tall', on); const L = $('.h-list'); if (!on && L) L.scrollTop = 0; };
@@ -170,7 +170,7 @@ let nap0; export const now = () => V && !V.tgW.lengthSq() ? { a: V.azW, e: V.elW
 export function wake(o) { if (!V || !on || ![o?.a, o?.e, o?.z].every(Number.isFinite)) return; V.az = V.azW = clamp(o.a, -.9, .9); V.el = V.elW = clamp(o.e, .45, 1.35); V.zoom = V.zoomW = clamp(o.z, 1, 2.6); stage.draw(); }
 export async function open(host, h, date, quick) {
   hooks = h; el = host; if (!V) { el.innerHTML = '<div class="h-lb"></div><div class="h-panel"></div>'; V = room(new HomeView({ frame: place }), { own: 1 }); grab(); } if (!V.H) { const [L, ph] = await Promise.all([J('data/home.json'), hangings().catch(() => [])]); V.ph = ph; V.make(L); }
-  on = true; el.hidden = false; tall(false); V.lid = quick || still() ? 1 : 0; V.roof.visible = !V.lid; V.lift = 0; V.zoom = V.zoomW = 1; V.az = V.azW = 0; if (V.low) { V.low = false; V.el = V.elW = EL; } V.tgW.set(0, 0, 0); V.tg.set(0, 0, 0); await show(date); if (nap0 === undefined) { nap0 = trip.was('nap') ?? null; trip.keep('nap', () => V?.asleep); } if (nap0 != null || !quick || V.asleep === undefined) V.come(nap0 ?? undefined); nap0 = null; if (V.relics) { stage.w && V.fit(); await V.relics.enter(); } stage.show(V); return V;
+  on = true; el.hidden = false; tall(false); V.lid = quick || still() ? 1 : 0; V.roof.visible = !V.lid; V.lift = 0; V.zoom = V.zoomW = 1; V.az = V.azW = 0; if (V.low) { V.low = false; V.el = V.elW = EL; } V.tgW.set(0, 0, 0); V.tg.set(0, 0, 0); const pk = V.H.pack; if (pk && (!quick || !pk.m)) { pk.deal(); V.H.at.tarot.full = pk.full; } await show(date); if (nap0 === undefined) { nap0 = trip.was('nap') ?? null; trip.keep('nap', () => V?.asleep); } if (nap0 != null || !quick || V.asleep === undefined) V.come(nap0 ?? undefined); nap0 = null; if (V.relics) { stage.w && V.fit(); await V.relics.enter(); } stage.show(V); return V;
 }
 export function leave() { on = false; DR.m?.gone(); if (el) el.hidden = true; if (V?.wake?.on) { V.settle(); V.wake.stop(); } V?.relics?.leave(); V?.dog.rest(); }
 // 手機把手勢收走的時候（來電、切出去），東西自己放回去

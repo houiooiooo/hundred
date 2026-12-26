@@ -264,9 +264,9 @@ img.big{display:block;width:100%;border-radius:10px;margin-bottom:14px;-webkit-t
 /* 塔羅 */
 #p-tarot,#p-stars{--fg:#f7f0e2;--fg2:rgba(247,240,226,.7)}
 .t-top::before{display:none}.t-top{padding:14px 10px 0 14px}.t-top .ic{color:#f7f0e2;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
-.t-m{display:flex;height:44px;padding:3px;border-radius:22px;background:rgba(250,243,230,.94);box-shadow:0 2px 14px rgba(30,20,10,.16)}.t-m button{padding:0 13px;border-radius:19px;font-size:15px;color:var(--ink);white-space:nowrap}.t-m button[aria-pressed=true]{background:var(--ink);color:var(--paper)}#p-tarot .pill{background:rgba(250,243,230,.94)}#p-tarot .pill.dark{background:var(--ink);color:var(--paper)}
+#p-tarot .pill{background:rgba(250,243,230,.94)}#p-tarot .pill.dark{background:var(--ink);color:var(--paper)}
 .t-i{position:absolute;inset:0;pointer-events:none!important}.t-i button{position:absolute;left:-22px;top:-22px;width:44px;height:44px;display:grid;place-items:center;pointer-events:auto;color:#fbf3e2}.t-i svg{width:25px;height:25px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.75))}.t-i circle{fill:rgba(35,18,14,.55)}
-.t-h{position:absolute;left:0;right:0;bottom:calc(var(--nav) + 140px);text-align:center;color:#fbf0dc;font-size:16px;pointer-events:none!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}.t-h.up{bottom:auto;top:82px}@media(min-width:900px){.t-h.up{top:26px}}
+.t-h{position:absolute;left:0;right:0;bottom:calc(var(--nav) + 140px);text-align:center;color:#fbf0dc;font-size:16px;pointer-events:none!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}.t-h.up{bottom:auto;top:26px}
 .t-b{position:absolute;left:0;right:0;bottom:calc(var(--nav) + 22px);display:flex;justify-content:center;gap:12px;pointer-events:none!important}.t-b>*{pointer-events:auto}
 .t-g{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 14px)}#p-tarot.big .t-top{opacity:0;pointer-events:none}#p-tarot.big .t-top *{pointer-events:none}
 .tr h2{font-size:25px}.tr h2 em{font:600 14px/1 var(--zh);font-style:normal;color:var(--red);margin-left:10px;vertical-align:middle}.tr .en{font:500 17px/1.3 var(--num);color:var(--grey)}

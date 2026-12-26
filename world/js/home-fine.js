@@ -60,7 +60,7 @@ export const HOME = { // (k, w, d)，跟 house.js 的 F 一樣
     pillow(k, .5, .36, .13, (x, y, z) => mix('#0f2219', '#34543f', .25 + .75 * n3(x * 7, y * 6, z * 9)), { x: bx + .1, y: .645, z: d * .17, rx: -.85, ry: PI / 2 - .12, rz: -.2, order: 'YXZ', sag: .1 }); // 墨綠絨布
     pillow(k, .33, .27, .12, '#ffffff', { x: bx + .1, y: .665, z: -d * .1, ry: PI / 2 + .1, rx: -.75, rz: .26, order: 'YXZ', cell: 'rosy', sag: .1 }); pillow(k, .3, .26, .12, '#f1efe9', { x: bx + .085, y: .67, z: -d * .3, ry: PI / 2 + .3, rx: -.62, rz: -.1, order: 'YXZ', cell: 'rosy', sag: .1 }); // 兩顆花抱枕
   },
-  // 6 塔羅桌：主編那塊方花布，中間那副牌另外放（下面的 pack），停在他離開塔羅桌時的樣子
+  // 6 塔羅桌：主編那塊方花布，中間那副牌另外放（下面的 pack），每次進家裡換一種樣子
   tarot(k, w) {
     const R = w * .5, Y = .482, wd = (x, y, z) => mix('#4b2f20', '#7d5337', .2 + .7 * n3(x * 5, y * 5, z * 22)); k.lathe([[0, 0], [R * .93, 0], [R * .985, -.006], [R, -.016], [R * .99, -.03], [R * .9, -.034]], wd, { y: Y - .001, n: 40, local: true }).lathe([[R * .84, -.028], [R * .8, -.05], [0, -.05]], '#4b2f20', { y: Y, n: 24 }).lathe([[0, .43], [.04, .43], [.034, .16], [.05, .1], [.034, .06], [0, .05]], '#5b3a27', { n: 12 }); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5; k.limb([[0, .11, 0], [Math.cos(a) * w * .2, .07, Math.sin(a) * w * .2], [Math.cos(a) * w * .36, .012, Math.sin(a) * w * .36]], .024, .016, '#5b3a27', { seg: 4, side: 6 }); }
     // 花布攤平擺正：剛好蓋住桌面，邊上均勻垂一小圈。圖從正上方直直貼下去，花叢在左、牌在正中間、蠟燭在正後面
@@ -224,16 +224,15 @@ export function fanBlades(k) { // 四片大圓弧，轉軸朝 x
 }
 
 // 33 塔羅桌上的燭台：主編桌上那盞黑鐵燈籠（2026-12-25 22:10 傳的三張照片）。骨架跟桌子合成一塊；鏤空花紋是一張透明圖，夜裡的光另外做（candle）
-// 桌上那副牌：展開、疊好、打亂，跟著塔羅桌（tarot.js 存的 bw.t.v）；還沒在新的塔羅桌上換過，就是疊好（主編 2026-12-26：「我希望塔羅牌有三種狀態」）
+// 桌上那副牌：展開、疊好、打亂，每次進家裡隨機一種，不連著同一種（主編 2026-12-26：「我只是要客廳桌面圖示改動」）。跟抽塔羅那頁沒有關係
 // 讓開後面的燭台，不超出桌面。full：桌上攤著牌，沒有地方再放別的東西
 export function pack(R, Y) {
-  const g = new T.Group(), W = .128, D = W * 1.722, t = .00066; let was = null;
-  const read = () => { try { const o = JSON.parse(localStorage.getItem('bw.t.v')); if (o?.m) return { m: o.m, n: o.d.length, p: o.p }; } catch { } return { m: 'stack', n: 78 }; };
+  const g = new T.Group(), W = .128, D = W * 1.722, t = .00066, N = 78, KEY = 'bwp.deck';
   const one = (k, x, y, z, r) => { const B = k.base; k.at(x, y, z, r); const q = rnd(x * 91 + z * 57); k.box(W, t, D, mix('#cdbf9f', '#f3ead2', q), { y: t / 2, r: 0 }).face(1, 1, (u, v) => [(u - .5) * W * .945, t + .0002, (v - .5) * D * .968], mix('#a79d95', '#ffffff', q), { cell: 'back' }); k.base = B; };
   const put = { stack: (k, n) => deck(k, W, Math.max(.0015, n * .00072), { x: 0, y: Y + .004, z: .03 }),
     fan: (k, n) => { const Q = .46, A = Math.min(.44, .012 * n); for (let i = 0; i < n; i++) { const a = n < 2 ? 0 : (i / (n - 1) * 2 - 1) * A; one(k, Math.sin(a) * Q, Y + .0046 + i * .00022, .115 + Q - Math.cos(a) * Q, -a); } },
-    mess: (k, n, p) => { const L = p?.length === n ? p : Array.from({ length: n }, (_, i) => { const a = rnd(i * 3.7) * TAU, q = Math.sqrt(rnd(i * 9.1 + 2)); return [Math.cos(a) * q * 1.9, Math.sin(a) * q * 1.9, rnd(i * 5.3) * TAU, i]; }), mx = Math.max(1.9, ...L.map(q => Math.abs(q[0]))), mz = Math.max(1.9, ...L.map(q => Math.abs(q[1]))); for (const [x0, z0, r, l] of L) { let x = x0 / mx * .27, z = .125 + z0 / mz * .15; const c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)), hx = (W * c + D * s) / 2, hz = (W * s + D * c) / 2, e = R - .012; if (Math.abs(x) < .106 + hx) z = Math.max(z, -.128 + hz); for (let j = 0; j < 12 && Math.hypot(Math.abs(x) + hx * .8, Math.abs(z) + hz * .8) > e; j++) { x *= .94; z = .1 + (z - .1) * .94; } if (Math.abs(x) < .106 + hx) z = Math.max(z, -.128 + hz); one(k, x, Y + .0046 + l * .00024, z, r); } } };
-  return { g, full: false, refresh() { const s = read(), key = JSON.stringify(s); this.full = s.m !== 'stack' && s.n > 0; if (key === was) return false; was = key; for (const o of [...g.children]) { g.remove(o); o.traverse(q => q.geometry?.dispose()); } if (!s.n) return true; const k = new Fine(); (put[s.m] || put.stack)(k, s.n, s.p); g.add(meshOf(k.build())); return true; } };
+    mess: (k, n, s) => { const L = Array.from({ length: n }, (_, i) => { const a = rnd(s + i * 3.7) * TAU, q = Math.sqrt(rnd(s + i * 9.1 + 2)); return [Math.cos(a) * q * 1.9, Math.sin(a) * q * 1.9, rnd(s + i * 5.3) * TAU, i]; }), mx = Math.max(1.9, ...L.map(q => Math.abs(q[0]))), mz = Math.max(1.9, ...L.map(q => Math.abs(q[1]))); for (const [x0, z0, r, l] of L) { let x = x0 / mx * .27, z = .125 + z0 / mz * .15; const c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)), hx = (W * c + D * s) / 2, hz = (W * s + D * c) / 2, e = R - .012; if (Math.abs(x) < .106 + hx) z = Math.max(z, -.128 + hz); for (let j = 0; j < 12 && Math.hypot(Math.abs(x) + hx * .8, Math.abs(z) + hz * .8) > e; j++) { x *= .94; z = .1 + (z - .1) * .94; } if (Math.abs(x) < .106 + hx) z = Math.max(z, -.128 + hz); one(k, x, Y + .0046 + l * .00024, z, r); } } };
+  return { g, m: null, full: false, deal(m) { let was = this.m; try { was ||= localStorage.getItem(KEY); } catch { } if (!put[m]) { const L = Object.keys(put).filter(q => q !== was); m = L[Math.floor(Math.random() * L.length)]; } this.m = m; this.full = m !== 'stack'; try { localStorage.setItem(KEY, m); } catch { } for (const o of [...g.children]) { g.remove(o); o.traverse(q => q.geometry?.dispose()); } const k = new Fine(); put[m](k, N, Math.random() * 1e3); g.add(meshOf(k.build())); } };
 }
 const LZ = -.235, LW = .0625, LP = .0485; // 放桌子後面正中間；半寬；花紋那片的半寬
 function lantern(k, x, y, z) {
