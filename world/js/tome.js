@@ -4,7 +4,7 @@ import { nowHour } from './taipei.js';
 import { tick, paper } from './feel.js';
 import { handlers, esc } from './app.js';
 import * as fog from './fog.js';
-import { soak, breath, settled } from './warm.js';
+import { soak, breath, settled, room, clear } from './warm.js';
 import { PICS } from './real.js';
 import { beside, spread, rectOf, CAR, close as putAway, open_, leaf } from './aside.js';
 
@@ -16,22 +16,23 @@ export async function open(root, from, onShut) {
   shutCb = onShut; shelf = root; make(); el.className = 'bq'; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, bk = root.querySelector('.bk'), [d, m] = await Promise.all([D || J('books/book.json'), import('./land.js').then(async m => { await m.ready(); return m; }), css]); D = d; app.classList.add('walk'); el.hidden = false; el.classList.add('dark');
   if (from && !calm) { const r = from.getBoundingClientRect(); bk.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`; bk.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(5)', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.5,0,.3,1)' }); await new Promise(r => setTimeout(r, 540)); } bk.style.visibility = 'hidden'; await document.fonts?.load('600 40px "Noto Serif TC"', '有間鎖店豆腐乳之戀故障便利商店').catch(() => { });
   try { // 查理先在書頁上開，整個世界讀完、每樣東西都先畫過一次，才進去
-    const md = m.mood(), up = fog.show('page', { soft: 1, bg: hue(md), night: md.dark ? 1 : 0 }); await up; stage.show(null); stage.hold = true; sharp(2); dress(md); fog.at(.1); await breath(); view = await m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md }, breath); fog.at(.6); view.resize(stage.w, stage.h); view.tick(.01); await soak(view.scene, view.camera, k => fog.at(.6 + .35 * k)); view.paint(stage.r); await settled(); fog.at(1);
+    const md = m.mood(), up = fog.show('page', { soft: 1, bg: hue(md), night: md.dark ? 1 : 0 }); await up; stage.show(null); stage.hold = true; clear(); sharp(2); dress(md); fog.at(.1); await breath(); view = await m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md }, breath); fog.at(.6); view.resize(stage.w, stage.h); view.tick(.01); await soak(view.scene, view.camera, k => fog.at(.6 + .35 * k)); view.paint(stage.r); await settled(); fog.at(1);
   } catch (e) { stage.hold = false; fog.lift(); shut(); throw e; }
-  handlers.books = { down: (e, P) => view?.down(e, P), move: (e, P) => view?.move(e, P), up: (e, P) => view?.up_(e, P), wheel: e => view?.wheel(e) }; stage.show(view); slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); stage.hold = false; el.classList.remove('dark'); fog.lift();
+  handlers.books = { down: (e, P) => view?.down(e, P), move: (e, P) => view?.move(e, P), up: (e, P) => view?.up_(e, P), wheel: e => view?.wheel(e) }; room(view); stage.show(view); slow = 0; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(watch); stage.hold = false; el.classList.remove('dark'); fog.lift();
 }
 function make() {
   if (el) return; app = document.getElementById('app'); el = document.createElement('div'); el.className = 'bq'; el.hidden = true; el.innerHTML = `<button class="ic bq-x" aria-label="放回書櫃">${X}</button><button class="ic bq-m" aria-label="看整個世界">${ALL}</button><button class="ic bq-h1" aria-label="回家">${HOME}</button><button class="bq-n" hidden></button>`; app.append(el); card = el.querySelector('.bq-n'); app.addEventListener('scroll', e => { if (e.target === app) app.scrollTop = 0; }); // 整個畫面本來就不捲：翻開文章時被核心推上去 40 點，馬上放回來
   el.querySelector('.bq-x').onclick = shut; el.querySelector('.bq-m').onclick = () => { tick(); hush(); view?.overview(); }; el.querySelector('.bq-h1').onclick = () => { tick(); goHome?.(); }; card.onclick = () => read(now); stage.canvas.addEventListener('contextmenu', e => { if (!el.hidden) e.preventDefault(); });
   addEventListener('keydown', e => { if (el.hidden || e.key !== 'Escape') return; if (el.className === 'bq') shut(); });
 }
-function shut() { if (!el || el.hidden) return; unread(true); nearK = null; hush(); delete handlers.books; cancelAnimationFrame(raf); stage.show(null); view?.free(); view = null; sharp(2.5); el.hidden = true; if (onRoad) { el.className = 'bq road'; el.style.removeProperty('--sky'); } app.classList.remove('walk'); const bk = shelf.querySelector('.bk'); bk.style.visibility = ''; bk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); paper(.4, 1300, .1); shutCb?.(); }
+function shut() { if (!el || el.hidden) return; unread(true); nearK = null; hush(); delete handlers.books; cancelAnimationFrame(raf); stage.show(null); if (view) room(view, null); view?.free(); view = null; sharp(2.5); el.hidden = true; if (onRoad) { el.className = 'bq road'; el.style.removeProperty('--sky'); } app.classList.remove('walk'); const bk = shelf.querySelector('.bk'); bk.style.visibility = ''; bk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); paper(.4, 1300, .1); shutCb?.(); }
 export const leave = shut;
 
 // ── 首頁道路：右下角的篇名，和過橋以後的島 ──
 const wide = w => { const b = el.querySelector('.bq-m'); b.innerHTML = w ? NEAR : ALL; b.setAttribute('aria-label', w ? '回到貓身邊' : '看整個世界'); };
 let full = null; export const source = f => { full = f; }; // 公開版：全文（連照片）直接讀網站上的
 const REST = { 'bairi-03': 1 }; // 場景收起來的那篇，書頁上的句子也不抽（land-places.js 的 rest）
+export const shots = H => [...new Set(H.map(h => D?.a[h.key]).filter(a => a?.p).map(a => a.few ? 'real/p-few.json' : `real/p-${a.p}.json`))]; // 路上這一趟點得到的照片放在哪幾個檔
 let onRoad = false; export async function road() { make(); onRoad = true; D = D || await J('books/book.json'); for (const k in PICS) { D.w[k] = [k, []]; D.a[k] = PICS[k]; } await css; if (el.hidden) { el.className = 'bq road'; el.hidden = false; } return { near, say, hush, text: () => { const L = Object.values(D.w).filter(([id]) => !REST[id]).flatMap(([id, t]) => t.filter(q => [...q].length < 31).map(t => ({ id, t }))), one = a => a[Math.floor(Math.random() * a.length)], a = one(L), rest = L.filter(q => q.t !== a.t), same = rest.filter(q => q.id === a.id); return [a.t, one(same.length ? same : rest).t]; } }; }
 export async function mood(id) { const m = await import('./land.js'); await m.ready(); return m.mood(id); }
 export async function grow(away, md, breath, need, deal) { const m = await import('./land.js'); return m.Land.grow({ word: say, near, ground: () => { }, drag: () => { }, wide }, { md, away, need, deal }, breath); }

@@ -1,6 +1,7 @@
 // 家：屋頂打開，每件家具是一個入口；下面是預約和今天的文章。
 import * as T from '../vendor/three.js';
 import { stage, damp, clamp, lerp } from './stage.js';
+import { room } from './warm.js';
 import { arrange, lines } from './tags.js';
 import { Kit, meshOf, mats } from './kit.js';
 import { build, roof } from './house.js';
@@ -160,7 +161,7 @@ export const hand = () => ptr;
 let nap0; export const now = () => V && !V.tgW.lengthSq() ? { a: V.azW, e: V.elW, z: V.zoomW } : {}; // 從哪個角度看著家。湊近看某一樣的時候，回來先看整間
 export function wake(o) { if (!V || !on || ![o?.a, o?.e, o?.z].every(Number.isFinite)) return; V.az = V.azW = clamp(o.a, -.9, .9); V.el = V.elW = clamp(o.e, .45, 1.35); V.zoom = V.zoomW = clamp(o.z, 1, 2.6); stage.draw(); }
 export async function open(host, h, date, quick) {
-  hooks = h; el = host; if (!V) { el.innerHTML = '<div class="h-lb"></div><div class="h-panel"></div>'; V = new HomeView({ frame: place }); grab(); } if (!V.H) { const [L, ph] = await Promise.all([J('data/home.json'), hangings().catch(() => [])]); V.ph = ph; V.make(L); }
+  hooks = h; el = host; if (!V) { el.innerHTML = '<div class="h-lb"></div><div class="h-panel"></div>'; V = room(new HomeView({ frame: place }), { own: 1 }); grab(); } if (!V.H) { const [L, ph] = await Promise.all([J('data/home.json'), hangings().catch(() => [])]); V.ph = ph; V.make(L); }
   on = true; el.hidden = false; tall(false); V.lid = quick || still() ? 1 : 0; V.roof.visible = !V.lid; V.lift = 0; V.zoom = V.zoomW = 1; V.az = V.azW = 0; if (V.low) { V.low = false; V.el = V.elW = EL; } V.tgW.set(0, 0, 0); V.tg.set(0, 0, 0); await show(date); if (nap0 === undefined) { nap0 = trip.was('nap') ?? null; trip.keep('nap', () => V?.asleep); } if (nap0 != null || !quick || V.asleep === undefined) V.come(nap0 ?? undefined); nap0 = null; if (V.relics) { stage.w && V.fit(); await V.relics.enter(); } stage.show(V); return V;
 }
 export function leave() { on = false; DR.m?.gone(); if (el) el.hidden = true; if (V?.wake?.on) { V.settle(); V.wake.stop(); } V?.relics?.leave(); V?.dog.rest(); }

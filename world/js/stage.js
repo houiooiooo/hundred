@@ -28,7 +28,7 @@ export const stage = {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return;
     this.w = w; this.h = h; this.r.setSize(w, h, false); this.view?.resize(w, h); this.need = true;
   },
-  show(view) { this.view?.leave?.(); this.view = view; this.resize(); view?.enter?.(); this.need = true; },
+  show(view) { this.view?.leave?.(); this.view = view; this.resize(); view?.enter?.(); this.need = true; this.turn?.(view); }, // turn：換到另一個地方，離開的收起來、進去的備好（warm.js 的 room）
   draw() { this.need = true; },
   // 畫面整個往旁邊挪一點：文章浮出來的時候，點的那樣東西才不會被蓋住（aside.js 的 leaf）。鏡頭每一格擺好以後叫一次；own：這個鏡頭自己不挪畫面
   tilt: { x: 0, y: 0 }, nudge(c, own) { const { x, y } = this.tilt, v = c.view?.enabled ? c.view : null; if (!x && !y) { if (own && v) c.clearViewOffset(); return; } c.setViewOffset(this.w, this.h, (own ? 0 : v?.offsetX || 0) + x, (own ? 0 : v?.offsetY || 0) + y, this.w, this.h); },
