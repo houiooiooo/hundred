@@ -184,21 +184,21 @@
   }
  },
  "own": {
-  "body": "與白白約好要一起看月亮。和他很久沒見面了。\n\n我們都很安靜。因為發生了太多事情。\n\n你覺得接下來會怎樣？我問白白。將冰淇淋遞給他。\n\n都好吧。他將空盒子還給我。\n\n說的也是。我們一起看月亮。",
+  "body": "Baibai and I had arranged to look at the moon together. We hadn't seen each other for a long time.\n\nWe were both quiet. Because too many things had happened.\n\nWhat do you think is going to happen next? I asked Baibai. I handed him the ice cream.\n\nFine either way. He handed me back the empty tub.\n\nFair enough. We looked at the moon together.",
   "kind": "Prose",
   "notes": [],
   "public": true,
   "question": "",
   "source": {
-   "title": "侯百千・一千個名字的貓",
+   "title": "Hou Bai-Cian, The Cat with a Thousand Names",
    "url": "https://houiooiooo.github.io/hundred/writing/cats-10.html"
   },
   "tags": [
    "Prose",
    "The Cat with a Thousand Names"
   ],
-  "title": "一千個名字的貓・在月亮消失的日子",
-  "untranslated": true
+  "title": "The Cat with a Thousand Names · On the Days When the Moon Disappears",
+  "own_en": "一千個名字的貓・在月亮消失的日子"
  },
  "title": "Every 92 seconds, for nine days"
 }
