@@ -9,7 +9,7 @@ import { sprig, dens } from './hall-bloom.js';
 import { ride, SKY as SKY_hallcourt, form8 as F_hallcourt } from './hall-hill.js';
 import * as mound from './hall-hill.js';
 const F = mound.form8, [LA, LB] = RING;
-import { soak, sip, load, later, room as chamber, stow } from './warm.js';
+import { soak, load, room as chamber, stow } from './warm.js';
 import { trip } from './fog.js';
 // ── 原本是 hall-court.js（併進來省檔案數）──
 const { court } = (() => {
@@ -66,11 +66,10 @@ function court() {
 return { court };
 })();
 // ── 原本是 hall-body.js（併進來省檔案數）──
-const { SET, figure, lite } = (() => {
+const { SET, figure, lite, forget } = (() => {
 // 雕塑：純白的石膏人形，身上只有一件刺青。人是用「刺青部位」那個 3D 人體（MakeHuman，CC0）擺的姿勢，沒有五官、不是任何一位客人。
 // 形狀和光都先算好了，存在 sculpt/；點開看的照片用作品集已經公開的那一張（gallery.js 的 shot）。
-const SET = [[13, .25], [19, -.35], [11, -.3], [28, .3], [24, .1], [18, -.25], [27, .2], [6, .3],
-  [16, -.2], [14, -.15], [21, -.2], [23, 0], [12, -.4], [29, -.3], [10, -.4], [15, -.65]]; // 刺青編號、站上台座多轉一點。台座八個，多的在背後輪流
+const TURN = { 13: .25, 19: -.35, 11: -.3, 28: .3, 24: .1, 18: -.25, 27: .2, 6: .3, 16: -.2, 14: -.15, 21: -.2, 23: 0, 12: -.4, 29: -.3, 10: -.4, 15: -.65 }, SET = mound.FIGS.map(n => [n, TURN[n] || 0]); // 刺青編號、站上台座多轉一點。台座八個，多的在背後輪流
 const raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer, C = new T.Color(), all = new Map(), uG = { value: 1 }, uM = { value: null };
 const img = (s, w) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = new T.Texture(i); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; ok(t); }; i.onerror = no; i.src = 'data:image/webp;base64,' + s; });
 function grain() { // 石膏的粗糙：一張小小的凹凸，從上面打光，貼在三個方向
@@ -99,8 +98,8 @@ async function build(id) {
 }
 const figure = id => { if (!all.has(id)) { const p = build(id).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => build(id))); all.set(id, p); p.catch(() => all.delete(id)); } return all.get(id); };
 const lite = on => { uG.value = on ? 0 : 1; }; // 手機跑不動：不畫顆粒
-const rest = () => all.forEach(p => p.then(f => f.rest()).catch(() => { })); // 離開時把顯示卡的記憶體還回去，下次進來自己補上
-return { SET, figure, lite };
+const forget = () => { all.clear(); uM.value?.dispose(); }; // 離開時整批放掉，下次開到門口再讀
+return { SET, figure, lite, forget };
 })();
 const HO = RING.map(q => [q.px, q.pz, q.h]), POND = [null, [LB.px, LB.pz, LB.g - .25]]; // 天井的洞、小的那池
 const SKYU = mound.SKY, IN = `
@@ -286,7 +285,7 @@ class Hall {
   toFig(q, top) { this.face = q; this.v0 = 0; const d = abs(q.p.s - this.s); this.goal = { s: q.p.s, face: true, top: top || max(3, d * 2.4) }; stage.draw(); }
   free() { this.pho = this.lay = null; if (this.sho?.q) { this.sho.m.material.map?.dispose(); this.sho.m.material.map = null; this.sho.m.visible = false; this.sho.q = this.sho.get = null; this.sho.a = 0; } this.orb.f = null; this.orb.w = 0; this.side = null; if (this.next) for (const o of this.next) if (o.im && !o.done) { this.put(this.fr[o.i], o); o.done = true; } if (this.want?.ok) { const w = this.want, Q = this.sc.map(q => q.F); this.want = null; Q.forEach(F => F && !w.F.includes(F) && this.sit(F)); w.L.forEach((_, i) => this.place(w, i)); if (this.sc.every(q => q.F)) last(this.sc.map(q => q.F.id)); } } // 掛著的、站著的都留著，下次進來不用重新上
 }
-const WAS = trip.was('hall'); let lot = null, lotS = null; // 下一次進去要掛的那八張、要站的那八尊
+let WAS = trip.was('hall'), lot = null, lotS = null; // 下一次進去要掛的那八張、要站的那八尊
 const mix = L => { for (let i = L.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[L[i], L[j]] = [L[j], L[i]]; } return L; }, last = v => { try { if (v) localStorage.setItem('bw.figs', JSON.stringify(v)); return JSON.parse(localStorage.getItem('bw.figs')) || []; } catch { return []; } };
 function order(seen = {}, cur = []) { if (!cur.length) cur = last(); const R = mix([...SET]), on = R.filter(q => cur.includes(q[0])), off = R.filter(q => !cur.includes(q[0])).sort((a, b) => !!seen[a[0]] - !!seen[b[0]]), k = SET.every(q => seen[q[0]]) ? N - 2 : N; return mix([...off.slice(0, k), ...on, ...off.slice(k)].slice(0, N)); }
 function deck() { const n = pool.a, g = () => { try { return JSON.parse(localStorage.getItem('bw.hall')) || []; } catch { return []; } }; let old = g(); const L = Array.from({ length: N }, (_, i) => { const a = Math.round(n * i / N), b = Math.round(n * (i + 1) / N), A = Array.from({ length: b - a }, (_, j) => a + j); let R = A.filter(x => !old.includes(x)); if (!R.length) { const last = old.filter(x => x >= a && x < b).slice(0, 6); old = old.filter(x => x < a || x >= b || last.includes(x)); R = A.filter(x => !last.includes(x)); } return R[Math.random() * R.length | 0]; }); for (let i = N - 1; i; i--) { const j = Math.random() * (i + 1) | 0;[L[i], L[j]] = [L[j], L[i]]; } const Q = L.map((n, i) => ({ n, i, im: null })); Q.keep = () => { try { localStorage.setItem('bw.hall', JSON.stringify([...L, ...old])); } catch { } }; return Q; } // 真的掛出來才算看過
@@ -295,14 +294,11 @@ let count = null; const pools = () => count ||= art.on(document.querySelector('#
 const skin = o => { if (o.t) return o.t; const t = o.t = new T.Texture(o.im); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.needsUpdate = true; return t; }; // 一張畫一張貼圖，外面隔著玻璃看的和裡面掛的是同一份
 const hung = new Set(), old = []; // 外面玻璃後面正掛著的；裡面換掉了，等外面也換了才丟
 export const outside = () => { hung.clear(); const pics = V.fr.slice(0, 3).map(f => { if (!f.im) return {}; hung.add(f.pic.material.map); return { im: f.im, t: f.pic.material.map }; }); old.splice(0).forEach(t => hung.has(t) ? old.push(t) : t.dispose()); return { pics, figs: V.sc.slice(0, 2).map(q => q.F).filter(Boolean) }; }; // 隔著玻璃看得到的三張畫、兩尊雕塑，跟進去以後的是同一批
-// 進門以前全部備好：房間蓋好、八張畫掛上、十六尊雕塑都在，每一樣都先畫過一次。on 回報做到哪裡
-export async function prepare(on = () => { }, quiet) {
+// 查理停在門口、白霧圍著的時候一口氣備好：房間蓋好、八張畫掛上、十六尊雕塑都在，每一樣都先畫過一次。on 回報做到哪裡。備好就留在顯示卡上，走進去不用再等；叫的人要先把路收起來
+export async function prepare(on = () => { }) {
   await make(); on(.3); const ids = SET.map(q => q[0]); if (!V.next) V.deal(true); if (!V.sc[0].F && !V.want) V.stand(true); let n = 0; const all = [...V.next.map(o => o.got), ...ids.map(id => figure(id).then(F => { if (F.on == null) V.bench.add(F.g, F.low); }).catch(() => { }))]; all.forEach(p => p.finally(() => on(.3 + .3 * ++n / all.length))); await Promise.all(all); await V.want?.got;
-  for (const o of V.next) if (o.im && !o.done) { quiet ? await load(skin(o)) : stage.r.initTexture(skin(o)); V.put(V.fr[o.i], o); o.done = true; } V.resize(stage.w, stage.h); V.start(side); if (V.want?.ok) V.free(); V.gone = true; quiet ? await sip(V.scene, V.scene, V.camera) : await soak(V.scene, V.camera, k => on(.6 + .4 * k)); if (stage.view !== V) stow([V.scene], [stage.base]); V.set = true; // 材質都編好了，先收起來，走下去的時候再放上去
+  for (const o of V.next) if (o.im && !o.done) { stage.r.initTexture(skin(o)); V.put(V.fr[o.i], o); o.done = true; } V.resize(stage.w, stage.h); V.start(side); if (V.want?.ok) V.free(); V.gone = true; await soak(V.scene, V.camera, k => on(.6 + .4 * k)); chamber(V, { up: true });
 }
-// 走出來以後，在背後把下一次的八張、八尊換好：一格只做一小件。沒換完就又走進去也沒關係，看到的還是完整的一批
-let turning = null; export const turn = () => turning ||= (async () => { await new Promise(r => setTimeout(r, 4500)); if (!V?.gone) return; const L = lot = deck(); await Promise.all(L.map(grab)); for (const o of L) if (o.im && o.i < 3) await load(skin(o)); if (!V.gone) return; lot = null; // 前三張外面隔著玻璃看得到；其他的走下去才放上顯示卡
-  L.keep(); V.lot = V.next = L; for (const o of L) if (o.im) await later(() => { V.put(V.fr[o.i], o); o.done = true; }); if (!V.gone) return; const w = V.stand(false); await w.got; if (V.gone && V.want === w) await later(() => V.free()); })().finally(() => { turning = null; });
 const cut = (ax, az, bx, bz, [cx, cz, dx, dz]) => { const o = (a, b, c, d, e, f) => (c - a) * (f - b) - (d - b) * (e - a); return o(ax, az, bx, bz, cx, cz) * o(ax, az, bx, bz, dx, dz) < 0 && o(cx, cz, dx, dz, ax, az) * o(cx, cz, dx, dz, bx, bz) < 0; };
 let fg = null; const FRAME = () => { if (fg) return fg; fg = new T.BoxGeometry(1, 1, .045).toNonIndexed(); const n = fg.attributes.normal, c = []; for (let i = 0; i < n.count; i++) { C.set(n.getY(i) > .5 ? '#8d8073' : n.getY(i) < -.5 ? '#2b2520' : n.getZ(i) > .5 ? '#4a4038' : '#5d5248'); c.push(C.r, C.g, C.b); } fg.setAttribute('color', new T.Float32BufferAttribute(c, 3)); return fg; };
 let sm = null; const SHM = () => sm ||= (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), im = x.createImageData(128, 128), e = (t, a) => ss(0, a, t) * ss(0, a, 1 - t); for (let j = 0; j < 128; j++) for (let i = 0; i < 128; i++) im.data[(j * 128 + i) * 4 + 3] = 255 * e((i + .5) / 128, .3) * e((j + .5) / 128, .3); x.putImageData(im, 0, 0); return new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), color: '#3b3026', transparent: true, opacity: .34, depthWrite: false }); })();
@@ -322,16 +318,21 @@ function stair(e, mat) {
   const m = new T.Mesh(g, mat), P = g.attributes.position; m.frustumCulled = false; g.computeBoundingSphere(); g.boundingSphere.radius += 9;
   return { m, l: 0, low: null, set(l) { this.l = l; m.visible = l < 1; if (this.low) this.low.visible = m.visible; if (l >= 1) return; const w = l * l * (3 - 2 * l) * (u0 + .35 + T_ - .3); let o = 0; box.forEach((b, k) => { const [x, y, z, a] = spot(max(.2, u0 + .35 + run * k - w)), s = sin(a), c = cos(a), p = b.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Z = p.getZ(i); P.setXYZ(o++, x + X * c + Z * s, y + p.getY(i), z - X * s + Z * c); } }); P.needsUpdate = true; } };
 }
-let made = null; const make = () => made ||= (async () => { await pools(); if (WAS) { const P = WAS.p, F_ = WAS.f?.map(id => SET.find(q => q[0] === id)); if (P?.length === N && P.every(n => Number.isInteger(n) && n >= 0 && n < pool.a)) lot = Object.assign(P.map((n, i) => ({ n, i, im: null })), { keep() { } }); if (F_?.length === N && F_.every(Boolean) && new Set(F_).size === N) lotS = F_; } /* 重開後掛的、站的還是同一批 */ const t = performance.now(); V = new Hall(); V.ms = performance.now() - t; window.__hall = V; chamber(V, { cover: () => ['haze', { bg: [236, 232, 223], night: 0 }] }); trip.keep('hall', () => { const p = V.fr.map(f => f.id), f = V.sc.map(q => q.F?.id); return p.every(n => n != null) && f.every(n => n != null) ? { p, f } : undefined; }); })().catch(e => { made = null; throw e; });
-export async function ready(ms = 2600) { await make(); V.gone = false; if (V.set) return; if (!V.next) V.deal(true); if (!V.sc[0].F && !V.want) V.stand(true); await Promise.race([Promise.all([...V.next.map(o => o.got), ...side > 0 && V.want ? [V.want.got] : []]), new Promise(r => setTimeout(r, ms))]); } // 進門前先把八張載好，進去就掛著
-export async function init(root) { el = root; await make(); el.innerHTML = `<button class="ic wk-x" aria-label="收起" style="visibility:hidden">${XB}</button>`; el.firstChild.onclick = () => quit(); addEventListener('popstate', back); }
+let made = null; const make = () => made ||= (async () => { await pools(); if (WAS) { /* 只接一次，之後每次進來都是新的一批 */ const P = WAS.p, F_ = WAS.f?.map(id => SET.find(q => q[0] === id)); if (P?.length === N && P.every(n => Number.isInteger(n) && n >= 0 && n < pool.a)) lot = Object.assign(P.map((n, i) => ({ n, i, im: null })), { keep() { } }); if (F_?.length === N && F_.every(Boolean) && new Set(F_).size === N) lotS = F_; WAS = null; } /* 重開後掛的、站的還是同一批 */ const t = performance.now(); V = new Hall(); V.ms = performance.now() - t; window.__hall = V; chamber(V, { cover: () => ['haze', { bg: [236, 232, 223], night: 0 }] }); trip.keep('hall', () => { if (!V) return null; const p = V.fr.map(f => f.id), f = V.sc.map(q => q.F?.id); return p.every(n => n != null) && f.every(n => n != null) ? { p, f } : undefined; }); })().catch(e => { made = null; throw e; });
+export async function init(root) { el = root; await make(); el.innerHTML = `<button class="ic wk-x" aria-label="收起" style="visibility:hidden">${XB}</button>`; el.firstChild.onclick = () => quit(); }
+addEventListener('popstate', back);
 export function from(s) { side = s; } // 從哪一邊走下來
 export const slow = () => !!V?.lite;
 export const now = () => !V || V.gone ? null : { s: V.s, d: V.dir, y: V.yaw, q: V.q, f: V.up != null ? V.to_ : V.from, i: V.in < .8 && V.up == null ? 0 : 1 }; // 站在哪裡、看著哪裡
 export function wake(o) { if (!V || V.gone || !o?.i || ![o.s, o.y].every(Number.isFinite)) return; Object.assign(V, { s: (o.s % LEN + LEN) % LEN, dir: o.d < 0 ? -1 : 1, q: o.q || 0, in: 1, v: 0, rest: 9, pitch: .02, pw: .02, side: null }); V.pose(); V.yaw = o.y; for (const e of [-1, 1]) V.st[e].set(V.front(e) ? HINT : 1); stage.draw(); } // 重開後直接站回剛才的地方
-export function enter() { app.classList.add('inhall'); V.start(side); busy = off = big = false; if (V.sho) V.sho.x = null; sync(); stage.show(V); addEventListener('keydown', key); }
-export function leave() { app.classList.remove('inhall'); el.querySelector('.wk-v')?.remove(); removeEventListener('keydown', key); clearTimeout(tm); g0 = null; V.gone = true; V.free(); sync(); again?.(); turn().then(() => V.gone && again?.()); }
-let again = null; export const onTurn = f => { again = f; }; // 換好下一批，跟外面說一聲
+export function enter() { door = null; app.classList.add('inhall'); V.start(side); busy = off = big = false; if (V.sho) V.sho.x = null; sync(); stage.show(V); addEventListener('keydown', key); }
+export function leave() { app.classList.remove('inhall'); el.querySelector('.wk-v')?.remove(); removeEventListener('keydown', key); clearTimeout(tm); g0 = null; V.gone = true; V.free(); sync(); setTimeout(drop, 700); } // 白霧蓋著的時候才放掉
+// 走出來就整間收掉：形狀、貼圖、雕塑、編好的材質都還回去，下次開到門口再讀（主編 2026-12-26）。外面玻璃後面還掛著的那幾樣留著（hall-hill.js 自己收）
+export function drop() {
+  const v = V; if (!v || !v.gone || stage.view === v) return; V = made = null; lot = lotS = null; window.__hall = null; chamber(v, null); stow([v.scene], [stage.base]); const M = new Set(), at = s => s.traverse(o => { if (o.material) for (const m of [o.material].flat()) M.add(m); }); at(stage.base); const keep = new Set(M); at(v.scene); M.forEach(m => keep.has(m) || m.dispose()); v.scene.clear(); hung.clear(); forget();
+}
+// 停在窗前往裡看的時候也算一格：手機按返回就退回查理旁邊
+let door = null; export function atDoor(f) { door = f; sync(); }
 async function out(d) { if (busy) return; busy = off = true; const e = d || (V.s < LOOP ? -1 : 1), c = stage.canvas, Z = t => new Promise(r => setTimeout(r, t)); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const on = V.in < 1 && V.from === e; if (!on) { c.style.opacity = 0; await Z(170); } if (!V.gone) { V.rise(e); stage.draw(); } c.style.opacity = 1; for (const t = performance.now(); !V.gone && V.up < 1 && performance.now() - t < 12000;) await Z(30); if (V.gone) return; } climb(e); } // 點小窗、點查理、點樓梯，或手機的返回，都從這裡走上去
 function open(f) { V.toPic(f); busy = true; const L = V.fr.filter(q => q.id != null); setTimeout(() => { if (V.gone) return; busy = false; art.view(L.map(q => q.id), L.indexOf(f), () => { big = false; V.shut(); sync(); }); big = true; sync(); }, 620); }
 
@@ -339,8 +340,8 @@ function shoot(q) { if (V.pho === q) V.shut(); else { V.toFig(q); V.pho = q; } s
 function quit(k) { if (busy) return; if (V.pho) V.shut(); else if (k) out(); } // 叉叉：只收掉眼前這件，留在原地。平常沒有叉叉
 // 手機的返回：開著作品就先收作品，沒有就走上樓梯出去。depth 是我們往瀏覽紀錄裡放了幾格
 let depth = history.state?.hall || 0, skip = 0, off = false; let big = false;
-function sync() { if (skip) return; const w = !V || V.gone || off ? 0 : V.pho || big ? 2 : 1; try { while (depth < w) { history.pushState({ hall: depth + 1 }, ''); depth++; } if (depth > w) { const n = w - depth; depth = w; skip = 1; setTimeout(() => { if (skip) { skip = 0; sync(); } }, 500); history.go(n); } } catch { } }
-function back() { if (skip) { skip = 0; return sync(); } const n = history.state?.hall || 0; depth = n; if (!V || V.gone || off) return; const v = el.querySelector('.wk-v'); if (!n) { if (big) { v?.remove(); big = false; } if (busy) return sync(); return out(); } if (big && v) v.querySelector('.wk-x').click(); else if (V.pho) V.shut(); }
+function sync() { if (skip) return; const w = door ? 1 : !V || V.gone || off ? 0 : V.pho || big ? 2 : 1; try { while (depth < w) { history.pushState({ hall: depth + 1 }, ''); depth++; } if (depth > w) { const n = w - depth; depth = w; skip = 1; setTimeout(() => { if (skip) { skip = 0; sync(); } }, 500); history.go(n); } } catch { } }
+function back() { if (skip) { skip = 0; return sync(); } const n = history.state?.hall || 0; depth = n; if (door) { if (!n) door(); return; } if (!V || V.gone || off) return; const v = el.querySelector('.wk-v'); if (!n) { if (big) { v?.remove(); big = false; } if (busy) return sync(); return out(); } if (big && v) v.querySelector('.wk-x').click(); else if (V.pho) V.shut(); }
 
 // ── 手指：按著就往前走，往旁邊滑是轉頭（照片浮著的時候是轉雕塑），點地上走過去，點作品放大，點作品旁邊走到隔壁那件 ──
 const XY = e => { const r = stage.canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };

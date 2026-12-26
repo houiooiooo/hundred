@@ -50,20 +50,30 @@ export function* bloom({ height, hole, inv, eave, run, A0, AG, AW, rnd }) {
   let n = 0; for (let i = 0; i < L.length; i++) { if (!(i & 127)) yield; const l = L[i], [x, y, z, s, a, t] = l, yaw = q.wind ? (t - .5) * .9 : a, [, u, v] = inv(x, z); pose(x, y, z, s, yaw, .35);
     if (u > .8 && u < AG + 1.7 && Math.abs(v) < AW + 1.2) { const low = u < eave(v) && Math.abs(v) < AW; let ok = clear(low); for (let j = 1; !ok && j < 32; j++) { const r = j >> 3, d = (j & 7) * TAU / 8; pose(x, y, z, l[3] = s * [1, .8, .62, .45][r], yaw + d, r ? .7 : .35); ok = clear(low); } if (!ok) continue; }
     L[n] = l; M.setMatrixAt(n, O); M.setColorAt(n++, C.copy(tone[(t * tone.length) | 0]).multiplyScalar(.84 + .3 * ((t * 13) % 1))); } L.length = n; g.setAttribute('aP', P);
-  m.onBeforeCompile = s => { s.uniforms.uMore = U.more; s.uniforms.uHalf = U.half; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aP; uniform float uMore, uHalf;').replace('#include <project_vertex>', `float gr = float(gl_InstanceID) < uHalf ? mix(1.2, 1., uMore) : smoothstep(0., .5, uMore - .5 * fract(float(gl_InstanceID) * .618));
-vec4 iw = instanceMatrix * vec4(transformed * gr, 1.); float ih = max(0., iw.y - instanceMatrix[3].y); iw.xz += aP.xy * ih * 1.5; iw.y = instanceMatrix[3].y + ih * (1. - aP.z); vec4 mvPosition = modelViewMatrix * iw; /*vQ*/ gl_Position = projectionMatrix * mvPosition;`).replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal = normalMatrix * normalize(mix(mat3(instanceMatrix) * objectNormal, vec3(0., 1., 0.), .45));'); s.fragmentShader = s.fragmentShader.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;', 'float faceDirection = 1.;').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); };
+  m.onBeforeCompile = s => { s.uniforms.uMore = U.more; s.uniforms.uHalf = U.half; s.uniforms.uCar = GIVE.car; s.uniforms.uPart = GIVE.part; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aP; uniform float uMore, uHalf;\n' + GIVE.glsl).replace('#include <project_vertex>', `float gr = float(gl_InstanceID) < uHalf ? mix(1.2, 1., uMore) : smoothstep(0., .5, uMore - .5 * fract(float(gl_InstanceID) * .618));
+vec4 iw = instanceMatrix * vec4(transformed * gr, 1.); float ih = max(0., iw.y - instanceMatrix[3].y); iw.xz += aP.xy * ih * 1.5 + give(instanceMatrix[3].xz); iw.y = instanceMatrix[3].y + ih * (1. - aP.z); vec4 mvPosition = modelViewMatrix * iw; /*vQ*/ gl_Position = projectionMatrix * mvPosition;`).replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal = normalMatrix * normalize(mix(mat3(instanceMatrix) * objectNormal, vec3(0., 1., 0.), .45));'); s.fragmentShader = s.fragmentShader.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;', 'float faceDirection = 1.;').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); };
   M.frustumCulled = false; M.receiveShadow = true; B = { M, L, P, kind, n: L.length, v: new Float32Array(L.length), on: false, cut: 1, live: false, t: 0, k: 0, tris: g.attributes.position.count / 3 }; count(); return M;
 }
 function count() { const n = Math.round(B.n * B.cut), h = Math.round(n / 2); U.half.value = h; B.M.count = B.on || U.more.value > .01 ? n : h; }
 export function full(on) { if (B) { B.on = on; count(); } } // 走近才全部畫
 const BOX = new T.Box3(), LO = new T.Vector3(-8.9, -.2, -4.9), HI = new T.Vector3(8.9, 2.2, 4.9); export function peep(fr, at) { if (B) { BOX.min.copy(LO).add(at); BOX.max.copy(HI).add(at); B.M.visible = fr.intersectsBox(BOX); } } // 草丘不在畫面裡，花就不送去畫
 export const info = () => B;
+// 讓路：查理前面、旁邊的花草整叢往兩邊挪，讓出一條剛好夠他過的路，開走再慢慢合起來。只給兩個數字，手機在顯示卡上算
+export const GIVE = { car: { value: new T.Vector4(0, 99, 0, 1) }, part: { value: 0 }, glsl: `uniform vec4 uCar; uniform float uPart;
+vec3 lane(vec2 p) { vec2 d = p - uCar.xy; float a = dot(d, uCar.zw); return vec3(dot(d, vec2(uCar.w, -uCar.z)), uPart * (1. - smoothstep(2.4, 5.6, a)) * (1. - smoothstep(1.7, 4.4, -a)), a); } // 離他走的那條線多遠、讓多少
+vec2 give(vec2 p) { vec3 l = lane(p); float w = abs(l.x); return w < 1.75 && l.y > .003 ? vec2(uCar.w, -uCar.z) * (l.x < 0. ? -1. : 1.) * (.94 - w * .537) * l.y : vec2(0.); }` };
 // 每一格：查理壓到的往旁邊倒，走了慢慢站起來。x、z 是查理離草丘中央多遠。回傳還有沒有在動
-export function sway(x, z, yaw, dt) {
+const AHEAD = 4.6; // 車頭前面多遠的花就開始讓
+export function sway(x, z, yaw, dt, lead = 0) {
+  GIVE.car.value.set(x, z, Math.sin(yaw), Math.cos(yaw)); const go = lead - GIVE.part.value; GIVE.part.value += go * (1 - Math.exp(-(go > 0 ? 1.7 : .8) * dt)); return lean(x, z, yaw, dt, lead) || Math.abs(go) > .01;
+}
+function lean(x, z, yaw, dt, lead) {
   if (!B) return false; let live = false; const m = U.more.value, w = B.on ? 1 : 0; if (m !== w) { U.more.value = w > m ? Math.min(1, m + dt / .9) : 0; count(); live = true; }
-  const by = Math.abs(x) < 11 && Math.abs(z) < 7; if (!by && !B.live) return live; const fx = Math.sin(yaw), fz = Math.cos(yaw), A = B.P.array, { L, v } = B; let mv = false;
+  const by = Math.abs(x) < 11 && Math.abs(z) < 9; if (!by && !B.live) return live; const fx = Math.sin(yaw), fz = Math.cos(yaw), A = B.P.array, { L, v } = B; let mv = false;
   for (let i = 0; i < B.n; i++) { const p = L[i], dx = p[0] - x, dz = p[2] - z, a = dx * fx + dz * fz, b = dx * fz - dz * fx, o = Math.hypot(Math.max(0, Math.abs(b) - .5), Math.max(0, Math.abs(a) - 1.42)), k = i * 3; let f = 0;
     if (by && o < .55) { const s = 1 - sm(0, .55, o), e = b < 0 ? -1 : 1, h = s * (o <= 0 ? .84 : .58); if (h > A[k + 2] - .02) { const q = 1 - Math.exp(-14 * dt), u = s * e * fz - A[k], w = -s * e * fx - A[k + 1], y = h - A[k + 2]; if (Math.abs(u) + Math.abs(w) + Math.abs(y) > .004) { A[k] += u * q; A[k + 1] += w * q; A[k + 2] += y * q; mv = true; } v[i] = -.25 - .5 * p[5]; f = 1; } }
+    if (by && !f && lead > .02) { // 還沒開到：旁邊的和前面的先慢慢往兩邊讓（主編 2026-12-26：「讓旁邊的小花小草慢慢讓路」）
+      const s = lead * (1 - sm(.2, 1.25, Math.abs(b))) * (a > 0 ? 1 - sm(1.4, AHEAD, a) : 1 - sm(1.3, 1.9, -a)); if (s > .03) { const e = b < 0 ? -1 : 1, h = .2 * s, t = .74 * s, now = Math.hypot(A[k], A[k + 1]); if (now < t || A[k + 2] < h) { const q = 1 - Math.exp(-3.1 * dt), u = t * e * fz, w = -t * e * fx; if (now < t) { A[k] += (u - A[k]) * q; A[k + 1] += (w - A[k + 1]) * q; } if (A[k + 2] < h) A[k + 2] += (h - A[k + 2]) * q; mv = mv || t - now > .004; } v[i] = -.25 - .5 * p[5]; f = 1; } }
     if (!f && A[k + 2] > 0) { v[i] = Math.min(1, v[i] + dt * .7); if (v[i] > 0) { const y = A[k + 2], n = Math.max(0, y - Math.min(v[i] * .42, y * 1.5 + .015) * dt), c = n / y; A[k] *= c; A[k + 1] *= c; A[k + 2] = n; } mv = true; } } // 先賴著一下，再慢慢起來
   if (mv) B.P.needsUpdate = true; B.live = mv; return live || mv;
 }

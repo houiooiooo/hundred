@@ -2,12 +2,14 @@
 // 從上面看是躺著的 8，兩池水一大一小。腰上是十字的草谷：前後給查理，開上去停在正中央；左右給人，往下走到草簷底下，過了玻璃就在裡面。
 // height(x, z) 是草丘多高，車輪、丸丸、輪胎印都問它。座標都以草丘中央為準，單位跟地圖一樣（1 公尺約 .61）。
 import * as T from '../vendor/three.js';
-import { bloom, under, dens, full, sway, pace, peep } from './hall-bloom.js';
-export { sway as press, peep };
+import { bloom, under, dens, full, sway, pace, peep, GIVE } from './hall-bloom.js';
+export { peep };
+export const FIGS = [13, 19, 11, 28, 24, 18, 27, 6, 16, 14, 21, 23, 12, 29, 10, 15]; // 雕塑的編號（hall.js 的 SET）：開過來的時候先把檔案抓下來
+export { sway as press };
 
 // 兩座小丘、兩池水（大的在畫那圈上面，小的在雕塑那圈上面）。中間低處是十字：前後給查理，左右給人往下走
 const LOBE = [[-4.35, -.42, 4.1, 2.1], [3.95, .1, 3.35, 1.85]], HOLE = [[-5.02, -.78, 1.55], [4.62, .5, .78]], TOP = .66;
-const U = { n: { value: 0 }, warm: { value: new T.Color('#ffeccb') }, sky: { value: new T.Color() }, call: { value: 0 }, in: { value: 0 }, at: { value: new T.Vector3() }, top: { value: [] } };
+const U = { n: { value: 0 }, warm: { value: new T.Color('#ffeccb') }, sky: { value: new T.Color() }, call: { value: 0 }, in: { value: 0 }, at: { value: new T.Vector3() }, top: { value: [] }, };
 const W = { uTop: { value: new T.Color() }, uLow: { value: new T.Color() }, uDeep: { value: new T.Color() }, uEdge: { value: new T.Color() }, uGlint: { value: new T.Color() }, uDir: { value: new T.Vector2(.2, -.4) }, uBg: { value: new T.Color('#efe3cd') }, uN: U.n };
 export const SKY = W; // 裡面的水和天用同一份
 export const ride = { car: null, x: 0, z: 0, yaw: 0 }; // 停在上面的查理：美術館正中央看到的就是這一台
@@ -67,7 +69,8 @@ let made = null, job = null, grass = null, pics = [];
 function* build(g) {
   const add = (geo, m, cast = true, o = 0) => { const q = new T.Mesh(geo, m); q.castShadow = cast; q.receiveShadow = true; q.renderOrder = o; parts.push(q); return q; }, parts = [];
   const m0 = lamp(new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, transparent: true, side: T.DoubleSide }), '0.', .04, '.6'), m1 = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), room = lamp(new T.MeshStandardMaterial({ vertexColors: true, roughness: .9 }), '.22');
-  m1.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;', 'float faceDirection = 1.;').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); };
+  m1.onBeforeCompile = s => { s.uniforms.uCar = GIVE.car; s.uniforms.uPart = GIVE.part; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + GIVE.glsl).replace('#include <begin_vertex>', `#include <begin_vertex>
+  { vec3 l = lane(transformed.xz); float w = abs(l.x), k = l.y * (1. - smoothstep(.55, 1.5, w)); if (gl_VertexID % 3 == 2) transformed.xz += vec2(uCar.w, -uCar.z) * clamp(l.x * 3., -1., 1.) * k * .1; transformed.y -= k * .055; }`); s.fragmentShader = s.fragmentShader.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;', 'float faceDirection = 1.;').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); };
   gate(m0, '!'); gate(m1, '!'); add(yield* mound(), m0, true, 1); grass = add(yield* lawn(100000), m1, false); yield;
   const LV = .07, RW = [1.88, 1.04], RP = [1.88, 1.04], HT = 1.42;
   HOLE.forEach(([x, z, r], n) => { // 水在人走路的高度。洞口往下看：水映著天，外圍映著天花板
@@ -86,7 +89,8 @@ function* build(g) {
         if (ce(b) - fl(0, b) > .02 || ce(c) - fl(0, c) > .02) { const v = [P(AG, b, fl(0, b)), P(AG, c, fl(0, c)), P(AG, c, ce(c)), P(AG, b, ce(b))]; for (const k of [0, 1, 2, 0, 2, 3]) { gp.push(...v[k]); gm.push(...bk); gu.push((k === 1 || k === 2 ? i + 1 : i) / N, k > 1 ? 1 : 0); } } }
       { const M = 48, Y = i => -D + 2 * D * i / M, into = [-ix, 0, -iz], hi = b => Math.abs(b) < AW ? Math.max(ce(b), fl(0, b)) : .012, lo = b => Math.abs(b) < AW ? Math.min(fl(0, b), CE) : .012; for (let i = 0; i < M; i++) { const b = Y(i), c = Y(i + 1); q4([P(AG + .01, b, hi(b)), P(AG + .01, c, hi(c)), P(AG + .01, c, CE), P(AG + .01, b, CE)], into, C, () => .82); q4([P(AG + .01, b, 0), P(AG + .01, c, 0), P(AG + .01, c, lo(c)), P(AG + .01, b, lo(b))], into, C, () => .82); } } // 玻璃四周的牆，從裡面才看得到
       q4([P(AG, -D, .012), P(AG, D, .012), P(far, D, .012), P(far, -D, .012)], up, '#d3cfc5', () => .75); q4([P(AG, -D, CE), P(AG, D, CE), P(far, D, CE), P(far, -D, CE)], dn, C, () => .92); q4([P(far, -D, .012), P(far, D, .012), P(far, D, CE), P(far, -D, CE)], bk, C, () => .9); for (const e of [-1, 1]) { const [nx, nz] = arm(s, 0, -e); q4([P(AG, e * D, .012), P(far, e * D, .012), P(far, e * D, CE), P(AG, e * D, CE)], [nx, 0, nz], C, () => .82); }
-      if (s < 0) [-.95, .02, .98].forEach((b, i) => { const m = new T.Mesh(new T.PlaneGeometry(.62, .62), new T.MeshBasicMaterial({ color: '#e9e6df' })), f = new T.Mesh(new T.PlaneGeometry(.65, .65), new T.MeshBasicMaterial({ color: '#3b3632' })); const p = P(far - .03, b, .78), q = P(far - .02, b, .78); m.position.set(...p); f.position.set(...q); const ry = Math.atan2(bk[0], bk[2]); m.rotation.y = f.rotation.y = ry; parts.push(f, m); gate(m.material); gate(f.material); m.userData.f = f; pics.push(m); });
+      if (s < 0) [-.95, .02, .98].forEach((b, i) => { const m = new T.Mesh(new T.PlaneGeometry(.62, .62), new T.MeshBasicMaterial({ color: '#e9e6df', map: BLANK })), f = new T.Mesh(new T.PlaneGeometry(.65, .65), new T.MeshBasicMaterial({ color: '#3b3632' })); m.visible = f.visible = false; // 還沒讀，牆先空著
+        const p = P(far - .03, b, .78), q = P(far - .02, b, .78); m.position.set(...p); f.position.set(...q); const ry = Math.atan2(bk[0], bk[2]); m.rotation.y = f.rotation.y = ry; parts.push(f, m); gate(m.material); gate(f.material); m.userData.f = f; pics.push(m); });
       else for (const [a, b] of BASE) { const [x, z] = arm(s, AG + a, b); L.push(tag(new T.CylinderGeometry(.29, .29, SH, 32).translate(x, .012 + SH / 2, z), '#fbfaf6', (X_, y) => .62 + .5 * y)); } } // 左邊看得到畫，右邊看得到雕塑
     const rm = lamp(new T.MeshStandardMaterial({ vertexColors: true, roughness: .9 }), '.5', .3, '0.', '.56'); gate(rm); const RM = add(T.mergeGeometries(L.map(q => { q.deleteAttribute('uv'); return q; })), rm, false); RM.receiveShadow = false; RM.onBeforeRender = () => g.getWorldPosition(U.at.value); 
     const gg = add(buf(new T.BufferGeometry(), { position: [gp, 3], normal: [gm, 3], uv: [gu, 2] }), new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { uSky: U.sky, uN: U.n }, vertexShader: 'varying vec3 vN, vV, vD; varying vec2 vU; varying float vY; void main(){ vU = uv; vY = position.y; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.); vD = w.xyz - cameraPosition; vV = normalize(w.xyz - cameraPosition); gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: `uniform vec3 uSky; uniform float uN; varying vec3 vN, vV, vD; varying vec2 vU; varying float vY; void main(){ float f = pow(1. - abs(dot(normalize(vN), vV)), 2.6), q = vU.x * 2.2 + vY * .5, s = smoothstep(.3, .36, fract(q)) * smoothstep(.62, .56, fract(q)) + .6 * smoothstep(.68, .7, fract(q)) * smoothstep(.78, .76, fract(q)); vec3 c = mix(vec3(.55, .7, .73), vec3(1.), min(1., s)); gl_FragColor = vec4(c, (.1 + f * .3 + s * mix(.17, .08, uN)) * smoothstep(.06, .55, length(vD)));\n#include <colorspace_fragment>\n}` }), false, 3); gg.receiveShadow = false; }
@@ -102,13 +106,15 @@ export function rush() { if (!job) return false; while (!job.next().done); job =
 let on_ = false, less = 1; export function near(on) { on_ = on; full(on); if (grass) { const n = on ? grass.geometry.attributes.position.count : grass.geometry.userData.far; grass.geometry.setDrawRange(0, Math.round(n * less / 3) * 3); } } // 走近才畫全部的草
 export const slow = ms => { if (pace(ms)) { less *= .7; near(on_); return true; } return false; }; // 畫不動的手機，草和花都少一點
 export const glow = v => { U.call.value = v; }, inside = s => { U.in.value = s || 0; }; // 停好以後兩邊的草亮起來；人在哪一邊的玻璃裡面往外看，另一邊照樣是草丘
+const BLANK = (() => { const t = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); t.needsUpdate = true; return t; })();
 export function hang(L) { // 隔著玻璃看到的三張，跟進去以後掛的是同一批
-  pics.forEach((m, i) => { const { im, t } = L[i] || {}; if (!im) { m.material.map = null; m.material.needsUpdate = true; return; } const r = im.naturalWidth / im.naturalHeight; m.material.map = t; m.material.color.set('#fffdf9'); m.material.needsUpdate = true; m.scale.set(Math.min(1, r), Math.min(1, 1 / r), 1); m.userData.f.scale.copy(m.scale); });
+  pics.forEach((m, i) => { const { im, t } = L[i] || {}, was = m.material.map; m.visible = m.userData.f.visible = !!im; if (was && was !== t && was !== BLANK) was.dispose(); if (!im) { m.material.map = BLANK; return; } const r = im.naturalWidth / im.naturalHeight; m.material.map = t; m.material.color.set('#fffdf9'); m.scale.set(Math.min(1, r), Math.min(1, 1 / r), 1); m.userData.f.scale.copy(m.scale); });
 }
 let sat = [], bin = []; export function seat(L) { // 隔著右邊的玻璃看到的兩尊，跟進去以後最前面的是同一批
   if (!made) return; bin.forEach(q => q.traverse(m => m.material?.dispose())); bin = sat; sat.forEach(q => made.g.remove(q)); /* 換下來的先留著，下次才丟：編好的程式要有人用才不會被收走 */ const [dx, dz] = arm(1, AG - 1.4, 0);
   sat = L.map((F, i) => { const [a, b] = BASE[i], [x, z] = arm(1, AG + a, b), q = F.out(); q.scale.setScalar(KS); q.position.set(x, .012 + SH, z); q.rotation.y = Math.atan2(dx - x, dz - z) - F.vi + (i ? -.35 : .45); q.traverse(m => { if (m.material) gate(m.material); }); made.g.add(q); return q; }); tone();
 }
+export const unseat = () => { const L = [...sat, ...bin]; L.forEach(q => { made.g.remove(q); q.traverse(m => m.material?.dispose()); }); sat = []; bin = []; return L; }; // 開遠了：玻璃裡面也收掉
 const tone = () => sat.forEach(q => q.children.forEach((m, i) => { if (i < 2) m.material.color.setRGB(1 - .06 * U.n.value, 1 - .13 * U.n.value, 1 - .27 * U.n.value); })); // 晚上裡面的燈偏暖
 // 下車走下去：w 從 0（查理旁邊）到 1（玻璃裡面）。s 是 -1 往畫、1 往雕塑
 const EYE = 1, WAY = {}, way = s => WAY[s] ||= new T.CatmullRomCurve3([[s * .8, 1.95], [s * 1.12, .85], arm(s, 1.3, .1), arm(s, 2.2, 0), arm(s, AG, 0), arm(s, AG + 1, 0)].map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal');

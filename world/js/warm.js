@@ -42,6 +42,7 @@ export async function fetched(L, on = () => { }, wide = 4) { L = [...new Set(L)]
 // 路上、家、美術館、書世界、動物世界，每一個是一間 room。一次只有一間在顯示卡上：stage.show 換到另一間的時候，離開的那間先收起來，進去的那間在讀取畫面底下備好才開門。
 // 收起來只是把顯示卡上的形狀、貼圖、影子圖還掉；東西本身、站的位置、這一趟的排法都沒動，編好的材質也留著。所以不用重新下載、不用重蓋，拿出來只要重新放上去。
 // 新的地方這樣接：room(view, { cover: from => ['map', { count: … }] })，之後照常 stage.show(view) 就好；整個不要了用 room(view, null)。
+//   off(v)：這一間收起來、換到 v 的時候叫一次。
 //   cover：讀取畫面用哪一種（fog.show 的兩個參數），from 是剛剛離開的那間。own：打開它的人自己會備好、自己有遮的畫面（家）。settle：備好以後、開門以前，讓鏡頭先站定。
 const rooms = new Map(); let job = 0, mine = false;
 export const room = (v, o = {}) => { if (o) rooms.set(v, Object.assign(rooms.get(v) || { up: false }, o)); else rooms.delete(v); return v; };
@@ -54,7 +55,7 @@ export function clear(...stay) { for (const [v, q] of rooms) if (q.up) { q.up = 
 export async function bring(v, on) { const q = rooms.get(v); if (q) q.up = true; await soak(v.scene, v.camera, on); } // 自己遮著的時候用：把這一間放回來
 stage.turn = v => { // 每次換畫面都會走到這裡
   const q = rooms.get(v); let from = null; if (mine) { job++; if (!q || q.up || q.own) free(); } if (!q || stage.soft) return;
-  for (const [w, o] of rooms) if (w !== v && o.up) { from = w; o.up = false; stow([w.scene], [v.scene]); }
+  for (const [w, o] of rooms) if (w !== v && o.up) { from = w; o.up = false; stow([w.scene], [v.scene]); o.off?.(v); }
   if (q.up) return; q.up = true; if (q.own || stage.hold && !mine) return; come(v, q, from);
 };
 const free = () => { mine = stage.hold = false; stage.canvas.style.visibility = ''; stage.draw(); fog.lift(); };
