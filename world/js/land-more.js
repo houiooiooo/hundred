@@ -3,7 +3,7 @@
 import * as T from '../vendor/three.js';
 import { Kit, M, mesh, make, joint, word, sign, glow, pool, mine, hazy, tinted, rnd, pick, span, clamp, lerp, damp, smooth, TAU, realm } from './land-kit.js';
 import { HAZE } from './land-sky.js';
-import { body } from './land-skin.js';
+import { body, some } from './land-skin.js';
 import { cat, catMove, vn } from './land-cat.js';
 import { person } from './land-folk.js';
 import { REAL } from './real.js';
@@ -158,4 +158,7 @@ function carn(W, A) {
   A.box(-1.2, .1, -.95, .85, .5); A.box(.22, .88, -.62, -.08, .67); A.box(-.45, .85, -1.0, -.86, 2.5, { roof: 1 }); A.keep(-1.5, 1.5, -1.2, 1.2); A.perch(.2, 2.47, -.93);
 }
 
-export const MORE = { suan, aqua, lake, graff, studio, brick: REAL.space, valley, view, blank, carn, wall: REAL.wall, dino: REAL.dino, bank, years, monster }; // brick 換成照照片做的那座；wall、dino 只在首頁道路
+// 43 起的場景：抽到了才讀程式和動物的皮。[哪個檔, 要哪幾隻]；加新的就加在這裡、land-places.js 的 SETS、land-scenes.js 的 NEAR
+const wild = () => import('./land-wild.js'); const NEW = { elephant: [wild, ['elephant']], flowers: [wild], dust: [wild] }, GOT = {};
+export async function ensure(L) { const bad = []; await Promise.all(L.filter(k => NEW[k] && !GOT[k]).map(async k => { const [f, sk] = NEW[k]; try { const [m] = await Promise.all([f(), sk && some('beast/wild.json', sk)]); GOT[k] = m.PUT[k]; } catch (e) { bad.push(k); } })); return bad; } // 回傳沒讀到的（這次就不放）
+export const MORE = { suan, aqua, lake, graff, studio, brick: REAL.space, valley, view, blank, carn, wall: REAL.wall, dino: REAL.dino, bank, years, monster, ...Object.fromEntries(Object.keys(NEW).map(k => [k, (W, A, ...r) => GOT[k]?.(W, A, ...r)])) }; // brick 換成照照片做的那座；wall、dino 只在首頁道路
