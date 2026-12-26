@@ -8,6 +8,7 @@ import { cat, catMove, vn } from './land-cat.js';
 import { person } from './land-folk.js';
 import { REAL } from './real.js';
 import { bank, years, monster } from './land-dream.js';
+import { breath } from './warm.js';
 
 const ST = 'm:#8a8f92', IR = 'm:#5b5e60', DK = 'r:#1c1a1a', CON = 's:#8d877c', G = () => new T.Group(), at4 = f => { for (const a of [-1, 1]) for (const b of [-1, 1]) f(a, b); }, V = new T.Vector3();
 const LEAF = new T.SphereGeometry(.5, 6, 4), PEB = new T.SphereGeometry(.5, 11, 7);
@@ -159,6 +160,6 @@ function carn(W, A) {
 }
 
 // 43 起的場景：抽到了才讀程式和動物的皮。[哪個檔, 要哪幾隻]；加新的就加在這裡、land-places.js 的 SETS、land-scenes.js 的 NEAR
-const wild = () => import('./land-wild.js'); const NEW = { elephant: [wild, ['elephant']], flowers: [wild], dust: [wild] }, GOT = {};
-export async function ensure(L) { const bad = []; await Promise.all(L.filter(k => NEW[k] && !GOT[k]).map(async k => { const [f, sk] = NEW[k]; try { const [m] = await Promise.all([f(), sk && some('beast/wild.json', sk)]); GOT[k] = m.PUT[k]; } catch (e) { bad.push(k); } })); return bad; } // 回傳沒讀到的（這次就不放）
+const wild = () => import('./land-wild.js'), toy = () => import('./land-toys.js'), poem = () => import('./land-poem.js'); const NEW = { elephant: [wild, ['elephant']], flowers: [wild], dust: [wild], toys: [toy], button: [poem] }, GOT = {};
+export async function ensure(L) { const bad = []; await Promise.all(L.filter(k => NEW[k]).map(async k => { const [f, sk] = NEW[k]; try { const [m] = await Promise.all([f(), sk && some('beast/wild.json', sk)]); GOT[k] = m.PUT[k]; if (k === 'toys') await m.prep(breath); } catch (e) { bad.push(k); } })); return bad; } // 回傳沒讀到的（這次就不放）
 export const MORE = { suan, aqua, lake, graff, studio, brick: REAL.space, valley, view, blank, carn, wall: REAL.wall, dino: REAL.dino, bank, years, monster, ...Object.fromEntries(Object.keys(NEW).map(k => [k, (W, A, ...r) => GOT[k]?.(W, A, ...r)])) }; // brick 換成照照片做的那座；wall、dino 只在首頁道路

@@ -40,7 +40,7 @@ function deal({ away = [], need = [], only, who, how = HOW } = {}) { // → { on
   const M = mem(), met = M.get(), now = Date.now(), all = Object.keys(SETS).filter(k => !SETS[k].rest && (SETS[k].skin || []).every(raw)); let want = only || [...need.filter(k => all.includes(k)), ...rare(all.filter(k => !need.includes(k)), met)], lamp = 0; const pick = []; for (const k of want) { const n = SETS[k].lamp?.length || 0; if (!only && (pick.length >= how || lamp + n > SLOTS)) continue; lamp += n; pick.push(k); }
   const size = k => SETS[k].w * SETS[k].d + (SETS[k].only ? 999 : 0), big = [...pick].sort((a, b) => size(b) - size(a)); let best = null, bs = -1; for (let n = 0; n < 24; n++) { const on = seat(big, need), front = Object.values(on).filter(i => FRONT.includes(PLOTS[i][2])).length, s = Object.keys(on).length * 3 + Math.min(front, 3) * 2 + need.filter(k => k in on).length * 40 + Math.random(); if (s > bs) { bs = s; best = on; } }
   const L = Object.keys(CAST).filter(k => !away.includes(k) && !CAST[k].rest), cast = who || [...L.filter(k => ALWAYS.includes(k) || AIR.includes(k)), ...rare(L.filter(k => !ALWAYS.includes(k) && !AIR.includes(k)), met).slice(0, WHO)];
-  if (!only) { for (const k of [...Object.keys(best), ...cast]) met[k] = now; M.set(met); } return { on: best, who: L.filter(k => cast.includes(k)) };
+  if (!only) { for (const k of [...Object.keys(best), ...cast]) met[k] = now; M.set(met); } return { on: best, who: L.filter(k => cast.includes(k) && (k !== 'maru' || !('toys' in best))) }; // 玩具安全區裡已經有丸丸了，只有一隻
 }
 return { deal };
 })();

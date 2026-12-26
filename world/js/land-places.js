@@ -39,6 +39,8 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   monster: { w: 6.4, d: 6.2, g: 'stone', skin: ['monster'], lamp: [[0, 1.2, -1.6, 4.6, [2.6, .9, 1.0]], [-3.6, 1.8, 3.2, 5, [2.6, 1.8, 1.0]]] },
   elephant: { w: 6.6, d: 5, g: 'stone' },
   flowers: { w: 4.2, d: 3.4, g: 'grass' },
+  button: { w: 4.4, d: 3.8, g: 'grass', lamp: [[.1, 1.9, .4, 5, [2.1, 1.6, .95]]] },
+  toys: { w: 4.6, d: 3.8, g: 'grass', tree: [[-3.5, -2.1, 'camphor']] },
   dust: { w: 3.9, d: 3.1, g: 'stone', lamp: [[1.2, 2.2, .6, 4, [1.9, 1.5, .9]]] },
   carn: { w: 2.4, d: 2.1, g: 'sand', lamp: [[.4, 1.9, .5, 4, [1.0, .95, 1.3]]] },
 };

@@ -5,7 +5,7 @@ import { handlers, esc } from './app.js';
 import * as fog from './fog.js';
 import { soak, breath, settled } from './warm.js';
 import { PICS } from './real.js';
-import { beside, rectOf, CAR, close as putAway, open_, leaf } from './aside.js';
+import { beside, spread, rectOf, CAR, close as putAway, open_, leaf } from './aside.js';
 
 const HOME = '<svg viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 9.500V19h11V9.500"/><path d="M10.200 19v-5h3.600v5"/></svg>', X = '<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>', ALL = '<svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', NEAR = '<svg viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>', J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
 let el, card, D, view, app, shutCb, shelf, goHome = null, now = null, hideT, slow = 0, last = 0, raf = 0;
@@ -45,7 +45,7 @@ export const hue = m => [m.H.x, m.H.y, m.H.z].map(x => Math.round(255 * Math.min
 const dress = m => { el.style.setProperty('--sky', `rgb(${hue(m)})`); el.classList.toggle('lt', !m.dark && m.k !== 'dusk'); }; // 字的顏色跟著天色
 function title(k, ms) { const w = D.w[k]; if (!w) return; const id = w[0]; clearTimeout(hideT); if (ms) hideT = setTimeout(hush, ms); if (now === id && !card.hidden) return; now = id; card.toggleAttribute('data-ui', !!D.a[id].p && !D.a[id].w); /* 照片的名字有英文，篇名沒有 */ card.textContent = D.a[id].p && !D.a[id].w ? D.a[id].t : `〈${D.a[id].t}〉`; card.hidden = false; card.getAnimations?.().forEach(a => a.cancel()); card.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
 const gone = () => { now = null; if (card) card.hidden = true; }; let nearK = null, held = 0;
-let last_ = null; function say(k) { if (!D.w[k]) return hush(); tick(); held = 1; last_ = k; title(k, 6500); } // 碰到的，停久一點
+let last_ = null; function say(k) { const m = /^(x-[a-z]+)([#>])(.+)$/.exec(k || ''); if (m) { last_ = m[1]; return m[2] === '>' ? void doors[m[3]]?.() : void look(D.a[m[1]], m[1], m[3]).then(() => { if (open_()) { held = 1; title(m[1], 6500); } }); } if (!D.w[k]) return hush(); tick(); held = 1; last_ = k; title(k, 6500); } // 碰到的，停久一點
 function near(k) { nearK = k; if (k) last_ = k; if (held) return; k ? title(k) : gone(); }
 function hush() { clearTimeout(hideT); held = 0; view?.mute(); nearK ? title(nearK) : gone(); }
 let reading = false;
@@ -57,9 +57,11 @@ async function read(id, from) {
   const I = live ? rd.querySelectorAll('img[data-i]') : []; if (I.length) { const o = await J(`books/${m[1]}-img.json`).catch(() => null); if (o) I.forEach(q => { if (o[q.dataset.i]) q.src = 'data:image/webp;base64,' + o[q.dataset.i]; }); }
 }
 // 真的發生過的那幾樣：照片浮在那樣東西旁邊，場景照樣看得到、照樣在動（aside.js）；好幾張就左右滑；書裡本來就有那篇的，下面可以接過去讀。照片點開才讀
-async function look(a, id) {
-  if (open_() === id) return putAway(); tick(); paper(.4, 2000, .12); const v = stage.view, n = D.a[a.a]; let L; try { L = a.im ||= a.few ? (await J('real/p-few.json'))[a.p] : await J(`real/p-${a.p}.json`); } catch { return L = null, wink('照片打不開，等一下再試'); } if (stage.view !== v || el.hidden) return;
-  const R = v.book, H = (R?.W || v).hots?.filter(h => h.key === id && h.g.parent) || [], d = v.d || v.hero?.p, h = R?.nearH?.key === id ? R.nearH : H.sort((p, q) => far(p.g, d, v) - far(q.g, d, v))[0], at = () => { const w = R?.side?.[id.slice(2)], z = WIDE[id]; return z && w?.g ? rectOf(w.g, v.camera, z) : rectOf(h?.g, v.camera, h?.s); }; hush();
+const doors = { button: () => { const id = D.w.button?.[0]; tick(); paper(.4, 2000, .12); hush(); import('./land-poem.js').then(m => m.visit('button', { title: D.a[id]?.t, read: () => read(id, () => null) })).catch(() => { }); } }; // 點了會走進另一個地方的（鈕扣布偶 → 那間教室）
+async function look(a, id, part = a.all ? '*' : '') { // part：只看其中一樣（玩具安全區的一隻）；* 是一次全部
+  if (open_() === id + part) return putAway(); tick(); paper(.4, 2000, .12); const v = stage.view, n = D.a[a.a]; let L; try { L = a.im ||= a.few ? (await J('real/p-few.json'))[a.p] : await J(`real/p-${a.p}.json`); } catch { return L = null, wink('照片打不開，等一下再試'); } if (stage.view !== v || el.hidden) return;
+  const R = v.book, H = (R?.W || v).hots?.filter(h => h.key === id && h.g.parent) || [], d = v.d || v.hero?.p, h = part && part !== '*' ? H.find(q => q.part === part) : R?.nearH?.key === id && !a.all ? R.nearH : H.sort((p, q) => far(p.g, d, v) - far(q.g, d, v))[0], at = () => { const w = R?.side?.[id.slice(2)], z = WIDE[id]; return z && w?.g ? rectOf(w.g, v.camera, z) : rectOf(h?.g, v.camera, h?.s); }; hush();
+  if (a.all) { const P = L.map(([w, h, b, , n]) => ({ src: 'data:image/webp;base64,' + b, r: w / h, n, alt: a.t })), one = n => { const g = H.find(q => q.part === n)?.g; beside([P.find(p => p.n === n)], { key: id + n, name: a.t, at: () => rectOf(g, v.camera), car: v.car?.group && (() => rectOf(v.car.group, v.camera, CAR)) }); }; if (part !== '*') return one(part); const c = H.find(q => q.g.userData.under)?.g; return void spread(P, { key: id + part, name: a.t, at: () => rectOf(c, v.camera), pick: i => one(P[i].n) }); }
   beside(L.map(([w, h, b, v], i) => ({ v, src: 'data:image/webp;base64,' + b, r: w / h, alt: `${a.t}${L.length > 1 ? ' ' + (i + 1) : ''}` })), { key: id, name: a.t, at, car: v.car?.group && (() => rectOf(v.car.group, v.camera, CAR)), more: n && { t: `讀〈${n.t}〉`, go: () => read(a.a, at) }, done: q => { if (!q) paper(.3, 1300, .1); } });
 }
 const WIDE = { 'x-creek': { x: 6, y: .5, z: 3.4, dz: -.7, only: 1 }, 'x-sea': { x: 6, y: .5, z: 3.4, dz: -.7, only: 1 } }; // 野溪和海邊：整個場景都不擋

@@ -133,7 +133,7 @@ class Ball {
 // 路邊的：不多，隔得很遠，離已經有的東西也遠
 // 靠近時右下角出字，點進去看真的照片（主編 2026-12-25：「這些東西能夠比照那些文字作品出現字在右下角，點進去是照片嗎」）。
 // 名字照《補完計劃》；w 是作品，加〈〉；a 是書裡本來就有的那篇，照片下面可以接過去讀。照片在 real/p-*.json，點開才讀（tools/mkpics.py；few 是小張的幾樣，合在 real/p-few.json，因為裏世界最多放 512 個檔案）
-export const PICS = { 'x-cock': { t: '陳志明', p: 'cock', few: 1, a: 'buwan-03' }, 'x-space': { t: 'my space', w: 1, p: 'space', a: 'buwan-06' }, 'x-braid': { t: '吊辮子', w: 1, p: 'braid', few: 1 }, 'x-dino': { t: '恐龍', p: 'dino', few: 1 }, 'x-pony': { t: '彈簧馬', p: 'pony' }, 'x-ball': { t: '丸丸的球', p: 'ball', few: 1 }, 'x-trail': { t: '石頭路', p: 'trail' }, 'x-creek': { t: '野溪', p: 'brook' }, 'x-sea': { t: '第一次看海', p: 'sea' } };
+export const PICS = { 'x-cock': { t: '陳志明', p: 'cock', few: 1, a: 'buwan-03' }, 'x-space': { t: 'my space', w: 1, p: 'space', a: 'buwan-06' }, 'x-braid': { t: '吊辮子', w: 1, p: 'braid', few: 1 }, 'x-dino': { t: '恐龍', p: 'dino', few: 1 }, 'x-pony': { t: '彈簧馬', p: 'pony' }, 'x-ball': { t: '丸丸的球', p: 'ball', few: 1 }, 'x-trail': { t: '石頭路', p: 'trail' }, 'x-creek': { t: '野溪', p: 'brook' }, 'x-sea': { t: '第一次看海', p: 'sea' }, 'x-toys': { t: '玩具安全區', p: 'toys', all: 1 } };
 
 export class Roadside {
   constructor(rb, K) { this.rb = rb; this.w = rb.w; this.K = K; this.L = []; }

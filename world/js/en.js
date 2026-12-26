@@ -55,6 +55,7 @@ const D = {
   '石頭路': 'The stony path',
   '野溪': 'The wild creek',
   '第一次看海': 'First time seeing the sea',
+  '玩具安全區': 'Toy Safe Zone',
   '照片打不開，等一下再試': 'The photo won’t open. Try again in a moment.',
   '打不開，再按一次': 'It won’t open. Tap again.',
   '家打不開，再按一次': 'The house won’t open. Tap again.',

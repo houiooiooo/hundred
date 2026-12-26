@@ -12,6 +12,7 @@ function make() {
 .as-t{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;margin:-14px;padding:14px 0;width:calc(100% + 28px)}.as-t::-webkit-scrollbar{display:none}
 .as-t button{flex:0 0 100%;display:grid;justify-items:center;align-items:var(--al,center);padding:0 14px;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always}
 .as-t img{display:block;box-sizing:border-box;border:${PAD}px solid #fffdf8;background:#e4dccd;border-radius:3px;box-shadow:0 5px 18px rgba(20,14,8,.34),0 1px 3px rgba(20,14,8,.3)}
+.as.all{pointer-events:none}.as-g{position:absolute;pointer-events:auto;transition:opacity .25s}.as-g img{display:block;width:100%;height:100%;box-sizing:border-box;border:4px solid #fffdf8;background:#e4dccd;border-radius:3px;box-shadow:0 5px 18px rgba(20,14,8,.34),0 1px 3px rgba(20,14,8,.3)}
 .as-t button{position:relative}.as-t video{position:absolute;box-sizing:border-box;object-fit:cover;border-radius:1px;opacity:0;transition:opacity .25s;pointer-events:none}.as-t video.on{opacity:1}
 .as-x{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center}.as-x::before{content:'';position:absolute;inset:7px;border-radius:50%;background:#fffdf8;box-shadow:0 1px 6px rgba(20,14,8,.36)}.as-x svg{position:relative;width:16px;height:16px;fill:none;stroke:#1a1a1a;stroke-width:2;stroke-linecap:round}
 .as-b{display:flex;justify-content:center;padding-top:6px}.as-n{position:absolute;left:0;top:0;pointer-events:none}
@@ -21,7 +22,7 @@ function make() {
   el = document.createElement('div'); el.className = 'as'; el.hidden = true; el.setAttribute('role', 'group'); app.append(el);
   // 照片開著的時候，畫面上的第一下只是收起照片，不會順便開車或點到別的
   app.addEventListener('pointerdown', e => { if (now && e.target === stage.canvas) { e.stopPropagation(); e.preventDefault(); close(); } }, true);
-  addEventListener('keydown', e => { if (!now) return; if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (now.L.length > 1 && /^Arrow(Left|Right)$/.test(e.key) && el.contains(document.activeElement)) { e.stopPropagation(); step(e.key === 'ArrowLeft' ? -1 : 1); } }, true);
+  addEventListener('keydown', e => { if (!now) return; if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (!now.all && now.L.length > 1 && /^Arrow(Left|Right)$/.test(e.key) && el.contains(document.activeElement)) { e.stopPropagation(); step(e.key === 'ArrowLeft' ? -1 : 1); } }, true);
 }
 // 一樣東西在畫面上佔哪一塊。g 是 3D 物件；空的牌子用 s（世界裡的大小；only 是不管形狀、只看這個大小）
 const boxes = new WeakMap();
@@ -60,6 +61,7 @@ function play(q, v, b) { if (matchMedia('(prefers-reduced-motion:reduce)').match
 function step(d) { const q = now, n = q.L.length, i = (q.i + d + n) % n; q.track.scrollTo({ left: i * q.track.clientWidth, behavior: Math.abs(i - q.i) > 1 || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
 function run(t) {
   const q = now; if (!q) return; requestAnimationFrame(run); const dt = Math.min(.05, (t - (q.t || t)) / 1000); q.t = t; const r = stage.view === q.view ? q.at() : null, w = stage.w, h = stage.h; const seen = r && r.x1 > 8 && r.x0 < w - 8 && r.y1 > 40 && r.y0 < h - 8; if (!seen) { q.lost = (q.lost || 0) + dt; if (stage.view !== q.view || q.lost > .5) close(); return; } q.lost = 0;
+  if (q.all) { const o = q.r0, dx = (r.x0 + r.x1 - o.x0 - o.x1) / 2, dy = (r.y0 + r.y1 - o.y0 - o.y1) / 2; if (Math.hypot(dx, dy) > 170) return close(); q.x = dx; q.y = dy; el.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`; return; }
   q.rect = r; q.car = q.carAt?.() || null; sync(q); follow(q); if (!q.hop && (q.chk = (q.chk || 0) + dt) > .35 && t - (q.mv || 0) > 400) { q.chk = 0; place(q); } const k = 1 - Math.exp(-9 * dt); q.x += (q.p.x - q.x) * k; q.y += (q.p.y - q.y) * k; el.style.transform = `translate3d(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px,0)`;
 }
 export const open_ = () => now?.key ?? null;
@@ -67,10 +69,19 @@ export function close(quiet) { const q = now; if (!q) return; now = null; el.cla
 // L：[{src, r, alt}]；at()：那樣東西現在在畫面哪裡；car()：查理在哪裡（能不擋就不擋）；more：{t, go} 照片下面可以接過去讀的那篇
 export function beside(L, { i = 0, key = '', at, car, more, done, name = '' }) {
   if (!L.length) return done?.(); make(); if (now) close(true); const rect = at() || { x0: stage.w * .4, x1: stage.w * .6, y0: stage.h * .5, y1: stage.h * .6 }, many = L.length > 1;
-  el.innerHTML = `<div class="as-t">${L.map((p, k) => `<button${many ? '' : ' tabindex="-1"'}><img alt="" draggable="false">${p.v ? '<video muted loop playsinline webkit-playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>' : ''}</button>`).join('')}</div>${many ? `<div class="as-n">${L.length < 8 ? `<span>${L.map(() => '<i></i>').join('')}</span>` : '<b></b>'}</div>` : ''}${more ? '<div class="as-b"><a role="button" tabindex="0"></a></div>' : ''}<button class="as-x" aria-label="收起照片">${X}</button>`;
+  el.classList.remove('all'); el.innerHTML = `<div class="as-t">${L.map((p, k) => `<button${many ? '' : ' tabindex="-1"'}><img alt="" draggable="false">${p.v ? '<video muted loop playsinline webkit-playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>' : ''}</button>`).join('')}</div>${many ? `<div class="as-n">${L.length < 8 ? `<span>${L.map(() => '<i></i>').join('')}</span>` : '<b></b>'}</div>` : ''}${more ? '<div class="as-b"><a role="button" tabindex="0"></a></div>' : ''}<button class="as-x" aria-label="收起照片">${X}</button>`;
   const q = now = { L, i, key, at, carAt: car, done, view: stage.view, rect, r0: rect, car: car?.() || null, foot: more ? 44 : 0, track: el.querySelector('.as-t'), x_: el.querySelector('.as-x') }; el.setAttribute('aria-label', name || '照片'); el.querySelectorAll('.as-t img').forEach((m, k) => { m.alt = L[k].alt || name || ''; });
   el.hidden = false; place(q, true); el.style.transform = `translate3d(${q.x}px,${q.y}px,0)`; q.x_.onclick = () => close(); q.track.onclick = () => { if (many) step(1); }; if (more) { const a = el.querySelector('a'); a.textContent = more.t; a.onclick = () => { close(true); more.go(); }; a.onkeydown = e => { if (e.key === 'Enter') a.click(); }; }
   q.track.onscroll = () => { if (!q.skip) { q.mv = performance.now(); sync(q); } }; mark(q); load(q, i); load(q, i + 1); requestAnimationFrame(() => { el.classList.add('on'); }); requestAnimationFrame(run); return q;
+}
+// 一個場景的照片一次全部浮出來，排在場景上面和下面；點其中一張就放大成那一張（主編 2026-12-26：「大場景可以點下去同時一起出現」）
+export function spread(L, { key = '', at, done, name = '', pick }) {
+  make(); if (now) close(true); const R = room(), r0 = at() || { x0: stage.w * .3, x1: stage.w * .7, y0: stage.h * .45, y1: stage.h * .6 }, W = R.x1 - R.x0, H = R.y1 - R.y0, n = L.length, G = 8, cap = app.clientWidth < 900 ? 176 : 230, sh = (r0.y1 - r0.y0) * .1, top = clamp(r0.y0 + sh - R.y0, 0, H), bot = clamp(R.y1 - r0.y1 + sh, 0, H), rs = L.map(p => p.r || .75);
+  const cut = k => { const o = []; if (!k) return [[]]; for (const f of k > 3 ? [[k], [Math.floor(k / 2), Math.ceil(k / 2)]] : [[k]]) o.push(f); return o; }; let best = null; // 上面幾張、下面幾張、各排幾列：挑照片最大的那種
+  for (let a = 0; a <= n; a++) for (const A of cut(a)) for (const B of cut(n - a)) { let i = 0, m = 1e9; const rows = [[A, top], [B, bot]].flatMap(([K, z]) => K.map(c => { const s = rs.slice(i, i + c), h = Math.min(cap, z / K.length - G, (W - G * (c - 1)) / s.reduce((p, q) => p + q, 0)); const q = { i, c, h }; i += c; m = Math.min(m, h); return q; })); if (!best || m > best.m) best = { m, rows, a: A.length }; }
+  const P = [], put = (q, y) => { const w = rs.slice(q.i, q.i + q.c).reduce((p, v) => p + v * q.h + G, -G); let x = clamp((r0.x0 + r0.x1) / 2 - w / 2, R.x0, R.x1 - w); for (let i = q.i; i < q.i + q.c; i++) { P.push([x, y, rs[i] * q.h, q.h]); x += rs[i] * q.h + G; } }; best.rows.forEach(q => { q.h = Math.max(48, q.h); }); { const U = best.rows.slice(0, best.a), D = best.rows.slice(best.a); let y = clamp(r0.y0 + sh - U.reduce((p, q) => p + q.h + G, 0), R.y0, R.y1); for (const q of U) { put(q, y); y += q.h + G; } y = Math.min(r0.y1 - sh + G, R.y1 - D.reduce((p, q) => p + q.h + G, -G)); for (const q of D) { put(q, y); y += q.h + G; } }
+  el.classList.add('all'); el.style.width = ''; el.innerHTML = L.map((p, i) => `<button class="as-g" style="left:${P[i][0].toFixed(1)}px;top:${P[i][1].toFixed(1)}px;width:${P[i][2].toFixed(1)}px;height:${P[i][3].toFixed(1)}px"><img alt="" draggable="false" src="${p.src}"></button>`).join(''); el.setAttribute('aria-label', name || '照片');
+  const q = now = { L, key, at, done, all: 1, view: stage.view, r0, i: 0 }; el.querySelectorAll('.as-g').forEach((b, i) => { b.firstChild.alt = L[i].alt || name; b.onclick = () => { close(true); pick?.(i); }; }); el.hidden = false; el.style.transform = 'none'; requestAnimationFrame(() => { el.classList.add('on'); }); requestAnimationFrame(run); return q;
 }
 
 // ── 文章浮在旁邊讀（主編 2026-12-26：「文章不要把整個畫面都佔了，浮現在旁邊。但要好閱讀、可以閱讀」）──
