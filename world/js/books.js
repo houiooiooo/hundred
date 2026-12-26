@@ -28,9 +28,9 @@ function spines() { // 書名照書的高度縮小：Safari 上下都有工具�
 }
 export function enter() { stage.show(null); } export function leave() { if (cur) leaf.close(true); sb?.leave(); }
 let sb = null; async function walkIn(from) { tick(); paper(.5, 1700, .14); try { sb = await import('./tome.js'); sb.source(piece); await sb.open(root, from); track('world_island', { from: 'shelf' }); } catch (e) { console.error(e); return import('./app.js').then(m => m.toast('這本書打不開，再按一次')); } mem.set('last', { b: 'baiqian', i: 0 }); root.querySelectorAll('.bk-s i').forEach(q => q.remove()); root.querySelector('[data-b="baiqian"]').insertAdjacentHTML('beforeend', '<i></i>'); } // 百千的書：不是目錄，是場景
-// 遇見過的：薄薄一本小冊，點照片就去書世界找牠，點篇名就讀（met.js）
+// 遇見過的：薄薄一本小冊，點照片就去書世界找牠，點篇名就讀（本子在 tome.js）
 async function notebook(from, at) {
-  from?.classList.add('out'); setTimeout(() => from?.classList.remove('out'), 500); if (!at) { tick(); paper(.5, 1700, .14); } const [m, t] = await Promise.all([import('./met.js'), import('./tome.js')]); t.source(piece); sb = t;
+  from?.classList.add('out'); setTimeout(() => from?.classList.remove('out'), 500); if (!at) { tick(); paper(.5, 1700, .14); } const t = await import('./tome.js'), m = t.note; t.source(piece); sb = t;
   await m.open(root, await t.pages(), { at, async go(q, el) { const n = m.place(); m.close(true); try { if (ROAD[q.k]) { const a = await import('./app.js'); await a.openPage('today'); return a.toRoad?.(q.k); } await t.open(root, el, () => notebook(null, n), q); track('world_island', { from: 'met' }); } catch (e) { console.error(e); notebook(null, n); import('./app.js').then(m => m.toast('這座島打不開，再按一次')); } }, read: id => t.readPage(id, root) });
 }
 const ROAD = { 'x-creek': 1, 'x-sea': 1, 'x-trail': 1 }; // 地圖自己的一段，搬不上島：回到路上，查理停在旁邊
