@@ -1,7 +1,7 @@
 // 筆記本：一頁一頁空白，寫什麼就原樣留著，全部存在這支手機裡，沒有任何往外傳的程式。交出去＝複製全文、分享照片，由本人按。
 // e 紀錄（文字，開機一次讀進來）、p 照片小圖與資料、b 照片大圖、m 雜項（開頭的話、交過的幾批、刪掉但交過的）
 {
-  const VER = '12/26 15:23', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
+  const VER = '12/26 17:13', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), P2 = n => String(n).padStart(2, '0'), WK = '日一二三四五六';
   const key = t => { const d = new Date(t); return `${d.getFullYear()}-${P2(d.getMonth() + 1)}-${P2(d.getDate())}`; }, hm = t => { const d = new Date(t); return `${P2(d.getHours())}:${P2(d.getMinutes())}`; }, noon = k => new Date(k + 'T12:00').getTime();
   const full = k => `${k}（${WK[new Date(noon(k)).getDay()]}）`, md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`, fmt = n => (Math.round(n * 10) / 10).toLocaleString('en-US'), clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600); return (h ? h + ':' + P2(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + P2(s % 60); }, dur = ms => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h} 小時${m % 60 ? ` ${m % 60} 分` : ''}` : `${m} 分`; };
   const RULE = 'life/NOTEBOOK.md'; // 收到的 AI 照這份做，做法不寫在複製的文字裡（主編 2026-12-25）
@@ -160,7 +160,7 @@
   function old(s) { const m = {}; for (const [, a, t] of s.text.matchAll(/^── .*?照片 ([\d、]+)　(#\w+)$/gm)) for (const n of a.split('、')) m[n] ??= t; s.pics = s.pics.map((p, i) => ({ ...p, tag: p.tag || m[i + 1] || '' })); stock(); } // 更早那幾批沒存代號，從文字裡找
   function paper() {
     if (S.pick) return; foot(); /* 正在挑的時候，背後備好照片也不要把清單蓋掉 */ const b = $('#s-send .body'), y = b.scrollTop, k = S.pics.length, big = [...INFO.values()].reduce((a, p) => a + (p.n || 0), 0), old = S.range === 'old', h = S.raw ? '長按字，自己選' : S.done ? '複製好了' : old ? `${md(key(S.t))} ${hm(S.t)} 交的` : S.n ? `最近七天，${S.n} 頁` : '還沒有東西';
-    b.innerHTML = `<h2>${h}</h2>${S.raw ? `<div class="pre">${esc(S.text)}</div>` : ''}${S.n ? `${S.done ? '' : `<button class="wide" data-copy>${old ? '再複製一次' : '複製'}</button>`}${k ? `<button class="wide" data-share ${S.files ? '' : 'disabled'}>照片 ${k} 張</button>` : ''}<div class="go2"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div>` : ''}${canPick().length ? '<button class="wide" data-pick>挑幾頁</button>' : ''}
+    b.innerHTML = `<h2>${h}</h2>${S.raw ? `<div class="pre">${esc(S.text)}</div>` : ''}${S.n ? `${S.done ? '' : `<button class="wide" data-copy>${old ? '再複製一次' : '複製'}</button>`}${k ? `<button class="wide" data-share ${S.files ? '' : 'disabled'}>照片 ${k} 張</button>` : ''}<div class="go2"><a href="claude://">Claude</a><a href="chatgpt://">ChatGPT</a></div>` : ''}${canPick().length ? '<button class="wide" data-pick>挑幾頁</button>' : ''}
 <details${S.open ? ' open' : ''}><summary>其他</summary>
 ${past.slice(old ? 1 : S.done ? 1 : 0, 5).map(p => `<div class="row"><span>${md(key(p.t))} ${hm(p.t)}，${p.n} 頁</span><button data-old="${past.indexOf(p)}">再拿一次</button></div>`).join('')}
 <div class="row"><span>最近七天</span><button data-range="week">拿出來</button></div>
