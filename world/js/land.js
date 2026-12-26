@@ -6,10 +6,44 @@ import { M, materials, zones, lamps, mine, tinted, glow, pool, word, rnd, pick, 
 import { load, drop } from './land-skin.js';
 import { anyCat, cat, catMove, HERO } from './land-cat.js';
 import { build } from './land-scenes.js';
+import { ensure } from './land-more.js';
 import { terrain, sea, ground, inWorld, road, SEA, HILL, ISLES, SETS, MV, lay, at, wave } from './land-places.js';
-import { deal } from './land-draw.js';
+import { PLOTS, FIXED } from './land-places.js';
+import { CAST } from './land-cast.js';
+import { raw } from './land-skin.js';
 import { mood, air, dome, Water, fall } from './land-sky.js';
 import { cast, Walker } from './land-cast.js';
+// ── 原本是 land-draw.js（併進來省檔案數）──
+const { deal } = (() => {
+// 百千的書｜這次誰來。地的位置不動，每次進來抽誰站上去；場景和角色分開抽，沒遇過的先出來，最近遇過的排後面。
+// 新的場景加進 land-places.js 的 SETS、land-scenes.js 的 MAKE，就在池子裡了。
+
+const mem = (k = 'bw.met') => ({ get() { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, set(o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch { } } });
+const rare = (L, met) => L.map(k => [k, (met[k] || 0) + Math.random() * 3.2e8]).sort((a, b) => a[1] - b[1]).map(q => q[0]); // 沒遇過的先，最近遇過的後
+const HOW = 12, WHO = 16, SLOTS = 12, FRONT = ['bench', 'bird', 'store', 'temple']; // 一次幾個場景、幾種角色、場景最多用幾盞燈；下橋先看到的幾塊地
+const ALWAYS = ['maru'], AIR = ['cloud', 'flocks']; // 一定在的；天上的，不算在名額裡
+
+let P = null; const path = () => P ||= road.getSpacedPoints(360);
+const rim = (x, z, w, d, q) => Math.pow(Math.pow(Math.abs(q.x - x) / w, 2.4) + Math.pow(Math.abs(q.z - z) / d, 2.4), 1 / 2.4);
+const apart = (a, b, g) => Math.max(Math.abs(a[0] - b[0]) - a[2] - b[2], Math.abs(a[1] - b[1]) - a[3] - b[3]) >= g;
+const fit = {}; // 這個場景放這塊地，會不會壓到路、壓到固定的小島、跑出世界
+function fits(k, i) {
+  const id = k + i; if (id in fit) return fit[id]; const s = SETS[k], p = PLOTS[i]; if (s.only) return fit[id] = s.only === p[2]; if (p[2] === s.plot) return fit[id] = true;
+  const [x, z] = p, m = 1 + 1.55 / Math.min(s.w, s.d); return fit[id] = Math.abs(x) + s.w < 42.5 && z - s.d > -82 && FIXED.every(f => apart([x, z, s.w, s.d], f, .7)) && path().every(q => rim(x, z, s.w, s.d, q) > m);
+}
+const side = i => { const [x, z] = PLOTS[i]; return Math.min(...path().map(q => Math.hypot(q.x - x, q.z - z))); }; // 離路多遠
+function seat(list, need = []) { // 大的先挑地
+  const on = {}, used = [], left = PLOTS.map((_, i) => i); for (const k of list) { const s = SETS[k], L = left.filter(i => fits(k, i) && used.every(u => apart([PLOTS[i][0], PLOTS[i][1], s.w, s.d], u, 1.1))); if (!L.length) continue; const f = L.filter(i => FRONT.includes(PLOTS[i][2])), i = need.includes(k) ? L.map(j => [side(j), j]).sort((a, b) => a[0] - b[0])[Math.floor(Math.random() * Math.min(3, L.length))][1] : f.length && Math.random() < .45 ? f[Math.floor(Math.random() * f.length)] : L[Math.floor(Math.random() * L.length)]; on[k] = i; used.push([PLOTS[i][0], PLOTS[i][1], s.w, s.d]); left.splice(left.indexOf(i), 1); } return on;
+}
+// need：查理載著的客人要去的地方，一定要有
+function deal({ away = [], need = [], only, who, how = HOW } = {}) { // → { on: { 場景: 第幾塊地 }, who: [角色] }
+  const M = mem(), met = M.get(), now = Date.now(), all = Object.keys(SETS).filter(k => !SETS[k].rest && (SETS[k].skin || []).every(raw)); let want = only || [...need.filter(k => all.includes(k)), ...rare(all.filter(k => !need.includes(k)), met)], lamp = 0; const pick = []; for (const k of want) { const n = SETS[k].lamp?.length || 0; if (!only && (pick.length >= how || lamp + n > SLOTS)) continue; lamp += n; pick.push(k); }
+  const size = k => SETS[k].w * SETS[k].d + (SETS[k].only ? 999 : 0), big = [...pick].sort((a, b) => size(b) - size(a)); let best = null, bs = -1; for (let n = 0; n < 24; n++) { const on = seat(big, need), front = Object.values(on).filter(i => FRONT.includes(PLOTS[i][2])).length, s = Object.keys(on).length * 3 + Math.min(front, 3) * 2 + need.filter(k => k in on).length * 40 + Math.random(); if (s > bs) { bs = s; best = on; } }
+  const L = Object.keys(CAST).filter(k => !away.includes(k) && !CAST[k].rest), cast = who || [...L.filter(k => ALWAYS.includes(k) || AIR.includes(k)), ...rare(L.filter(k => !ALWAYS.includes(k) && !AIR.includes(k)), met).slice(0, WHO)];
+  if (!only) { for (const k of [...Object.keys(best), ...cast]) met[k] = now; M.set(met); } return { on: best, who: L.filter(k => cast.includes(k)) };
+}
+return { deal };
+})();
 export const ready = () => Promise.all([load('books/skins.json'), load('beast/beast.json'), load('beast/dream.json')]); export { mood };
 
 // 每一塊地有自己的時間，深淺不同：[x, z, 範圍, 濃度, 顏色]。操場快天亮了，山腰還留著一點傍晚，咖啡廳那一小塊是陰天的白天
@@ -26,7 +60,7 @@ export class Land {
     Object.assign(this, { texts: [], show: null, hots: [], spots: [], boxes: [], perch: [], roofs: [], flags: [], cast: [], trail: [], still: [], pulse: [], nod: 0, tw: 0, bass: 0, blink: 0, spin: 0, rattle: 0, saltUp: 0, ufoUp: 0, crack: 0, wind: 0, fx: null, keep: [], acts: [], sw: [], ks: [], room: [9e3, 9001, 9e3, 9001], door: [9e3, 9e3] });
     if (!opt.slow) for (const _ of this.raise());
   }
-  static async grow(on, opt, breath) { const L = new Land(on, { ...opt, slow: 1 }); for (const _ of L.raise()) await breath(); return L; } // 過橋的時候，一小步一小步蓋起來
+  static async grow(on, opt, breath) { const D = opt.deal || deal(opt); for (const k of await ensure(Object.keys(D.on))) delete D.on[k]; const L = new Land(on, { ...opt, deal: D, slow: 1 }); for (const _ of L.raise()) await breath(); return L; } // 過橋的時候，一小步一小步蓋起來
   *raise() {
     const S = this.scene, md = this.md, opt = this.opt; this.dome = dome(this); this.dome.material.uniforms.star.value = md.star; this.sky(); yield; ground(0, 0); yield; this.ground = yield* terrain(this); yield; this.sea = sea(this); this.water = new Water(this, this.sea); { const u = this.water.u; u.wv.value = md.wave; u.rn.value = md.rain; u.body.value.copy(md.body); u.lit.value = md.moon; } this.fall = fall(this, md); this.ringsUp(); yield; yield* build(this); this.extras(); yield; this.boxes.forEach(b => { b.thin = (b.x1 - b.x0) * (b.z1 - b.z0) < .3; }); this.hero = this.newHero(); yield; yield* cast(this, this.deal.who); this.settle(); this.cam = { x: 0, z: -9, d: 200, w: 0, y: 0 }; this.goal = { ...this.cam }; this.follow = false; this.intro = 0; this.next = 6; this.noReflect = [...this.plants, ...(this.fall ? [this.fall.g] : []), this.bed, ...this.rings]; S.traverse(o => { if (o.isMesh && !o.userData.air) o.matrixWorldNeedsUpdate = true; }); this.up_ok = 1;
   }

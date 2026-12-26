@@ -48,6 +48,7 @@ export const POSE = {
     head: [.81, .166, -.03, -.06, .4, -.4], axis: [[-.5, .19, 0], [.5, .21, 0]], dn: [0, 0, 1], neck: [.53, .22, .16, -1.57], scale: .95, off: [.12, 0], mouth: 0, nap: 1,
   },
 };
+POSE.doze = { ...POSE.sleep, shut: 1, grid: .026 }; // 深夜在路上睡的時候：眼睛全閉（主編 2026-12-26「深夜」）
 // 三歲：花蓮石頭路那張舊照。毛色偏橘、還沒有白鬍子，身體瘦一點，嘴巴開開的，戴一條咖啡色皮項圈
 POSE.young = { ...POSE.stand, mouth: 1, seg: POSE.stand.seg.map(q => { const s = [...q]; if (s[4] === 'body') { s[1] *= .94; s[3] *= .9; } return s; }), grid: .025, coat: { tan: '#8d5c38', gold: '#b28a63', dark: '#2a1c13', face: '#a5764c', white: '#efe6da', beard: '#c9b6a0' } };
 // 頭：以頭骨中心為原點，往 +x 看
@@ -115,8 +116,8 @@ function ear(side, lean, yaw = -.38, big = 1, pink = K0.pink) {
 }
 
 // 睡著的眼睛：上下眼皮沒閉緊，中間一條白白的、帶點粉紅。嘴邊黑黑的一條，腳掌的肉球朝外
-function nap(k, hd, out) {
-  if (POSE.sleep.shut) for (const s of [1, -1]) k.tube([[.078, .068, .1 * s], [.094, .054, .1035 * s], [.114, .046, .101 * s], [.134, .047, .093 * s], [.148, .057, .083 * s]], .0052, '#1a120e', { seg: 18 }); // 眼睛全閉（深夜在外面睡的時候）
+function nap(k, hd, out, shut) {
+  if (shut) for (const s of [1, -1]) k.tube([[.078, .068, .1 * s], [.094, .054, .1035 * s], [.114, .046, .101 * s], [.134, .047, .093 * s], [.148, .057, .083 * s]], .0052, '#1a120e', { seg: 18 }); // 眼睛全閉（深夜在外面睡的時候）
   else for (const s of [1, -1]) { const z = .098 * s, o = { ry: -.5 * s, rz: .42, order: 'YXZ' }; k.sph(.029, '#120d0b', { x: .11, y: .0535, z: z * .885, sx: 1.1, sy: .62, sz: .45, ...o }).sph(.0205, '#dfc3b9', { x: .1125, y: .0495, z: z * .955, sx: 1.45, sy: .34, sz: .52, ...o }).sph(.009, '#cf8f84', { x: .1305, y: .0565, z: z * .94, sx: 1, sy: .66, sz: .7, ...o }).cap(.0058, .038, '#1c1410', { x: .1105, y: .0615, z: z * .965, ry: -.5 * s, rz: 1.98, order: 'YXZ' });
     k.tube([[.325, -.078, .036 * s], [.27, -.092, .052 * s], [.21, -.105, .064 * s], [.16, -.119, .068 * s], [.125, -.131, .06 * s]], .0045, '#1d1512', { seg: 16 }); for (let i = 0; i < 7; i++) k.tube([[.255 + i % 4 * .022, -.045 - (i >> 2) * .022, .058 * s], [.27 + i % 4 * .026, -.052 - i * .004, .1 * s], [.262 + i % 4 * .034, -.075 - i * .006, .142 * s]], .0008, '#2a221e', { seg: 5 }); }
   k.base = out; const pad = (x, y, z, r, sy = 1, sx = 1) => k.sph(r, '#3a2e27', { x, y, z, sz: .55, sy, sx, rx: -.3 }); pad(.655, .088, .418, .03, .8, 1.15); [[-.052, .058, .0185], [-.021, .036, .0205], [.017, .034, .0205], [.05, .054, .0185]].forEach(([a, y, r]) => pad(.655 + a, y, .446 - Math.abs(a) * .28, r, 1.2)); k.base = hd;
@@ -127,7 +128,7 @@ export function marumaru(k, pose = 'stand', small = false) { // small：整個�
   G.applyMatrix4(out); k.solid.push(G); if (P.face) { P.face(k, out, out.clone().multiply(new T.Matrix4().compose(new T.Vector3(...P.head.slice(0, 3)), new T.Quaternion().setFromEuler(new T.Euler(roll, turn, tilt, 'YZX')), new T.Vector3(1, 1, 1)))); k.base = keep; return; }
   const hd = out.clone().multiply(new T.Matrix4().compose(new T.Vector3(...P.head.slice(0, 3)), new T.Quaternion().setFromEuler(new T.Euler(roll, turn, tilt, 'YZX')), new T.Vector3(1, 1, 1)));
   (P.nap ? [[1, .5, -.85, 1.14, hex('#5d3d33')], [-1, -.12, -.38, 1.05]] : [[1, .34], [-1, .5]]).forEach(([s, ...l]) => { const g = ear(s, ...l); g.applyMatrix4(hd); if (k.tag && !P.nap) k.tag.push([k.solid.length, s > 0 ? 0 : 1, new T.Vector3(-.035, .085, s * .082).applyMatrix4(hd)]); if (P.nap && s > 0) k.ear = { i: k.solid.length, a: new T.Vector3(-.035, .085, .082).applyMatrix4(hd) }; k.solid.push(g); });
-  k.base = hd; if (P.nap) nap(k, hd, out); else for (const s of [1, -1]) k.sph(.03, '#5b3115', { x: .112, y: .05, z: .083 * s }).sph(.0185, '#120d0b', { x: .1275, y: .051, z: .0935 * s }).sph(.0055, '#fff', { x: .142, y: .063, z: .094 * s });
+  k.base = hd; if (P.nap) nap(k, hd, out, P.shut); else for (const s of [1, -1]) k.sph(.03, '#5b3115', { x: .112, y: .05, z: .083 * s }).sph(.0185, '#120d0b', { x: .1275, y: .051, z: .0935 * s }).sph(.0055, '#fff', { x: .142, y: .063, z: .094 * s });
   k.sph(.041, '#171312', { x: .356, y: -.03, sx: .85, sy: .86, sz: 1.12 }); if (P.mouth && k.tag) k.tag.push([k.solid.length, 2, new T.Vector3(.2, -.1, .012).applyMatrix4(hd)], [k.solid.length + 1, 2, new T.Vector3(.2, -.1, .012).applyMatrix4(hd)]); if (P.mouth) k.cap(.034, .13, '#d9828a', { x: .245, y: -.13, z: .012, rz: 1.35, sz: 1.25, sx: .42 }).cap(.033, .08, '#d9828a', { x: .335, y: -.175, z: .016, rz: .35, sz: 1.25, sx: .4 });
   // 銀鍊子
   const [nx, ny, r, a] = P.neck, L = small ? 0 : 26, ring = new T.TorusGeometry(.021, .0075, 5, 9); k.base = out.clone().multiply(new T.Matrix4().compose(new T.Vector3(nx, ny, 0), new T.Quaternion().setFromEuler(new T.Euler(0, 0, a)), new T.Vector3(1, 1, 1)));
@@ -164,10 +165,10 @@ vR=position;vN=normal;transformed=hm*(transformed-nk)+nk;transformed=tm*(transfo
     // 睡著時鏡頭靠很近：毛一根一根的，黑的底、金的尖
     fur(s); DITHER(s, 'n<uF'); }; m.customProgramCacheKey = () => 'pup';
   const poses = pups, mesh = new T.Mesh(new T.BufferGeometry(), m); mesh.castShadow = true; const grp = new T.Group(); grp.add(mesh);
-  const o = { group: grp, mesh, fade: u.uF, st: 'lie', t: 9, wag: 0, wagW: 0, hx: 0, hy: 0, hz: 0, pose(p) { const q = poses[p] ||= make(p); mesh.geometry = q.g; u.fz.value = p === 'sleep' ? .85 : 0; u.nk.value.copy(q.neck); u.tl.value.copy(q.tail); this.st = p; },
+  const o = { group: grp, mesh, fade: u.uF, st: 'lie', t: 9, wag: 0, wagW: 0, hx: 0, hy: 0, hz: 0, pose(p) { const q = poses[p] ||= make(p); mesh.geometry = q.g; u.fz.value = POSE[p].nap ? .85 : 0; u.nk.value.copy(q.neck); u.tl.value.copy(q.tail); this.st = p; },
     poke() { this.t = 0; this.up = true; this.hop = null; }, rest() { this.up = false; if (this.st === 'sit') this.hop = { k: 0, to: 'lie' }; },
-    sleep(on) { if ((this.st === 'sleep') === !!on) return; this.up = false; this.hop = null; this.fk = 9; this.wag = this.hx = this.hy = this.hz = 0; this.pose(on ? 'sleep' : 'lie'); }, flick() { if (this.fk > .12) this.fk = 0; },
-    tick(dt, now) { if (this.st === 'sleep') { const t = this.fk += dt, f = t < 1.1 ? Math.sin(Math.min(1, t / .13) * Math.PI) + (t > .24 ? .75 * Math.sin(Math.min(1, (t - .24) / .12) * Math.PI) : 0) : 0, b = Math.sin(now * 1.25), sy = 1 + (b > 0 ? b : b * .6) * .016; u.hd.value.set(f * .75, f * -.3, f * -.34); u.tw.value = 0; mesh.position.y = 0; mesh.scale.set(1, sy, 1 + (sy - 1) * .4); return t < 1.1; } // 睡著：只有呼吸；點一下，耳朵抖兩下
+    sleep(on, as = 'sleep') { if (!!POSE[this.st].nap === !!on) return; this.up = false; this.hop = null; this.fk = 9; this.wag = this.hx = this.hy = this.hz = 0; this.pose(on ? as : 'lie'); }, flick() { if (this.fk > .12) this.fk = 0; },
+    tick(dt, now) { if (POSE[this.st].nap) { const t = this.fk += dt, f = t < 1.1 ? Math.sin(Math.min(1, t / .13) * Math.PI) + (t > .24 ? .75 * Math.sin(Math.min(1, (t - .24) / .12) * Math.PI) : 0) : 0, b = Math.sin(now * 1.25), sy = 1 + (b > 0 ? b : b * .6) * .016; u.hd.value.set(f * .75, f * -.3, f * -.34); u.tw.value = 0; mesh.position.y = 0; mesh.scale.set(1, sy, 1 + (sy - 1) * .4); return t < 1.1; } // 睡著：只有呼吸；點一下，耳朵抖兩下
       // 抬頭、歪頭、搖尾巴，再坐起來
       this.t += dt; const S = (a, b, r) => a + (b - a) * (1 - Math.exp(-r * dt)), act = this.up; if (act && this.st === 'lie' && this.t > .75 && !this.hop) this.hop = { k: 0, to: 'sit' };
       let tx = 0, ty = 0, tz = Math.sin(now * .5) * .03; if (act) { const tilt = Math.sin(this.t * 1.15) > 0 ? 1 : -1; tz = this.t < .75 ? .1 : tilt * .33; ty = this.t < .75 ? -.42 : -.1; tx = this.st === 'sit' ? tilt * .12 : .1; } this.hx = S(this.hx, tx, 7); this.hy = S(this.hy, ty, 8); this.hz = S(this.hz, tz, 6); this.wag = S(this.wag, act ? 1 : 0, act ? 9 : 2.5); u.hd.value.set(this.hx, this.hy, this.hz); u.tw.value = this.wag * Math.sin(now * 19) * .62;

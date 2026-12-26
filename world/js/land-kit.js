@@ -29,7 +29,7 @@ export const realm = { z: zones, l: lamps, a: air }; export function realmNew() 
 export function inside(R, fn) { const o = { ...realm }, m = { ...M }; Object.assign(realm, { z: R.z, l: R.l, a: R.a }); if (R.M) Object.assign(M, R.M); try { return fn(); } finally { R.M = { ...M }; Object.assign(realm, o); Object.assign(M, m); } }
 const LAMP = `uniform vec4 lP[${NL}];uniform vec3 lC[${NL}];uniform float amb,sat;uniform vec3 sp;vec3 gSp;vec3 lampAt(vec3 p,vec3 n,vec3 e,float gl){vec3 s=vec3(0.);gSp=vec3(0.);for(int i=0;i<${NL};i++){vec3 d=lP[i].xyz-p;float q=dot(d,d)/(lP[i].w*lP[i].w),k=max(0.,1.-q);if(k<=0.)continue;d=normalize(d);vec3 c=lC[i]*k*k/(1.+q*7.);s+=c*(.2+.8*max(0.,dot(n,d)));if(gl>.01)gSp+=c*gl*pow(max(0.,dot(n,normalize(d+e))),mix(12.,90.,gl));}return s;}`;
 // ── 質地：近看才看得到的那一層。木紋、水泥、布、毛、鏽、烤漆，全部用算的，不用貼圖
-export const TY = { '-': 0, f: 1, h: 2, g: 3, u: 4, m: 5, w: 6, s: 7, b: 8, l: 9, r: 10, k: 11, c: 12, a: 13 }; // 素 布 髮 烤漆 毛 金屬 木 石 磚 葉 皮革 皮膚 瓷 柏油
+export const TY = { '-': 0, f: 1, h: 2, g: 3, u: 4, m: 5, w: 6, s: 7, b: 8, l: 9, r: 10, k: 11, c: 12, a: 13, q: 14 }; // 素 布 髮 烤漆 毛 金屬 木 石 磚 葉 皮革 皮膚 瓷 柏油 象皮
 const FINE = `varying vec4 vDt;float hh(vec3 p){p=fract(p*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fd(vec3 q){vec3 w=fwidth(q);return 1.-smoothstep(.35,1.1,max(w.x,max(w.y,w.z)));}float vf(vec3 q){float k=fd(q);return k>.01?mix(.5,vn(q),k):.5;}
 void fine(vec3 p,float ty,inout vec3 c,out float h,out float gl){h=0.;gl=0.;int t=int(ty+.5);float n=vf(p*3.1),m=vf(p*17.);
@@ -46,6 +46,7 @@ else if(t==9){float s=vf(p*31.),v=vf(p*vec3(140.,140.,140.));c*=.62+.5*n+.3*s*.6
 else if(t==10){float s=vf(p*70.);float w=smoothstep(.44,.5,vf(p*vec3(11.,17.,13.)));c*=.78+.24*n+.16*s;h=s*.0014+w*.0015;gl=.3*(.6+.6*n);}
 else if(t==11){c*=.93+.1*n+.06*m;h=vf(p*150.)*.0003;gl=.1;}
 else if(t==12){c*=.94+.08*n;gl=.85;}
+else if(t==14){vec3 q=p+(vf(p*13.)-.5)*.03,z=vec3(1.);if(p.y<.76){float u=max(smoothstep(.86,.92,p.z),smoothstep(.42,.3,p.y)*.6)*smoothstep(.76,.62,p.y);z=mix(z,vec3(.42,1.7,.42),u);}float a=abs(vf(q*z*31.)-.5),b=abs(vf(q*z*vec3(64.,56.,64.)+7.)-.5),e=abs(vf(q*z*vec3(128.,112.,128.)+3.)-.5),k=(1.-smoothstep(0.,.055,a))*.36+(1.-smoothstep(0.,.1,b))*.42+(1.-smoothstep(0.,.15,e))*.34;c*=1.1-.36*k;c*=.93+.14*n;h=-k*.0062+vf(p*230.)*.0012;gl=.05;}
 else if(t==13){float s=vf(p*46.),w=smoothstep(.40,.66,vf(p*.55+vec3(3.,0.,9.))*.65+vf(p*2.3)*.4);c*=.72+.5*s*.8;c*=mix(1.,.5,w);h=s*.004*(1.-w);gl=mix(.1,.95,w);h+=w*vf(p*7.)*.004;}
 }`;
 export function tinted(m, more, key = '', det = 'vec4(position,0.)') { // det：質地用哪個座標、哪一種
