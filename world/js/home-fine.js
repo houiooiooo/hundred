@@ -1,7 +1,8 @@
 // 家裡做細過的東西，照主編 2026-12-25 傳的照片做。編號、狀態、對照圖看 objects/README.md。
 // 做法跟 things-fine.js 一樣：一件家具合成一塊、一張共用的貼圖。單位 1 ＝ 平面圖 100（公分）。
 import * as T from '../vendor/three.js';
-import { mix, rnd, n3, sm, cl, lerp, C, once, card, deck } from './things-fine.js';
+import { mix, rnd, n3, sm, cl, lerp, C, once, card, deck, Fine } from './things-fine.js';
+import { meshOf } from './kit.js';
 import { has } from './fine-on.js';
 
 const PI = Math.PI, TAU = PI * 2, RED = '#b01f28', RD = '#7c1219';
@@ -59,12 +60,12 @@ export const HOME = { // (k, w, d)，跟 house.js 的 F 一樣
     pillow(k, .5, .36, .13, (x, y, z) => mix('#0f2219', '#34543f', .25 + .75 * n3(x * 7, y * 6, z * 9)), { x: bx + .1, y: .645, z: d * .17, rx: -.85, ry: PI / 2 - .12, rz: -.2, order: 'YXZ', sag: .1 }); // 墨綠絨布
     pillow(k, .33, .27, .12, '#ffffff', { x: bx + .1, y: .665, z: -d * .1, ry: PI / 2 + .1, rx: -.75, rz: .26, order: 'YXZ', cell: 'rosy', sag: .1 }); pillow(k, .3, .26, .12, '#f1efe9', { x: bx + .085, y: .67, z: -d * .3, ry: PI / 2 + .3, rx: -.62, rz: -.1, order: 'YXZ', cell: 'rosy', sag: .1 }); // 兩顆花抱枕
   },
-  // 6 塔羅桌：主編那塊方花布斜著鋪，角垂下桌緣，一副牌整齊疊好
+  // 6 塔羅桌：主編那塊方花布，中間那副牌另外放（下面的 pack），停在他離開塔羅桌時的樣子
   tarot(k, w) {
     const R = w * .5, Y = .482, wd = (x, y, z) => mix('#4b2f20', '#7d5337', .2 + .7 * n3(x * 5, y * 5, z * 22)); k.lathe([[0, 0], [R * .93, 0], [R * .985, -.006], [R, -.016], [R * .99, -.03], [R * .9, -.034]], wd, { y: Y - .001, n: 40, local: true }).lathe([[R * .84, -.028], [R * .8, -.05], [0, -.05]], '#4b2f20', { y: Y, n: 24 }).lathe([[0, .43], [.04, .43], [.034, .16], [.05, .1], [.034, .06], [0, .05]], '#5b3a27', { n: 12 }); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5; k.limb([[0, .11, 0], [Math.cos(a) * w * .2, .07, Math.sin(a) * w * .2], [Math.cos(a) * w * .36, .012, Math.sin(a) * w * .36]], .024, .016, '#5b3a27', { seg: 4, side: 6 }); }
     // 花布攤平擺正：剛好蓋住桌面，邊上均勻垂一小圈。圖從正上方直直貼下去，花叢在左、牌在正中間、蠟燭在正後面
     const dr = [0, .3, .6, .9, .985, 1.004, 1.012, 1.014, 1.018], dy = [.003, .003, .003, .003, .002, -.003, -.014, -.034, -.058], uv = [0, .27, .54, .8, .88, .905, .93, .965, 1]; k.face(56, 8, (u, v) => { const i = Math.round(v * 8), a = -u * TAU, r = R * dr[i] + (i > 6 ? .0035 * (i - 6) * Math.cos(a * 18) : 0); return [Math.cos(a) * r, Y + dy[i], Math.sin(a) * r]; }, (x, y) => y < Y - .05 ? '#cfc4c0' : '#ffffff', { cell: 'cloth', uv: (u, v) => { const r = uv[Math.round(v * 8)] * .5, a = -u * TAU; return [.5 + Math.cos(a) * r, .5 + Math.sin(a) * r]; } });
-    deck(k, .128, .056, { x: 0, y: Y + .004, z: .03 }); if (has(33)) lantern(k, 0, Y + .0035, LZ); else k.lathe([[0, 0], [.036, 0], [.041, .011], [.02, .013]], C.brass, { y: Y + .003, z: -.225, n: 14 }).cyl(.019, .021, .075, '#f1e6cf', { y: Y + .051, z: -.225, n: 12 }).sph(.0125, '#ffd27a', { y: Y + .106, z: -.225, sy: 1.8, layer: 'glow' });
+    if (has(33)) lantern(k, 0, Y + .0035, LZ); else k.lathe([[0, 0], [.036, 0], [.041, .011], [.02, .013]], C.brass, { y: Y + .003, z: -.225, n: 14 }).cyl(.019, .021, .075, '#f1e6cf', { y: Y + .051, z: -.225, n: 12 }).sph(.0125, '#ffd27a', { y: Y + .106, z: -.225, sy: 1.8, layer: 'glow' });
   },
   // 24 書櫃：咖啡木紋，下面兩層書往左斜，中間一層平放，櫃頂擺著他的東西。開口朝 +X，從外面看左邊是 +Z
   shelf(k, w, d) {
@@ -223,6 +224,17 @@ export function fanBlades(k) { // 四片大圓弧，轉軸朝 x
 }
 
 // 33 塔羅桌上的燭台：主編桌上那盞黑鐵燈籠（2026-12-25 22:10 傳的三張照片）。骨架跟桌子合成一塊；鏤空花紋是一張透明圖，夜裡的光另外做（candle）
+// 桌上那副牌：展開、疊好、打亂，跟著塔羅桌（tarot.js 存的 bw.t.v）；還沒在新的塔羅桌上換過，就是疊好（主編 2026-12-26：「我希望塔羅牌有三種狀態」）
+// 讓開後面的燭台，不超出桌面。full：桌上攤著牌，沒有地方再放別的東西
+export function pack(R, Y) {
+  const g = new T.Group(), W = .128, D = W * 1.722, t = .00066; let was = null;
+  const read = () => { try { const o = JSON.parse(localStorage.getItem('bw.t.v')); if (o?.m) return { m: o.m, n: o.d.length, p: o.p }; } catch { } return { m: 'stack', n: 78 }; };
+  const one = (k, x, y, z, r) => { const B = k.base; k.at(x, y, z, r); const q = rnd(x * 91 + z * 57); k.box(W, t, D, mix('#cdbf9f', '#f3ead2', q), { y: t / 2, r: 0 }).face(1, 1, (u, v) => [(u - .5) * W * .945, t + .0002, (v - .5) * D * .968], mix('#a79d95', '#ffffff', q), { cell: 'back' }); k.base = B; };
+  const put = { stack: (k, n) => deck(k, W, Math.max(.0015, n * .00072), { x: 0, y: Y + .004, z: .03 }),
+    fan: (k, n) => { const Q = .46, A = Math.min(.44, .012 * n); for (let i = 0; i < n; i++) { const a = n < 2 ? 0 : (i / (n - 1) * 2 - 1) * A; one(k, Math.sin(a) * Q, Y + .0046 + i * .00022, .115 + Q - Math.cos(a) * Q, -a); } },
+    mess: (k, n, p) => { const L = p?.length === n ? p : Array.from({ length: n }, (_, i) => { const a = rnd(i * 3.7) * TAU, q = Math.sqrt(rnd(i * 9.1 + 2)); return [Math.cos(a) * q * 1.9, Math.sin(a) * q * 1.9, rnd(i * 5.3) * TAU, i]; }), mx = Math.max(1.9, ...L.map(q => Math.abs(q[0]))), mz = Math.max(1.9, ...L.map(q => Math.abs(q[1]))); for (const [x0, z0, r, l] of L) { let x = x0 / mx * .27, z = .125 + z0 / mz * .15; const c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)), hx = (W * c + D * s) / 2, hz = (W * s + D * c) / 2, e = R - .012; if (Math.abs(x) < .106 + hx) z = Math.max(z, -.128 + hz); for (let j = 0; j < 12 && Math.hypot(Math.abs(x) + hx * .8, Math.abs(z) + hz * .8) > e; j++) { x *= .94; z = .1 + (z - .1) * .94; } if (Math.abs(x) < .106 + hx) z = Math.max(z, -.128 + hz); one(k, x, Y + .0046 + l * .00024, z, r); } } };
+  return { g, full: false, refresh() { const s = read(), key = JSON.stringify(s); this.full = s.m !== 'stack' && s.n > 0; if (key === was) return false; was = key; for (const o of [...g.children]) { g.remove(o); o.traverse(q => q.geometry?.dispose()); } if (!s.n) return true; const k = new Fine(); (put[s.m] || put.stack)(k, s.n, s.p); g.add(meshOf(k.build())); return true; } };
+}
 const LZ = -.235, LW = .0625, LP = .0485; // 放桌子後面正中間；半寬；花紋那片的半寬
 function lantern(k, x, y, z) {
   const B = k.base; k.at(x, y, z, 0); const ir = (a, b, c) => { const q = n3(a * 160, b * 160, c * 160); return q > .8 ? '#75777b' : mix('#17181a', '#313337', q); }, chip = (a, b, c) => { const q = n3(a * 210, b * 210, c * 210) * .6 + n3(a * 75, b * 75, c * 75) * .4; return q > .7 ? '#a3a5a8' : q > .63 ? '#55575b' : mix('#191a1c', '#33353a', q); }, IB = (a, b, c, o) => k.box(a, b, c, ir, { r: 0, ...o });

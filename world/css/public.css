@@ -32,7 +32,7 @@
 @media(min-width:900px){.cap{left:50%;right:auto;width:460px;margin-left:-230px;bottom:calc(var(--nav) + 22px)}.gym svg,.spot{z-index:0}}
 @media(max-height:640px){.spot i{width:50px;height:50px}.spot{width:72px}}
 #p-stars:has([data-m=map][aria-pressed=true]) .z-go{left:auto;right:12px;bottom:calc(var(--nav) + 6px);transform:none}
-.t-l{display:flex;gap:8px}
+.t-l{display:flex;gap:8px}@media(max-width:480px){.t-l{flex-direction:column;align-items:flex-start}.t-h.up{top:122px}}
 .boot p{font-size:16px;line-height:1.7;color:var(--grey);padding:0 32px;text-align:center}.boot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:6px 24px}.boot nav a{height:44px;padding:0 18px;border-radius:22px;display:flex;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;box-shadow:0 1px 6px rgba(30,20,10,.12)}
 .t-own{position:absolute;left:14px;bottom:calc(100% + 12px)}
 /* 嵌在網站其他頁裡的時候：不放下面那排；離開鍵會關掉嵌入的框 */
@@ -80,7 +80,7 @@
 [data-lang=en]{--zh:'Source Serif 4',Georgia,'Noto Serif','Noto Serif TC','Noto Serif CJK TC','Songti TC',serif}
 [data-lang=en] .bk-c:not(.en)::after,[data-lang=en] .bk-a:not(.en)::before,[data-lang=en] .bq-r article:not(.en)::before{content:'Chinese only';display:block;width:max-content;font:500 14px/1 var(--num);letter-spacing:.08em;opacity:.7}[data-lang=en] .bk-c.some:not(.en)::after{content:'Titles in Chinese aren’t translated yet'}[data-lang=en] .bk-c::after{margin-top:12px}[data-lang=en] .bk-a::before,[data-lang=en] .bq-r article::before{margin-bottom:10px}
 [data-lang=en] .tr .en{display:none}[data-lang=en] .sr li{grid-template-columns:96px 1fr auto 44px}[data-lang=en] .b-row .seg2 button{width:auto;padding:0 8px;font-size:14px}
-[data-lang=en] .bk-s b{text-orientation:mixed;letter-spacing:.02em}[data-lang=en] .bk-s u{text-combine-upright:none;-webkit-text-combine:none}[data-lang=en] .b-row{flex-wrap:wrap}[data-lang=en] .h-cta .pill{font-size:14px;padding:0 6px}[data-lang=en] .t-h.up{top:70px}[data-lang=en] #t-lay .none p{max-width:252px}
+[data-lang=en] .bk-s b{text-orientation:mixed;letter-spacing:.02em}[data-lang=en] .bk-s u{text-combine-upright:none;-webkit-text-combine:none}[data-lang=en] .b-row{flex-wrap:wrap}[data-lang=en] .h-cta .pill{font-size:14px;padding:0 6px}[data-lang=en] #t-lay .none p{max-width:252px}
 @media(max-width:899px){[data-lang=en] .z-t{grid-template-columns:1fr;max-width:340px}}
 /* DJ IOO（混音）：查理的外觀、透視旁邊，和家裡的牌子。只放三角形，不放字（主編 2026-12-24：「覺得越少字越好」） */
 .play svg{fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}#b-mix svg{width:20px;height:20px}.h-lb .play{align-items:center;padding:0 12px}.h-lb .play svg{position:static;width:16px;height:16px}.h-lb .play::after{inset:-8px -3px}

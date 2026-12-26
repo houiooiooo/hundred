@@ -126,7 +126,7 @@ function panel() {
   el.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => hooks.shift(+b.dataset.go); }); el.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => openArt(b.dataset.a); }); el.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => b.dataset.k === 'cal' ? tap('door') : reserve(b.dataset.k); });
 }
 export const view = () => V;
-export async function show(date) { D = await gather(date); const n = V.light(); hooks.tone(n, '#' + V.scene.background.getHexString()); chips(); panel(); V.day(D); size(); fresh(); }
+export async function show(date) { D = await gather(date); const n = V.light(); hooks.tone(n, '#' + V.scene.background.getHexString()); chips(); panel(); V.day(D); if (V.H.pack) { V.H.pack.refresh(); V.H.at.tarot.full = V.H.pack.full; } size(); fresh(); }
 function size() { // 房子要看得清楚，剩下的高度才給清單
   const p = $('.h-panel'), wide = innerWidth > 900, H = document.querySelector('#app').clientHeight, h = wide ? 0 : clamp(H - 64 - TOP - 88 - innerWidth * .69, 168, H * .46); p.style.setProperty('--h', h.toFixed(0) + 'px'); p.style.setProperty('--t', (H - 64 - 92).toFixed(0) + 'px'); V.panel = h; V.fit(); D.chips?.forEach(q => { q.w = 0; }); stage.draw(); }
 const tall = on => { const p = $('.h-panel'); p.classList.toggle('tall', on); const L = $('.h-list'); if (!on && L) L.scrollTop = 0; };
