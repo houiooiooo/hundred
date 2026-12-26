@@ -9,7 +9,15 @@ const L_ = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', R_ = '<s
 // 一筆可以是單篇 { p, k, t }、整期 { p, all, t }、或站上的一頁 { u, t }
 let el = null, open = false, spot = null, list = [], cur = 0, onShut = null, deep = []; const got = new Map(), path = a => a.u || (a.all ? `news/p/${a.p.id}.html` : `news/a/${a.p.id}-${a.k}.html`);
 const SITE = 'https://houiooiooo.github.io/hundred/', IN = /^news\/(?:[ap]\/[\w-]+|about)\.html$/;
-const get = a => { const u = path(a); if (!got.has(u)) { const p = fetch(BASE + u).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => clean(t, BASE + u)); got.set(u, p); p.catch(() => got.delete(u)); } return got.get(u); };
+const get = a => { const u = path(a); if (!got.has(u)) { const p = fetch(BASE + u).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => clean(t, BASE + u)).then(own); got.set(u, p); p.catch(() => got.delete(u)); } return got.get(u); };
+async function own(h) { // 英文版的百千欄（主編 2026-12-26 說好）：書櫃裡有英文的那一篇，題名和內文換成英文；沒有的照舊是中文
+  if (!store.own || !h.includes('zhwrap')) return h; const m = document.createElement('template'); m.innerHTML = h; let P = null; try { P = (await import('./books.js')).piece; } catch { return h; }
+  for (const w of m.content.querySelectorAll('.zhwrap')) {
+    w.querySelector('.cp')?.closest('p').remove(); const t = w.querySelector('.zhtext p')?.textContent.trim(), o = store.own[t], e = o && await P.page(o[1]).catch(() => null); if (!e) continue;
+    const b = document.createElement('div'); b.className = 'body'; b.lang = 'en'; b.innerHTML = e.h + (o[3] ? `<p style="font-size:13px;opacity:.75">${o[3]}</p>` : ''); w.querySelector('aside.pre')?.remove(); w.querySelector('[lang="zh-Hant"]').replaceWith(b); const a = w.querySelector('.src a'); if (a && o[2]) a.textContent = `Hou Bai-Cian, ${o[2]}`;
+    w.parentNode.querySelectorAll('h1,h2').forEach(q => { if (q.textContent.trim() === t) q.textContent = o[0]; });
+  } m.content.querySelectorAll('.crumb a').forEach(a => { const o = store.own[a.textContent.replace(/^Special: /, '')]; if (o) a.textContent = `Special: ${o[0]}`; }); return m.innerHTML;
+}
 function clean(t, url) { // 只留文章；相對路徑補齊
   const d = new DOMParser().parseFromString(t, 'text/html'), m = d.querySelector('main'); if (!m) throw 0; m.querySelectorAll('.swipe').forEach(n => { if (n.querySelector('a[href*="#"]')) n.remove(); }); m.querySelectorAll('script,style,.brand,.share,nav.pn,footer,form,.letter,.meta,.mode,.wl').forEach(n => n.remove()); const fix = v => { try { const u = new URL(v, url).href; return u.startsWith(SITE) ? BASE + u.slice(SITE.length) : u; } catch { return v; } };
   m.querySelectorAll('[src]').forEach(n => n.setAttribute('src', fix(n.getAttribute('src')))); m.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href'); if (h.startsWith('#')) return; a.href = fix(h); const u = a.href.startsWith(BASE) ? a.href.slice(BASE.length).split('#')[0] : ''; if (IN.test(u)) { a.dataset.in = u; return; } a.target = '_blank'; a.rel = 'noopener'; }); m.querySelectorAll('*').forEach(n => { for (const x of [...n.attributes]) if (/^on/i.test(x.name)) n.removeAttribute(x.name); }); m.querySelectorAll('.art[style]').forEach(n => { n.setAttribute('style', n.getAttribute('style').replace(/url\(([^)]+)\)/g, (_, u) => `url(${fix(u.replace(/["']/g, ''))})`)); }); return m.innerHTML;
