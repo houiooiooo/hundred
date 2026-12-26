@@ -31,7 +31,7 @@ export const stage = {
   show(view) { this.view?.leave?.(); this.view = view; this.resize(); view?.enter?.(); this.need = true; this.turn?.(view); }, // turn：換到另一個地方，離開的收起來、進去的備好（warm.js 的 room）
   draw() { this.need = true; },
   // 畫面整個往旁邊挪一點：文章浮出來的時候，點的那樣東西才不會被蓋住（aside.js 的 leaf）。鏡頭每一格擺好以後叫一次；own：這個鏡頭自己不挪畫面
-  tilt: { x: 0, y: 0 }, nudge(c, own) { const { x, y } = this.tilt, v = c.view?.enabled ? c.view : null; if (!x && !y) { if (own && v) c.clearViewOffset(); return; } c.setViewOffset(this.w, this.h, (own ? 0 : v?.offsetX || 0) + x, (own ? 0 : v?.offsetY || 0) + y, this.w, this.h); },
+  tilt: { x: 0, y: 0 }, nudge(c, own) { const e = this.eye?.(c), x = this.tilt.x + (e?.x || 0), y = this.tilt.y + (e?.y || 0), v = c.view?.enabled ? c.view : null; /* eye：讀文章的時候靠近那個場景 */ if (!x && !y) { if (own && v) c.clearViewOffset(); return; } c.setViewOffset(this.w, this.h, (own ? 0 : v?.offsetX || 0) + x, (own ? 0 : v?.offsetY || 0) + y, this.w, this.h); },
   // 給匯出用：用同一個畫布畫一張指定大小的圖
   snap(scene, camera, w, h) {
     const rt = new T.WebGLRenderTarget(w, h, { samples: 4, colorSpace: T.SRGBColorSpace });

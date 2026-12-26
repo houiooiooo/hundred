@@ -24,5 +24,10 @@ export function arrange(memo, O, a, b, top, bot) { // O: [{ i, side, w, ax, ay }
   const id = `${a} ${b} ${O.map(o => o.i + ':' + o.w)}`; if (memo.id !== id) { memo.id = id; memo.r = {}; }
   for (const s of ['t', 'b']) { const L = O.filter(o => o.side === s), y = s === 't' ? top : bot, up = s === 't'; if (!L.length) continue; const R = (memo.r[s] ||= plan(L, a, b, y, up).map(r => r.map(o => o.i))).map(r => r.map(i => L.find(o => o.i === i))); put(R, a, b, y, up); }
 }
+export function napLine(memo, L, e, a, b, top, bot) { // 睡著的丸丸那條線：線頭放哪裡（只挑一次，房子轉動不換位子）。牌子之間的空位、兩頭的外面，挑最短、不跟別條線交叉的
+  const row = s => { const y = s === 't' ? top - 17 : bot + 17; return { y: s === 't' ? top - 9 : bot + 9, R: L.filter(o => o.side === s && Math.abs(o.y - y) < 2).sort((p, q) => p.x - q.x) }; }, x = (R, i) => { const l = i ? R[i - 1].x + R[i - 1].w / 2 : a, r = i < R.length ? R[i].x - R[i].w / 2 : b; return i && i < R.length ? (l + r) / 2 : Math.max(l + (i ? 9 : 0), Math.min(r - (i ? 0 : 9), e[0])); };
+  let k = memo.nap?.id === memo.id && memo.nap.k; if (!k) { let v = 1e9; for (const s of ['t', 'b']) { const { y, R } = row(s); for (let i = 0; i <= R.length; i++) { const p = [x(R, i), y], w = i && i < R.length ? R[i].x - R[i].w / 2 - R[i - 1].x - R[i - 1].w / 2 : 99, c = Math.hypot(p[0] - e[0], p[1] - e[1]) + (w < 5 ? 400 : 0) + (p[0] < a || p[0] > b ? 300 : 0) + L.reduce((n, o) => n + (over(p, e, o.s, o.e) ? 120 : 0) + Math.max(0, 8 - off(o.e, p, e)) * 6, 0); if (c < v) { v = c; k = [s, i]; } } } }
+  const { y, R } = row(k[0]); return { id: memo.id, k, s: [x(R, Math.min(k[1], R.length)), y] };
+}
 const n1 = v => v.toFixed(1);
 export const lines = O => { const d = O.map(o => `M${n1(o.s[0])} ${n1(o.s[1])}L${n1(o.e[0])} ${n1(o.e[1])}`).join(''), c = r => O.map(o => `<circle cx="${n1(o.e[0])}" cy="${n1(o.e[1])}" r="${r}"/>`).join(''); return `<g class="lo"><path d="${d}"/>${c(2.6)}</g><g class="li"><path d="${d}"/>${c(1.6)}</g>`; }; // 底下墊一條更淡的亮線，壓在深色家具上也看得到

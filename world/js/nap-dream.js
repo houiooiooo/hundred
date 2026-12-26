@@ -6,7 +6,7 @@ import { POSE, pup, walker, WALK, fur, DITHER, mix, noise, spots, hex } from './
 import { quad } from './land-rig.js';
 import { stage } from './stage.js';
 import { soak } from './warm.js';
-import { beside, rectOf, open_, close as putAway } from './aside.js';
+import { beside, rectOf, open_, close as putAway, leaf } from './aside.js';
 
 const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, sm = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); }, mx = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)], damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const h1 = n => { n = Math.sin(n * 127.1) * 43758.5453; return n - Math.floor(n); }, HAZE = '#fbe3bd';
@@ -175,11 +175,16 @@ export const on = () => cur;
 export async function fall(alive, done) { // 睡著的丸丸 → 慢慢變成一片光 → 夢。done：夢完了，回到家裡，牠才醒
   if (cur) return; const app = document.getElementById('app'), c = cur = { done }, v = c.v = document.createElement('div'); v.style.cssText = `position:absolute;inset:0;z-index:4;background:#ffedcc;opacity:0;transition:opacity ${calm() ? .01 : .75}s ease;pointer-events:none`; app.append(v); if (!document.getElementById('nd-css')) { const s = document.createElement('style'); s.id = 'nd-css'; s.textContent = '#app.nd #home{visibility:hidden}#app.nd .top .date,#app.nd .top .ic:not(#b-close),#app.nd #hint,#app.nd .toast{visibility:hidden}'; document.head.append(s); } v.offsetWidth; v.style.opacity = 1; await wait(calm() ? 30 : 800); if (cur !== c) return; if (!alive()) return drop(c);
   try { c.D = new NapDream(); c.D.begin(); c.D.resize(stage.w, stage.h); await soak(c.D.scene, c.D.camera); } catch (e) { console.error(e); drop(c); return done(); } if (cur !== c) return c.D.dispose(); if (!alive()) return drop(c);
-  c.home = stage.view; app.classList.add('nd'); c.D.over = () => wake(); stage.view = c.D; stage.resize(); stage.draw(); await wait(60); v.style.transitionDuration = calm() ? '.01s' : '1.3s'; v.style.opacity = 0;
+  c.home = stage.view; app.classList.add('nd'); c.D.over = () => wake(true); stage.view = c.D; stage.resize(); stage.draw(); await wait(60); v.style.transitionDuration = calm() ? '.01s' : '1.3s'; v.style.opacity = 0;
 }
 function drop(c) { if (cur === c) cur = null; c.v?.remove(); document.getElementById('app').classList.remove('nd'); if (c.D) { if (stage.view === c.D) { stage.view = c.home; stage.resize(); } c.D.dispose(); c.D = null; } stage.draw(); }
-export async function wake() { // 夢完了，或他按了離開：光蓋上來，回到家裡
-  const c = cur; if (!c || c.out) return; c.out = 1; putAway(true); c.v.style.transitionDuration = calm() ? '.01s' : '.7s'; c.v.style.opacity = 1; await wait(calm() ? 30 : 740); if (cur !== c) return; const v = c.v; c.v = null; drop(c); v.style.transitionDuration = calm() ? '.01s' : '.8s'; requestAnimationFrame(() => { v.style.opacity = 0; }); setTimeout(() => v.remove(), 1000); setTimeout(c.done, calm() ? 0 : 420);
+export async function wake(end) { // 夢完了（end），或他按了離開：光蓋上來，回到家裡
+  const c = cur; if (!c || c.out) return; c.out = 1; putAway(true); c.v.style.transitionDuration = calm() ? '.01s' : '.7s'; c.v.style.opacity = 1; await wait(calm() ? 30 : 740); if (cur !== c) return; const v = c.v; c.v = null; drop(c); v.style.transitionDuration = calm() ? '.01s' : '.8s'; requestAnimationFrame(() => { v.style.opacity = 0; }); setTimeout(() => v.remove(), 1000); setTimeout(() => c.done(end === true), calm() ? 0 : 420);
+}
+// 夢自己播完、牠醒來的時候，小時候那張照片自己浮出來一下，過幾秒自己收掉；不擋牠走回窩裡的路（主編 2026-12-26：「播完丸丸的夢他醒來時自動浮現照片一下」）。中途離開就沒有
+export function keep(V, s = 3.8) {
+  const b = V.H.at.dogbed, p = V.wake?.p || b, a = new T.Object3D(); a.position.set((p.x + b.x) / 2, 0, (p.z + b.z) / 2); a.updateMatrixWorld(); const z = { x: Math.abs(p.x - b.x) + .75, y: .5, z: Math.abs(p.z - b.z) + .75 };
+  setTimeout(() => { if (stage.view !== V || cur || open_() || leaf.on) return; const at = () => rectOf(a, V.camera, z); beside([{ src: PIC, r: 760 / 568, alt: '小時候的丸丸' }], { key: 'pup', name: '小時候的丸丸', at }); setTimeout(() => { if (open_() === 'pup' && stage.view === V) putAway(); }, s * 1000); }, 650);
 }
 export function gone() { if (cur) { putAway(true); drop(cur); } } // 直接去了別頁
 const R0 = new T.Raycaster(), H0 = new T.Object3D(); let g = null;

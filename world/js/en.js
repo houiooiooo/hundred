@@ -52,6 +52,7 @@ const D = {
   '恐龍': 'Dinosaur',
   '彈簧馬': 'Spring horse',
   '丸丸的球': 'OneOne’s ball',
+  '小時候的丸丸': 'OneOne as a puppy',
   '石頭路': 'The stony path',
   '野溪': 'The wild creek',
   '第一次看海': 'First time seeing the sea',

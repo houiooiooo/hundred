@@ -31,8 +31,7 @@ const css = `.cam{position:absolute;inset:0;z-index:60;background:#0c0b0a;color:
 .cam-t{display:block;min-height:44px;padding:9px 2px 0;text-align:center;color:inherit;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s}.cam-t.on{opacity:1;pointer-events:auto}.cam-t time{display:block;font:500 17px/1.2 var(--num);font-variant-numeric:lining-nums;color:rgba(247,242,232,.66);letter-spacing:.02em}.cam-t b{display:block;margin:5px 0 7px;font:500 15px/1.55 var(--zh);text-wrap:balance}.cam-t i{font:400 13px/1 var(--zh);font-style:normal;color:rgba(247,242,232,.72);border-bottom:1px solid rgba(247,242,232,.35);padding-bottom:3px}
 .cam .ic{position:absolute;right:10px;top:12px;color:#f7f2e8;background:rgba(40,36,33,.6)}
 @media (max-height:520px){.cam-f{width:min(100%,calc((100dvh - 84px)*var(--r)));border-radius:5px}.cam{grid-template-rows:8px auto 1fr}.cam-b{padding-top:2px}.cam-t{padding-top:3px}.cam-t time{display:inline}.cam-t b{display:inline;margin:0 8px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.cam,.cam-f img,.cam-t{transition:none}}
-.h-lb .q-cam{pointer-events:auto}.h-lb.off .q-cam{pointer-events:none}.h-lb .q-cam::after{left:-22px;right:-14px;top:-22px;bottom:-5px}`;
+@media (prefers-reduced-motion:reduce){.cam,.cam-f img,.cam-t{transition:none}}`;
 export const style = () => { if (document.querySelector('#cam-css')) return; const s = document.createElement('style'); s.id = 'cam-css'; s.textContent = css; document.head.append(s); };
 const AF = [[50, 50], [50, 36], [50, 64], [36, 43], [36, 57], [64, 43], [64, 57], [25, 50], [75, 50]].map(([x, y]) => `M${x * 1.5 - 1.5} ${y - 1.5}h3v3h-3z`).join(''), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches, load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });

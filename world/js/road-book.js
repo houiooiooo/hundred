@@ -4,7 +4,7 @@ import { stage } from './stage.js';
 import { realmNew, inside, materials, clamp, damp, smooth, span, make } from './land-kit.js';
 import { load, raw } from './land-skin.js';
 import { SETS } from './land-places.js';
-import { CAST, Walker } from './land-cast.js';
+import { CAST, Walker, keep } from './land-cast.js';
 import { one, ONE } from './land-scenes.js';
 import { ensure } from './land-more.js';
 import { Pet, SEATS } from './maru.js';
@@ -33,7 +33,7 @@ class Pal extends Pet { // 路上的小動物：平常自己走，拎起來就�
   drop(seat, far) { super.drop(seat, far); if (!seat && this.hop) { const e = this.hop.end; this.hop.end = () => { e(); this.mode = 'roam'; this.back(); }; } }
   down(x, z) { const r = super.down(x, z); if (r) { const e = this.hop.end; this.hop.end = () => { e(); this.back(); }; } return r; }
   act(dt) { const a = this.a, g = this.g, s = g.scale.x, r = g.rotation.clone(), p = g.position.clone(); if (a.anim) a.anim(dt, 0); else if (a.B) a.B.fold(dt); else { a.wait = 20; a.step(dt); } g.scale.setScalar(s); g.rotation.copy(r); g.position.copy(p); }
-  step(dt) { this.t += dt; const h = this.handled(dt); if (h) return h; this.a.step(dt); this.yaw = this.a.yaw ?? 0; return true; }
+  step(dt) { this.t += dt; const h = this.handled(dt); if (h) return h; if (this.rb.hush) keep(this.a); this.a.step(dt); this.yaw = this.a.yaw ?? 0; return true; }
 }
 const out = a => !!a.cab || !!a.pal && a.pal.mode !== 'roam'; // 在車上、在手上，不在路邊
 const size = g => { B.makeEmpty(); g.updateMatrixWorld(true); g.traverse(o => { if (o.geometry && !o.userData.air) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); B.union(Q.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)); } }); return B.isEmpty() ? new T.Vector3(1, 1, 1) : B.getSize(new T.Vector3()); };
@@ -142,9 +142,9 @@ export class RoadBook {
   gone(a) { const f = this.folk.find(q => q.A.includes(a)); const H = this.W.hots.findIndex(h => h.g === a.g); if (H >= 0) this.W.hots.splice(H, 1); this.W.cast.splice(this.W.cast.indexOf(a), 1); a.g.removeFromParent(); if (f) { f.A.splice(f.A.indexOf(a), 1); if (!f.A.length) this.folk.splice(this.folk.indexOf(f), 1); } } // 在書世界下車了，路上就不再有牠
   tick(dt) {
     this.zz?.tick(dt); for (const f of this.folk) for (const a of f.A) { if (a.come) this.coming(a, dt); else if (a.bye && a.cab?.st === 'in' && Math.abs(this.w.d.v) < .4) this.getOff(a); }
-    if (!this.root.visible) return false; const W = this.W, w = this.w, d = w.d, s = Math.sin(d.yaw), c = Math.cos(d.yaw), sp = Math.abs(d.v); W.t += dt; W.hero.p.set(d.x / K, 0, d.z / K); W.hero.v = d.v; W.now = { lit: w.lit, night: this.night || 0, car: d, px: stage.w / (w.wide || w.fitW * w.dist * w.cam.k), eye: this.eat?.k > .1 }; if (!W.trail[0] || Math.hypot(W.trail[0].x - d.x / K, W.trail[0].z - d.z / K) > .2) { W.trail.unshift({ x: (d.x - s * 2.6) / K, z: (d.z - c * 2.6) / K }); W.trail.length = Math.min(60, W.trail.length); }
+    if (!this.root.visible) return false; const W = this.W, w = this.w, d = w.d, s = Math.sin(d.yaw), c = Math.cos(d.yaw), sp = Math.abs(d.v); W.t += dt; W.hero.p.set(d.x / K, 0, d.z / K); W.hero.v = d.v; W.now = { lit: w.lit, night: this.night || 0, car: d, px: stage.close?.px || stage.w / (w.wide || w.fitW * w.dist * w.cam.k), eye: this.eat?.k > .1 }; if (!W.trail[0] || Math.hypot(W.trail[0].x - d.x / K, W.trail[0].z - d.z / K) > .2) { W.trail.unshift({ x: (d.x - s * 2.6) / K, z: (d.z - c * 2.6) / K }); W.trail.length = Math.min(60, W.trail.length); }
     const see = (x, z, r) => Math.abs(x - w.cam.x) < w.halfW + r && z - w.cam.z > -27 - r && z - w.cam.z < 17 + r; let live = false; // 沒看到的不用動
-    for (const f of this.folk) for (const a of f.A) { if (a.cab) { if (a.bye) live = true; continue; } if (a.pal) { if (a.pal.mode === 'roam') this.shy(a, d, s, c, sp, dt); continue; } const q = a.p || a.g.position, x = q.x * K, z = q.z * K, v = see(x, z, 3); if (a.g.visible !== v && !a.sit) a.g.visible = v; if (!v) continue; live = true; if (!a.sit && !a.come) this.shy(a, d, s, c, sp, dt); a.step(dt); }
+    for (const f of this.folk) for (const a of f.A) { if (a.cab) { if (a.bye) live = true; continue; } if (a.pal) { if (a.pal.mode === 'roam') this.shy(a, d, s, c, sp, dt); continue; } const q = a.p || a.g.position, x = q.x * K, z = q.z * K, v = see(x, z, 3); if (a.g.visible !== v && !a.sit) a.g.visible = v; if (!v) continue; live = true; if (!a.sit && !a.come) this.shy(a, d, s, c, sp, dt); if (this.hush && !a.come) keep(a); a.step(dt); }
     for (const S of this.sets) { const dx = S.x - d.x, dz = S.z - d.z, l = Math.abs(dx * c - dz * s), f = Math.abs(dx * s + dz * c), R = S.r * K, on = see(S.x, S.z, 5), near = this.eat?.S === S ? 0 : sp <= .2 && !(S.dn > .01) ? 0 : SOLID[S.k] ? this.bump(S, d, s, c) : S.dn > .01 || sp > .2 ? clamp(1 - (Math.hypot(Math.max(0, l - .7), Math.max(0, f - 1.7)) - R * .72) / 1.2, 0, 1) : 0, hid = Math.max(near, w.hides?.(S.x, S.z, R * .6) || 0); S.dn = damp(S.dn || 0, hid, hid > (S.dn || 0) ? 9 : 2.2, dt); S.up = damp(S.up, on || S.up > .02 ? 1 : 0, 3.2, dt); const k = S.up * (1 - S.dn); S.L.forEach(g => { g.visible = on; g.position.y = g.userData.y0 - S.dn * 5.2 * Math.min(1, S.r / 2.4); g.scale.setScalar(Math.max(.001, g.userData.sc * S.up)); }); if (on) live = true; } // 開到場景裡，場景自己沉下去，過了再上來
     if (this.side?.tick(dt, see)) live = true; if (this.eat || this.mouths(d)) { this.eating(dt); live = true; }
     this.things(dt); if ((this.ap = (this.ap || 0) - dt) < 0) { this.ap = .2; this.approach(d); } const L = this.R.l, g = this.nearH; this.glow = damp(this.glow || 0, g ? 1 : 0, 4, dt); if (g) { this.at(g, V); L.lP.value[1].set(V.x + .6, V.y + 2.2, V.z + 1.2, 5.5); } const q = this.glow * (this.night > .5 ? 2.4 : .9); L.lC.value[1].set(q, q * .88, q * .66); return live;
@@ -152,6 +152,8 @@ export class RoadBook {
   shy(a, d, s, c, sp, dt) { // 車過來就往旁邊讓，不會被撞到
     const p = a.p, x = p.x * K - d.x, z = p.z * K - d.z, l = x * c - z * s, f = x * s + z * c, r = .95 + (a.r || .35) * .5; if (Math.abs(f) > 2.3 + sp * .5 || Math.abs(l) > r || f * Math.sign(d.v || 1) < -2.2) return; const q = l < 0 ? -1 : 1, hard = Math.abs(f) < 2.1, m = (r - Math.abs(l)) * q * Math.min(1, (hard ? 16 : 5) * dt) * (sp > .3 || hard ? 1 : 0); if (hard || sp > .3) this.zz?.stir(a, 5); p.x += c * m / K; p.z -= s * m / K; if (sp > 1) { a.to = null; a.wait = Math.min(a.wait ?? 1, 1); }
   }
+  boards(h) { return !!h.cab || this.folk.some(f => f.A.some(a => a.come && a.hot === h)); } // 正要上車、已經在車上
+  hold(g, on) { this.hush = on; const a = this.kept = on ? this.W.cast.find(a => a.g === g) || null : null; for (const f of this.folk) for (const q of f.A) if (q.far && (q === a || q.fine)) { q.fine = q === a; q.far(!q.fine, q.fine); } } // 讀牠那篇的時候，牠換成近看的樣子；大家先待在原地，不會走到鏡頭前面
   at(h, v) { h.g.getWorldPosition(v); if (v.y < .05) v.y = Math.min(1, (h.s?.y || 1) * .4); return v; }
   approach(d) { let best = null, bd = 1e9; if (!this.w.trip.busy && !this.w.focus && this.ready) for (const h of this.W.hots) { if (!h.g.parent || h.g.visible === false || !h.key || h.pal || h.cab) continue; this.at(h, V); const r = Math.min(2.6, Math.max(h.s?.x || 0, h.s?.z || 0) * .5), e = Math.hypot(V.x - d.x, V.z - d.z) - r; if (e < 3.1 && e < bd) { bd = e; best = h; } } if (best !== this.nearH) { this.nearH = best; this.on.near(best?.key || null); } }
   pick(px, py) { // 點到誰
