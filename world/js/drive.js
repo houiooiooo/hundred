@@ -52,14 +52,14 @@ export class Drive {
   }
 
   // ── 自己開一段路 ──
-  follow(path, T, done) { this.goal = this.back = null; this.rail = { path, T, t: 0, s: 0, done, v0: min(abs(this.v), 9) }; }
+  follow(path, T, done, soft) { this.goal = this.back = null; this.rail = { path, T, soft, t: 0, s: 0, done, v0: min(abs(this.v), 9) }; }
   ride(dt) {
-    const R = this.rail, P = R.path, L = P.len, v0 = this.v; R.t += dt * (R.rate ?? 1); const u = clamp(R.t / R.T, 0, 1), s = L * glide(u), ds = s - R.s; R.s = s; const q = P.at(s), dir = q.dir; this.x = q.x; this.z = q.z; const dy = wrap(q.yaw - this.yaw); this.yaw = wrap(this.yaw + dy * min(1, 26 * dt)); this.v = ds / max(dt, 1e-3) * dir; const st = clamp(atan(WB * q.k) * 1.15, -LOCK, LOCK); this.st += (st - this.st) * min(1, 14 * dt); this.om = wrap(dy) / max(dt, 1e-3); this.acc = clamp((this.v - v0) / max(dt, 1e-3), -40, 40);
+    const R = this.rail, P = R.path, L = P.len, v0 = this.v; R.t += dt * (R.rate ?? 1); const u = clamp(R.t / R.T, 0, 1), s = L * glide(u, R.soft), ds = s - R.s; R.s = s; const q = P.at(s), dir = q.dir; this.x = q.x; this.z = q.z; const dy = wrap(q.yaw - this.yaw); this.yaw = wrap(this.yaw + dy * min(1, 26 * dt)); this.v = ds / max(dt, 1e-3) * dir; const st = clamp(atan(WB * q.k) * 1.15, -LOCK, LOCK); this.st += (st - this.st) * min(1, 14 * dt); this.om = wrap(dy) / max(dt, 1e-3); this.acc = clamp((this.v - v0) / max(dt, 1e-3), -40, 40);
     if (u >= 1) { this.rail = null; this.v = 0; R.done?.(); }
   }
 }
 // 起步快、快到了再慢下來
-const area = t => t * t * t - t ** 4 / 2, glide = u => { const a = .18, b = .46, V = 1 / (1 - a / 2 - b / 2); return u < a ? V * a * area(u / a) : u < 1 - b ? V * (a / 2 + u - a) : 1 - V * b * area((1 - u) / b); };
+const area = t => t * t * t - t ** 4 / 2, glide = (u, b = .46) => { const a = .18, V = 1 / (1 - a / 2 - b / 2); return u < a ? V * a * area(u / a) : u < 1 - b ? V * (a / 2 + u - a) : 1 - V * b * area((1 - u) / b); };
 
 // ── 找路：先用格子繞開東西，再把線拉順，頭尾用車子轉得過去的弧線接上 ──
 export class Path {
