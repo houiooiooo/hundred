@@ -9,11 +9,12 @@
   合集頁（archive-*.html 等）    <!-- pieces:start --> 與 <!-- pieces:end --> 之間改寫成連到單篇頁的清單
 另外替已經是單頁的《初》兩版與〈腦內的聲音01〉補上分享鍵、限動鍵與縮圖（EXTRA）。
 
-上新作品：在對應的 data json 的 pieces 最前面（新的在上）加一筆，slug 用該合集還沒用過的下一個號碼，
+上新作品：在對應的 data json 的 pieces 最前面（新的在上）加一筆，slug 用還沒用過的下一個號碼（所有合集一起看，搬走的號碼也不重用），
 然後跑 python3 tools/build_writing.py；再跑 python3 tools/build_search.py 更新搜尋。
-代號一旦發出就不改，免得分享出去的連結壞掉。
-「材料」與「一千個名字的貓」例外：新篇加在 pieces 最後面。百千世界的書用「第幾筆」找文章（material-22＝第 22 筆），中間插一筆，後面的場景就會讀到別篇。
-目錄與上一篇／下一篇要照日期排，在 data json 加 "order"（"date" 或 "group-date"），由這支程式排，data 裡的順序不動。
+代號（slug）就是網址，發出去就不改；換合集也不改，所以 material-56 可以住在「他」裡（主編 2026-12-26「這個分類就滾動調整」）。
+搬一篇到別的合集：python3 tools/move_piece.py <代號> <合集> [小標]，不要手動改。
+百千世界的書用代號找文章（world/js/books.js 的 piece()），順序怎麼變都不影響。
+data json 有 "order"（"date" 或 "group-date"）的合集，這支程式會照日期排好、寫回 data；沒有的照 data 裡的順序。
 找不到中文字型（fonts-noto-cjk）時不產生圖片、印警告；頁面照樣產生。
 """
 import glob, html, json, re
@@ -376,12 +377,47 @@ def render(kind, title, where, date, pic, F, ImageFont, Image, ImageDraw):
     return img
 
 
-def main():
-    cols = [json.loads(p.read_text("utf-8")) for p in sorted(DATA.glob("*.json"))]
+CN = {c: i for i, c in enumerate("一二三四五六七八九", 1)} | {"十": 10, "十一": 11, "十二": 12}
+
+
+def month_day(date):
+    """12月6日、2月19日 — 3月5日、四月七日 → (月, 日)，排順序用"""
+    m = re.match(r"(\d+)月(\d+)日", date)
+    if m:
+        return int(m[1]), int(m[2])
+    m = re.match(r"([一二三四五六七八九十]+)月([一二三四五六七八九十]+)日", date)
+    d = m[2]
+    if d not in CN:
+        a, _, b = d.partition("十")
+        d = CN.get(a, 1) * 10 + CN.get(b, 0)
+    else:
+        d = CN[d]
+    return CN[m[1]], d
+
+
+def update_counts(cols):
+    """作品集首頁各合集的篇數。寫「—」的（材料）是主編要留空的，不動"""
+    p = ROOT / "archive-2025.html"
+    s = p.read_text("utf-8")
     for col in cols:
+        s = re.sub(rf'(<a href="{re.escape(col["page"])}" class="section-card">(?:(?!</a>).)*?<span class="card-count">)\d+ 篇', rf'\g<1>{len(col["pieces"])} 篇', s, flags=re.S)
+    p.write_text(s, "utf-8")
+
+
+def main():
+    files = sorted(DATA.glob("*.json"))
+    cols = [json.loads(p.read_text("utf-8")) for p in files]
+    slugs = [p["slug"] for col in cols for p in col["pieces"]]
+    dup = {x for x in slugs if slugs.count(x) > 1}
+    if dup:
+        raise SystemExit(f"代號重複，先改好再跑：{'、'.join(sorted(dup))}")
+    for f, col in zip(files, cols):
         if col.get("order"):  # date：照日期；group-date：小標的順序不動，各小標裡照日期。同一天的照 data 裡的先後
+            before = list(col["pieces"])
             groups = list(dict.fromkeys(p.get("group") for p in col["pieces"])) if col["order"] == "group-date" else []
-            col["pieces"].sort(key=lambda p: ((groups.index(p.get("group")) if groups else 0),) + tuple(map(int, re.match(r"(\d+)月(\d+)日", p["date"]).groups())))
+            col["pieces"].sort(key=lambda p: ((groups.index(p.get("group")) if groups else 0),) + month_day(p["date"]))
+            if col["pieces"] != before:
+                f.write_text(json.dumps(col, ensure_ascii=False, indent=1), "utf-8")
     (OUT / "og").mkdir(parents=True, exist_ok=True)
     jobs, keep = [], set()
     for col in cols:
@@ -407,6 +443,7 @@ def main():
         for slug, title, where, date, pic in jobs:
             render("og", title, where, date, pic, F, ImageFont, Image, ImageDraw).save(OUT / "og" / f"{slug}.jpg", quality=88)
             made += 1
+    update_counts(cols)
     # sitemap
     sm = ROOT / "sitemap.xml"
     s = sm.read_text("utf-8")
