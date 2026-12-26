@@ -35,7 +35,7 @@ let sb = null; async function walkIn(from) { tick(); paper(.5, 1700, .14); try {
 // 遇見過的：薄薄一本小冊，點照片就去書世界找牠，點篇名就讀（本子在 tome.js）
 async function notebook(from, at) {
   from?.classList.add('out'); setTimeout(() => from?.classList.remove('out'), 500); if (!at) { tick(); paper(.5, 1700, .14); } const t = await import('./tome.js'), m = t.note; t.source(piece); sb = t;
-  await m.open(root, await t.pages(), { at, async go(q, el) { const n = m.place(); m.close(true); try { if (ROAD[q.k]) { const a = await import('./app.js'); await a.openPage('today'); return a.toRoad?.(q.k); } await t.open(root, el, () => notebook(null, n), q); track('world_island', { from: 'met' }); } catch (e) { console.error(e); notebook(null, n); import('./app.js').then(m => m.toast('這座島打不開，再按一次')); } }, read: id => t.readPage(id, root) });
+  await m.open(root, await t.pages(), { at, async go(q, el) { const n = m.place(); m.close(true); try { if (ROAD[q.k] || q.s === 'zoo') { const a = await import('./app.js'); await a.openPage('today'); return a.toRoad?.(q.k, q); } await t.open(root, el, () => notebook(null, n), q); track('world_island', { from: 'met' }); } catch (e) { console.error(e); notebook(null, n); import('./app.js').then(m => m.toast('這座島打不開，再按一次')); } }, read: id => t.readPage(id, root) });
 }
 const ROAD = { 'x-creek': 1, 'x-sea': 1, 'x-trail': 1 }; // 地圖自己的一段，搬不上島：回到路上，查理停在旁邊
 const show = (h, name, back) => { pg = leaf.open(h, { cls: 'bk-s_', name, back, done: gone }); }; // 目錄和文章都浮在書櫃旁邊（aside.js 的 leaf）

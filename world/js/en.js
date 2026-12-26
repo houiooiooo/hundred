@@ -149,6 +149,7 @@ const D = {
   '看整個世界': 'See the whole island',
   '回到貓身邊': 'Back to the cat',
   '回到世界': 'Back to the island',
+  '動物世界': 'Animal World',
   // 家
   '有空': 'free',
   '寄信': 'Write to me',

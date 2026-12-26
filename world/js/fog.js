@@ -37,7 +37,7 @@ const CSS = `.fog{position:absolute;inset:0;z-index:70;overflow:hidden;pointer-e
 .fog.ga.up .b{opacity:0;transition:opacity 1s ease-in-out}.fog.ga.up .r{transform:scale(var(--r0));opacity:0;transition:transform 2.1s cubic-bezier(.4,0,.5,1),opacity 1s .9s}.fog.ga.up .w{opacity:1;transform:none}.fog.ga.up .g{opacity:0;transform:translate3d(var(--a),var(--p),0);transition:transform 2.3s cubic-bezier(.4,0,.6,1),opacity 1.7s .1s}
 @media(prefers-reduced-motion:reduce){.fog.up .n{transition:none;opacity:1}.fog .mv,.fog .un,.fog .w i,.fog .c *{animation:none}.fog .w{display:none}}`;
 
-let el = null, on = null, V = null, k0 = 0, B2 = null, C = null;
+let el = null, on = null, V = null, k0 = 0, B2 = null, C = null, SC = null; // SC：自己帶一整幅畫面來的（動物世界的水獺渡河，zoo-ferry.js）
 
 // ── 右下角的倒數 ── 跟著真的進度走（at），只往下；讀完（lift）才到 0，霧同時在散，不多等。
 // 路上是公里，書裡是頁碼；haze 只有一片霧，沒有路和車（美術館走進走出）。別的地方要數別的：show('map', { count: { from: 46, zh: ['', '種動物'], en: ['', 'animals'] } })，前後的字放兩邊
@@ -56,6 +56,7 @@ function build(kind, o) {
   const app = document.getElementById('app'), gl = document.getElementById('gl'), W = gl.clientWidth || innerWidth, H = gl.clientHeight || innerHeight - 64, a = W / H, U = H / Math.max(11.6 / a, 14.5 * Math.min(1, 1.6 / a)); // 一單位是幾個像素，跟路上的鏡頭一樣
   const N = now(), night = o.night ?? N[4], bg = o.bg || N.slice(1, 4), x = W / 2 - .035 * U, y = H / 2 - .239 * U, full = Math.hypot(W, H + 80), page = kind === 'page', bare = kind === 'haze';
   const f = document.createElement('div'); f.className = 'fog ' + kind; f.setAttribute('aria-hidden', 'true'); f.style.setProperty('--x', x + 'px'); f.style.setProperty('--y', y + 'px'); div(f, 'b', `background:${rgb(bg)}`); B2 = div(f, 'b2');
+  if (o.scene) { V = null; SC = o.scene(f, { W, H, div, number: from => { const [a, z] = en() ? o.count.en : o.count.zh, d = div(f, 'n', `color:${o.ink || ink(bg)}`), tag = (t, s) => { const e = document.createElement(t); e.textContent = s; d.append(e); return e; }; tag('small', a); const b = tag('span', from); tag('small', z); return v => { b.textContent = v; d.classList.add('on'); }; } }); app.append(f); return f; } // 這裡的數字往上數
   const r = div(f, 'rd'), L = full * 1.15;
   if (o.gather) { // 四周慢慢圍上來的白霧：中間（查理）最後才看不見。一樣只動位置和透明度，後面在讀也不會停格（主編 2026-12-26：「查理緩緩停好車，四周漸漸白霧」）
     const [X, Y] = o.at || [W / 2, H / 2], far = Math.hypot(Math.max(X, W - X), Math.max(Y, H + 80 - Y)), r1 = far * 1.5 / 100, rr = v => { const s = Math.sin(v) * 43758.5; return s - Math.floor(s); }; f.classList.add('ga'); f.style.setProperty('--x', X + 'px'); f.style.setProperty('--y', Y + 'px'); f.style.setProperty('--ga', (calm ? .3 : o.gather) + 's'); f.style.setProperty('--r1', r1.toFixed(2)); f.style.setProperty('--r0', (r1 * 5.4).toFixed(2));
@@ -74,13 +75,13 @@ function build(kind, o) {
   const q = div(f, 'w'), wc = rgb(mix(bg, [255, 255, 255], night > .5 ? .2 : .72)), wo = rgb(mix(bg, [255, 255, 255], night > .5 ? .2 : .72), 0); for (let i = 0; i < 8; i++) { const r = v => { const s = Math.sin((i + 1) * v) * 43758.5; return s - Math.floor(s); }, X = r(12.9) * W, g = up * (H + 260), ln = 5.5 + r(3.7) * 5; div(q, 'i', `background:radial-gradient(closest-side,${wc},${wo});--a:${X}px;--c:${X + (r(7.1) - .5) * 160 + up * W * .12}px;--p:${H / 2 + g / 2}px;--q:${H / 2 - g / 2}px;--k:${(2.2 + r(5.3) * 2.6).toFixed(2)};--o:${(.34 + r(9.7) * .34).toFixed(2)};animation-duration:${ln.toFixed(1)}s;animation-delay:${(-r(2.3) * ln).toFixed(1)}s`); }
   f.append(c); C = o.count === false || bare && !o.count ? null : count(f, o.count || UNIT[kind] || UNIT.map, bg); app.append(f); return f; // 查理在最上面，霧從他底下流過去
 }
-export function show(kind = 'map', o = {}) { el?.remove(); el = build(kind, o); on = kind; best = pre = 0; if (o.gather) { const f = el; f.offsetWidth; f.classList.add('in'); return wait((calm ? .3 : o.gather) * 1000 + 60); } if (!o.soft) return Promise.resolve(); const f = el; f.style.opacity = 0; f.style.transition = 'opacity .42s'; f.offsetWidth; f.style.opacity = 1; return wait(460); } // soft：慢慢蓋上來
-let best = 0, pre = 0; export function at(p) { if (!V || p <= best) return; best = p; pre = 0; V.style.transform = `scale(${(k0 * (1 + 2.1 * p * p * .6 + .9 * p)).toFixed(3)})`; } // 讀到哪裡，霧退到哪裡
+export function show(kind = 'map', o = {}) { el?.remove(); SC = null; el = build(kind, o); on = kind; best = pre = 0; if (o.gather) { const f = el; f.offsetWidth; f.classList.add('in'); return wait((calm ? .3 : o.gather) * 1000 + 60); } if (!o.soft) return Promise.resolve(); const f = el; f.style.opacity = 0; f.style.transition = 'opacity .42s'; f.offsetWidth; f.style.opacity = 1; return wait(460); } // soft：慢慢蓋上來
+let best = 0, pre = 0; export function at(p) { if (SC) { if (p > best) SC.at(best = p); return; } if (!V || p <= best) return; best = p; pre = 0; V.style.transform = `scale(${(k0 * (1 + 2.1 * p * p * .6 + .9 * p)).toFixed(3)})`; } // 讀到哪裡，霧退到哪裡
 export function tint(c) { if (!B2 || !el) return; B2.style.background = rgb(c); B2.style.opacity = 1; if (C) C.d.style.color = ink(c); }
 export const up = () => !!el;
 export async function lift() { // 都好了：霧散開，查理接上真的那一台
-  const f = el; if (!f) return; el = null; on = null; f.style.pointerEvents = 'none'; V.style.transform = `scale(${k0 * 5.5})`; f.classList.add('up'); C?.done(); V = C = null; if (calm) f.style.transition = 'opacity .3s', f.style.opacity = 0; await wait(calm ? 320 : f.classList.contains('ga') ? 2350 : 1550); f.remove();
+  const f = el; if (!f) return; if (SC) { const s = SC; SC = null; await s.land(); if (el !== f) return; el = on = C = null; f.style.pointerEvents = 'none'; f.classList.add('up'); await wait(calm ? 320 : 1000); f.remove(); return; } el = null; on = null; f.style.pointerEvents = 'none'; V.style.transform = `scale(${k0 * 5.5})`; f.classList.add('up'); C?.done(); V = C = null; if (calm) f.style.transition = 'opacity .3s', f.style.opacity = 0; await wait(calm ? 320 : f.classList.contains('ga') ? 2350 : 1550); f.remove();
 }
-export function drop() { el?.remove(); el = V = on = C = null; }
+export function drop() { el?.remove(); el = V = on = C = SC = null; }
 // 一打開就先看到霧，後面的程式再慢慢來。後面整個壞掉的話，過一陣子自己收掉，不會一直停在霧裡
 if (document.documentElement.dataset.fog) { show(document.documentElement.dataset.fog); try { let n = 0; const w = new PerformanceObserver(L => { if (best) return w.disconnect(); n += L.getEntries().length; pre = .07 * (1 - Math.exp(-n / 45)); }); w.observe({ type: 'resource', buffered: true }); } catch { } /* 程式還在下載的時候，每到一個檔案就近一點 */ let b = 0, n = 0; const t = setInterval(() => { if (!el || on !== 'map') return clearInterval(t); if (best !== b) { b = best; n = 0; } if (++n > 40) { clearInterval(t); drop(); } }, 1000); }
