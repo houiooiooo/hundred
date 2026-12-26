@@ -28,7 +28,6 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   suan: { w: 5.6, d: 5.4, g: 'stone', lamp: [[0, 2.4, .2, 7.5, [2.3, 1.05, .7]]], tree: [[-4.7, -.6, 'banyan']] },
   aqua: { w: 4.9, d: 4.1, g: 'stone', skin: ['gold', 'seal'], lamp: [[-.4, 2.0, -.2, 7, [.55, 1.7, 1.75]]] },
   lake: { w: 4.6, d: 4.6, g: '', lamp: [[0, 2.2, .3, 6.5, [.5, 1.35, 1.45]]] },
-  graff: { rest: 'bairi-03', w: 4, d: 3.1, g: 'stone', lamp: [[.2, 2.5, .6, 5.5, [2.0, 1.45, .8]]], tree: [[-3, 1.6, 'frangi']] },
   studio: { w: 4.1, d: 3, g: 'stone', skin: ['hen'], lamp: [[1.1, 1.9, .5, 4.5, [2.3, 1.7, .9]]], tree: [[-3.1, -1.3, 'camphor']] },
   brick: { w: 2.9, d: 2.6, g: 'stone' },
   valley: { w: 6.6, d: 5.2, g: 'grass' },
