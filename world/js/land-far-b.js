@@ -1,6 +1,6 @@
 // 81 到 90（主編 2026-12-26「81 到 90 也放」）：前面是動物的花色，中間是場景 SCN，最下面 PUT 接進世界。抽到了才讀這個檔。沒有環境音
 // 新動物的形狀在 tools/far-shapes.mjs，烤成 beast/far2.json（獅子是動物世界那一隻）；紅毛猩猩在 beast/far.json。這個檔由 tools/far-wire/mkb.py 從 js/far-b.js 產生，要改先改那邊
-import { LITE, T, Kit, M, joint, tinted, mine, rnd, clamp, lerp, smooth, TAU, glow, pool, realm, sign, RGB, vn, grass, rock, limb, tree, plants, blob, loft, put, skin, veil, sweep, pic, share, wild, ground, bosk, sheet, beam, many, plain, car, art, PI, H, mx, V3, pickOf } from './land-far.js'; import { herd, flock, tide, HAZE } from './land-far.js'; import { hazy } from './land-kit.js'; import { near, stand } from './land-wild.js';
+import { LITE, T, Kit, M, joint, tinted, mine, rnd, clamp, lerp, smooth, TAU, glow, pool, realm, sign, RGB, vn, grass, rock, limb, tree, plants, blob, loft, put, skin, veil, sweep, pic, share, wild, ground, bosk, sheet, beam, many, plain, car, art, PI, H, mx, V3, pickOf } from './land-far.js'; import { herd, flock, tide } from './land-far.js'; import { near, stand } from './land-wild.js';
 import { def } from './land-prose.js';
 import { decks } from './land-demon.js';
 export const SCN = {};
@@ -195,41 +195,6 @@ SCN.detail = (W, g) => {
   return { R, D };
 };
 
-// ══════ 87 EJ的solo ══════ 空無一人的衛星休息站，第九千六百一十二次劃過白色的世界
-SCN.solo = (W, g) => {
-  const R = new T.Group(); g.add(R); { const q = new T.SphereGeometry(1, 60, 30, 0, TAU, 0, H), m = new T.Mesh(q, mine(new T.ShaderMaterial({ side: T.BackSide, transparent: true, depthWrite: false, uniforms: { ...realm.a }, vertexShader: 'varying float h;varying vec3 w;void main(){h=position.y;w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: HAZE + 'varying float h;varying vec3 w;void main(){gl_FragColor=vec4(mix(mix(vec3(.004,.007,.016),vec3(.012,.03,.07),smoothstep(.2,1.,h)),hazeC(w),hazeF(w)),1.-smoothstep(.72,1.,h)*.55);\n#include <colorspace_fragment>\n}' }))); m.scale.set(6.9, 6.8, 6.4); m.renderOrder = -1; R.add(m); }
-  // 深海一樣的黑
-  { const m = new T.Mesh(new T.CircleGeometry(6.4, 90).rotateX(-H), hazy(mine(new T.MeshBasicMaterial({ color: '#04060c', fog: false })), 1)); m.position.y = .03; R.add(m); veil(R, 90, 6, (u, v) => { const a = u * TAU, r = 6.3 + v * .8; return [Math.sin(a) * r, .04, Math.cos(a) * r]; }, (u, v) => [.016, .024, .047, 1 - v], { a0: 1, a1: 1, pw: 1, gl: 0, order: 1, fix: 1 }); }
-  // 白色的世界：一顆雪白的星球，只露出上面
-  const RW = 5.2, CY = -3.55, wh = duo('#dfe3e8', '#ffffff'); const f = (u, v) => { const a = u * TAU, t = v * .86, n = V3(Math.sin(a) * Math.sin(t), Math.cos(t), Math.cos(a) * Math.sin(t)); const h = .07 * vn(n.x * 4, n.y * 4, n.z * 4) + .035 * vn(n.x * 11, n.y * 11, n.z * 11) + .012 * vn(n.x * 30, n.y * 30, n.z * 30); return [n.x * (RW + h), CY + n.y * (RW + h), n.z * (RW + h)]; };
-  skin(R, few(190, .5), few(110, .5), f, (u, v) => { const [x, y, z] = f(u, v); return mx(wh(vn(x * 3, y * 3, z * 3)), RGB('#aebbd0'), smooth(.05, .5, vn(x * 1.2, y * 1.2, z * 1.2)) * .5); }, { ty: 12, key: 'white', fix: 1 }).material = share('whiteworld', () => mine(new T.ShaderMaterial({ vertexColors: true, side: T.DoubleSide, uniforms: { ...realm.a }, vertexShader: 'varying vec3 n,c,w;void main(){c=color;w=(modelMatrix*vec4(position,1.)).xyz;n=normalize(mix(position-vec3(0.,-3.55,0.),normal*sign(dot(normal,position-vec3(0.,-3.55,0.)))*5.2,.75));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: HAZE + 'varying vec3 n,c,w;void main(){float d=dot(normalize(n),normalize(vec3(-.55,.75,.5)));vec3 o=c*mix(vec3(.3,.38,.55),vec3(1.02,1.03,1.05),smoothstep(-.35,.7,d));gl_FragColor=vec4(mix(o,hazeC(w),hazeF(w)),1.);\n#include <colorspace_fragment>\n}' })));
-  veil(R, 100, 40, (u, v) => { const a = u * TAU, t = v * .95; return [Math.sin(a) * Math.sin(t) * (RW + .14), CY + Math.cos(t) * (RW + .14), Math.cos(a) * Math.sin(t) * (RW + .14)]; }, () => [.6, .8, 1, 1], { a0: 0, a1: .5, pw: 3.6, gl: 0, order: 3, add: 1 });
-  // 劃過的路線：一圈一圈
-  const O = new T.Group(); O.userData.live = 1; O.position.set(0, CY, 0); O.rotation.set(.0, .25, -.13); R.add(O); const RO = RW + 1.72; for (let i = 0; i < few(34, .6); i++) { const z = -.05 - i * .062 - rnd(i) * .03, r = RO - .46 + (rnd(i * 3) - .5) * .05, e = i === 0; veil(O, 120, 2, (u, v) => { const a = (u - .5) * 2.05; return [Math.sin(a) * r, Math.cos(a) * r + (v - .5) * (e ? .03 : .011), z]; }, (u) => [.75, .86, 1, Math.pow(Math.sin(u * PI), 1.1) * (e ? .95 * smooth(.5, .3, u) : .55 * (1 - i / 38) * smooth(.52, .46, u) + .1 * (1 - i / 38))], { a0: 1, a1: 1, pw: 1, gl: 0, order: 4, add: 1, fix: 1 }); }
-  // 休息站
-  const S = new T.Group(); S.position.set(0, RO + .1, .0); S.rotation.set(0, 0, 0); O.add(S); const mt = 'm:#c4c9cc', dk = 'g:#3b4249', w_ = 'g:#e6e4dc';
-  joint(S, k => { k.cyl(.42, .42, .34, mt, { y: -.42, n: 36 }).cyl(.46, .46, .05, dk, { y: -.27, n: 36 }).cyl(.3, .42, .16, dk, { y: -.67, n: 36 }).cyl(.1, .16, .2, 'm:#8b9195', { y: -.84, n: 24 }); for (let i = 0; i < 8; i++) k.box(.09, .22, .03, i % 2 ? 'g:#c9a24a' : dk, { x: Math.sin(i * TAU / 8) * .425, z: Math.cos(i * TAU / 8) * .425, y: -.42, ry: i * TAU / 8, r: .006 });
-    // 地板
-    k.box(3.3, .09, 1.7, 'g:#767d82', { y: -.2, r: .02 }).box(3.22, .03, 1.62, 's:#a5a8a6', { y: -.145, r: .006 }); for (let i = 0; i < 11; i++) k.box(.008, .004, 1.62, '#6f7371', { x: -1.5 + i * .3, y: -.129, r: 0 }); for (let i = 0; i < 6; i++) k.box(3.22, .004, .008, '#6f7371', { y: -.129, z: -.7 + i * .28, r: 0 }); for (let i = 0; i < 23; i++) k.box(.09, .012, .07, i % 2 ? 'g:#d8b04a' : 'g:#2a2d30', { x: -1.54 + i * .14, y: -.124, z: .77, r: 0 });
-    // 屋簷、柱子、日光燈
-    for (const x of [-1.45, 1.45]) for (const z of [-.62, .55]) k.cyl(.035, .035, 1.35, mt, { x, y: .53, z, n: 16 }); k.box(3.5, .1, 1.75, w_, { y: 1.26, r: .03 }).box(3.52, .06, .05, 'g:#c8493c', { y: 1.26, z: .87, r: .01 }).box(3.52, .025, .052, 'g:#2f6f8f', { y: 1.215, z: .872, r: .004 }); for (const z of [-.35, .3]) k.box(2.7, .03, .07, '#f6fbff', { y: 1.195, z, r: .01, layer: 'glow' });
-    // 後面的牆：玻璃、一扇門
-    k.box(3.0, 1.2, .06, w_, { y: .5, z: -.68, r: .01 }); k.box(1.0, .62, .02, '#d9ecf5', { x: -.95, y: .62, z: -.64, r: .004, layer: 'glow' }).box(1.06, .03, .04, mt, { x: -.95, y: .3, z: -.635 }).box(1.06, .03, .04, mt, { x: -.95, y: .94, z: -.635 }).box(.025, .64, .04, mt, { x: -.95, y: .62, z: -.635, r: 0 }); k.box(.44, .92, .03, 'g:#4a7f8c', { x: 1.12, y: .33, z: -.64, r: .012 }).box(.24, .24, .012, '#cfe6ee', { x: 1.12, y: .58, z: -.622, r: .01, layer: 'glow' }).cyl(.012, .012, .14, mt, { x: 1.27, y: .32, z: -.61, n: 8 });
-    // 販賣機兩台
-    [[-.05, 'g:#c8493c', 1], [.5, 'g:#e2dfd6', 2]].forEach(([x, c, n]) => { k.box(.48, .98, .36, c, { x, y: .36, z: -.46, r: .02 }).box(.4, .46, .02, '#f3fbff', { x, y: .56, z: -.275, r: .006, layer: 'glow' }); for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) k.cyl(.021, .021, .09, ['c:#d8483a', 'c:#3f7fb0', 'c:#e2b040', 'c:#4a9a6a', 'c:#e9e4d6', 'c:#6a4a90'][(i * n + r * 2) % 6], { x: x - .155 + i * .062, y: .43 + r * .14, z: -.255, n: 12 }); for (let r = 0; r < 3; r++) k.box(.4, .008, .05, mt, { x, y: .375 + r * .14, z: -.255, r: 0 }); k.box(.34, .13, .02, 'r:#1d2023', { x, y: .04, z: -.278, r: .01 }).box(.05, .08, .012, 'm:#8d9396', { x: x + .17, y: .24, z: -.276, r: .004 }); });
-    // 長椅、菸灰桶、公用電話一樣的東西都空著
-    for (const x of [-.95, .75]) { for (let i = 0; i < 3; i++) k.box(.86, .022, .075, 'g:#3f86a0', { x, y: .16, z: .24 + i * .09, r: .008 }); for (let i = 0; i < 2; i++) k.box(.86, .075, .02, 'g:#3f86a0', { x, y: .27 + i * .1, z: .17 - i * .015, rx: -.12, r: .008 }); for (const s of [-.33, .33]) k.tube([[x + s, -.13, .42], [x + s, .14, .42], [x + s, .145, .22], [x + s, .4, .15]], .013, mt, { seg: 12 }).cyl(.012, .012, .28, mt, { x: x + s, y: .0, z: .22, n: 8 }); }
-    k.cyl(.075, .075, .42, mt, { x: -.12, y: .08, z: .42, n: 20 }).cyl(.08, .08, .02, dk, { x: -.12, y: .3, z: .42, n: 20 });
-    // 天線
-    k.cyl(.018, .024, .5, mt, { x: 1.2, y: 1.55, z: -.3, n: 10 }).lathe([[0, 0], [.12, .02], [.24, .08], [.33, .17], [.325, .175], [.23, .09], [.12, .032], [0, .012]], w_, { x: 1.2, y: 1.8, z: -.3, rx: .7, rz: -.5 }).cyl(.006, .006, .26, mt, { x: 1.27, y: 1.93, z: -.2, rx: .7, rz: -.5, n: 6 }).sph(.02, '#ff5a4a', { x: 1.33, y: 2.04, z: -.12, layer: 'glow' }).cyl(.008, .012, .8, mt, { x: -1.3, y: 1.68, z: -.4, n: 8 }).sph(.022, '#ff5a4a', { x: -1.3, y: 2.09, z: -.4, layer: 'glow' }); });
-  // 太陽能板
-  for (const s of [-1, 1]) joint(S, k => { k.cyl(.035, .035, 1.0, mt, { x: s * .85, y: -.42, rz: H, n: 14 }); for (let p = 0; p < 3; p++) { const x = s * (2.35 + p * .98); k.box(.92, .025, 1.36, 'c:#16294f', { x, y: -.42, r: .004 }).box(.96, .018, 1.4, 'm:#aeb4b8', { x, y: -.428, r: .004 }); for (let i = 1; i < 6; i++) k.box(.006, .004, 1.36, '#8fa6cc', { x: x - .46 + i * .153, y: -.406, r: 0 }); for (let i = 1; i < 9; i++) k.box(.92, .004, .006, '#8fa6cc', { x, y: -.406, z: -.68 + i * .151, r: 0 }); k.box(.06, .05, .2, mt, { x: x - s * .49, y: -.42, r: .01 }); } }, 0, 0, 0).rotation.x = .62;
-  { const a = glow('#dff1ff', 3.4, .22); a.position.set(0, .7, .2); S.add(a); }
-  // 深海裡的微粒
-  for (let i = 0; i < few(60, .5); i++) { const e = glow(i % 4 ? '#9fc4ff' : '#ffffff', .03 + rnd(i) * .05, .55); e.position.set((rnd(i * 3) - .5) * 12, .4 + rnd(i * 5) * 5.4, -1 - rnd(i * 7) * 3.4); R.add(e); }
-  return { R, O, S };
-};
-
 // ══════ 88 孤獨 ══════ 凌晨的藍光和霓虹在柏油路上，八月的夕陽和一朵卡通的雲隔得很遠
 SCN.alone = (W, g) => {
   const R = new T.Group(); g.add(R); const bl = blob(6.2, 4.3, .04, 51), hy = (x, z) => .3 + .012 * vn(x * 1.4, z * 1.4, 2);
@@ -347,11 +312,6 @@ export const PUT = {
     const [o, , m] = lay(W, A, 'detail', .68, -.01, .3), H_ = herd(m.D, { look: .12, wag: .18 }); let to = 0, k = 0; A.hot(o, 'detail', () => { to = 4; }); // 點一下，牠們抬頭看你
     A.act(o, (dt, t) => { if (near(W, o) < 18) tide.value += dt * .5; to -= dt; k += ((to > 0 ? 1 : 0) - k) * (1 - Math.exp(-3 * dt)); flock(W, o, H_, t, k); });
     A.box(-2.8, 2.4, -.1, 2.0, .7, { wall: 1 }); A.keep(-4.1, 4.1, -3.2, 3.2); A.spot('stand', 1.4, 2.55, PI + .4); A.perch(-1.1, .52, -.6);
-  },
-  solo(W, A) { // 休息站慢慢地劃過去；點一下，劃得遠一點再回來
-    const [o, , m] = lay(W, A, 'solo', .6, 0), r0 = m.O.rotation.z; let k = 1; A.hot(o, 'solo', () => { if (k >= 1) k = 0; });
-    A.act(o, (dt, t) => { if (near(W, o) > 20) return; k = Math.min(1, k + dt / 9); m.O.rotation.z = r0 + .05 * Math.sin(t * .23) + .42 * Math.sin(k * TAU) * smooth(1, .9, k); });
-    A.box(-2.6, 2.6, -2.4, 2.4, 1.0, { wall: 1 }); A.keep(-4.1, 4.1, -3.8, 3.8); A.spot('stand', .3, 3.0, PI);
   },
   alone(W, A) {
     const [o, , m] = lay(W, A, 'alone', .7, -.1), C = m.R.userData.cloud, x0 = C.position.x, y0 = C.position.y; let k = 0; A.hot(o, 'alone', () => { k = 1; });

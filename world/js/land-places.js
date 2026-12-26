@@ -78,7 +78,6 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   summer: { w: 4.4, d: 3.2, g: 'sand' },
   fly: { w: 3.6, d: 3.0, g: '' },
   detail: { w: 4.6, d: 3.6, g: 'grass' },
-  solo: { rest: ['dj-01'], w: 4.6, d: 4.3, g: '' }, // 文章收掉了（主編 2026-12-26「可以收掉」）
   alone: { w: 4.6, d: 3.4, g: 'stone' },
   paper: { w: 3.3, d: 2.7, g: '' },
   tender: { w: 4.5, d: 3.4, g: 'grass' },
