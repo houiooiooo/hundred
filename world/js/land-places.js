@@ -81,6 +81,9 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   alone: { w: 4.6, d: 3.4, g: 'stone' },
   paper: { w: 3.3, d: 2.7, g: '' },
   tender: { w: 4.5, d: 3.4, g: 'grass' },
+  bluebed: { w: 4.4, d: 3.4, g: '' },
+  redway: { w: 4.4, d: 3.4, g: 'sand' },
+  hues: { w: 4.5, d: 3.4, g: 'sand' },
   // 91 到 100（land-far-c.js）
   micro: { w: 4.3, d: 3.0, g: 'stone' },
   hollow: { w: 4.3, d: 3.5, g: 'grass' },
