@@ -1,5 +1,6 @@
 // 讀取的時候看到的：查理一直開，其他都是霧；讀完霧散開，他接著往前開。書世界是他一直在書頁上開（主編 2026-12-25）。
-// 沒有字、沒有百分比、沒有聲音。讀到哪裡，看霧退到哪裡。只動位置和透明度，這兩樣手機另外有人畫，後面在忙也不會頓。
+// 沒有百分比、沒有聲音。讀到哪裡，看霧退到哪裡，右下角小小一行倒數：路上還有幾公里，書裡還有幾頁，數到 0 就到了（主編 2026-12-26「到0km時就到了」）。
+// 霧和車只動位置和透明度，這兩樣手機另外有人畫，後面在忙也不會頓。
 // 這個檔案要最先跑，所以不碰 three.js；查理的圖是從 3D 那台拍下來的（fog/，牌照空白）。
 import { shade, nowHour } from './taipei.js';
 
@@ -29,9 +30,22 @@ const CSS = `.fog{position:absolute;inset:0;z-index:70;overflow:hidden;pointer-e
 .fog .c{left:var(--x);top:var(--y);width:0;height:0;transition:opacity .35s .62s}.fog .c .y{animation:fgy 3.9s ease-in-out infinite alternate}.fog .c .o{animation:fgo .31s ease-in-out infinite alternate}@keyframes fgy{from{transform:translate3d(-1.6px,0,0) rotate(-.7deg)}to{transform:translate3d(1.6px,0,0) rotate(.7deg)}}@keyframes fgo{to{transform:translate3d(0,-.7px,0)}}
 .fog img{transition:opacity .35s}.fog .un{animation:fgu var(--s) linear infinite;will-change:transform}@keyframes fgu{0%{transform:perspective(var(--e)) rotateX(-84deg);opacity:0}10%{opacity:1}56%{transform:perspective(var(--e)) rotateX(0deg)}100%{transform:perspective(var(--e)) rotateX(0deg);opacity:1}}
 .fog.up .b,.fog.up .b2,.fog.up .rd{opacity:0;transition:opacity .85s ease-in}.fog.up .v,.fog.up .c{opacity:0}.fog.up .w{opacity:0;transform:scale(1.7)}.fog.off{display:none}
-@media(prefers-reduced-motion:reduce){.fog .mv,.fog .un,.fog .w i,.fog .c *{animation:none}.fog .w{display:none}}`;
+.fog .n{right:calc(24px + env(safe-area-inset-right));bottom:calc(max(env(safe-area-inset-bottom),18px) + 22px);font:500 21px/1 var(--num,serif);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;opacity:0;transition:opacity .5s,color .9s}.fog .n.on{opacity:1}.fog .n *{position:static}.fog .n small{font-size:17px;margin:0 .28em}.fog .n small:empty{display:none}.fog .n small:first-child{margin-left:0}.fog .n small:last-child{margin-right:0}.fog.up .n{opacity:0;transition:opacity .4s 1.05s}
+@media(prefers-reduced-motion:reduce){.fog.up .n{transition:none;opacity:1}.fog .mv,.fog .un,.fog .w i,.fog .c *{animation:none}.fog .w{display:none}}`;
 
-let el = null, on = null, V = null, k0 = 0, B2 = null;
+let el = null, on = null, V = null, k0 = 0, B2 = null, C = null;
+
+// ── 右下角的倒數 ── 跟著真的進度走（at），只往下；讀完（lift）才到 0，霧同時在散，不多等。
+// 路上是公里，書裡是頁碼。別的地方要數別的：show('map', { count: { from: 46, zh: ['', '種動物'], en: ['', 'animals'] } })，前後的字放兩邊
+const UNIT = { map: { from: 100, zh: ['', 'km'], en: ['', 'km'] }, page: { from: 100, zh: ['', '頁'], en: ['p.', ''] } }, en = () => document.documentElement.dataset.lang === 'en';
+const lum = c => c.reduce((s, v, i) => s + [.2126, .7152, .0722][i] * (Math.max(0, Math.min(255, v)) / 255) ** 2.2, 0), ink = bg => rgb(lum(bg) > .2 ? mix(bg, [38, 48, 66], .74) : mix(bg, [255, 252, 244], .72)); // 跟霧同一個色調，讀得到就好
+function count(f, u, bg) {
+  const [a, z] = en() ? u.en : u.zh, d = div(f, 'n', `color:${ink(bg)}`), tag = (t, s) => { const e = document.createElement(t); e.textContent = s; d.append(e); return e; }; tag('small', a); const b = tag('span', u.from); tag('small', z);
+  const c = { d, v: 1, s: u.from, t: 0, end: null, put(n) { if (n < this.s) b.textContent = this.s = n; } }, on = () => d.classList.add('on'); Promise.race([document.fonts?.load('500 21px "Cormorant Garamond"', '0123456789kmp.').catch(() => { }), wait(700)]).then(on);
+  const step = t => { // 平常慢慢追上進度；讀完就順順地數到 0
+    if (!f.isConnected) return; const dt = Math.min(.12, Math.max(0, (t - (c.t || t)) / 1e3)); c.t = t; if (c.end) { const e = c.end; e.t += dt; const k = Math.min(1, e.t / e.T); c.v = e.v * (1 - k) ** 2; c.put(k < 1 ? Math.ceil(c.v * u.from) : 0); if (k >= 1) return; } else { c.v += (1 - Math.max(best, pre) - c.v) * (1 - Math.exp(-3.4 * dt)); c.put(Math.max(1, Math.ceil(c.v * u.from - .02))); } requestAnimationFrame(step);
+  }; requestAnimationFrame(step); c.done = () => { c.end = { v: c.v, t: 0, T: calm ? .16 : Math.min(.85, .32 + c.v * .6) }; setTimeout(() => c.put(0), calm ? 180 : 980); }; return c;
+}
 const div = (p, c, s = '') => { const d = document.createElement(c === 'i' ? 'i' : 'div'); if (c !== 'i') d.className = c; d.style.cssText = s; p.append(d); return d; };
 function build(kind, o) {
   if (!document.getElementById('fog-css')) { const s = document.createElement('style'); s.id = 'fog-css'; s.textContent = CSS; document.head.append(s); }
@@ -49,15 +63,15 @@ function build(kind, o) {
   const c = div(f, 'c'), up = page ? -1 : 1; if (night > .15) { const g = div(c, '', `left:0;top:0;width:0;height:0;transform:rotate(${up > 0 ? -8.4 : 171.6}deg)`); for (const e of [-1, 1]) { const b = new Image(); b.alt = ''; b.src = 'fog/beam.webp'; b.style.cssText = `left:${(e * .42 - 1.15) * U}px;top:${1.02 * U}px;width:${2.3 * U}px;height:${3.67 * U}px;opacity:${.55 * night}`; g.append(b); } } // 大燈照在霧上
   const z = U / 132.4; div(c, '', `left:${-1.35 * U}px;top:${-1.5 * U}px;width:${2.7 * U}px;height:${3.3 * U}px;transform:rotate(-8.4deg);background:radial-gradient(closest-side,rgba(12,14,24,${.3 + .16 * night}) 42%,rgba(12,14,24,0))`); const car = div(div(c, 'y'), 'o'), im = new Image(); im.alt = ''; im.decoding = 'async'; im.style.cssText = `left:${-160 * z}px;top:${-210 * z}px;width:${320 * z}px;height:${420 * z}px;opacity:0`; im.onload = () => { im.style.opacity = 1; }; im.src = `fog/${night < .15 ? 'day' : night < .95 ? 'dusk' : 'night'}-${page ? 'u' : 'd'}.webp`; car.append(im);
   const q = div(f, 'w'), wc = rgb(mix(bg, [255, 255, 255], night > .5 ? .2 : .72)), wo = rgb(mix(bg, [255, 255, 255], night > .5 ? .2 : .72), 0); for (let i = 0; i < 8; i++) { const r = v => { const s = Math.sin((i + 1) * v) * 43758.5; return s - Math.floor(s); }, X = r(12.9) * W, g = up * (H + 260), ln = 5.5 + r(3.7) * 5; div(q, 'i', `background:radial-gradient(closest-side,${wc},${wo});--a:${X}px;--c:${X + (r(7.1) - .5) * 160 + up * W * .12}px;--p:${H / 2 + g / 2}px;--q:${H / 2 - g / 2}px;--k:${(2.2 + r(5.3) * 2.6).toFixed(2)};--o:${(.34 + r(9.7) * .34).toFixed(2)};animation-duration:${ln.toFixed(1)}s;animation-delay:${(-r(2.3) * ln).toFixed(1)}s`); }
-  f.append(c); app.append(f); return f; // 查理在最上面，霧從他底下流過去
+  f.append(c); C = count(f, o.count || UNIT[kind] || UNIT.map, bg); app.append(f); return f; // 查理在最上面，霧從他底下流過去
 }
-export function show(kind = 'map', o = {}) { el?.remove(); el = build(kind, o); on = kind; best = 0; if (!o.soft) return Promise.resolve(); const f = el; f.style.opacity = 0; f.style.transition = 'opacity .42s'; f.offsetWidth; f.style.opacity = 1; return wait(460); } // soft：慢慢蓋上來
-let best = 0; export function at(p) { if (!V || p <= best) return; best = p; V.style.transform = `scale(${(k0 * (1 + 2.1 * p * p * .6 + .9 * p)).toFixed(3)})`; } // 讀到哪裡，霧退到哪裡
-export function tint(c) { if (!B2 || !el) return; B2.style.background = rgb(c); B2.style.opacity = 1; }
+export function show(kind = 'map', o = {}) { el?.remove(); el = build(kind, o); on = kind; best = pre = 0; if (!o.soft) return Promise.resolve(); const f = el; f.style.opacity = 0; f.style.transition = 'opacity .42s'; f.offsetWidth; f.style.opacity = 1; return wait(460); } // soft：慢慢蓋上來
+let best = 0, pre = 0; export function at(p) { if (!V || p <= best) return; best = p; pre = 0; V.style.transform = `scale(${(k0 * (1 + 2.1 * p * p * .6 + .9 * p)).toFixed(3)})`; } // 讀到哪裡，霧退到哪裡
+export function tint(c) { if (!B2 || !el) return; B2.style.background = rgb(c); B2.style.opacity = 1; if (C) C.d.style.color = ink(c); }
 export const up = () => !!el;
 export async function lift() { // 都好了：霧散開，查理接上真的那一台
-  const f = el; if (!f) return; el = null; on = null; f.style.pointerEvents = 'none'; V.style.transform = `scale(${k0 * 5.5})`; f.classList.add('up'); V = null; if (calm) f.style.transition = 'opacity .3s', f.style.opacity = 0; await wait(calm ? 320 : 1550); f.remove();
+  const f = el; if (!f) return; el = null; on = null; f.style.pointerEvents = 'none'; V.style.transform = `scale(${k0 * 5.5})`; f.classList.add('up'); C?.done(); V = C = null; if (calm) f.style.transition = 'opacity .3s', f.style.opacity = 0; await wait(calm ? 320 : 1550); f.remove();
 }
-export function drop() { el?.remove(); el = V = on = null; }
+export function drop() { el?.remove(); el = V = on = C = null; }
 // 一打開就先看到霧，後面的程式再慢慢來。後面整個壞掉的話，過一陣子自己收掉，不會一直停在霧裡
-if (document.documentElement.dataset.fog) { show(document.documentElement.dataset.fog); let b = 0, n = 0; const t = setInterval(() => { if (!el || on !== 'map') return clearInterval(t); if (best !== b) { b = best; n = 0; } if (++n > 40) { clearInterval(t); drop(); } }, 1000); }
+if (document.documentElement.dataset.fog) { show(document.documentElement.dataset.fog); try { let n = 0; const w = new PerformanceObserver(L => { if (best) return w.disconnect(); n += L.getEntries().length; pre = .07 * (1 - Math.exp(-n / 45)); }); w.observe({ type: 'resource', buffered: true }); } catch { } /* 程式還在下載的時候，每到一個檔案就近一點 */ let b = 0, n = 0; const t = setInterval(() => { if (!el || on !== 'map') return clearInterval(t); if (best !== b) { b = best; n = 0; } if (++n > 40) { clearInterval(t); drop(); } }, 1000); }
