@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.js';
 import { stage, clamp } from './stage.js';
-import { WorldView, skyAt } from './world.js';
+import { WorldView, skyAt } from './world.js'; import * as wm from './world.js';
 import { hang, seat, unseat, grown, FIGS } from './hall-hill.js';
 import { MonthView } from './month.js';
 import { store, today, pad, BASE, LIVE, J } from './store.js';
@@ -130,6 +130,7 @@ async function homeDay(d) { if (d === S.date) return; closeSheet(); S.date = d; 
 // ── 回家鍵：查理自己開回去，熄火收天線，車上的跳下來，屋頂掀開 ──
 function goHome() { if (S.hallBusy || world.eaten) return; if (world.trip.busy) return world.trip.leave(true); if (S.home || S.homeBusy || S.car || S.gym || S.mode === 'month') return; buzz(); closeSheet(); world.drop(true); world.focusOn(null); const ok = () => world.home_ && S.page === 'today' && !S.car && !S.gym && !S.home && S.mode === 'road'; world.goHome(() => { const n = world.unload(); setTimeout(() => { if (ok()) openHome(); }, n ? 1050 : 480); }); }
 $('#b-home').onclick = goHome;
+wm.mapKey?.(world, app, { busy: () => S.page !== 'today' || S.home || S.homeBusy || S.hallBusy || S.car || S.gym || S.mode !== 'road' || S.win || world.eaten, close: () => closeSheet() }); // 看全圖（主編 2026-12-27）。?.：剛上線那幾分鐘，瀏覽器可能還留著舊的 world.js
 
 // ── 美術館：查理停在草丘中央，點左邊走下去看畫、點右邊看雕塑；出來走原路，回到車旁邊 ──
 // 開到門口才讀（主編 2026-12-26：「還是也做個讀取動畫？大地圖更穩」「就讓旁邊的小花小草慢慢讓路，查理緩緩停好車，四周漸漸白霧，讀取好了然後看向窗內畫」）。

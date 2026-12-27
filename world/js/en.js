@@ -150,6 +150,13 @@ const D = {
   '回目錄': 'Back to the contents',
   '看整個世界': 'See the whole island',
   '回到貓身邊': 'Back to the cat',
+  // 看全圖
+  '看全圖': 'See the whole map',
+  '回到查理身邊': 'Back to Charlie',
+  '看整座園子': 'See the whole park',
+  '回到丸丸身邊': 'Back to OneOne',
+  '美術館': 'Gallery',
+  '書橋': 'Book Bridge',
   '回到世界': 'Back to the island',
   '動物世界': 'Animal World',
   // 家
@@ -1475,6 +1482,7 @@ const S = [
   ['.h-lb', { 刺青: 'Tattoos', 文字: 'Writing' }],
   ['.p-list', { 聲音: 'Sound' }],
   ['.t-bar', { 留白: 'Gaps' }],
+  ['.mapl', { 家: 'Home' }],
   ['.sr dl,.z-k', { 自我: 'self', 意志: 'will', 生命力: 'vitality', 情緒: 'feelings', 習慣: 'habit', 安全感: 'security', 思考: 'thought', 溝通: 'communication', 學習: 'learning', 喜好: 'taste', 關係: 'relationships', 美感: 'beauty', 行動: 'action', 慾望: 'desire', 衝突: 'conflict', 擴張: 'expansion', 信念: 'belief', 機會: 'opportunity', 責任: 'responsibility', 界線: 'limits', 時間: 'time', 突破: 'breakthrough', 獨立: 'independence', 意外: 'surprise', 想像: 'imagination', 消融: 'dissolving', 靈感: 'inspiration', 深層: 'depth', 控制: 'control', 蛻變: 'transformation', 方向: 'direction', 課題: 'lessons', 成長: 'growth', 外表: 'appearance', 第一印象: 'first impressions', 開場: 'how you begin', 志業: 'calling', 名聲: 'reputation', 位置: 'standing', 開創: 'initiative', 直接: 'directness', 衝勁: 'drive', 好勝: 'competitiveness', 穩定: 'steadiness', 感官: 'the senses', 耐心: 'patience', 固執: 'stubbornness', 好奇: 'curiosity', 靈活: 'quickness', 表達: 'expression', 分心: 'distraction', 照顧: 'care', 記憶: 'memory', 保護: 'protection', 敏感: 'sensitivity', 熱情: 'warmth', 表現: 'showing yourself', 慷慨: 'generosity', 驕傲: 'pride', 細節: 'detail', 實用: 'usefulness', 分析: 'analysis', 挑剔: 'fussiness', 平衡: 'balance', 猶豫: 'hesitation', 專注: 'focus', 深入: 'going deep', 強烈: 'intensity', 隱藏: 'hiding', 自由: 'freedom', 遠方: 'far places', 直率: 'frankness', 結構: 'structure', 耐力: 'stamina', 現實: 'realism', 理念: 'ideals', 群體: 'groups', 疏離: 'detachment', 同理: 'empathy', 柔軟: 'softness', 模糊: 'blurring', 外貌: 'looks', 開始: 'beginnings', 金錢: 'money', 身體: 'the body', 價值: 'worth', 手足: 'siblings', 近處: 'nearby places', 家: 'home', 根: 'roots', 內心: 'inner life', 創作: 'creativity', 戀愛: 'romance', 玩樂: 'play', 工作: 'work', 日常: 'routine', 健康: 'health', 伴侶: 'partners', 合作: 'cooperation', 對手: 'rivals', 親密: 'intimacy', 共享: 'sharing', 轉化: 'transformation', 遠行: 'long journeys', 學問: 'study', 朋友: 'friends', 願景: 'hopes', 獨處: 'solitude', 潛意識: 'the unconscious', 結束: 'endings' }], // 星盤的關鍵字
   ['.z-l>b', { 東: 'E', 南: 'S', 西: 'W', 北: 'N' }],
   ['.tr h2', { 月亮: 'The Moon', 太陽: 'The Sun' }],
