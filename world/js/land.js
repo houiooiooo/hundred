@@ -1,21 +1,21 @@
 // 百千的書｜世界本身：鏡頭、手勢、主角那隻貓，還有會自己發生的事。
 import * as T from '../vendor/three.js';
 import { stage } from './stage.js';
-import { later } from './warm.js';
+import { later, tuck, untuck, lots, stow, stowing, go, soak, heft, evict, boxes, BENCH, Yard } from './warm.js';
 import { Heap, M, materials, zones, lamps, mine, tinted, glow, pool, word, rnd, pick, span, chance, clamp, lerp, damp, smooth, TAU } from './land-kit.js';
 import { load, drop } from './land-skin.js';
 import { anyCat, cat, catMove, HERO, moto, catRide, MOTO, SEAT } from './land-cat.js';
-import { build } from './land-scenes.js';
-import { ensure } from './land-more.js';
+import { build, raise } from './land-scenes.js';
+import { ensure, LATE, ahead, letgo } from './land-more.js';
 import { terrain, sea, ground, onLand, road, rd, SEA, DEEP, HILL, ISLES, SETS, MV, lay, at, wave } from './land-places.js';
 import { PLOTS, FIXED } from './land-places.js';
 import { CAST } from './land-cast.js';
-import { raw } from './land-skin.js';
+import { raw, pace } from './land-skin.js';
 import { mood, air, dome, Water, fall } from './land-sky.js';
 import { deck, LONG, LAND, PW } from './bridge.js';
 import { cast, Walker, keep } from './land-cast.js';
 // ── 原本是 land-draw.js（併進來省檔案數）──
-const { deal } = (() => {
+const { deal, rare, mem } = (() => {
 // 百千的書｜這次誰來。地的位置不動，每次進來抽誰站上去；場景和角色分開抽，沒遇過的先出來，最近遇過的排後面。
 // 新的場景加進 land-places.js 的 SETS、land-scenes.js 的 MAKE，就在池子裡了。
 
@@ -43,16 +43,16 @@ function deal({ away = [], need = [], call = [], only, who, how = HOW } = {}) { 
   const L = Object.keys(CAST).filter(k => !away.includes(k) && !CAST[k].rest), cast = who || [...L.filter(k => ALWAYS.includes(k) || AIR.includes(k)), ...rare(L.filter(k => !ALWAYS.includes(k) && !AIR.includes(k)), met).slice(0, WHO), ...call.filter(k => L.includes(k))];
   if (!only) { for (const k of [...Object.keys(best), ...cast]) met[k] = now; M.set(met); } return { on: best, who: L.filter(k => cast.includes(k) && (k !== 'maru' || !('toys' in best || 'squirrel' in best)) && !('bakery' in best && ['me', 'smith', 'keeper', 'shorts', 'girl', 'boy', 'truckman'].includes(k) && !call.includes(k))) }; // 玩具安全區、松鼠的樹下已經有丸丸了，只有一隻；麵包店在排隊的那幾隻也是
 }
-return { deal };
+return { deal, rare, mem };
 })();
 export const ready = () => Promise.all([load('books/skins.json'), load('beast/beast.json'), load('beast/dream.json')]); export { mood };
 
 // 每一塊地有自己的時間，深淺不同：[x, z, 範圍, 濃度, 顏色]。操場快天亮了，山腰還留著一點傍晚，咖啡廳那一小塊是陰天的白天
 const TIME = [[-22, 19.8, 10, 5, [.62, .74, 1.05]], [9.4, -12.2, 11, 5, [1.3, 1.25, 1.5]], [24, 20, 8.5, 5, [.68, .78, 1]], [-25, -18, 9, 5, [1.5, 1.1, .95]], [-30, -43, 8, 5, [.65, .74, 1.08]], [30, -33, 8, 7, [1.7, 1.75, 1.8]], [-21, 43, 9, 4, [.7, .7, .92]], [22, 45, 9, 4, [.95, .78, .84]], [23.6, -72, 11, 5, [.95, .8, .74]], [-33, 3, 7, 4, [.74, .88, 1]], [0, 13, 6, 4, [1, .92, .96]], [-7, 29, 6, 4, [1.05, .98, 1.02]]];
 // 燈一共 16 盞：0 跟著貓、1 照著剛碰的東西、12 和 13 是公車，剩下 12 盞給這次抽到的場景（land-places.js 的 SETS 每個場景自己帶）
-const LAMPS = Array(16).fill(null), light = on => { LAMPS.fill(null); const F = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15]; for (const k in on) for (const [x, y, z, r, c] of SETS[k].lamp || []) { const i = F.shift(); if (i == null) return; const [a, b] = SETS[k].mv?.length ? MV(x, z) : [at[k][0] + x, at[k][1] + z]; LAMPS[i] = [a, y, b, r, c]; } };
+const LAMPS = Array(16).fill(null), LIT = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15], WHOSE = {}, lightUp = k => { for (const [x, y, z, r, c] of SETS[k].lamp || []) { const i = LIT.find(i => !LAMPS[i]); if (i == null) return; const [a, b] = SETS[k].mv?.length ? MV(x, z) : [at[k][0] + x, at[k][1] + z]; LAMPS[i] = [a, y, b, r, c]; (WHOSE[k] ||= []).push(i); } }, light = on => { LAMPS.fill(null); for (const k in WHOSE) delete WHOSE[k]; for (const k in on) lightUp(k); };
 const WIDE = 78, NOFOG = 104; // 看整個世界的時候，霧收掉
-const V = new T.Vector3(), V2 = new T.Vector3(), ray = new T.Raycaster(), BS = new T.Sphere(), turn = (a, b, k, dt) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return a + d * (1 - Math.exp(-k * dt)); };
+const FR = new T.Frustum(), PM = new T.Matrix4(), V = new T.Vector3(), V2 = new T.Vector3(), ray = new T.Raycaster(), BS = new T.Sphere(), turn = (a, b, k, dt) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return a + d * (1 - Math.exp(-k * dt)); };
 
 export class Land {
   constructor(on, opt = {}) {
@@ -61,10 +61,47 @@ export class Land {
     Object.assign(this, { texts: [], show: null, hots: [], spots: [], boxes: [], perch: [], roofs: [], flags: [], cast: [], trail: [], still: [], pulse: [], nod: 0, tw: 0, bass: 0, blink: 0, spin: 0, rattle: 0, saltUp: 0, ufoUp: 0, crack: 0, wind: 0, fx: null, keep: [], acts: [], sw: [], ks: [], room: [9e3, 9001, 9e3, 9001], door: [9e3, 9e3] });
     if (!opt.slow) for (const _ of this.raise());
   }
-  static async grow(on, opt, breath) { if (opt.need?.some(k => SETS[k]?.call)) await load('real/real.json'); const D = opt.deal || deal(opt); for (const k in D.on) if (!SETS[k] || SETS[k].rest) delete D.on[k]; /* 重開後照原樣蓋回來的，這中間收起來的不放 */ for (const k of await ensure(Object.keys(D.on))) delete D.on[k]; const L = new Land(on, { ...opt, deal: D, slow: 1 }); for (const _ of L.raise()) await breath(); return L; } // 過橋的時候，一小步一小步蓋起來
+  static async grow(on, opt, breath) { if (opt.need?.some(k => SETS[k]?.call)) await load('real/real.json'); const D = opt.deal || deal(opt); for (const k in D.on) if (!SETS[k] || SETS[k].rest) delete D.on[k]; /* 重開後照原樣蓋回來的，這中間收起來的不放 */ for (const k of await ensure(Object.keys(D.on))) delete D.on[k]; const L = new Land(on, { ...opt, deal: D, slow: 1 }); for (const _ of L.raise()) await breath(); try { await L.stock(breath); } catch (e) { console.error(e); } return L; } // 過橋的時候，一小步一小步蓋起來
   *raise() {
     const S = this.scene, md = this.md, opt = this.opt; this.dome = dome(this); this.dome.material.uniforms.star.value = md.star; this.sky(); yield; ground(0, 0); yield; this.ground = yield* terrain(this); yield; this.sea = sea(this); this.water = new Water(this, this.sea); { const u = this.water.u; u.wv.value = md.wave; u.rn.value = md.rain; u.body.value.copy(md.body); u.lit.value = md.moon; } this.fall = fall(this, md); this.ringsUp(); yield; yield* build(this); this.extras(); yield; this.boxes.forEach(b => { b.thin = (b.x1 - b.x0) * (b.z1 - b.z0) < .3; }); this.hero = this.newHero(); yield; this.moto = new Moto(this); yield; yield* cast(this, this.deal.who); this.settle(); this.cam = { x: 0, z: -9, d: 200, w: 0, y: 0 }; this.goal = { ...this.cam }; this.follow = false; this.intro = 0; this.next = 6; this.noReflect = [...this.plants, ...(this.fall ? [this.fall.g] : []), this.bed, ...this.rings]; S.traverse(o => { if (o.isMesh && !o.userData.air) o.matrixWorldNeedsUpdate = true; }); this.up_ok = 1;
   }
+
+  // ── 繞一圈，場景會換（主編 2026-12-27「然後書世界也要」）：貓走遠了、看不到的那塊地，換成備著的另一個場景。島的形狀、路、水、原本就固定的地都不動 ──
+  // 只換自己一塊地的（land-more.js 的 LATE）：同樣的地面、放得進原本那塊島。查理載來的客人要去的、從小冊來找的不換
+  loose(k) { return !!this.own?.[k] && LATE(k) && !SETS[k].tree && !SETS[k].call && !SETS[k].only && !this.opt.need?.includes(k); }
+  suits(k, i) { const q = this.plot[i], s = SETS[k]; return !!q && s.g === q.g && s.w <= q.w + .3 && s.d <= q.d + .3; }
+  fresh(slow) { // 下一個蓋誰：這一趟沒來過的先；要放得進現在換得掉的地。slow：0 在走，1 站著，2 讀取畫面蓋著
+    const on = this.deal.on, B = this.bench, met = mem().get(), all = Object.keys(SETS).filter(k => LATE(k) && !(k in on) && !SETS[k].rest && !SETS[k].call && !SETS[k].tree && !BENCH.not.includes(k) && k !== 'zoo' && k !== 'bakery' && !B.some(s => s.k === k) && (SETS[k].skin || []).every(raw)), P_ = Object.keys(this.plot).filter(i => !this.hit?.size || this.hit.has(i)) /* 有走近過的地先顧 */, fit = k => P_.some(i => this.suits(k, i)), had = i => B.some(s => this.suits(s.k, i)); let L = all.filter(fit); if (!L.some(k => !this.been.has(k))) this.been = new Set(); const F_ = L, ok = k => (slow > 1 || !BENCH.cover.includes(k)) && (slow || !BENCH.halt.includes(k)); L = rare(L.filter(k => !this.been.has(k) && ok(k)), met); if (!L.length && this.credit >= 1.9) L = [...this.been].filter(k => F_.includes(k) && ok(k)); return [...L.filter(k => P_.some(i => this.suits(k, i) && !had(i))), ...L.filter(k => !P_.some(i => this.suits(k, i) && !had(i)))]; // 還沒有東西可以換的地先顧
+  }
+  put(k) { const i = Object.keys(this.plot).find(i => this.suits(k, i)), s = raise(this, k, PLOTS[i]); tuck(this, s); this.been.delete(k); this.been.add(k); return s; }
+  drop(s) { stow(s.L, [this.scene, stage.base]); s.L.length = 0; letgo(s.k); } // 不會再用到了：顯示卡和記憶體都還掉
+  bye(s) { const g = stowing(s.L, [this.scene, stage.base]); return () => { if (!g.next().done) return true; s.L.length = 0; letgo(s.k); }; }
+  async stock(breath) { // 還在讀取畫面底下：先蓋好兩三個，材質編好，再收起來等
+    this.bench = []; this.been = new Set(); if (stage.soft) return; ahead(); const on = this.deal.on, P_ = this.plot = {}; for (const k in on) { this.been.add(k); if (this.loose(k)) P_[on[k]] = { g: SETS[k].g, w: SETS[k].w, d: SETS[k].d }; } const B = this.bench; let n = 0;
+    for (const _ of Array(6)) { if (B.length > BENCH.n) break; const k = this.fresh(2)[0]; if (!k) break; this.been.add(k); if ((await ensure([k])).length) continue; const s = this.put(k); Object.assign(s, heft(s.L)); if (!s.big) { s.L.forEach(g => this.scene.add(g)); for (const g of s.L) await soak(this.scene, this.camera, () => { }, g); s.L.forEach(g => g.removeFromParent()); stow(s.L, [this.scene]); for (const _ of boxes(s.L)) await breath(); B.push(s); } else this.drop(s); await breath(); }
+    this.yard = new Yard({ scene: this.scene, cam: this.camera, wrap: f => f(), next: p => B.length <= BENCH.n ? this.fresh(p)[0] : null, get: async k => { pace.nap = () => new Promise(r => requestAnimationFrame(r)); try { return (await ensure([k])).length > 0; } finally { pace.nap = null; } }, build: k => this.put(k), done: s => { B.push(s); }, drop: k => { letgo(k); } });
+  }
+  sight(x, z, r) { // 那裡現在看不看得到：繞一圈看得到的第二份也算
+    const C = this.camera, q = air.hP.value; FR.setFromProjectionMatrix(PM.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse)); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const X = rd.nx(x, q.x) + i * rd.px, Z = rd.nz(z, q.y) + j * rd.pz; if (Math.hypot(X - q.x, Z - q.y) > q.w + r) continue; BS.center.set(X, 1.5, Z); BS.radius = r; if (FR.intersectsSphere(BS)) return true; } return false;
+  }
+  turn(dt) {
+    const h = this.hero, B = this.bench; if (!h || !B) return; const x = h.p.x, z = h.p.z, l = this.last_ ? rd.far(x, z, ...this.last_) : 0, lap = this.last_ ? Math.abs(rd.gx(x - this.last_[0])) / rd.px + Math.abs(rd.gz(z - this.last_[1])) / rd.pz : 0; this.last_ = [x, z]; if (l < 3) this.credit = Math.min(2, (this.credit || 0) + lap); this.feed(); if (this.yard && !this.load && !this.fx && !(this.wideK > .02) && !(this.trip && this.trip.state !== 'isle')) { const read = stage.close || stage.lazy, still = l < .002 && !this.kept; this.yard.step(read ? 8 : (still ? 5 : 2) * (dt > .024 ? .5 : 1), still || read ? 1 : 0); } if (this.goal.d > WIDE || this.wideK > .02) return; const L = Object.keys(this.deal.on).filter(k => this.loose(k)), D = {}; for (const k of L) if ((D[k] = rd.far(x, z, ...at[k])) < 30 && !this.own[k].met && this.sight(...at[k], 2)) { this.own[k].met = 1; (this.hit ||= new Set()).add(String(this.deal.on[k])); } // 近近看過的才換
+    if (this.credit > 1.9 && !this.load && this.hit && B.length >= BENCH.n) { const j = B.findIndex(s => ![...this.hit].some(i => this.suits(s.k, i))); if (j >= 0) { const s = B.splice(j, 1)[0]; s.L.length = 0; letgo(s.k); } } // 備著的都放不進走過的地：丟掉一個，換蓋別的
+    if (!B.length || this.credit < 1 || this.load || this.kept || stage.close || this.wide || this.fx || this.trip && this.trip.state !== 'isle') return;
+    const S_ = L.filter(k => this.own[k].met && B.some(s => this.suits(s.k, this.deal.on[k]))), old = k => S_.filter(q => (this.own[q].at || 0) < (this.own[k].at || 0)).length < S_.length / 2 || this.credit > 1.9; /* 剛換來的先留著；等太久沒得換就不挑了 */ for (const k of S_.filter(k => D[k] > 34 && old(k)).sort((a, b) => (this.own[a].at || 0) - (this.own[b].at || 0) || D[b] - D[a])) { const i = this.deal.on[k], j = B.findIndex(s => this.suits(s.k, i)); if (j < 0 || this.sight(...at[k], Math.max(SETS[k].w, SETS[k].d) + 2) || rd.far(this.moto.p.x, this.moto.p.z, ...at[k]) < SETS[k].w + 2) continue; return this.swap(k, i, B.splice(j, 1)[0]); }
+  }
+  swap(k, i, n) {
+    const s = this.own[k], [x, z] = at[k], B = this.bench, q = this.plot[i], put = a => { if (a.put) { a.put(...a.place()); a.wait = 1; } }; evict(s, put); tuck(this, s); (s.weed || []).forEach(([m, j, A]) => { m.instanceMatrix.array.set(A, j * 16); m.instanceMatrix.needsUpdate = true; }); s.weed = null; if (s.L.some(g => g === this.spot || this.spot && isIn(this.spot, g))) this.spot = null; if (s.hots.some(h => h.key === this.nearK)) { this.nearK = null; this.on.near?.(null); }
+    delete at[k]; delete this.has[k]; delete this.own[k]; delete this.deal.on[k]; (WHOSE[k] || []).forEach(i => { LAMPS[i] = null; lamps.lP.value[i].set(0, -99, 0, 1); lamps.lC.value[i].set(0, 0, 0); }); delete WHOSE[k];
+    const c = n.k, dx = x - n.c[0], dz = z - n.c[1]; at[c] = [x, z]; this.has[c] = 1; this.own[c] = n; this.deal.on[c] = i; const I = ISLES.find(q => q[5] === k); if (I) I[5] = c; if (dx || dz) { n.c = [x, z]; n.L.forEach(g => { g.position.x += dx; g.position.z += dz; }); n.spots.forEach(p => { p.x += dx; p.z += dz; }); n.boxes.forEach(b => { b.x0 += dx; b.x1 += dx; b.z0 += dz; b.z1 += dz; }); n.perch.forEach(p => { p[0] += dx; p[2] += dz; }); n.room.forEach(r => { r[0] += dx; r[1] += dx; r[2] += dz; r[3] += dz; }); }
+    n.boxes.forEach(b => { b.thin = (b.x1 - b.x0) * (b.z1 - b.z0) < .3; }); untuck(this, n); lightUp(c); (WHOSE[c] || []).forEach(i => { lamps.lP.value[i].set(...LAMPS[i].slice(0, 4)); }); n.L.forEach(g => { if (g.rd) g.rd.on = undefined; g.visible = false; }); const P_ = new Set(s.perch); this.perch = [...n.perch, ...this.perch.filter(p => !P_.has(p))]; this.moto.nb = -1; n.at = this.nth = (this.nth || 0) + 1; n.met = 0; this.credit -= 1; const m = mem(), M_ = m.get(); M_[c] = Date.now(); m.set(M_);
+    for (const a of this.cast) { const p = a.p; if (!p || this.riding(a)) continue; if (a.perch && a.off && s.perch.some(q => Math.hypot(q[0] - p.x, q[2] - p.z) < .5)) a.off(); else if (a.put && !a.at && !a.sit && Math.abs(rd.gx(p.x - x)) < q.w && Math.abs(rd.gz(p.z - z)) < q.d && this.blocked(p.x, p.z, a.r || .3)) put(a); }
+    this.load = { s: n, J: [this.bye(s), ...(this.plants || []).map(m => () => this.weed(n, m)), () => { this.load.J.push(...lots(n.L, this.scene, this.camera)); }] };
+  }
+  weed(n, m) { // 新場景站的地方，原本的草先縮起來；換走的時候再長回來
+    const R = [...n.room, ...n.boxes.filter(b => !b.path).map(b => [b.x0 - .1, b.x1 + .1, b.z0 - .1, b.z1 + .1])], W_ = n.weed ||= [], [x, z] = n.c; { const A = m.instanceMatrix.array; let ch = 0; for (let j = 0; j < m.count; j++) { const X = A[j * 16 + 12], Z = A[j * 16 + 14]; if (Math.abs(X - x) > 9 || Math.abs(Z - z) > 9 || !R.some(r => X > r[0] && X < r[1] && Z > r[2] && Z < r[3])) continue; W_.push([m, j, A.slice(j * 16, j * 16 + 16)]); for (let e = 0; e < 11; e++) A[j * 16 + e] = 0; ch = 1; } if (ch) m.instanceMatrix.needsUpdate = true; }
+  }
+  feed(now) { const q = this.load; if (!q) return; q.now = now; if (!go(q)) return; this.load = null; q.s.L.forEach(g => { g.visible = true; }); this.scene.updateMatrixWorld(); }
 
   // ── 給地方和角色用的 ──
   air(m) { // 天色、霧、每塊地的時間
@@ -163,7 +200,7 @@ export class Land {
   // ── 鏡頭 ──
   resize(w, h) { this.w = w; this.h = h; const c = this.camera, a = w / h; c.aspect = a; c.fov = a < 1 ? 40 : 32; c.updateProjectionMatrix(); const t = Math.tan(c.fov * Math.PI / 360); this.far = Math.max(42 / (t * a), a < 1 ? 150 : 170); this.pxk = h * stage.r.getPixelRatio() / (2 * t); if (!this.sized) { this.sized = 1; this.cam.d = this.goal.d = this.far; } this.goal.d = clamp(this.goal.d, 2.6, this.far * 1.12); this.water.size(w, h, stage.r.getPixelRatio()); }
   el(d) { return lerp(.13, 1, smooth(3, 88, d)); }
-  overview(on = !this.wide) { this.intro = 9; this.wide = on; const g = this.goal; if (on) { this.back = g.d; g.x = rd.nx(0, this.cam.x); g.z = rd.nz(-9, this.cam.z); g.w = Math.round(g.w / TAU) * TAU; g.d = this.far; this.follow = false; } else { g.d = clamp(this.back || 16, 5, 60); if (g.d > WIDE) g.d = 16; this.follow = true; } this.on.wide?.(this.wide); }
+  overview(on = !this.wide) { if (on) this.feed(true); this.intro = 9; this.wide = on; const g = this.goal; if (on) { this.back = g.d; g.x = rd.nx(0, this.cam.x); g.z = rd.nz(-9, this.cam.z); g.w = Math.round(g.w / TAU) * TAU; g.d = this.far; this.follow = false; } else { g.d = clamp(this.back || 16, 5, 60); if (g.d > WIDE) g.d = 16; this.follow = true; } this.on.wide?.(this.wide); }
   down(e, P) { this.g = P.size === 1 ? { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, m: 0, t: performance.now(), rot: e.button === 2 || e.shiftKey } : this.two(P); this.iv = null; }
   two(P) { const [a, b] = [...P.values()]; return { two: 1, m: 99, l: Math.hypot(a.x - b.x, a.y - b.y), a: Math.atan2(b.y - a.y, b.x - a.x), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
   pan(dx, dy) { const g = this.goal, k = 2 * this.cam.d * Math.tan(this.camera.fov * Math.PI / 360) / this.h, s = Math.max(.42, Math.sin(this.el(this.cam.d))), x = -dx * k, z = -dy * k / s, c = Math.cos(g.w), n = Math.sin(g.w); this.follow = false; g.x += x * c + z * n; g.z += z * c - x * n; this.cam.x = g.x; this.cam.z = g.z; if (this.wide && rd.far(g.x, g.z, 0, -9) > 7) { this.wide = false; this.on.wide?.(false); } }
@@ -224,7 +261,7 @@ export class Land {
     if ((this.cl = (this.cl || 0) - dt) > 0) return; this.cl = .35; const q = air.hP.value, all = this.wideK > .02, far = q.w + 4; for (const o of this.scene.children) { const k = o.rd; if (!k || o.userData.shift) continue; const [x, z] = rd.at(o), v = all || Math.hypot(x - q.x, z - q.y) < far + k.r; if (v !== k.on) { k.on = v; o.layers.mask = v ? 1 : 0; o.traverse(n => { n.layers.mask = v ? 1 : 0; }); } }
   }
   tick(dt) {
-    dt = Math.min(dt, .05); this.t += dt; this.trip?.isleTick(dt); this.dimK = damp(this.dimK || 0, this.show ? 1 : 0, 2.6, dt); { const L = lamps.lC.value[1], k = this.dimK * (this.spot ? 1 : 0); if (this.spot) { this.spot.getWorldPosition(V2); lamps.lP.value[1].set(V2.x + 1, V2.y + 3, V2.z + 1.8, 6.5); } { const e = .45 + .55 * this.md.lamp; L.set(2.6 * k * e, 2.3 * k * e, 1.9 * k * e); } const G = lerp(1.15, 2.2, this.wideK || 0) * this.md.lamp; LAMPS.forEach((l, i) => { if (l) lamps.lC.value[i].set(l[4][0] * G, l[4][1] * G, l[4][2] * G); }); } const stop = this.fx?.k === 's-stop' ? 1 - smooth(0, .6, this.fx.t) * smooth(7, 6, this.fx.t) : 1, d = dt * stop; this.heroStep(dt); for (const a of this.cast) { if (a === this.kept) keep(a); a.step(d); } this.saddle(dt); if ((this.lod = (this.lod || 0) - dt) < 0) { this.lod = .2; const C = this.camera.position; for (const a of this.cast) if (a.far) a.far(a.g.getWorldPosition(V).distanceTo(C) > 11 * Math.max(.7, a.g.scale.y), false); this.hero.J.far(this.cam.d > 34, this.cam.d < 24); } this.happen(dt); this.things(d); this.camStep(dt); if (this.eye > 0) this.eyeCam(); this.wrap(); stage.nudge(this.camera, true); this.cull(dt); this.approach(dt); if (this.fish) this.fish.material.uniforms.t.value += d; for (const q of this.rings) if (q.visible) { const u = q.userData.t += dt / 1.5; if (u >= 1) q.visible = false; q.scale.setScalar(q.userData.s * (.15 + 1.25 * (1 - (1 - u) ** 2))); q.material.opacity = .34 * (1 - u) ** 1.5; } return true;
+    dt = Math.min(dt, .05); this.t += dt; this.trip?.isleTick(dt); this.dimK = damp(this.dimK || 0, this.show ? 1 : 0, 2.6, dt); { const L = lamps.lC.value[1], k = this.dimK * (this.spot ? 1 : 0); if (this.spot) { this.spot.getWorldPosition(V2); lamps.lP.value[1].set(V2.x + 1, V2.y + 3, V2.z + 1.8, 6.5); } { const e = .45 + .55 * this.md.lamp; L.set(2.6 * k * e, 2.3 * k * e, 1.9 * k * e); } const G = lerp(1.15, 2.2, this.wideK || 0) * this.md.lamp; LAMPS.forEach((l, i) => { if (l) lamps.lC.value[i].set(l[4][0] * G, l[4][1] * G, l[4][2] * G); }); } const stop = this.fx?.k === 's-stop' ? 1 - smooth(0, .6, this.fx.t) * smooth(7, 6, this.fx.t) : 1, d = dt * stop; this.heroStep(dt); for (const a of this.cast) { if (a === this.kept) keep(a); a.step(d); } this.saddle(dt); if ((this.lod = (this.lod || 0) - dt) < 0) { this.lod = .2; const C = this.camera.position; for (const a of this.cast) if (a.far) a.far(a.g.getWorldPosition(V).distanceTo(C) > 11 * Math.max(.7, a.g.scale.y), false); this.hero.J.far(this.cam.d > 34, this.cam.d < 24); } this.happen(dt); this.things(d); this.camStep(dt); if (this.eye > 0) this.eyeCam(); this.wrap(); stage.nudge(this.camera, true); this.cull(dt); this.turn(dt); this.approach(dt); if (this.fish) this.fish.material.uniforms.t.value += d; for (const q of this.rings) if (q.visible) { const u = q.userData.t += dt / 1.5; if (u >= 1) q.visible = false; q.scale.setScalar(q.userData.s * (.15 + 1.25 * (1 - (1 - u) ** 2))); q.material.opacity = .34 * (1 - u) ** 1.5; } return true;
   }
   things(dt) {
     this.windU.value += dt * (1 + this.wind * 1.5); if (this.tvm) this.tvm.uniforms.t.value += dt; for (const a of this.acts) { const p = a.g.getWorldPosition(V2), c = this.cam; if (this.wideK > .02 ? this.fr % 3 === 0 : Math.hypot(p.x - c.x, p.z - c.z) < air.hP.value.w + 7) a.f(this.wideK > .02 ? dt * 3 : dt, this.t); } for (const m of this.plants) m.visible = this.cam.d < m.userData.farAt;
@@ -236,7 +273,7 @@ export class Land {
     const L = this.leaves, h = this.hero.p, e = V2; if (L && rd.far(h.x, h.z, HILL[0], HILL[1]) < 9) { const m = L.userData.m ||= new T.Matrix4(), q = new T.Quaternion(), E = new T.Euler(), one = new T.Vector3(); this.leaf.forEach((l, i) => { const d = Math.hypot(l[0] - h.x, l[1] - h.z); l[3] ||= 0; if (d < 1.4 && this.hero.v > .5) { l[3] = Math.min(1, l[3] + dt * 5); l[0] += (l[0] - h.x) / d * dt * 2; l[1] += (l[1] - h.z) / d * dt * 2; } else l[3] = Math.max(0, l[3] - dt * .8); if (l[3] > 0 || l[4]) { l[4] = l[3] > 0; e.set(l[0] + Math.sin(t * 3 + i) * .2 * l[3], ground(l[0], l[1]) + .05 + Math.sin(l[3] * Math.PI * .5) * .9, l[1]); one.setScalar(.7 + rnd(i) * .7); L.setMatrixAt(i, m.compose(e, q.setFromEuler(E.set(.1 + l[3] * t * 4, l[2] + l[3] * t * 3, .1)), one)); L.instanceMatrix.needsUpdate = true; } }); }
   }
   free(slow) { // slow：回到路上以後，一點一點收
-    const L = [], keep = new Set(); stage.base?.traverse(o => { if (o.geometry) keep.add(o.geometry); }); const f = o => { if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); /* 路上也有的角色，形狀是同一份，不能丟 */ if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) if (m.userData.mine) { m.map?.dispose(); m.dispose(); } }; this.scene.traverse(o => { L.push(o); }); if (slow) for (let i = 0; i < L.length; i += 30) later(() => L.slice(i, i + 30).forEach(f)); else L.forEach(f);
+    const L = [], keep = new Set(); stage.base?.traverse(o => { if (o.geometry) keep.add(o.geometry); }); const f = o => { if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); /* 路上也有的角色，形狀是同一份，不能丟 */ if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) if (m.userData.mine) { m.map?.dispose(); m.dispose(); } }; this.scene.traverse(o => { L.push(o); }); this.yard?.quit(); this.yard = null; this.bench?.forEach(s => s.L.forEach(g => g.traverse(o => { L.push(o); }))); for (const q of [...this.bench || [], ...Object.values(this.own || {})]) letgo(q.k); this.bench = null; if (slow) for (let i = 0; i < L.length; i += 30) later(() => L.slice(i, i + 30).forEach(f)); else L.forEach(f);
     this.water.free(); stage.r.shadowMap.autoUpdate = true; this.spare?.g.traverse(o => { if (!keep.has(o.geometry)) o.geometry?.dispose(); }); this.sun.shadow.map?.dispose(); this.sun.dispose(); this.bell = null; }
 }
 // ── 貓騎的機車（主編 2026-12-26：「好像可以騎機車」「在書世界」）：停在下橋的地方。點它就騎上去，照平常那樣點哪裡去哪裡，比走路快；騎著的時候點車或點貓就下來，車留在原地立起腳架。

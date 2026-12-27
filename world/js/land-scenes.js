@@ -3,7 +3,8 @@ import * as T from '../vendor/three.js';
 import { Kit, M, mesh, make, joint, word, sign, glow, pool, mine, hazy, tinted, rnd, pick, span, clamp, lerp, smooth, TAU } from './land-kit.js';
 import { air, HAZE } from './land-sky.js';
 import { ground, onLand, road, SEA, HILL, ISLES, SETS, MV, at as HOME, Swing, shoal, flag } from './land-places.js';
-import { MORE } from './land-more.js';
+import { MORE, LATE, hold } from './land-more.js';
+import { grab } from './warm.js';
 import { demon, decks } from './land-demon.js'; const DM = true; // 42 鋰烯惡魔：照里子工作室那張照片做（主編 2026-12-26「全部放」）
 import { vn } from './land-cat.js';
 import { leafMat, tree, plants } from './land-flora.js';
@@ -15,9 +16,12 @@ function tiles(k, w, len, x, y, z, rx, ry, c, o = {}) { const n = Math.round(w /
 
 const PK = () => [pick(['w:#6d4c33', 'w:#7a5a3c', 'w:#574030']), pick(['s:#5a2f22', 's:#33443f', 's:#3a3f4a', 's:#4a3026'])];
 const kitOf = (W, mv) => ({ S: W.scene, hot: W.hot, at: (g, x, z, ry = 0, y) => { [x, z] = mv(x, z); g.position.set(x, y ?? (W.road ? 0 : Math.max(ground(x, z), SEA)), z); g.rotation.y = ry; W.scene.add(g); return g; }, spot: (type, x, z, ry, o = {}) => { const [a, b] = mv(x, z); W.spots.push({ type, x: a, z: b, ry, y: o.y ?? 0, ...o }); }, box: (x0, x1, z0, z1, y, o = {}) => { const [a, b] = mv((x0 + x1) / 2, (z0 + z1) / 2), u = a - (x0 + x1) / 2, v = b - (z0 + z1) / 2; W.boxes.push({ x0: x0 + u, x1: x1 + u, z0: z0 + v, z1: z1 + v, y, ...o }); }, duck: o => (W.trees ||= []).push(o), keep: (a, b, c, d) => { const [x, z] = mv(0, 0); W.keep?.push([x + a, x + b, z + c, z + d]); }, perch: (x, y, z) => { const [a, b] = mv(x, z); W.perch.push([a, y, b]); }, act: (g, f) => W.acts.push({ g, f }) });
+export function raise(W, k, [a, b], pk = PK()) { // 在 (a, b) 蓋一個自己有地的場景，記下它帶來的東西（繞一圈會換，看 land.js 的 turn）
+  const p = W.perch, n = W.scene.children.length, r = W.keep.length; W.perch = []; const own = grab(W, () => { MORE[k](W, kitOf(W, (x, z) => [a + x, b + z]), ...pk); return W.scene.children.slice(n); }); Object.assign(own, { k, c: [a, b], perch: W.perch, room: W.keep.slice(r) }); W.perch = p; hold(k); return own;
+}
 export function* build(W) { // 一塊一塊蓋，中間可以停下來喘口氣。照原本的座標寫，自動搬到新的地方
   const A = kitOf(W, MV), RAW = kitOf(W, (x, z) => [x, z]), pk = PK(), mv = L => L.map(([x, y, z, ...r]) => { const [a, b] = MV(x, z); return [a, y, b, ...r]; }), P = []; for (const q of ISLES) if (!q[5]) P.push([q[0] + 1, .12, q[1] + .8]); // 只有一棵樹的小島，貓和鳥隨時可以停
-  leafMat(W.windU = { value: 0 }); for (const k in MAKE) if (W.has[k]) for (const f of MAKE[k]) { W.perch = []; f(W, k === 'hill' ? RAW : A, ...pk); P.unshift(...(k === 'hill' ? W.perch : mv(W.perch))); yield; } for (const k in MORE) if (W.has[k]) { W.perch = []; const [a, b] = HOME[k]; MORE[k](W, kitOf(W, (x, z) => [a + x, b + z]), ...pk); P.unshift(...W.perch); yield; } W.perch = P; yield* flora(W, RAW);
+  leafMat(W.windU = { value: 0 }); for (const k in MAKE) if (W.has[k]) for (const f of MAKE[k]) { W.perch = []; f(W, k === 'hill' ? RAW : A, ...pk); P.unshift(...(k === 'hill' ? W.perch : mv(W.perch))); yield; } for (const k in MORE) if (W.has[k]) { W.perch = []; const q = raise(W, k, HOME[k], pk); if (LATE(k)) (W.own ||= {})[k] = q; P.unshift(...q.perch); yield; } W.perch = P; yield* flora(W, RAW);
 }
 // 每個場景由誰蓋：(W, 工具, 木頭的顏色, 屋頂的顏色)
 const of = (f, ...L) => L.map(k => (W, A, wood, roof) => f === park ? park(W, A, wood, roof, k) : f(W, A, wood, k)), MAKE = { shop: [shop], store: [store], temple: [temple], market: [market], meadow: of(park, 'swing', 'note'), hut: of(park, 'hut'), bird: of(park, 'bird'), bench: of(park, 'bench'), school: of(school, 'kid', 'stage'), ufo: of(beach, 'ufo'), tv: of(beach, 'tv'), brulee: of(beach, 'brulee'), shell: of(beach, 'shell'), tetra: of(beach, 'tetra'), flags: of(beach, 'flags'), piano: of(beach, 'piano'), hill: [hill] };

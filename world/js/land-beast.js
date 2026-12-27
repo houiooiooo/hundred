@@ -9,7 +9,7 @@ export const ready = () => load('beast/beast.json'), ON = () => globalThis.__bea
 // 誰換成哪一隻（鑰匙是 land-cast.js 叫人的名字）
 export const BEAST = { her: 'flamingo', me: 'leopard', smith: 'hyena', boy: 'meerkat', girl: 'duck', runner: 'giraffe', nun: 'penguin', keeper: 'kuma', lao: 'clawless', shorts: 'panda', rider: 'owl', busman: 'capybara', sleeper: 'pangolin', truckman: 'raccoon' }; // 收起來那篇的迷你馬（pony）跟那個場景一起收起來，形狀留在 tools/beast-shapes.mjs
 
-export const RGB = s => { const c = new T.Color(s); return [c.r, c.g, c.b]; }, mx = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], n3 = (x, y, z, f) => vn(x * f, y * f, z * f); export { cell };
+const RG = {}; export const RGB = s => { const c = RG[s] ||= new T.Color(s); return [c.r, c.g, c.b]; }, mx = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], n3 = (x, y, z, f) => vn(x * f, y * f, z * f); export { cell };
 // 一格一格的點：回傳最近和第二近的距離（斑點、網紋用）
 const hs = (i, j, k, q) => { const v = Math.sin(i * 127.1 + j * 311.7 + k * 74.7 + q * 53.3) * 43758.5453; return v - Math.floor(v); }, cell = (x, y, z, jit = .8) => { const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z); let a = 9, b = 9, id = 0; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) { const u = X + i, v = Y + j, w = Z + k, d = Math.hypot(u + .5 + (hs(u, v, w, 0) - .5) * jit - x, v + .5 + (hs(u, v, w, 1) - .5) * jit - y, w + .5 + (hs(u, v, w, 2) - .5) * jit - z); if (d < a) { b = a; a = d; id = hs(u, v, w, 3); } else if (d < b) b = d; } return [a, b, id]; };
 // 每隻：衣服的顏色（4 以後的格）、光皮 1、鼻頭爪子 2、耳朵裡 3；fur(x,y,z) 畫毛色；ey 眼睛；fl 毛長

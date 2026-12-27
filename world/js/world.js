@@ -244,6 +244,7 @@ export class WorldView {
   overTap(px, py) { let b = null, d = 46; for (const [k, x, y] of this.spotsUp()) { const l = Math.hypot(px - x, py - y); if (l < d) { d = l; b = k; } } if (b) this.visit(b); return b; }
   highTick(dt) { const t = this.over ? 1 : 0, h = this.hi || 0; if (h === t) return false; this.hi = clamp(h + (t ? 1 : -1) * dt / 1.25, 0, 1); return true; }
   get eye() { const e = this.hiE || 0, C = this.cam, M = this.mid; return e && M ? [lerp(C.x, M[0], e), lerp(C.z, M[1] + AHEAD, e)] : [C.x, C.z]; } // 地上的東西繞著哪裡排
+  restock(breath) { return this.book?.restock(breath); } // 從別的地方回來，讀取畫面還蓋著：補幾個沒來過的場景
   halt(home) { this.lift(); this.d.stop(); this.d.v = 0; this.home_ = home; } // 第二根手指馬上到：原來不是要開車
   stoop(w, a, e) { const q = this.dip; q.w = clamp(w, 0, 1); q.aw = clamp(a, -LOW.turn, LOW.turn); q.ew = clamp(e, 0, LOW.tilt); stage.draw(); }
   peer(px, py) { const p = this.aim(px, py), d = this.d, q = this.dip; let x = p ? p[0] - d.x : 0, z = p ? p[1] - d.z : 0; const l = Math.hypot(x, z), k = l > 1 ? Math.min(l - 1, LOW.off) / l : 0; q.x = x * k; q.z = z * k; } // 兩指張開的地方就是想看的地方：靠過去一點，查理還在旁邊

@@ -1,5 +1,6 @@
 // 91 到 100（主編 2026-12-26「都放」）：前面是場景 SCN，最下面 PUT 接進世界。抽到了才讀這個檔。沒有環境音
 // 每個場景回傳 { R, on(k) }：k 從 0 到 1 是點下去之後的樣子。動物：beast/far.json 跟 71 到 80 共用，少的在 beast/far3.json（tools/far3.py）
+import { atonce, later } from './kit.js';
 import { T, Kit, M, joint, tinted, mine, rnd, clamp, lerp, smooth, TAU, glow, pool, RGB, vn, COAT, furry, beast, see, coat, grass, rock, limb, LITE, tree, plants, blob, loft, put, skin, veil, sweep, prints, pic, lamb, wild, ground, bosk, PI, H, mx, V3, pickOf, art, sheet, beam, many, plain } from './land-far.js';
 import { herd, flock } from './land-far.js'; import { raw, near, stand, flat } from './land-wild.js'; import { alive, keepPose } from './land-prose.js';
 export const SCN = {};
@@ -199,7 +200,7 @@ SCN.await = (W, g) => {
 // ══════ 96 橘子 ══════
 // 橘子坐在窗邊，不停地重新整理。點一下，窗外就換：夜晚的城市樓頂、下雨的清晨、夏日的海、冬日大雪的森林
 // 窗外的東西都把光直接算在顏色裡（白天晚上不受這塊地影響），一次只留一個
-const baked = (up, f, L = [-.4, .8, .5], amb = .45, tint = [1, 1, 1], fogc, f0 = 0, f1 = 1) => { const k = new Kit(); f(k); const q = k.build(), l = V3(...L).normalize(), g = new T.Group(); for (const n of ['solid', 'glow']) if (q[n]) { const p = q[n].attributes.position, N = q[n].attributes.normal, c = q[n].attributes.color; for (let i = 0; i < p.count; i++) { const d = n === 'glow' ? 1 : amb + (1 - amb) * Math.max(0, N.getX(i) * l.x + N.getY(i) * l.y + N.getZ(i) * l.z), t = fogc ? smooth(f0, f1, -p.getZ(i)) : 0, h = ['getX', 'getY', 'getZ'].map((m, j) => lerp(c[m](i) * d * (n === 'glow' ? 1 : tint[j]), fogc ? fogc[j] : 0, t)); c.setXYZ(i, ...h); } g.add(new T.Mesh(q[n], share96())); } up.add(g); return g; };
+const baked = (up, f, L = [-.4, .8, .5], amb = .45, tint = [1, 1, 1], fogc, f0 = 0, f1 = 1) => { const q = atonce(() => { const k = new Kit(); f(k); return k.build(); }), l = V3(...L).normalize(), g = new T.Group(); for (const n of ['solid', 'glow']) if (q[n]) { const p = q[n].attributes.position, N = q[n].attributes.normal, c = q[n].attributes.color; for (let i = 0; i < p.count; i++) { const d = n === 'glow' ? 1 : amb + (1 - amb) * Math.max(0, N.getX(i) * l.x + N.getY(i) * l.y + N.getZ(i) * l.z), t = fogc ? smooth(f0, f1, -p.getZ(i)) : 0, h = ['getX', 'getY', 'getZ'].map((m, j) => lerp(c[m](i) * d * (n === 'glow' ? 1 : tint[j]), fogc ? fogc[j] : 0, t)); c.setXYZ(i, ...h); } g.add(new T.Mesh(q[n], share96())); } up.add(g); return g; };
 let B96; const share96 = () => B96 ||= mine(new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false, side: T.DoubleSide }));
 const back96 = (up, stops, w, h, y, z, more) => { const mp = pic(512, 512, (x, a, b) => { const q = x.createLinearGradient(0, 0, 0, b); stops.forEach(([t, c]) => q.addColorStop(t, c)); x.fillStyle = q; x.fillRect(0, 0, a, b); more?.(x, a, b); }), m = new T.Mesh(new T.PlaneGeometry(w, h), mine(new T.MeshBasicMaterial({ map: mp, toneMapped: false, fog: false }))); m.position.set(0, y, z); up.add(m); return m; };
 SCN.orange = (W, g, o = {}) => {
