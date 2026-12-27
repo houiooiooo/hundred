@@ -1,0 +1,49 @@
+{
+ "art": 0,
+ "cover": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-cover.webp",
+ "cover_alt": "雪地上一台灰色推車，裡面坐著一大一小兩隻狗，前面走著兩隻狼，右邊有一隻國王企鵝",
+ "date": "2026 年 12 月 27 日",
+ "edition": "morning",
+ "published": "2026-12-27T10:00:00+08:00",
+ "special": "百千世界如何玩？（六）動物世界",
+ "title": "百千世界如何玩？（六）動物世界",
+ "weekday": "星期日",
+ "opening": "推車",
+ "order": [
+  "craft"
+ ],
+ "craft": {
+  "tag": "特刊",
+  "sub": "百千世界",
+  "title": "百千世界如何玩？（六）動物世界",
+  "body": "百千世界有一座動物園，叫動物世界。沒有籠子，也不用門票。\n\n打開百千世界｜https://houiooiooo.github.io/hundred/world/\n\n打開以後先不要往前。往左上方一小段，路邊有一道木頭門[1]。門樑上有一隻小貓熊在睡覺。\n\n點一下門，或是直接開進去，水獺會抬著查理過河。\n\n【圖1】\n\n## 推車\n\n過了河，換丸丸坐推車。大的是現在的丸丸，小的是小時候的丸丸。\n\n真的動物園不能帶狗進去[2]，所以丸丸也只有在這裡，才能去動物園。\n\n按住地上，推車就往那邊走，按後面是倒車。點一下推車，牠們會下來用走的。\n\n每一區有自己的季節和時間。國王企鵝那邊在下雪，石虎那邊是半夜。樹懶穿條紋睡衣，沒有褲子。褲子在獅子身上。\n\n## 小卡\n\n點一隻動物，下面會浮出一張小卡，寫牠的個性，還有野外有多少隻。一共七十張。\n\n東部灰袋鼠多半是左撇子。斑點鬣狗「咯咯咯」笑的時候，多半是正在被追。\n\n【圖2】\n\n馬來虎在野外不到一百五十隻。網紋長頸鹿五年多了三成[3]。也有很多動物，還沒有人數清楚。\n\n卡片右下角可以連到木柵動物園。\n\n## 沃夫和蘿拉\n\n進門不遠，雪地裡有兩隻狼。走在前面的是蘿拉，跟在旁邊的是沃夫。\n\n2011 年，牠們一起從莫斯科來到木柵。沃夫 2025 年 5 月離開，蘿拉 2026 年 4 月 2 日也已離世。\n\n現在木柵動物園沒有狼了，但在這裡，牠們還是走在一起。",
+  "notes": [
+   "有些電腦沒有 3D 加速，會看不到這道門。",
+   "怕寵物跑進動物的家，也怕互相傳染。導盲犬可以。臺北市立動物園的說明：https://www.zoo.gov.taipei/News_toggle.aspx?n=84E812423EEBCE9C&sms=87415A8B9CE81B16",
+   "馬來虎是馬來西亞野生動物局的說法，2024 年 12 月報導：https://nst.com.my/amp/news/nation/2024/12/1151977/wildlife-dept-steps-tiger-population-dips-below-150 。網紋長頸鹿是長頸鹿保育基金會 2025 年的估計，20,901 隻：https://giraffeconservation.org/wp-content/uploads/2025/06/State-of-Giraffe-2025-Report-v5.pdf"
+  ],
+  "tags": [
+   "保育",
+   "創作"
+  ],
+  "question": "",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-craft.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-craft.webp",
+    "alt": "從上面看，兩棵樹中間一道木頭門：小貓熊睡在門樑上，左邊坐著紅毛猩猩，右邊站著小白鷺，門前停著一台灰色的車，地上有動物腳印",
+    "caption": "動物世界的門。這次坐在門口的是紅毛猩猩和小白鷺。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-craft-2.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-craft-2.webp",
+    "alt": "四個畫面，各有一隻動物和一張白色小卡：黃昏的長頸鹿、樹上的無尾熊、雪地裡的兩隻狼、乾草地上的袋鼠，每個畫面都有一台灰色推車",
+    "caption": "長頸鹿、無尾熊、沃夫和蘿拉、東部灰袋鼠的小卡。"
+   }
+  ]
+ },
+ "alt": {
+  "id": "20261227-1000-en",
+  "label": "English"
+ }
+}

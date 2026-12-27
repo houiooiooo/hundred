@@ -1,0 +1,49 @@
+{
+ "published": "2026-12-27T10:00:00+08:00",
+ "edition": "morning",
+ "art": 0,
+ "order": [
+  "craft"
+ ],
+ "id": "20261227-1000-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261227-1000",
+  "label": "中文版"
+ },
+ "cover": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-cover.webp",
+ "cover_alt": "Two dogs in a grey pushchair on the snow, one large and one small, with two wolves walking in front and a king penguin on the right",
+ "opening": "Pushchair",
+ "special": "How to play Hundred World (6): Animal World",
+ "title": "How to play Hundred World (6): Animal World",
+ "craft": {
+  "tag": "Special",
+  "sub": "Hundred World",
+  "title": "How to play Hundred World (6): Animal World",
+  "body": "There is a zoo in Hundred World, called Animal World. It has no cages, and you don't need a ticket.\n\nOpen Hundred World｜https://houiooiooo.github.io/hundred/world/\n\nWhen it opens, don't go forward yet. A short way up and to the left, there is a wooden gate by the road [1]. A red panda is asleep on the beam.\n\nTap the gate, or just drive in, and otters carry Charlie across the river.\n\n【圖1】\n\n## The pushchair\n\nOnce across the river, it is OneOne's turn to ride, in a pushchair. The big one is OneOne now. The small one is OneOne as a puppy.\n\nYou can't take a dog into a real zoo [2], so it is only here that OneOne can go to one.\n\nPress and hold on the ground, and the pushchair goes that way. Press behind it to reverse. Tap the pushchair, and they get down and walk.\n\nEach area has its own season and its own time of day. It is snowing where the king penguins are, and the middle of the night where the leopard cats are. The sloth is wearing a striped pyjama top and no trousers. The lion has the trousers.\n\n## The cards\n\nTap an animal, and a small card comes up below, with what it is like and how many there are in the wild. There are seventy cards.\n\nEastern grey kangaroos are mostly left-handed. When a spotted hyena giggles, it is mostly being chased.\n\n【圖2】\n\nThere are fewer than 150 Malayan tigers in the wild. Reticulated giraffes are up by thirty per cent in five years [3]. And there are many animals nobody has managed to count.\n\nThe link at the bottom right of a card goes to Taipei Zoo, in Muzha.\n\n## Wolf and Laura\n\nNot far from the entrance, there are two wolves in the snow. The one walking in front is Laura, and the one beside her is Wolf.\n\nIn 2011 they came together from Moscow to Muzha. Wolf left in May 2025, and Laura has died too, on 2 April 2026.\n\nThere are no wolves at Taipei Zoo now, but here, they are still walking together.",
+  "notes": [
+   "Some computers have no 3D acceleration, and the gate won't show on them.",
+   "The worry is pets getting into the animals' homes, and the two passing diseases to each other. Guide dogs are allowed. Taipei Zoo explains (in Chinese): https://www.zoo.gov.taipei/News_toggle.aspx?n=84E812423EEBCE9C&sms=87415A8B9CE81B16",
+   "The Malayan tiger figure is from Malaysia's wildlife department, in a report from December 2024: https://nst.com.my/amp/news/nation/2024/12/1151977/wildlife-dept-steps-tiger-population-dips-below-150 . The reticulated giraffe figure is the Giraffe Conservation Foundation's 2025 estimate, 20,901: https://giraffeconservation.org/wp-content/uploads/2025/06/State-of-Giraffe-2025-Report-v5.pdf"
+  ],
+  "tags": [
+   "Conservation",
+   "Making things"
+  ],
+  "question": "",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-craft.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-craft.webp",
+    "alt": "A wooden gate between two trees, seen from above: a red panda asleep on the beam, an orangutan sitting on the left, a little egret standing on the right, and a grey car parked in front with animal tracks on the ground",
+    "caption": "The gate of Animal World. This time an orangutan and a little egret are sitting at the entrance."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-craft-2.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20261227-1000-craft-2.webp",
+    "alt": "Four screens, each with an animal and a white card: a giraffe at dusk, a koala in a tree, two wolves in the snow, and kangaroos on dry grass, with a grey pushchair in each",
+    "caption": "The cards for the giraffe, the koala, Wolf and Laura, and the eastern grey kangaroo (cards in Chinese)."
+   }
+  ]
+ }
+}
