@@ -149,19 +149,19 @@
  },
  "own": {
   "kind": "Prose",
-  "title": "材料・花語",
-  "body": "世間的血與水相連在一起，所有事物以無限的角度，不斷循環著分離與融合。花的姿態是沉默的答案。翻開一本介紹花朵的書，上面寫著花語。\n\n三色堇是堅定的靈魂，鳳尾百合的是休息。貝母是謙虛的心，刻球花是小小的勇氣。麥是豐收，陽光百合則是溫暖的心。迷你鳳梨，你是完整的。澤蘭是想起那一天。\n\n刺芹是隱藏的愛。繡球花是冷酷。泡盛草是自由。孔雀柏是悲傷，紅果金絲桃則是悲傷不會持續下去。寒丁子是夢。香豌豆，記得我，細小的快樂。",
+  "title": "Material · The Language of Flowers",
+  "body": "The blood and the water of this world are joined together, and all things, at infinite angles, go round and round, parting and merging. The way a flower holds itself is a silent answer. I opened a book about flowers, and the language of flowers was written in it.\n\nPansy is a steady soul, pineapple lily is rest. Fritillary is a modest heart, brunia is a little courage. Wheat is harvest, and glory-of-the-sun is a warm heart. Miniature pineapple, you are complete. Boneset is remembering that day.\n\nSea holly is a hidden love. Hydrangea is cold. Astilbe is freedom. Cypress is sorrow, and hypericum is sorrow not lasting. Bouvardia is dreams. Sweet pea, remember me, small joys.",
   "notes": [],
   "public": true,
   "source": {
-   "title": "侯百千・材料",
+   "title": "Hou Bai-Cian, Material",
    "url": "https://houiooiooo.github.io/hundred/writing/material-12.html"
   },
   "tags": [
    "Prose",
    "Materials"
   ],
-  "untranslated": true
+  "own_en": "材料・花語"
  },
  "title": "The sound of a doorbell"
 }

@@ -192,8 +192,8 @@
   }
  },
  "own": {
-  "title": "材料・生活需要空隙",
-  "body": "生活需要空隙，去愛、去恐懼、去遺忘、去死亡。死亡需要空隙，去呼吸，去感覺，去理解。理解沒有死亡，只有生活。呼吸、覺知、愛。我就在這裡。",
+  "title": "Material · Life Needs Gaps",
+  "body": "Life needs gaps, to love, to be afraid, to forget, to die. Death needs gaps, to breathe, to feel, to understand. To understand that there is no death, only life. Breathing, awareness, love. I am right here.",
   "notes": [],
   "tags": [
    "Prose",
@@ -201,12 +201,12 @@
   ],
   "question": "",
   "source": {
-   "title": "侯百千・材料",
+   "title": "Hou Bai-Cian, Material",
    "url": "https://houiooiooo.github.io/hundred/writing/material-09.html"
   },
   "kind": "Prose",
   "public": true,
-  "untranslated": true
+  "own_en": "材料・生活需要空隙"
  },
  "title": "Lightning caught by accident"
 }

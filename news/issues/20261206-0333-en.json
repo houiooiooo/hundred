@@ -203,8 +203,8 @@
   "no": 30
  },
  "own": {
-  "title": "材料・公車",
-  "body": "在公車上看著一站一站，人上去下來。他們表情像是植物一樣。或許是因為不想哀愁，所以將快樂一起捨去了。早晨的微笑與夜晚的疲憊連成一線。什麼話都不想說。\n\n晚上經常失眠的日子，我會在公車上睡覺，660線的班次一圈大約一個半小時，經過學校、山路與捷運站，我在行進的路線上，睡著然後醒來，醒來然後再睡著。\n\n到總站的時候我先下車，然後等下一班發車。司機向我走來。是他的休息時間。他認得我。他抽著菸什麼話都不說。我不知道要在哪站下車。不知為何我開口。他點點頭。說不定不在路線範圍。他說。我將帽沿往下拉。菸抽完他就走了。回程我在景美站下，在夜市吃了蛋包飯。",
+  "title": "Material · The Bus",
+  "body": "On the bus I watched one stop after another, people getting on and getting off. Their expressions were like plants. Maybe it was because they didn't want to feel sorrow, so they'd given up happiness along with it. The morning's smile and the night's tiredness joined up in one line. Not wanting to say a word.\n\nIn the days when I often couldn't sleep at night, I'd sleep on the bus. One loop of the 660 took about an hour and a half, past a school, mountain roads and a metro station, and I was on the route, asleep and then awake, awake and then asleep again.\n\nWhen we got to the terminus I got off first, and then waited for the next one to leave. The driver walked over to me. It was his break. He recognised me. He smoked and didn't say a word. I don't know which stop to get off at. I don't know why I said it. He nodded. Maybe it's not on the route. He said. I pulled the brim of my cap down. When he'd finished his cigarette he went. On the way back I got off at Jingmei, and had omelette rice at the night market.",
   "notes": [],
   "tags": [
    "Prose",
@@ -212,12 +212,12 @@
   ],
   "question": "",
   "source": {
-   "title": "侯百千・材料",
+   "title": "Hou Bai-Cian, Material",
    "url": "https://houiooiooo.github.io/hundred/writing/material-08.html"
   },
   "kind": "Prose",
   "public": true,
-  "untranslated": true
+  "own_en": "材料・公車"
  },
  "title": "Dusk in Taipei has already begun to move back"
 }

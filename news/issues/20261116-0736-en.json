@@ -211,12 +211,12 @@
   "sub": "Far away"
  },
  "own": {
-  "title": "漁市",
-  "body": "橋下，拍賣結束後的清晨，血在水桶裡，與地上的污泥混在一起。\n\n新鮮的鐵鏽味，往河的方向流動，鳥群錯開一輛輛開往城市的卡車，留下內臟、殼與一些些鱗片。\n\n其中一隻白鷺鷥發現一片鯊魚鰭，叼著往日出的方向飛去，過往的海洋生活迎來末日，今日所有的儀式結束了。\n\n而我與嶄新的綠色機車，載著用保麗龍裝的16片鮭魚切片，瞥見一整晚雨後的彩虹。",
+  "title": "The Fish Market",
+  "body": "Under the bridge, early in the morning after the auction, the blood in the buckets mixed with the mud on the ground.\n\nA fresh smell of rust ran towards the river, and the birds slipped past one lorry after another bound for the city, leaving guts, shells and a few scales.\n\nOne of the egrets found a piece of shark fin, and flew off with it in its beak towards the sunrise. The old life in the sea met its last day, and all of today's ceremonies were over.\n\nAnd I, on a brand new green scooter, carrying sixteen slices of salmon in a polystyrene box, caught sight of the rainbow after a whole night of rain.",
   "notes": [],
   "question": "",
   "source": {
-   "title": "侯百千・百的某日",
+   "title": "Hou Bai-Cian, A Day of Hundred",
    "url": "https://houiooiooo.github.io/hundred/writing/bairi-01.html"
   },
   "kind": "Prose",
@@ -224,6 +224,6 @@
   "tags": [
    "Prose"
   ],
-  "untranslated": true
+  "own_en": "漁市"
  }
 }

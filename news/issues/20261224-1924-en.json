@@ -167,9 +167,9 @@
   }
  },
  "own": {
-  "title": "貓年",
+  "title": "The Year of the Cat",
   "kind": "Prose",
-  "body": "一千個名字的貓（小玉），在過年的時候，在街上滑滑板。他是第一次在這個城市過年。這裡不常下雨，人們特別喜歡吃PIZZA（或許只是刻板印象）。\n\n回想起來，每一次過年的記憶，小玉都在某個交通工具上面奔馳，往不同的未知前進。\n\n熊年在卡車前進在漆黑山路上，連結著鴨年陽光明媚的海灘，與長頸鹿年出生的他，在開滿向日葵的鄉間尋找著回民宿的路。\n\n小玉想起過去的家人。現在的小玉會衷心的希望大家都過得很好。因為現在的他已經長大了。\n\n他在不常下雨的城市，將食物送給需要的人，APP說，過年期間送外送有獎勵加成。",
+  "body": "This year is the Year of the Cat!\n\nThe cat with a thousand names (Xiaoyu), at New Year, is out skateboarding in the streets. It's his first New Year in this city. It doesn't rain much here, and people are especially fond of PIZZA (though that may just be a stereotype).\n\nThinking back, in every New Year he remembers, Xiaoyu is racing along on some kind of transport, on towards a different unknown.\n\nThe Year of the Bear goes forward in a lorry on a pitch-dark mountain road, which joins on to the sunny beach of the Year of the Duck, and he, born in the Year of the Giraffe, is out in countryside full of sunflowers, looking for the road back to the guesthouse.\n\nXiaoyu thinks of the family he used to have. The Xiaoyu of today sincerely hopes that they are all doing well. Because by today he has grown up.\n\nIn the city where it doesn't rain much, he takes food to the people who need it. The app says there's a bonus for deliveries over New Year.",
   "notes": [],
   "tags": [
    "Prose",
@@ -177,9 +177,9 @@
   ],
   "public": true,
   "source": {
-   "title": "侯百千・一千個名字的貓",
+   "title": "Hou Bai-Cian, The Cat with a Thousand Names",
    "url": "https://houiooiooo.github.io/hundred/writing/cats-02.html"
   },
-  "untranslated": true
+  "own_en": "貓年"
  }
 }
