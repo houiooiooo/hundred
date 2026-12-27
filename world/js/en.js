@@ -24,6 +24,8 @@ const D = {
   '分享與選單': 'Share and menu',
   '看整個月': 'See the whole month',
   '關閉': 'Close',
+  '去看看牠': 'Go and see them',
+  '去木柵動物園走走': 'Visit Taipei Zoo',
   '回家': 'Home',
   '一天裡的時間': 'Time of day',
   '收起': 'Close',
