@@ -1064,7 +1064,7 @@ def main():
         art_n = (int(a) if isinstance(a, int) and a >= 1 else 0) if x.get("edition") == "night" else (int(a) if isinstance(a, int) and a >= 1 else ((int(no) - 1) % LEGACY_ROTATION + 1 if isinstance(no, int) and no > 0 else 0))
         art = (f'<div class="art" role="img" aria-label="侯百千的畫" style="-webkit-mask-image:url(../art/{art_n:02d}.webp);mask-image:url(../art/{art_n:02d}.webp)"></div>' if art_n else "")
         if x.get("cover"):  # 這一期自己的封面圖（與滑卡 news/index.html 一致）；沒寫 cover 的照舊用畫
-            art = f'<img class="artp" src="{esc(x["cover"])}" alt="{esc(x.get("cover_alt") or "")}">'
+            art = f'<img class="artp"{' style="height:auto;max-height:min(42vh,420px)"' if x.get("cover_caption") else ""} src="{esc(x["cover"])}" alt="{esc(x.get("cover_alt") or "")}">' + (f'<p style="font-size:12px;line-height:1.6;color:var(--ink3);text-align:center;margin:0 0 14px">{esc(x["cover_caption"])}</p>' if x.get("cover_caption") else "")  # 有圖說的封面（別人的作品、展場照）不裁，下面放一行圖說
         if EN:
             body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>{art}'
                     f'<div class="date">{esc(L_)}　{esc(en_when)}</div>'

@@ -124,6 +124,8 @@ def render_cover(photo, title, x, fonts, ImageFont, Image, ImageDraw, head=""):
     for ln in lines:
         d.text((L, y), ln, font=f, fill=CREAM)
         y += int(size * 1.45)
+    if x.get("cover_caption"):  # 封面是別人的作品或展場照時，縮圖也印圖說
+        d.text((L, 500), x["cover_caption"], font=load(ImageFont, fonts["regular"], 20), fill=CREAM3)
     d.text((L, 540), "侯百千 主編", font=small, fill=CREAM3)
     return img
 

@@ -1,7 +1,7 @@
 {
  "published": "2026-12-27T11:18:00+08:00",
  "edition": "morning",
- "art": 115,
+ "art": 0,
  "order": [
   "own"
  ],
@@ -11,6 +11,9 @@
   "id": "20261227-1118",
   "label": "中文版"
  },
+ "cover": "https://houiooiooo.github.io/hundred/news/fig/20261227-1118-cover.webp",
+ "cover_alt": "A screen hung in a dark room, showing ruled paper, squared paper and a sheet of black paper pieced together, with a loose-leaf page hanging in front",
+ "cover_caption": "Wang Yahui, Notebook (2020). Photo: Hou Bai-Cian.",
  "opening": "Manuscript paper",
  "special": "Wang Yahui: Voyager",
  "title": "空白讓經驗得以放置-北美館王雅慧展觀後感",
