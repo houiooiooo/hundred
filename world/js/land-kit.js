@@ -123,3 +123,8 @@ export class Round {
     for (const [X, Z, on] of L) { S.children.forEach((o, i) => { o.visible = v[i] && (o.isLight || on.has(o)); }); C.position.x = x - X; C.position.z = z - Z; hP.x = hx - X; hP.y = hy - Z; r.render(S, C); } S.children.forEach((o, i) => { o.visible = v[i]; }); C.position.x = x; C.position.z = z; hP.x = hx; hP.y = hy; r.shadowMap.autoUpdate = A; r.render(S, C); r.autoClear = K; S.matrixWorldAutoUpdate = true;
   }
 }
+export class Heap { // 找路用：每次拿最便宜的那一格
+  constructor() { this.q = []; } get n() { return this.q.length; }
+  push(c, k) { const Q = this.q, q = [c, k]; let i = Q.push(q) - 1; while (i) { const p = i - 1 >> 1; if (Q[p][0] <= c) break; Q[i] = Q[p]; i = p; } Q[i] = q; }
+  pop() { const Q = this.q, t = Q[0], q = Q.pop(); if (Q.length) { let i = 0; for (; ;) { let c = 2 * i + 1; if (c >= Q.length) break; if (c + 1 < Q.length && Q[c + 1][0] < Q[c][0]) c++; if (Q[c][0] >= q[0]) break; Q[i] = Q[c]; i = c; } Q[i] = q; } return t[1]; }
+}

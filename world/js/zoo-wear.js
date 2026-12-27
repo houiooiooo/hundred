@@ -27,7 +27,7 @@ export const SHAVE = {
 };
 for (const k in SHAVE) if (!SHAVE[k]) delete SHAVE[k];
 // 代替 coat(e)：穿著 g 這一件的那隻長毛（g 是 null 就照常長）
-export function coatIn(e, g) { const f = furry[e.k], u = SHAVE[g]; if (!f || !u) return coat(e); const l = f.len; furry[e.k] = { ...f, len: (x, y, z, s) => u(x, y, z, s) ? 0 : l(x, y, z, s) }; try { return coat(e); } finally { furry[e.k] = f; } }
+export function furOf(k, g) { const f = furry[k], u = SHAVE[g]; if (!f || !u) return f; const l = f.len; return { ...f, len: (x, y, z, s) => u(x, y, z, s) ? 0 : l(x, y, z, s) }; } // 穿著衣服的地方不長毛
 // ── 誰穿什麼、什麼個性。照順序發給同一種的每一隻；wear null＝什麼都沒穿。pose 是骨頭轉多少 [x, y, z] ──
 const step = (a, o = {}) => ({ uaL: [-a, 0, 0], uaR: [a * .9, 0, 0], faL: [a * .35, 0, 0], faR: [a * .5, 0, 0], thL: [a * .9, 0, 0], thR: [-a, 0, 0], shL: [a * .4, 0, 0], shR: [a * .3, 0, 0], ...o });
 const V = (...L) => L.map(([wear, pose = {}]) => ({ wear, pose })); // 名字、穿什麼、個性寫在 tools/zoo-notes.json
