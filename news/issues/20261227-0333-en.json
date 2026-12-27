@@ -1,0 +1,312 @@
+{
+ "published": "2026-12-27T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 57,
+ "art": 143,
+ "order": [
+  "tattoo",
+  "now",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "lesson",
+  "lit",
+  "own"
+ ],
+ "id": "20261227-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261227-0333",
+  "label": "中文版"
+ },
+ "opening": "Reverse side",
+ "tattoo": {
+  "question": "",
+  "source": {
+   "title": "Motor City Tattoo Museum: Frank L. Kelly",
+   "url": "https://motorcitytattoomuseum.com/frank-l-kelly"
+  },
+  "tags": [
+   "Tattoo history",
+   "Materials",
+   "Ink and pigment"
+  ],
+  "topic": "Tools and designs",
+  "title": "The palette on the back of a tattoo design",
+  "pre": "A tattoo artist's travelling case contains 27 cut-out designs. One appears to have been used as a palette on the reverse.",
+  "body": "In a travelling case at a tattoo museum in Michigan are 27 small tattoo designs, cut into separate pieces. Turn one over and it appears to have been used as a palette [1].\n\nThese designs, drawn on paper and displayed in a shop for clients to choose from, are called flash. The museum attributes the 27 pieces to Amund Dietzel. Born in Norway in 1891, he learnt hand-poked tattooing aboard a merchant ship, came to Milwaukee in 1913 and later opened a tattoo shop there [2]. The fronts were for the clients to see. The backs were for the tattoo artist himself.\n\nThe case also contains two Charlie Wagner tattoo machines, an ink mixing bowl and six milk-glass jars. Inside the jars are dried pigment powders in four colours: black, brown, red and green. Four tattoo-supply flyers from the 1910s were also used on the reverse, where designs had been traced by hand. There is also a celluloid transfer stencil engraved with a girl wearing a bonnet [1].\n\nBy the time the case was rediscovered in January 2013, Michigan tattoo artist Mark White had kept it for over twenty years. He had received it in exchange for tattooing the original owner's grandchildren. Some things were so old they crumbled at a touch during cleaning. A drawing of an eagle and a snake, signed Frank L Kelly on the reverse, confirmed the owner's name. Kelly had worked as a tattoo artist for about two years in Racine, Wisconsin, where he met Dietzel [1].\n\nThe museum does not say who mixed those colours on the back of the paper, or what they were mixed to tattoo.",
+  "notes": [
+   "Motor City Tattoo Museum collection page. On the reverse side of the paper, the original reads 'appears to have been used as a palette on the reverse side'. This is based on visible traces; no chemical analysis is mentioned. The case also holds about sixty line drawings, which the museum says may be by Dietzel, George Burchett and Christian Warlich. https://motorcitytattoomuseum.com/frank-l-kelly",
+   "Dietzel's biography: Milwaukee Magazine, 2 July 2013. Milwaukee Art Museum held an exhibition of his tattoo flash in 2013. https://www.milwaukeemag.com/NeedlePoints/ ; https://mam.org/exhibitions/amund-dietzel/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Tattoist_Amund_Dietzel_1914.jpg",
+    "alt": "A yellowed old photograph of a young man, bare-chested with his arms folded, facing the camera, his hair parted at the side. Tattoos cover his chest, shoulders and both arms.",
+    "caption": "Amund Dietzel in 1914. Photographer unknown, public domain in the United States."
+   }
+  ],
+  "ednote": "Further reading | The museum's page for Frank L. Kelly's travelling case. https://motorcitytattoomuseum.com/frank-l-kelly"
+ },
+ "now": {
+  "question": "",
+  "source": {
+   "title": "eLife: Epidermal cell turnover across tight junctions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127639"
+  },
+  "tags": [
+   "The body",
+   "Science"
+  ],
+  "title": "The layer underneath has already sealed",
+  "pre": "A study of mouse ear skin explains how tight junctions maintain the skin's barrier while cells are replaced layer by layer.",
+  "body": "The outermost cells of the skin are constantly falling away. Cells beneath them keep moving up to replace them. Even when a person sits still, this is happening.\n\nThe cells leave one after another, yet the skin does not start leaking water. In 2016, researchers in Japan and Britain saw one way this works in mouse ears [1]. In the granular layer of the epidermis, the edges of one layer of cells join tightly together, forming a barrier to water. When a cell is about to move outwards, the one directly beneath it first joins its neighbours. Only then does the upper ring of junctions loosen [2].\n\nUsing three-dimensional microscopy, the researchers observed that the cells bearing tight junctions were shaped like flattened tetrakaidecahedra. They leave no gap during the changeover. Human skin is less regularly arranged than mouse ear skin; whether it works in exactly the same way remains to be seen [2].",
+  "notes": [
+   "Imperial College London press release, 29 November 2016. The original name of the shape is 'flattened tetrakaidecahedron', bounded by six rectangles and eight hexagons. https://www.imperial.ac.uk/news/176229/new-insights-into-skin-cells-could/",
+   "Yokouchi et al., eLife 5:e19593, 2016. The new junction appears below the old one before the latter disappears. The paper also notes that human corneocytes are less regularly arranged than those in mouse ear skin. https://pmc.ncbi.nlm.nih.gov/articles/PMC5127639"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-now.webp",
+    "href": "https://doi.org/10.7554/eLife.19593",
+    "alt": "A schematic in three phases: flattened many-sided cells are stacked together, with green lines marking the tight junctions along their edges. In the second phase, new purple junctions appear below the cells that are about to leave; in the third, the old junctions have gone and only the lower ring remains.",
+    "caption": "Model of the replacement of tight junctions in granular-layer cells (schematic, not a measured image). Yokouchi et al. (2016), Fig. 4, CC BY 4.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-now-2.webp",
+    "href": "https://doi.org/10.7554/eLife.19593",
+    "alt": "A schematic. Above, five stacks of cells side by side: brown cornified cells fade away from the top one by one while the granular-layer cells below move up in turn; green squares marked TJ show the tight junctions. Below, two arrangements of the epidermis are compared, with the path of a cell from the basal layer upwards.",
+    "caption": "Model of epidermal cell turnover. Yokouchi et al. (2016), Fig. 6, CC BY 4.0."
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "source": {
+   "title": "Spotify: Yussef Kamaal — Black Focus",
+   "url": "https://open.spotify.com/track/2Ut8TMXm9t1zYlToyh4r0O"
+  },
+  "tags": [
+   "Making things",
+   "DJ",
+   "People"
+  ],
+  "topic": "Records and scenes",
+  "title": "Black Focus: the car outside the window",
+  "pre": "Starting with a black Ford Focus, this is the story of Yussef Kamaal's album title and South London's improvised music.",
+  "body": "Two people were sitting in a recording studio trying to think of an album title. They looked out of the window and saw a black Focus, a Ford. Drummer Yussef Dayes said it was a very typical South London car [1].\n\nThe record was called Black Focus and came out in November 2016. The designer included a photograph of a black Focus in the packaging. It was keyboard player Henry Wu's own beloved car, photographed by Wu himself [2]. Wu also goes by Kamaal Williams. The two took one name each to form Yussef Kamaal.\n\nOriginally they had come together for a Boiler Room live stream, playing Williams's own pieces. Dayes said that when Williams played a few chords he had to be ready to catch them; the two often improvised [1]. They played together for about a year before going into the studio. Malcolm Catto recorded them. Williams said Catto worked by ear [1].\n\nWhen the label introduced the record, it mentioned jungle, grime and broken beat, which had been played on London's underground radio stations. They are different dance-music and rhythmic cultures [3]. In his review for the jazz magazine Jazzwise, the critic also drew comparisons with Squarepusher and Kaidi Tatham, two musicians who work with electronic rhythms [4].\n\nWilliams himself was more reserved. He grew up listening to garage and grime, but did not say he followed them directly. He said the things around him in London influenced the music subconsciously [1].\n\nBy the following summer the pair had separated. At the festival, it was Dayes and other musicians who performed Black Focus [5].",
+  "notes": [
+   "POW magazine interview, November 2016: 'The Black Focus is your typical South London car'; 'works by ear'; 'subconsciously has an effect'. Catto recorded the album and mixed two tracks. Listen on Spotify. https://www.powmag.net/p/yussef-kamaal-interview-brownswood ; https://open.spotify.com/track/2Ut8TMXm9t1zYlToyh4r0O",
+   "Design studio A Common Thread: 'Henry’s Beloved Black Focus', photograph by Henry Wu, cover calligraphy by Haji Noor Deen. There is no information confirming whether the car outside the window and the one in the photograph were the same. https://acommonthread.studio/work/yussef-kamaal",
+   "Release page, 4 November 2016, Brownswood Recordings. Catto is a member of The Heliocentrics. https://yussefkamaal.bandcamp.com/album/black-focus",
+   "Kevin Le Gendre, Jazzwise, December 2016/January 2017 issue. https://jazzwise.com/review/yussef-kamaal-black-focus",
+   "North Sea Jazz programme, 7 July 2017. https://www.northseajazz.com/en/program/2017/friday-7-july/23758-yussef-kamaal"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/2Ut8TMXm9t1zYlToyh4r0O",
+    "title": "Yussef Kamaal, 'Black Focus' (Brownswood Recordings, 2016)",
+    "caption": "Yussef Kamaal, 'Black Focus' (Brownswood Recordings, 2016)"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/yKoF14Mu0CY",
+   "href": "https://www.youtube.com/watch?v=yKoF14Mu0CY",
+   "title": "Yussef Kamaal - Black Focus",
+   "caption": "Video | Brownswood Recordings' official upload of the track."
+  },
+  "ednote": "Further reading | A Common Thread: the record design and the photograph of the black Focus. https://acommonthread.studio/work/yussef-kamaal"
+ },
+ "news": {
+  "question": "",
+  "source": {
+   "title": "Ministry of Health, Labour and Welfare: Safety report on diving and excavation at the Chosei coal mine",
+   "url": "https://www.mhlw.go.jp/stf/newpage_78219.html"
+  },
+  "tags": [
+   "Labour",
+   "Colonialism",
+   "War",
+   "The sea"
+  ],
+  "title": "Human remains in the Chosei coal mine off Ube",
+  "pre": "The Japanese government's assessment of the underwater passages at the Chosei coal mine could not establish whether the miners' remains could be recovered safely.",
+  "body": "On 25 December, Japan's Ministry of Health, Labour and Welfare published a report. Its conclusion was that the safety of diving in the Chosei coal mine passages could not be confirmed, making it difficult to go down and look for human remains at present [1].\n\nThe Chosei coal mine is off Ube, Yamaguchi Prefecture. Its passages extend from the shore under the sea. In February 1942, part of the roof collapsed and seawater rushed in. 183 people died, 136 of them from the Korean peninsula [1][2]. More than eighty years later, most of their remains are still inside.\n\nIt was a citizens' group that went underwater first. The local Association to Inscribe the Chosei Coal Mine Flooding Accident in History (Kizamu Kai) began diving to search for remains in 2024. In August 2025, two South Korean divers recovered a skull and three bones, which the police identified as human [2][3]. A second skull was found on 6 February this year. The next day, 57-year-old Taiwanese diver Hsu Wei died during a dive [4][5]. In May the group decided to suspend diving for a year and talk with the government first. Whether to resume would be decided with the wishes of bereaved families given the greatest weight [5].\n\nThe report set out several possible routes, but each is blocked for now. The pine supports have been submerged in water and may no longer be strong enough; the cables of an underwater robot could get tangled; if another shaft were dug from the seabed, vibrations might cause the passages to collapse [1]. It did not propose a specific recovery plan.\n\nThe group is asking the government to take responsibility for recovering the remains, and also to investigate on land. Company records list burial expenses for 21 people, so some may have been buried onshore at the time [6]. On 14 and 15 December, they used ground-penetrating radar and excavated places where the strata changed. They found ashes and Buddhist ritual objects, but no human remains [7].",
+  "notes": [
+   "Ministry of Health, Labour and Welfare, 25 December 2026, summary of the Chosei coal mine diving and excavation safety report. The report says that safety cannot be established and safe diving or excavation is difficult at present; it cannot exclude the possibility that the timber supports are no longer strong enough (our translation). Press release, summary and NHK report of the same date. https://www.mhlw.go.jp/stf/newpage_78219.html ; https://www.mhlw.go.jp/content/11909500/001786193.pdf ; https://news.web.nhk/newsweb/na/nd-20261225de97783",
+   "CBS News, 27 August 2025: the roof partly collapsed and the mine flooded in February 1942; 136 of the 183 dead were Korean and 47 Japanese. Police confirmed the bones were human but could not determine whether they belonged to one person. https://www.cbsnews.com/news/bones-found-wwii-mine-japan-korean-forced-labor-deaths",
+   "Akita Sakigake Shimpo, 18 January 2026: the group was founded in 1991. Its full name is 長生炭鉱の水非常を歴史に刻む会 ('water emergency' was the miners' term for a flooding accident). The group began fundraising for the search in 2024. https://www.sakigake.jp/news/article/20260118CO0065/",
+   "United Daily News (in Chinese); PTS, 9 February 2026 (in Chinese). The ministry's report says the cause of death was drowning and the breathing apparatus did not malfunction. The group said the accident occurred in the shaft, not the mine passage. Full report. https://udn.com/news/story/6809/9321506 ; https://news.pts.org.tw/article/794618 ; https://www.mhlw.go.jp/content/11909500/001786274.pdf",
+   "Shukan Kinyobi, 2 June 2026: the general assembly on 23 May decided to give the greatest weight to the wishes of the bereaved families (our translation). Hsu Wei's family wanted the search to continue if safety could be ensured; some Korean bereaved families thought it should stop. https://www.kinyobi.co.jp/kinyobinews/2026/06/02/antena-1744/",
+   "Akahata, 1 July 2026: the group's representative Yoko Inoue made requests to ministries at the Diet on 30 June. Akahata is the Japanese Communist Party's newspaper; its legislators were also present. https://www.jcp.or.jp/akahata/aik26/2026-07-01/2026070104_01_0.php",
+   "KRY Yamaguchi Broadcasting, 15 December 2026: the two-day land search yielded ashes and Buddhist ritual objects, but no human remains. https://news.livedoor.com/article/detail/33066503/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-news.webp",
+    "href": "https://www.mhlw.go.jp/content/11909500/001786274.pdf#page=4",
+    "alt": "Above, a map of the Ube coast with red circles marking two shafts, one near the shore and one further out. Below, an enlarged aerial photograph: a coastal road and beach on the left, and on the sea to the right two red circles, each around a small dark dot.",
+    "caption": "The actual locations of the two ventilation and drainage shafts. Figure 1 in the ministry's report of 25 December 2026, based on Geospatial Information Authority of Japan maps accessed 8 December 2026; cropped from page 4 of the report. PDL 1.0 and GSI map attribution terms. Labels in Japanese."
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/ru5j4t-GAoE",
+   "href": "https://news.pts.org.tw/article/794618",
+   "title": "PTS News, Taiwan: Taiwanese diver dies helping to recover remains from an undersea mine in Japan (in Chinese)",
+   "caption": "Video | PTS on-site report, 9 February 2026 (in Chinese)."
+  }
+ },
+ "astro": {
+  "domain": "Tarot",
+  "question": "",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: V. The Hierophant",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar05.htm"
+  },
+  "tags": [
+   "Tarot",
+   "Art history",
+   "Religion",
+   "Symbols"
+  ],
+  "title": "The two keys at the Hierophant's feet",
+  "pre": "The Hierophant's triple crown, blessing gesture and two keys introduce the imagery, history and upright and reversed readings of the card.",
+  "body": "The fifth card of the Major Arcana in the Rider-Waite-Smith tarot (1909) is the Hierophant. The top is marked V and the bottom reads THE HIEROPHANT [1].\n\nHe sits facing us between two grey stone pillars, wearing a three-tiered golden crown and a red robe with blue and white showing underneath. His right hand (on the left of the picture) is raised in blessing. In his left he holds a golden staff topped by a cross with three horizontal bars. Two people kneel before him, with their backs to us and the tops of their heads shaved. One wears roses, the other lilies. Two crossed keys lie on the floor, at his feet and between the two figures [1][2].\n\nWaite says the Hierophant represents the power of external religion; the High Priestess represents its inward side. The gesture is also divided into two halves: one part of the doctrine can be revealed; the other is withheld [2]. The pillars resemble those on the High Priestess card, but Waite specifies that they are not in the same temple.\n\nModern readings connect the card to Taurus [3]. Taurus is an earth sign and a fixed sign: earth is about things one can touch, fixed is about continuity. In the Hierophant, these become rules that can be passed down. Someone teaches, someone learns.\n\nUpright, the card is often read as tradition, belief, institutions or learning from a teacher. Reversed, it is read as personal beliefs and beginning to question established rules [3]. Waite's own interpretations were rather different: upright included marriage, alliance, captivity, servitude and mercy; reversed meant concord, understanding, excessive kindness and weakness [4].\n\nIn early European tarot, this card was called the Pope. 'Hierophant' comes from the ancient Greek term for someone who officiated at sacred mysteries. Tarot historian Sherryl E. Smith notes that the nineteenth-century French writer Éliphas Lévi was already using this name to interpret the card [5]. The keys belong to Saint Peter. They already appeared on a late fifteenth-century woodcut card, on a shield held by two attendants [5]. In 1909, the keys were placed on the ground. No one holds them.",
+  "notes": [
+   "The card was drawn by Pamela Colman Smith. Image details are based on a scan of the 1910 Pamela-A edition, in the public domain. https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_05_The_Hierophant.png",
+   "Waite, The Pictorial Key to the Tarot, V. The Hierophant: 'the ruling power of external religion'; 'sceptre terminating in the triple cross'; 'two priestly ministers in albs'. https://sacred-texts.com/tarot/pkt/pktar05.htm",
+   "Modern readings (Taurus, tradition and institutions, reversed personal beliefs). The same page interprets the two keys as a balance between the conscious and subconscious. This is a modern interpretation, not Waite's. https://biddytarot.com/tarot-card-meanings/major-arcana/hierophant/",
+   "Waite's divinatory meanings: upright 'Marriage, alliance, captivity, servitude … mercy and goodness'; reversed 'Society, good understanding, concord, overkindness, weakness'. https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings",
+   "Tarot Heritage's history of the imagery on the Pope card. The woodcut card comes from the Budapest tarot, dated by the website to the late fifteenth century. https://tarot-heritage.com/from-trionfi-to-majorarcana/il-papa-le-pape-the-pope-the-hierophant-in-tarot"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_05_The_Hierophant.png",
+    "alt": "The Hierophant tarot card: a figure in a three-tiered golden crown and red robe sits between two grey stone pillars, one hand raised in blessing, the other holding a golden staff with a triple cross. Two people with shaved crowns have their backs to us; two crossed keys lie on the floor between them.",
+    "caption": "The Hierophant, drawn by Pamela Colman Smith, 1910 Pamela-A edition, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M05.jpg",
+    "alt": "An old woodcut card, coloured by hand: a white-bearded pope in a tall triple crown and red cloak raises two fingers and holds a staff, with two columns behind him and the heads and backs of two people in front. LEPAPE is printed at the bottom.",
+    "caption": "The Pope from Jean Dodal's Tarot de Marseille, about 1701–1715, public domain. Not the Budapest tarot discussed in the text."
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "tags": [
+   "Media",
+   "Police"
+  ],
+  "title": "A statement divided between two officers",
+  "pre": "An unsubstantiated anonymous allegation about Hillsborough was reproduced in several newspapers. Multiple reports do not necessarily mean multiple independent sources.",
+  "body": "On 15 April 1989, a severe crowd crush occurred at Hillsborough Stadium in Sheffield, England. 97 people died as a result [1].\n\nThree days later, the local Sheffield Star printed a statement. An unnamed senior police officer alleged that some fans had been drunk and violent, and claimed that people had picked up coins beside injured people lying on the ground.\n\nOn the same day, Sheffield's White's News Agency also issued a report. It contained almost identical words, but they were now attributed to two people: one officer said people had picked up coins; a senior officer said the fans had been drunk and violent. An independent investigation later found virtually no evidence for the main allegations against fans [2][5].\n\nThe agency's copy was sold to other publications. That evening London's Evening Standard printed much of it as it stood. The following day The Times, Daily Express, Daily Mail and Daily Mirror all used large portions of it. The Sun also used it, presenting allegations as things that had actually happened. Its headline consisted of two words: 'The Truth' [2][3].\n\nSpread the papers from that day out, and it looks as if several newspapers had independently checked the same story.\n\nJournalists interviewed later said that normally, at the time, they would check with another source before publishing. But once something had appeared in another paper, they could use it directly, without checking it again [2].\n\nIn 2016, the jury at the inquests heard 308 days of testimony from more than a thousand witnesses and found that the fans' behaviour neither caused nor contributed to the dangerous situation [4]. The independent body investigating the police went back to find out who had made those anonymous statements. It contacted nearly two hundred journalists who had been at the stadium or involved in the coverage, and ultimately could only tentatively identify one police officer in one report [5].\n\nMany newspapers reporting the same thing does not mean many people saw the same thing. Sometimes an unchecked statement has been copied over and over, and it is quite possible that The Hundred does this too.",
+  "notes": [
+   "The Independent Office for Police Conduct (IOPC), 2 December 2025, published its Hillsborough findings summary, referring to 'The 97 people who were unlawfully killed'. https://www.policeconduct.gov.uk/news/new-hillsborough-report-summary-findings-iopc-and-operation-resolve-investigations-published",
+   "IOPC report, chapter 7, paragraphs 8–11, 15–16 and 23, compares the reports of 18 and 19 April 1989. Paragraph 9 says that the agency report 'split the quotation between two officers'. Attribution of the statements follows the IOPC comparison; this paper has not read the original newspaper copies. The newspapers also did their own reporting; not every part of their articles came from the agency copy. https://www.policeconduct.gov.uk/hillsborough-report/chapter-7/investigating-sources-media-stories",
+   "For the relationship between The Sun's report and White's News Agency copy, see The Irish Times, April 2016. The English headline was The Truth. https://www.irishtimes.com/news/world/uk/how-the-sun-s-truth-about-hillsborough-unravelled-1.2625459",
+   "The jury also found the deceased had been unlawfully killed. https://www.policeconduct.gov.uk/hillsborough-report/chapter-1/goldring-inquests",
+   "No police officer admitted to being the source of The Sun's anonymous allegations. https://www.policeconduct.gov.uk/hillsborough-report/chapter-7/syp-interaction-with-media-after-disaster"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-main.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Hillsborough_Memorial_-_geograph.org.uk_-_405018.jpg",
+    "alt": "A pale brown memorial stone. The inscription begins 'In memory of the 96' and includes the date 15th April 1989 and the words 'You'll never walk alone'. Red and white flowers cover the ground in front; one arrangement spells HJC.",
+    "caption": "The Hillsborough Memorial in 2007. The inscription records the total at the time, 96; the official total is now 97. Dave Pickersgill, CC BY-SA 2.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-main-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Hillsborough_Stadium.jpg",
+    "alt": "The outside of a football ground from the street: a row of small blue doors in a low red-brick wall, and behind it a large stand clad in blue metal with the words Sheffield Wednesday – Hillsborough. The sky is heavy with cloud.",
+    "caption": "Hillsborough Stadium from outside in 2024. Anavatar, CC0."
+   }
+  ]
+ },
+ "lesson": {
+  "no": 35,
+  "question": "",
+  "series": "Science of consciousness",
+  "source": {
+   "title": "Nature Communications: Predicting lapses of attention with sleep-like slow waves",
+   "url": "https://www.nature.com/articles/s41467-021-23890-7"
+  },
+  "tags": [
+   "Consciousness",
+   "The brain",
+   "Science"
+  ],
+  "title": "Those few seconds of 'thinking about nothing'",
+  "pre": "An EEG study of 26 people found an association between mind blanking and slow waves during wakefulness, but did not establish causation.",
+  "body": "You get to the bottom of a page and realise you have taken in none of the second half. Sometimes it is because you have been thinking of something else. Sometimes you look back and there is nothing in those few seconds. Researchers call the latter 'mind blanking', and count it separately from being distracted by other thoughts.\n\nIn 2021, Thomas Andrillon and colleagues published an experiment. 26 people did something deliberately dull. Numbers appeared on a screen one after another, and they had to press a button for every number except 3. In another round the numbers were replaced by faces, and they had to withhold the response only for a smiling face. Every 30 to 70 seconds the screen stopped to ask: were you just focused, thinking about something else or mind blanking [1]?\n\nFewer than half answered that they were focused. About four in ten were thinking about something else, and 12 per cent reported a blank [1].\n\nThey wore electrodes on their heads to measure brain waves. They were awake and still pressing buttons, yet from time to time the recordings showed relatively high-amplitude slow waves (roughly 1 to 4 oscillations per second). Their shape resembled slow waves in sleep, but their amplitude was smaller [2].\n\nWhere the slow waves appeared corresponded with how people lost attention. Those at the front of the head were associated with faster button presses, more presses when participants should not have acted, and more reports of thinking about something else. Slow waves recorded by electrodes at the back of the head were associated with slower responses and missed presses. Before a report of mind blanking, the slopes of posterior slow waves were particularly steep [1].\n\nWe are accustomed to treating waking and sleeping as states of the whole person: either awake or asleep. The researchers propose another possibility: a person is awake, while a small part of the brain briefly behaves as if asleep. This is called 'local sleep'.\n\nThe researchers themselves say this explanation is tentative. Waves measured on the scalp cannot prove that the area was truly asleep. Intracranial electrodes or experiments involving sleep deprivation would be needed to confirm it. Two things appearing together does not mean that slow waves caused mind blanking. The task was particularly dull; whether the same thing happens with an interesting task is unknown [3].\n\nThere is one more thing that asking alone cannot distinguish: whether people who say there was nothing really experienced nothing, or whether something was there but did not stay.",
+  "notes": [
+   "Andrillon et al., 'Predicting lapses of attention with sleep-like slow waves', Nature Communications 12:3657, 2021. 32 participants were recruited and 26 analysed; each was asked 60 times. Focused about 48%; mind wandering 38.0% (faces), 40.9% (digits); mind blanking 12.7% and 11.9%. Another answer, 'don't remember', accounted for 1.1% of all responses and was grouped with mind blanking in the paper. https://www.nature.com/articles/s41467-021-23890-7",
+   "Figure 3 compares the shape of slow waves during wakefulness with those from a different group of sleeping people, not the same participants before and after. Andrillon's article for general readers specifies that participants were not sleep deprived and had no sleep disorders. https://lens.monash.edu/2021/07/01/1383401/mind-blanking-what-happens-in-our-brains-when-our-attention-lapses?amp=1",
+   "The discussion in the paper describes the interpretation that awake slow waves represent local sleep as 'tentative'; it also explains the difficulty of fully separating slow waves from task-evoked brain activity. The question in the last paragraph about experiences that did not stay is this paper's own reflection, not the research paper's conclusion."
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-lesson.webp",
+    "href": "https://doi.org/10.1038/s41467-021-23890-7",
+    "alt": "Two curves at the top: a waking slow wave in red and a sleep slow wave in blue. Both rise, drop sharply and recover, but the sleep wave has a much larger amplitude. Beside and below them are coloured maps of the scalp seen from above, comparing three states: on task (ON), mind wandering (MW) and mind blanking (MB).",
+    "caption": "Average slow-wave shapes for different samples during wakefulness and sleep, with different vertical-axis scales. Andrillon et al. (2021), Fig. 3, CC BY 4.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-lesson-2.webp",
+    "href": "https://doi.org/10.1038/s41467-021-23890-7",
+    "alt": "Twelve scalp maps in three rows and four columns. The rows compare mind wandering (MW), on task (ON) and mind blanking (MB) in pairs; the columns show the density, amplitude, downward slope and upward slope of slow waves. Red is higher, blue is lower, and black dots mark electrodes that reached statistical significance.",
+    "caption": "Statistical associations between slow-wave properties measured by scalp electrodes and reported states; not a brain image. Andrillon et al. (2021), Fig. 4, CC BY 4.0."
+   }
+  ]
+ },
+ "lit": {
+  "kind": "Writing",
+  "question": "",
+  "source": {
+   "title": "Ploughshares: Two Views of Revision",
+   "url": "https://pshares.org/blog/two-views-of-revision-elizabeth-bishop-and-may-swenson"
+  },
+  "tags": [
+   "Poetry",
+   "Women",
+   "Making things"
+  ],
+  "title": "A list of things lost",
+  "pre": "Elizabeth Bishop turned a list of lost things into a nineteen-line poem. Seventeen drafts show her revisions to its rhymes and ending.",
+  "body": "In the autumn of 1975, the American poet Elizabeth Bishop typed a note entitled 'How to Lose Things'. At the beginning she presented it as a self-introduction: she was so good at losing things that others should learn a little from her experience [1].\n\nThen came the list. Keys, pens, glasses, then houses, an island, a continent, and finally a person with blue eyes [2][3]. Some possible rhymes were scribbled in the margins.\n\nThe note later became 'One Art'. She wrote seventeen drafts. By the second draft she had already changed it into a villanelle, a nineteen-line form with only two rhymes and two alternating refrains [1]. One of the lines she chose says that losing is an art that is not hard to learn. The same line returns every few lines; first what is lost is keys, later cities.\n\nIn the fifth draft, she found a word to rhyme with it: disaster. This word had to land in the final line, preceded by a parenthesis containing a command addressed to herself. By the eleventh draft the parenthesis already contained an instruction urging herself to write it down [1].\n\nAt the time she and her partner Alice Methfessel were apart. In the first draft, that person was intelligent and beautiful, with blue eyes. What remains in the final version is a joking voice and a gesture [4].\n\nThe poem appeared in The New Yorker on 26 April 1976. The keys are still there. The blue eyes are already gone [4].",
+  "notes": [
+   "Colleen Abel, Ploughshares, 19 June 2018, drawing on Brett Millier's biography of Bishop, discusses the number of drafts, the second draft's form, the fifth draft's rhyme and the eleventh draft's ending. The poem remains under copyright; this paper paraphrases one line. https://pshares.org/blog/two-views-of-revision-elizabeth-bishop-and-may-swenson",
+   "The list follows Brett Millier, 'Elusive Mastery: The Drafts of Elizabeth Bishop’s “One Art”', New England Review, winter 1990. Vassar College's archival guide lists Folder 60.2 as 17 items, 17 pages; this paper has not seen the manuscripts. https://www.maps-legacy.org/poets/a_f/bishop/drafts.htm ; https://digitallibrary.vassar.edu/sites/default/files/2024-02/Guide%20to%20the%20Elizabeth%20Bishop%20Papers%2C%20circa%201880-2023%20%28bulk%201929-1979%29.pdf#page=30",
+   "The first draft began with lost everyday objects, not yet a nineteen-line poem: Carol Ann Davis, Blackbird, spring 2015. https://blackbird-archive.vcu.edu/v14n1/nonfiction/davis_c/failing_page.shtml",
+   "For the comparison of blue eyes in the draft and final version see Carol Ann Davis [3]; for the context of writing see Millier [2]. Original publication (print 26 April 1976; website date 19 April 1976) and the full poem. https://www.newyorker.com/magazine/1976/04/26/one-art"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-lit.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Elizabeth_Bishop_writing_at_her_desk_in_the_Library%E2%80%99s_Poetry_Office_(circa_1949-1950).jpg",
+    "alt": "A black-and-white photograph: Elizabeth Bishop, in a checked jacket, bends over a desk, writing. On the desk are a lamp, a telephone and some books; through the window is the dome of the United States Capitol.",
+    "caption": "Elizabeth Bishop writing in the Poetry Office of the Library of Congress, about 1949–1950, not in 1975 when she wrote 'One Art'. Library of Congress Office of Communications, public domain."
+   }
+  ],
+  "ednote": "Further reading | The Vassar archival guide, page 30, lists 17 drafts (not images of the manuscripts). https://digitallibrary.vassar.edu/sites/default/files/2024-02/Guide%20to%20the%20Elizabeth%20Bishop%20Papers%2C%20circa%201880-2023%20%28bulk%201929-1979%29.pdf#page=30"
+ },
+ "own": {
+  "kind": "Prose",
+  "source": {
+   "title": "Hou Bai-Cian, He",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-56.html"
+  },
+  "tags": [
+   "Prose"
+  ],
+  "title": "He · The Room",
+  "body": "You can only come in, you can't go out, that is the rule of the room.\n\nSo on the wall of the room, there is a smear of nosebleed from a fight with his cousin in primary school, in the corner hangs his first girlfriend's underwear, over on the other side lie a few sheets of his father's medical records, empty Radiohead albums, a Gibson electric guitar with no strings, a clay bowl from the old house in Kaohsiung, a sound installation from university that was 63% finished, two broken cameras (both Canon 6Ds), all kinds of models in plaster, fibreglass and cement, 97 half-read novels and dog toys in all sorts of shapes.\n\nThere are also his stepfather and his mother standing on the desk, and then on the recliner is that crowd of relatives who speak Hakka very loudly, the classmate who lent him correction fluid at the seaside is in the wardrobe, the silent teacher is stuck to the wall, and his ex-girlfriends are sitting on the sofa together in perfect peace.\n\nThey are all in the room. Because you can only come into the room, you can't go out.\n\nIn the past anybody could come into his room, so there are a lot of people in the room.\n\nThe ones he likes, the ones he can't stand, the ones who like things clean or the noisy ones are all in the room, some of them are eating spaghetti on the bed, some have no slippers on, or are lying naked on the clean washing.\n\nHe accepts it, he admits that he let all sorts of things happen, and over the years, he has also tried to sort everything out.\n\nHe puts some of the people into cardboard boxes, seals them with tape, draws cute animals on the outside, and then puts them in a corner where there's no light.\n\nIf it's necessary, he puts them in a metal box, then locks it, and shoves it under the winter jumpers, and the key is thrown to the very back of the drawer.\n\nHe has also learned to shut the door, and not let just anyone who's passing come in. He tries to keep up good habits, cleans the room regularly, packs the boxes again and again. Looking it over, you might even think, this is an all right sort of place.\n\nOnly he knows, that even the best designed fitted cupboards wouldn't help, because his room is only this big. But by now he can, sit in the doorway, eat toast as if nothing was the matter, and say good morning, lovely weather today, what a storm.",
+  "public": true,
+  "own_en": "他・房間"
+ },
+ "title": "The palette on the back of a tattoo design"
+}

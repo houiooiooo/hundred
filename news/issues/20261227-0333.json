@@ -1,0 +1,310 @@
+{
+ "published": "2026-12-27T03:33:00+08:00",
+ "date": "2026-12-27",
+ "weekday": "星期日",
+ "edition": "morning",
+ "issue_no": 57,
+ "art": 143,
+ "order": [
+  "tattoo",
+  "now",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "lesson",
+  "lit",
+  "own"
+ ],
+ "opening": "紙背",
+ "tattoo": {
+  "question": "",
+  "source": {
+   "title": "Motor City Tattoo Museum: Frank L. Kelly",
+   "url": "https://motorcitytattoomuseum.com/frank-l-kelly"
+  },
+  "tags": [
+   "刺青史",
+   "材料",
+   "墨與顏料"
+  ],
+  "topic": "工具與圖稿",
+  "title": "刺青圖背面的調色盤",
+  "pre": "刺青師的旅行箱留著 27 張剪下的刺青圖稿，其中一張背面疑似曾當過調色盤。",
+  "body": "密西根一間刺青博物館的旅行箱裡，有 27 張剪成單張的刺青小圖。其中一張翻到背面，看起來被拿來當過調色盤 [1]。\n\n這種畫在紙上、貼在店裡給客人挑的圖，叫 flash。館方認為這 27 張出自 Amund Dietzel。他 1891 年生在挪威，在商船上學會手刺，1913 年來到密爾瓦基，後來在那裡開刺青店 [2]。正面是客人看的，背面是刺青師自己用的。\n\n箱子裡還有兩台 Charlie Wagner 的刺青機、一只調墨碗、六個乳白玻璃罐。罐裡是乾掉的顏料粉，黑、棕、紅、綠四色。四張 1910 年代的刺青用品傳單，背面也被用了，上面是手描的圖案。還有一片賽璐珞的轉印模板，刻著戴軟帽的女孩 [1]。\n\n2013 年 1 月箱子被找到以前，密西根刺青師 Mark White 收了它二十多年。那是他替原主人的孫輩刺青換來的。清理時，有些東西舊到一碰就碎。一張鷹和蛇的畫，背後簽著 Frank L Kelly，才確認了箱主的名字。Kelly 曾在威斯康辛州的 Racine 做過約兩年的刺青師，在那裡認識了 Dietzel [1]。\n\n紙背那些顏色是誰調的、調來刺什麼，館方沒有說。",
+  "notes": [
+   "Motor City Tattoo Museum 館方專頁。關於紙背，原文是 appears to have been used as a palette on the reverse side，是看痕跡判斷，沒有提到化驗。箱裡另有約六十張線稿，館方說可能出自 Dietzel、George Burchett 與 Christian Warlich：https://motorcitytattoomuseum.com/frank-l-kelly",
+   "Dietzel 生平：Milwaukee Magazine，2013-07-02：https://www.milwaukeemag.com/NeedlePoints/ 。密爾瓦基美術館 2013 年辦過他的刺青圖稿展：https://mam.org/exhibitions/amund-dietzel/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Tattoist_Amund_Dietzel_1914.jpg",
+    "alt": "泛黃的老照片：一名年輕男子裸著上身、雙臂交疊，正面看鏡頭，頭髮旁分；胸口、肩膀和兩隻手臂布滿刺青。",
+    "caption": "1914 年的 Amund Dietzel。攝影者不明，美國公有領域。"
+   }
+  ],
+  "ednote": "延伸｜Frank L. Kelly 旅行箱館方圖集。https://motorcitytattoomuseum.com/frank-l-kelly"
+ },
+ "now": {
+  "question": "",
+  "source": {
+   "title": "eLife: Epidermal cell turnover across tight junctions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127639"
+  },
+  "tags": [
+   "身體",
+   "科學"
+  ],
+  "title": "下面那一層已經封好了",
+  "pre": "以小鼠耳朵的表皮研究，解釋細胞一層層替換時，緊密接合如何維持皮膚的屏障。",
+  "body": "皮膚最外面的細胞一直在脫落，底下的細胞一直往上補。人坐著不動，這件事也在進行。\n\n細胞一個接一個離開，皮膚卻沒有因此漏水。2016 年，日本和英國的研究者在老鼠耳朵上看到其中一個做法 [1]。表皮的顆粒層裡，有一層細胞的邊緣彼此緊密接合，組成一道阻隔水分的屏障。其中一個細胞要往外走時，正下方那個先跟鄰居黏好，上面那圈接縫才鬆開 [2]。\n\n他們用三維顯微影像觀察到，帶有緊密接合的細胞形狀近似壓扁的十四面體，換班時不留空隙。人的皮膚排得沒有老鼠耳朵那麼整齊，是不是完全照這樣走，還要再看 [2]。",
+  "notes": [
+   "倫敦帝國學院 2016-11-29 新聞稿，形狀原文 flattened tetrakaidecahedron，由六個長方形和八個六角形圍成：https://www.imperial.ac.uk/news/176229/new-insights-into-skin-cells-could/",
+   "橫內等人，eLife 5:e19593，2016。新的接縫出現在舊接縫下方，舊的才消失；論文也寫明人的角質細胞排列比老鼠耳朵不規則：https://pmc.ncbi.nlm.nih.gov/articles/PMC5127639"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-now.webp",
+    "href": "https://doi.org/10.7554/eLife.19593",
+    "alt": "示意圖，分三個階段：許多扁平的多面體細胞疊在一起，綠線是細胞邊緣的緊密接合；第二階段，要離開的細胞下方出現紫色的新接縫；第三階段，舊接縫消失，只剩下面那一圈。",
+    "caption": "顆粒層細胞緊密接合的更換模型（示意，非實測影像）。Yokouchi et al.（2016），Fig. 4，CC BY 4.0。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-now-2.webp",
+    "href": "https://doi.org/10.7554/eLife.19593",
+    "alt": "示意圖：上半部是五組並排的細胞柱，褐色角質細胞從頂端逐一淡出，底下的顆粒層細胞依序往上補，綠色方塊 TJ 標出緊密接合的位置；下半部比較兩種表皮排列，並畫出細胞從基底層一路往上的過程。",
+    "caption": "表皮細胞更新模型。Yokouchi et al.（2016），Fig. 6，CC BY 4.0。"
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "source": {
+   "title": "Spotify: Yussef Kamaal — Black Focus",
+   "url": "https://open.spotify.com/track/2Ut8TMXm9t1zYlToyh4r0O"
+  },
+  "tags": [
+   "創作",
+   "DJ",
+   "人物"
+  ],
+  "topic": "唱片與場景",
+  "title": "〈Black Focus〉窗外的那輛車",
+  "pre": "從一輛黑色福特 Focus 說起，介紹 Yussef Kamaal 的命名故事與南倫敦的即興音樂。",
+  "body": "兩個人在錄音室裡想專輯名字，往窗外看，看到一輛黑色的 Focus，福特的車。鼓手 Yussef Dayes 說，那是很典型的南倫敦的車 [1]。\n\n唱片叫《Black Focus》，2016 年 11 月出版。設計師在包裝裡放了一張黑色 Focus 的照片，是鍵盤手 Henry Wu 自己的愛車，也是他自己拍的 [2]。Wu 用的另一個名字是 Kamaal Williams，兩人各拿一個名字，組成 Yussef Kamaal。\n\n他們原本只是替 Boiler Room 的一場直播湊在一起，演 Williams 自己的曲子。Dayes 說，Williams 彈出幾個和弦時，他就得準備接住；兩人常常即興演奏 [1]。這樣演了大約一年才進錄音室。錄音的是 Malcolm Catto，Williams 說他靠耳朵做事 [1]。\n\n廠牌介紹這張唱片時，提到倫敦地下電台曾播的 jungle、grime 和 broken beat，都是不同的舞曲與節奏文化 [3]。爵士雜誌《Jazzwise》的樂評拿來比的，也有 Squarepusher 和 Kaidi Tatham，兩個做電子節奏的人 [4]。\n\nWilliams 自己說得比較保留。他聽 garage 和 grime 長大，但沒有說是照著做，只說倫敦的東西會不知不覺影響到音樂 [1]。\n\n隔年夏天，兩人已經分開。音樂節上演出《Black Focus》的，是 Dayes 帶著另外的樂手 [5]。",
+  "notes": [
+   "POW 雜誌訪談，2016-11：The Black Focus is your typical South London car；works by ear；subconsciously has an effect。Catto 錄整張唱片，並混其中兩曲：https://www.powmag.net/p/yussef-kamaal-interview-brownswood 。可聽：https://open.spotify.com/track/2Ut8TMXm9t1zYlToyh4r0O",
+   "設計工作室 A Common Thread：Henry’s Beloved Black Focus，攝影 Henry Wu，封面書法 Haji Noor Deen。窗外那輛和照片裡這輛是不是同一輛，沒有資料：https://acommonthread.studio/work/yussef-kamaal",
+   "發行頁，2016-11-04，Brownswood Recordings；Catto 是樂團 The Heliocentrics 的成員：https://yussefkamaal.bandcamp.com/album/black-focus",
+   "Kevin Le Gendre，Jazzwise 2016/17 年 12／1 月號：https://jazzwise.com/review/yussef-kamaal-black-focus",
+   "North Sea Jazz 2017-07-07 節目頁：https://www.northseajazz.com/en/program/2017/friday-7-july/23758-yussef-kamaal"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/2Ut8TMXm9t1zYlToyh4r0O",
+    "title": "Yussef Kamaal〈Black Focus〉",
+    "caption": "Yussef Kamaal〈Black Focus〉（Brownswood Recordings，2016）"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/yKoF14Mu0CY",
+   "href": "https://www.youtube.com/watch?v=yKoF14Mu0CY",
+   "title": "Yussef Kamaal - Black Focus",
+   "caption": "影音｜Brownswood Recordings 官方單曲。"
+  },
+  "ednote": "延伸｜A Common Thread 唱片設計與黑色 Focus 車照片。https://acommonthread.studio/work/yussef-kamaal"
+ },
+ "news": {
+  "question": "",
+  "source": {
+   "title": "厚生勞動省：長生炭鉱潜水・発掘調査安全性報告書",
+   "url": "https://www.mhlw.go.jp/stf/newpage_78219.html"
+  },
+  "tags": [
+   "勞動",
+   "殖民",
+   "戰爭",
+   "海洋"
+  ],
+  "title": "宇部外海，長生炭礦坑道裡的遺骨",
+  "pre": "日本政府評估長生炭礦海底坑道的安全性，仍無法確認能否安全尋回遇難礦工的遺骨。",
+  "body": "12 月 25 日，日本厚生勞動省公布一份報告，結論是：長生炭礦的坑道潛水安不安全，沒辦法確認，現在要下去找遺骨有困難 [1]。\n\n長生炭礦在山口縣宇部市外海，坑道從岸邊往海底伸出去。1942 年 2 月，坑道頂塌落，海水灌進來，183 人死亡，其中 136 人來自朝鮮半島 [1][2]。八十多年後，遺骨大多還在裡面。\n\n先下水的是民間。當地市民團體「將長生炭礦淹水事故刻入歷史之會」（刻む会）從 2024 年起展開尋找遺骨的潛水工作。2025 年 8 月，兩名韓國潛水員帶回一顆頭骨和三根骨頭，警方確認是人骨 [2][3]。今年 2 月 6 日再找到一顆頭骨；隔天，57 歲的台灣潛水員徐巍下潛時身亡 [4][5]。5 月，團體決定把潛水擱置一年，先跟政府談；要不要恢復，以遺族的想法為重 [5]。\n\n報告列了幾條路，但現在每一條都是卡住的。支著坑道的松木泡在水裡，可能已經不夠結實；水下無人機的纜線會纏住；從海底另挖一口豎井，震動又可能弄塌坑道 [1]。它沒有提出具體的打撈計畫。\n\n團體要求由政府負責收回遺骨，也要求查陸地：公司資料裡有一筆 21 人份的埋葬費，可能有人當年就被埋在岸上 [6]。12 月 14、15 日，他們以地中雷達探查、挖掘地層有變化的地方，找到了灰燼及佛具，但沒有找到遺骨 [7]。",
+  "notes": [
+   "厚生勞動省 2026-12-25《長生炭鉱潜水・発掘調査安全性報告書》概要，原文：「安全性は確認できず、現時点では、安全を確保した上での潜水・発掘調査の実施は困難」。坑木「十分な強度を有さなくなっている可能性は否定できない」。新聞稿：https://www.mhlw.go.jp/stf/newpage_78219.html ；概要：https://www.mhlw.go.jp/content/11909500/001786193.pdf ；NHK 同日報導：https://news.web.nhk/newsweb/na/nd-20261225de97783",
+   "CBS News 2025-08-27：1942 年 2 月坑道頂部分塌落進水；183 名死者中朝鮮人 136 名、日本人 47 名；警方確認為人骨，但無法判斷是否屬於同一人：https://www.cbsnews.com/news/bones-found-wwii-mine-japan-korean-forced-labor-deaths",
+   "《秋田魁新報》2026-01-18：團體 1991 年成立，全名「長生炭鉱の水非常を歴史に刻む会」（「水非常」是礦工說的淹水事故）；2024 年起募款搜尋：https://www.sakigake.jp/news/article/20260118CO0065/",
+   "聯合報：https://udn.com/news/story/6809/9321506 ；公視 2026-02-09：https://news.pts.org.tw/article/794618 。厚勞省報告寫死因是溺水，呼吸器沒有故障；團體說事故發生在豎井，不在坑道裡。報告全文：https://www.mhlw.go.jp/content/11909500/001786274.pdf",
+   "《週刊金曜日》2026-06-02，5 月 23 日總會決定，原文「遺族の考えを最重視する」。徐巍的家屬希望在確保安全的前提下繼續，部分韓國遺族認為應該停下：https://www.kinyobi.co.jp/kinyobinews/2026/06/02/antena-1744/",
+   "《赤旗》2026-07-01，6 月 30 日團體代表井上洋子在國會向各省廳提出要求。《赤旗》是日本共產黨機關報，該黨議員也在場：https://www.jcp.or.jp/akahata/aik26/2026-07-01/2026070104_01_0.php",
+   "KRY 山口放送，2026-12-15，兩天陸地搜尋未找到遺骨，發現灰燼與佛具：https://news.livedoor.com/article/detail/33066503/"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-news.webp",
+    "href": "https://www.mhlw.go.jp/content/11909500/001786274.pdf#page=4",
+    "alt": "上方是宇部海岸的地圖，紅圈標出近岸與外海的兩座排氣排水筒；下方是放大的空拍照，左邊是沿海公路和沙灘，右邊海面上兩個紅圈各圈住一個小黑點。",
+    "caption": "兩座排氣排水筒的實際位置。厚生勞動省 2026-12-25 報告圖 1，來源國土地理院地理院地圖（2026-12-08 取得），裁切自報告第 4 頁，PDL 1.0 及地理院地圖出典規則。"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/ru5j4t-GAoE",
+   "href": "https://news.pts.org.tw/article/794618",
+   "title": "公視新聞：赴日參與打撈海底礦場遺骨 台潛水員痙攣溺斃",
+   "caption": "影音｜公視 2026-02-09 相關現場報導。"
+  }
+ },
+ "astro": {
+  "domain": "塔羅",
+  "question": "",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: V. The Hierophant",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar05.htm"
+  },
+  "tags": [
+   "塔羅",
+   "藝術史",
+   "宗教",
+   "符號"
+  ],
+  "title": "教皇腳邊的兩把鑰匙",
+  "pre": "從偉特教皇牌的三重冠、祝福手勢與兩把鑰匙，認識牌面、歷史與正逆位的讀法。",
+  "body": "偉特塔羅（Rider-Waite-Smith，1909 年）大阿爾克那第五號是教皇，牌頂印 V，牌底印 THE HIEROPHANT [1]。\n\n他正面坐在兩根灰色石柱中間，戴三層的金冠，穿紅袍，底下露出藍色和白色。右手（畫面左側）舉起，做祝福的手勢；左手拿一根金杖，頂端是三道橫桿的十字。前面跪著兩個人，背對我們，頭頂剃光，一個衣服上是玫瑰，一個是百合。兩把交叉的鑰匙放在地上，剛好在他腳邊、兩個人中間 [1][2]。\n\nWaite 說，教皇代表的是外在宗教的力量，女祭司代表的是往內收的那一面。那個手勢也分成兩半：一部分教義說得出來，一部分沒有說 [2]。柱子看起來像女祭司那張，他特別寫明不是同一座神殿。\n\n現在的讀法，把這張牌連到金牛座 [3]。金牛是土象，也是固定星座：土象講摸得到的東西，固定講持續。放在教皇身上，就是一套能傳下去的規矩，有人教，有人學。\n\n正位常讀成傳統、信念、制度，或跟著一位老師學。逆位讀成自己的信念，開始懷疑現成的規矩 [3]。Waite 當年寫的不太一樣：正位有結婚、結盟，也有束縛、勞役、慈悲；逆位是和睦、體諒、好心過頭、軟弱 [4]。\n\n這張牌在早期歐洲塔羅中稱為教皇。「Hierophant」源自古希臘主持祕儀者的稱呼；塔羅史研究者 Sherryl E. Smith 指出，十九世紀法國的 Éliphas Lévi 已用這個名稱解讀它 [5]。鑰匙是聖彼得的，十五世紀末一副木刻印的牌上已經有，畫在一面盾牌上，由兩個侍從舉著 [5]。到了 1909 年，鑰匙放到地上，沒有人拿。",
+  "notes": [
+   "牌面由 Pamela Colman Smith 繪製。圖像細節依 1910 年 Pamela-A 版掃描，公有領域：https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_05_The_Hierophant.png",
+   "Waite《The Pictorial Key to the Tarot》V. The Hierophant：the ruling power of external religion；sceptre terminating in the triple cross；two priestly ministers in albs：https://sacred-texts.com/tarot/pkt/pktar05.htm",
+   "現代讀法（金牛座、傳統與制度、逆位的個人信念）。同一頁把兩把鑰匙讀成意識與潛意識的平衡，這是現代的說法，不是 Waite 寫的：https://biddytarot.com/tarot-card-meanings/major-arcana/hierophant/",
+   "Waite 占卜義：正位 Marriage, alliance, captivity, servitude … mercy and goodness；逆位 Society, good understanding, concord, overkindness, weakness：https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings",
+   "Tarot Heritage 的教皇牌圖像史。那副木刻牌是布達佩斯塔羅，網站標十五世紀末：https://tarot-heritage.com/from-trionfi-to-majorarcana/il-papa-le-pape-the-pope-the-hierophant-in-tarot"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_05_The_Hierophant.png",
+    "alt": "塔羅牌教皇：頭戴三層金冠、身穿紅袍的人坐在兩根灰色石柱之間，一手舉起祝福，一手握著三道橫桿的金色十字杖；前面兩個剃了頭頂的人背對畫面，中間地上交叉放著兩把鑰匙。",
+    "caption": "Pamela Colman Smith 繪製的教皇，1910 年 Pamela-A 版，公有領域。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M05.jpg",
+    "alt": "木刻上色的舊紙牌：白鬍子教皇戴著三層高冠、披紅袍，一手舉起兩指，一手扶杖，背後有兩根柱子，前面是兩個人的頭和背；牌底印著 LEPAPE。",
+    "caption": "Jean Dodal 馬賽塔羅的教皇，約 1701–1715 年，公有領域。不是文中的布達佩斯塔羅。"
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "tags": [
+   "媒體",
+   "警察"
+  ],
+  "title": "兩個警員分著說的一段話",
+  "pre": "希爾斯堡事件中，一段未經證實的匿名指控被多家報紙轉載。多個報導不一定代表多個獨立消息來源。",
+  "body": "1989 年 4 月 15 日，英國雪菲爾的希爾斯堡球場發生嚴重推擠，97 人因此死亡 [1]。\n\n三天後，當地報紙《雪菲爾星報》（Sheffield Star）登出一段話。一名不具名的高階警員指控有些球迷喝醉後很暴力，又聲稱有人在倒地傷患旁拾取硬幣。\n\n同一天，雪菲爾的懷特通訊社也發了稿。稿子裡有幾乎一樣的話，說的人卻變成兩個：一名警員說有人拾取硬幣，一名高階警員說球迷醉酒、暴力。獨立調查後認為，這些對球迷的主要指控幾乎沒有證據 [2][5]。\n\n通訊社的稿子是賣給別家用的。當晚，倫敦的《標準晚報》大致照登。隔天，《泰晤士報》《每日快報》《每日郵報》《每日鏡報》都大量用了這份稿。《太陽報》也用了，把「有人指控」寫成真的發生過，標題只有兩個字：「真相」[2][3]。\n\n攤開那天的報紙，像是好幾家各自查到了同一件事。\n\n後來受訪的記者說，當時一般會再找一個來源對過才登。可是一句話只要別家登過，就可以直接拿來用，不必再查 [2]。\n\n2016 年，死因調查的陪審團聽了 308 天、一千多人的證詞，認定球迷的行為沒有造成、也沒有助長那場危險 [4]。調查警察的獨立機構回頭去找那些匿名的話是誰說的，聯絡了將近兩百名曾在球場或參與相關報導的記者，最後只大概認出其中一篇報導裡的一名警官 [5]。\n\n很多家報紙寫同一件事，不等於很多人看見同一件事。有時候，是一句沒查過的話被抄了很多次，而百千報也很有可能是這樣的。",
+  "notes": [
+   "英國警察行為獨立辦公室（IOPC）2025-12-02 公布希爾斯堡調查總報告，稱「The 97 people who were unlawfully killed」：https://www.policeconduct.gov.uk/news/new-hillsborough-report-summary-findings-iopc-and-operation-resolve-investigations-published",
+   "IOPC 報告第 7 章第 8–11、15–16、23 段，逐篇比對 1989 年 4 月 18、19 日的報導；第 9 段寫通訊社稿「split the quotation between two officers」。引語的分配依 IOPC 的比對，本報沒有讀到當年的報紙原件。各報也有自己的採訪，不是整篇都來自這份稿：https://www.policeconduct.gov.uk/hillsborough-report/chapter-7/investigating-sources-media-stories",
+   "《太陽報》報導與懷特通訊社稿的關係，另見《愛爾蘭時報》2016 年 4 月；英文標題是 The Truth：https://www.irishtimes.com/news/world/uk/how-the-sun-s-truth-about-hillsborough-unravelled-1.2625459",
+   "陪審團也認定死者是遭非法致死（unlawfully killed）：https://www.policeconduct.gov.uk/hillsborough-report/chapter-1/goldring-inquests",
+   "沒有警員承認自己是《太陽報》那些匿名說法的來源：https://www.policeconduct.gov.uk/hillsborough-report/chapter-7/syp-interaction-with-media-after-disaster"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-main.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Hillsborough_Memorial_-_geograph.org.uk_-_405018.jpg",
+    "alt": "一塊淺褐色石碑，碑文開頭是 In memory of the 96，寫著 1989 年 4 月 15 日與 You’ll never walk alone；碑前放滿紅白花束，其中一塊花牌排成 HJC。",
+    "caption": "2007 年的希爾斯堡紀念碑，碑上是當時的 96 人，現在官方數字是 97 人。Dave Pickersgill，CC BY-SA 2.0。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-main-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Hillsborough_Stadium.jpg",
+    "alt": "街邊的球場外牆：紅磚矮牆上一排藍色小門，後面是大片藍色鐵皮看台，上面寫著 Sheffield Wednesday – Hillsborough，天上雲很厚。",
+    "caption": "2024 年的希爾斯堡球場外觀。Anavatar，CC0。"
+   }
+  ]
+ },
+ "lesson": {
+  "no": 35,
+  "question": "",
+  "series": "意識科學",
+  "source": {
+   "title": "Nature Communications: Predicting lapses of attention with sleep-like slow waves",
+   "url": "https://www.nature.com/articles/s41467-021-23890-7"
+  },
+  "tags": [
+   "意識",
+   "大腦",
+   "科學"
+  ],
+  "title": "「什麼都沒想」的那幾秒",
+  "pre": "一項以 26 人為對象的腦波研究，發現心智空白與清醒時出現的慢波有關，但尚不能證明因果。",
+  "body": "一頁書看到底，才發現後半頁沒讀進去。有時候是因為在想別的事。有時候回頭找，那幾秒裡什麼都沒有。研究者把後面這種叫「心智空白」，跟分心想別的事分開算。\n\n2021 年，湯瑪・安德里永（Thomas Andrillon）等人發表了一個實驗。26 個人做一件故意很悶的事：螢幕上數字一個接一個出現，每個都要按鍵，只有看到 3 不按。另一輪換成人臉，只有笑臉不按。每隔 30 到 70 秒，畫面突然停下來問：剛才你在專心、在想別的，還是腦袋空白 [1]？\n\n答「專心」的不到一半。大約四成在想別的，一成二是空白 [1]。\n\n他們頭上戴著測腦波的電極。人醒著、還在按鍵，腦波裡卻不時冒出一種振幅較大的慢波（約每秒振盪 1 至 4 次），樣子像睡著時的慢波，但振幅較小 [2]。\n\n慢波出現在哪裡，和人怎麼失神對得上。出現在頭的前方時，人按得比較快，也比較常按到不該按的，被問到時較常說在想別的。頭部後方電極出現的慢波，則與反應變慢、漏按有關；回報空白之前，後方慢波的起落尤其陡峭 [1]。\n\n我們習慣把醒和睡當成整個人的事：不是醒著，就是睡著。這組研究者提出另一種可能：人醒著，腦裡有一小塊短短地像睡著一樣，叫「局部睡眠」。\n\n他們自己說，這個解釋還是暫時的。只憑頭皮上量到的波，不能證明那一塊真的睡了，還要靠腦內電極或讓人熬夜的實驗來確認。兩件事一起出現，也不等於慢波造成了空白。作業又特別悶，換成有意思的事會不會一樣，還不知道 [3]。\n\n另外有一件事，光靠問的分不出來：說「什麼都沒有」的人，是真的什麼都沒有，還是有過，只是沒留下來。",
+  "notes": [
+   "Andrillon 等〈Predicting lapses of attention with sleep-like slow waves〉，Nature Communications 12:3657，2021。招募 32 人，分析 26 人；每人被問 60 次。專心約 48%；想別的 38.0%（人臉）、40.9%（數字）；空白 12.7%、11.9%。題目另有「不記得」的選項，占全部回答 1.1%，論文把它併進空白：https://www.nature.com/articles/s41467-021-23890-7",
+   "論文圖 3 拿清醒時的慢波和另一批人睡眠時的慢波比較形狀，不是同一批人的前後對照。安德里永給一般讀者的說明，寫明受試者沒有被剝奪睡眠，也沒有睡眠疾患：https://lens.monash.edu/2021/07/01/1383401/mind-blanking-what-happens-in-our-brains-when-our-attention-lapses?amp=1",
+   "論文討論段用「tentative」形容「清醒時的慢波就是局部睡眠」這個解讀，並說明無法完全分開慢波和作業引起的腦波。最後一段關於「沒留下來」的疑問是本報的整理，不是論文的結論。"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-lesson.webp",
+    "href": "https://doi.org/10.1038/s41467-021-23890-7",
+    "alt": "上方兩條曲線：紅色是清醒時的慢波，藍色是睡眠時的慢波，都先升、急落再回升，睡眠那條的振幅大得多。旁邊與下方是許多從頭頂往下看的彩色頭皮圖，比較專心（ON）、想別的（MW）、空白（MB）三種狀態。",
+    "caption": "清醒與睡眠的不同樣本平均慢波波形，縱軸刻度不同。Andrillon et al.（2021），Fig. 3，CC BY 4.0。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-lesson-2.webp",
+    "href": "https://doi.org/10.1038/s41467-021-23890-7",
+    "alt": "十二張頭皮圖，三列四欄：各列兩兩比較想別的（MW）、專心（ON）、空白（MB），各欄是慢波的密度、振幅、下降與上升斜率；紅色偏高、藍色偏低，黑點是達到統計顯著的電極。",
+    "caption": "頭皮電極慢波性質與回報狀態的統計關聯，不是腦部影像。Andrillon et al.（2021），Fig. 4，CC BY 4.0。"
+   }
+  ]
+ },
+ "lit": {
+  "kind": "寫",
+  "question": "",
+  "source": {
+   "title": "Ploughshares: Two Views of Revision",
+   "url": "https://pshares.org/blog/two-views-of-revision-elizabeth-bishop-and-may-swenson"
+  },
+  "tags": [
+   "詩",
+   "女性",
+   "創作"
+  ],
+  "title": "一張弄丟東西的清單",
+  "pre": "碧許把弄丟東西的清單寫成十九行詩，十七份草稿留下她修改韻腳與結尾的過程。",
+  "body": "1975 年秋天，美國詩人伊莉莎白・碧許（Elizabeth Bishop）打了一張筆記，標題是〈怎麼弄丟東西〉。她在開頭說，這算是自我介紹：她弄丟東西的本事好得不得了，大家都該從她的經驗學一點 [1]。\n\n接著是清單。鑰匙、筆、眼鏡，然後是房子、一座島、一塊大陸，最後是一個藍眼睛的人 [2][3]。紙邊寫著一些可以押韻的字。\n\n這張筆記後來變成〈One Art〉，她一共改了十七稿。第二稿就已經換成 villanelle，一種十九行的詩：全詩只用兩個韻，有兩句要輪流回來好幾次 [1]。她選的其中一句，意思是「失去這門藝術不難學會」。同一句話每隔幾行又說一遍，前面丟的是鑰匙，後面丟的是城市。\n\n第五稿，她找到能跟它押韻的字：災難。最後一行要讓這個字落下來，前面夾了一個括號，是她對自己下的命令。到第十一稿，括號裡已出現她催自己把這件事寫下來的命令 [1]。\n\n那段時間她和伴侶 Alice Methfessel 分開。第一稿裡，那個人聰明、好看，有藍眼睛；定稿只剩開玩笑的聲音和一個手勢 [4]。\n\n詩登在 1976 年 4 月 26 日的《紐約客》。鑰匙還在，藍眼睛就已經不在了 [4]。",
+  "notes": [
+   "Colleen Abel，Ploughshares，2018-06-19，依 Brett Millier 的碧許傳記，談草稿數、第二稿成形、第五稿找到韻腳、第十一稿的結尾。詩仍受著作權保護，本報只譯一句：https://pshares.org/blog/two-views-of-revision-elizabeth-bishop-and-may-swenson",
+   "清單內容依 Brett Millier〈Elusive Mastery: The Drafts of Elizabeth Bishop’s “One Art”〉，New England Review，1990 年冬；原文重刊 https://www.maps-legacy.org/poets/a_f/bishop/drafts.htm 。瓦薩學院檔案目錄 Folder 60.2 列為 17 份、17 頁；本報沒有看到手稿。https://digitallibrary.vassar.edu/sites/default/files/2024-02/Guide%20to%20the%20Elizabeth%20Bishop%20Papers%2C%20circa%201880-2023%20%28bulk%201929-1979%29.pdf#page=30",
+   "第一稿從生活中丟失的物件寫起，尚未成為十九行詩：Carol Ann Davis，Blackbird，2015 年春季號：https://blackbird-archive.vcu.edu/v14n1/nonfiction/davis_c/failing_page.shtml",
+   "草稿中藍眼睛與定稿的對照見 Carol Ann Davis [3]；寫作背景另參 Millier 的草稿研究 [2]。原刊（紙本 1976-04-26，網站日期 1976-04-19）與全詩：https://www.newyorker.com/magazine/1976/04/26/one-art"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261227-0333-lit.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Elizabeth_Bishop_writing_at_her_desk_in_the_Library%E2%80%99s_Poetry_Office_(circa_1949-1950).jpg",
+    "alt": "黑白照片：伊莉莎白・碧許穿格紋外套坐在書桌前低頭寫字，桌上有檯燈、電話和幾本書；窗外是華盛頓的國會大廈圓頂。",
+    "caption": "伊莉莎白・碧許在國會圖書館詩歌辦公室寫作，約 1949–1950 年，不是 1975 年寫〈One Art〉的時候。Library of Congress Office of Communications，公有領域。"
+   }
+  ],
+  "ednote": "延伸｜瓦薩學院檔案目錄第 30 頁，列 17 份草稿（非手稿照片）。https://digitallibrary.vassar.edu/sites/default/files/2024-02/Guide%20to%20the%20Elizabeth%20Bishop%20Papers%2C%20circa%201880-2023%20%28bulk%201929-1979%29.pdf#page=30"
+ },
+ "own": {
+  "kind": "散文",
+  "source": {
+   "title": "侯百千・他",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-56.html"
+  },
+  "tags": [
+   "散文"
+  ],
+  "title": "他・房間",
+  "body": "只能進，不能出，是房間的規則。\n\n於是房間的牆上，有小學時與表弟打架的鼻血印，角落掛著初戀女友的內衣，另一邊散落幾張父親的病歷，空的Radiohead專輯，沒有弦的Gibson 電吉他，高雄舊家的陶碗，大學時完成度63%的聲音裝置，兩台壞掉的相機（都是canon6d)各種石膏、玻璃纖維與水泥模型，97本讀一半的小說與各種造型的狗玩具。\n\n還有繼父與母親站在書桌上，然後躺椅上是那一群客家話講很大聲的親戚，海邊借他立可白的同學在櫃子裡，沈默的老師貼在牆上，前女友們則是相安無事的一起坐在沙發上。\n\n他們都在房間裡。因為房間只能進，不能出。\n\n過去誰都可能進入他的房間，所以房間有許多人。\n\n喜歡的，討厭的，愛乾淨的或吵的都在房間裡，有些人在床上吃義大利麵，有些人沒穿拖鞋，或是裸體躺在洗好的衣服上。\n\n他接受，承認自己讓各式各樣的事發生，許多年下來，他也試著整理一切。\n\n他將一些人放進紙箱裡，用膠帶貼好，在外面畫上可愛動物，然後放到沒有光的牆角。\n\n有必要的，他會裝進鐵盒子，然後鎖上，塞到冬季的毛衣底下，鑰匙丟在抽屜最裡面。\n\n他也學會關門，不讓任何經過的人都能進來。盡量保持好習慣，定期打掃房間，一次又一次裝箱。一看過去也會覺得，這裡是一個還可以的地方。\n\n只有他知道，就算有設計再精良的系統櫃也無濟於事，因為他的房間就這麼大而已。但他現在已經可以，坐在門口，若無其事的吃吐司，說早安，今天天氣真好，風雨真大。",
+  "public": true
+ },
+ "alt": {
+  "id": "20261227-0333-en",
+  "label": "English"
+ }
+}
