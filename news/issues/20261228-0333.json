@@ -1,0 +1,258 @@
+{
+ "published": "2026-12-28T03:33:00+08:00",
+ "date": "2026-12-28",
+ "weekday": "星期一",
+ "edition": "morning",
+ "issue_no": 58,
+ "art": 111,
+ "order": [
+  "tattoo",
+  "now",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "craft",
+  "own"
+ ],
+ "opening": "舊紅",
+ "tattoo": {
+  "question": "",
+  "source": {
+   "title": "ROXX: Portfolio",
+   "url": "https://roxxblackworktattoo.com/portfolio/"
+  },
+  "tags": [
+   "創作",
+   "顏色",
+   "身體"
+  ],
+  "title": "黑色底下留著的舊紅",
+  "topic": "構圖（覆蓋）",
+  "pre": "ROXX 如何在大面積黑色覆蓋刺青中故意留下舊紅，讓舊圖成為新圖的一部分。",
+  "body": "刺青師 ROXX 在同行好友 Andrew 身上刺過一件大面積的黑，直接蓋在一個紅色的舊刺青上。蓋完，舊的紅還看得見一點。\n\n那是故意的。她在作品集裡寫，黑下得很重，留一點舊紅，看起來比較有意思 [1]。\n\n一般說的 cover-up，是想辦法讓舊圖消失。另一種做法叫 blast over，新圖大膽地刺過去，舊圖不用藏 [2]。ROXX 把 Andrew 這件兩個名字都寫上了。\n\n她說自己的工作大約一半是覆蓋。同一頁還有另一件：客人一直不喜歡手臂上的彩色整袖，她把整袖塗黑，胸口那塊也是 [1]。兩件都是大片的黑，一件把底下的顏色收掉，一件留下來。\n\n形狀怎麼定，她在 2018 年講過。先在客人的照片上用 iPad 畫大概的走向，多半直接在皮膚上畫，這樣最合身；很複雜的圖才做數位稿，再轉印 [3]。她不把身體當成紙或畫布，要一直判斷，什麼會襯出身體，什麼會把底下的形體遮住 [4]。\n\n寫她的記者注意到，她的留白通常是沒刺的皮膚，有時候卻是一整塊黑 [4]。在 Andrew 身上，黑和皮膚之外，又多了一層紅。\n\n那個舊刺青原本是什麼圖，作品集沒有寫。",
+  "notes": [
+   "ROXX 作品集，原文「We left the older red tattoo underneath somewhat visible, as interest to the super heavy black」；「about fifty percent of my work is cover work」是她自己的估計。這件沒有標施作日期，照片也在這一頁：https://roxxblackworktattoo.com/portfolio/",
+   "兩種做法的分別：Dazed，cover-up 是 to hide an old piece completely，blast over 是 intentionally leave the old work visible beneath the new：https://www.dazeddigital.com/beauty/article/60649/1/blast-overs-the-tattoo-trend-challenging-the-permanence-of-body-art",
+   "Baku，2018-02-09：「mostly I can draw it right onto their skin, which is the best way to have it ‘fit’ their form」。講的是她平常的做法，不是 Andrew 那一件的紀錄：https://baku-magazine.com/everything-else/roxx/",
+   "Aeon，2014-01-10。留白那句原文「usually through bare skin; sometimes through swaths of solid black」，是記者的觀察：https://aeon.co/essays/meet-the-tattooist-who-is-both-an-artist-and-a-therapist"
+  ],
+  "ednote": "延伸｜ROXX 作品集（Andrew、全袖覆蓋）：https://roxxblackworktattoo.com/portfolio/",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261228-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Bellerophon_Forearm_Black_and_White_Cover_Up_Tattoo.jpg",
+    "alt": "兩張前臂照片並排：左邊是一行直寫的花體英文字刺青，You’ll Never Walk Alone；右邊同一位置換成大面積的黑灰刺青，一個戴高冠頭盔的戰士側面，下方是一隻動物的臉和一段鏈條。",
+    "caption": "另一位刺青師的覆蓋實例（非 ROXX 作品）：左為原字樣，右為新圖。Liverpool Tattoos／Tattoo Edge Marketing（2024），CC BY-SA 2.0。"
+   }
+  ]
+ },
+ "now": {
+  "question": "",
+  "source": {
+   "title": "PLoS ONE: Imaging of Ultraweak Spontaneous Photon Emission from Human Body Displaying Diurnal Rhythm",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2707605/"
+  },
+  "tags": [
+   "身體",
+   "科學"
+  ],
+  "title": "比肉眼看得見的暗一千倍",
+  "pre": "2009 年一項五人實驗以高感度相機拍到人體微弱可見光，並比較發光位置與體表溫度。",
+  "body": "人的身體一直在發光。不是體溫的紅外線，是可見光，只是比肉眼看得到的暗大約一千倍 [1]。\n\n2009 年，日本的研究者請五名二十多歲的男性坐進全黑的房間，用一台冷到攝氏零下 120 度的相機，對著他們曝光 20 分鐘。照片裡，臉比身體亮，嘴巴附近和臉頰尤其亮。脖子靠近鎖骨的地方最暖，反而不怎麼亮 [2]。\n\n研究者認為，細胞代謝時產生的自由基與脂質、蛋白質反應，形成激發態分子，再透過能量轉移發出極微弱的光。這項研究在所測時段一直偵測得到光 [2]。",
+  "notes": [
+   "小林正樹、菊地大輔、岡村均，PLoS ONE 4(7):e6256，2009。摘要原文「The human body literally glimmers」：https://pmc.ncbi.nlm.nih.gov/articles/PMC2707605/",
+   "同一篇。亮度一天之中會變，早上較弱、下午四點左右最強，但測量的時段都有光；發光的分布和體表溫度的熱像圖不一樣。樣本只有五個年輕男性。"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261228-0333-now.webp",
+    "href": "https://doi.org/10.1371/journal.pone.0006256",
+    "alt": "論文圖版。上排是實驗裝置示意圖，和一名裸上身男性閉眼坐著的黑白照片；中間五張是同一人一天裡不同時刻的微光影像，臉的中央偏紅黃，身體偏藍；左下是五個時刻的長條圖，下午四點最高；右下是熱影像，頸部兩側靠近鎖骨處最紅。",
+    "caption": "人體微弱光子影像（C–G）、不同時段平均（H）與熱影像（I）。色彩表示強度，不是肉眼看見的光色。Kobayashi、Kikuchi、Okamura（2009），PLoS ONE Figure 1，CC BY。"
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "source": {
+   "title": "Spotify: Simon Popp & Polygonia — Superorganism",
+   "url": "https://open.spotify.com/track/4KHnayLxo330DOtSmRgtAQ"
+  },
+  "tags": [
+   "創作",
+   "實驗音樂"
+  ],
+  "title": "〈Superorganism〉底下的四場演出",
+  "topic": "製作（現場分軌）",
+  "pre": "Simon Popp 與 Polygonia 如何保存演出的分軌錄音，再把即興演出變成唱片。",
+  "body": "慕尼黑有個叫 ZIRKA 的場地，房間很大，回音很重。打擊樂手 Simon Popp 和做電子音樂的 Lindsey Wang 在那裡一起演出，在那之前，兩人大約只見過三次 [1]。Wang 用的名字是 Polygonia。\n\n那場幾乎是即興。他們做了一個決定：將不同聲音分軌錄下。\n\n如果現場只錄下一份混音，所有聲音疊在一起，事後很難單獨調整。分開錄，就可以只拿掉一樣、只加大一樣。兩人回頭聽，覺得很不錯，這些錄音成了第一張合作專輯《Candid》的主要材料。後來在錄音室做的，多半是把背景補滿，或蓋住觀眾的聲音；Popp 在幾首裡加了打擊，Wang 加了人聲 [1]。\n\n那時候兩個人的分工，光聽名稱會猜錯。打鼓的 Popp 把聲音接進一台小混音器，加殘響、延遲，改音高；他還有兩件裝了水的打擊樂器，水會讓音高改變。做電子的 Wang 在台上當場寫節奏，想要的是接近自然的聲音。Popp 說，他喜歡讓人分不出哪個是電子、哪個是敲出來的 [1]。\n\n第二張《Apiformes》2026 年 11 月 6 日發行，材料從一場變成四場，一樣從分軌做起 [2]。〈Superorganism〉是第一首。唱片名字 Apiformes 取自蜜蜂類群的學名 [2]。這首用了哪一場的哪幾軌，曲目頁沒有寫 [3]。",
+  "notes": [
+   "Certain Sound 訪談。Wang：「we decided to record all the stems」「fill out the background, or hid the background noise of the crowd」；Popp：「I have two percussion instruments with water in them」。混音器、裝水樂器和當場寫的 MIDI（給機器彈的音符指令）講的是《Candid》時期，不能當成〈Superorganism〉用的器材：https://certainsound.net/words-with-simon-popp-polygonia/",
+   "Simon Popp 官網：「Originating from the stems of four concerts」：https://simonpopp.com/project/polygonia-simonpopp",
+   "慕尼黑廠牌 Squama 發行，曲長 4 分 54 秒。可聽：https://open.spotify.com/track/4KHnayLxo330DOtSmRgtAQ ；Bandcamp：https://polygonia.bandcamp.com/track/superorganism"
+  ],
+  "ednote": "延伸｜Bandcamp https://polygonia.bandcamp.com/track/superorganism ；創作者現場影音與專輯製作 https://simonpopp.com/project/polygonia-simonpopp",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/4KHnayLxo330DOtSmRgtAQ",
+    "title": "Simon Popp & Polygonia〈Superorganism〉",
+    "caption": "Simon Popp & Polygonia〈Superorganism〉（Squama，2026）"
+   }
+  ]
+ },
+ "news": {
+  "question": "",
+  "source": {
+   "title": "全國法規資料庫：外送員權益保障及外送平臺管理法",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020024"
+  },
+  "tags": [
+   "勞動",
+   "台灣",
+   "法律"
+  ],
+  "title": "台灣外送，47.1 元的那十一分鐘",
+  "pre": "兩條外送最低報酬保障如何計算；47.1 元與每小時 256.25 元的交點約十一分鐘。",
+  "body": "foodpanda 宣布，12 月 28 日上午 11 點起，每張訂單的最低基本報酬從 45 元調到 47.1 元，按時間計算的最低報酬也提前從每小時 245 元升至 256.25 元。Uber Eats 元旦跟著調，每趟至少 48 元 [1]。\n\n這是外送專法 7 月 21 日上路後第一次調整。法律定了兩條底線，兩條都要過：每單有一個固定金額；從接單到送完的時間，也要照最低工資的 1.25 倍算，明年是每小時 256.25 元 [2]。\n\n以 foodpanda 今日調整後及元旦法定新制的兩個數字來算，兩條線大約在 11 分鐘碰頭 [3]。送得比這更快，47.1 元是最低保障；超過了，按實際服務時間算的底線更高。在店門口等餐、等客人下樓，都算在裡面 [2]。\n\n爭議也出在這些分鐘上。foodpanda 有些訂單以時間「超出合理範圍」為由，沒有照實際時間補足，勞動部 9 月認定違法。公司說，有外送員反覆異常超時，查明是天氣、店家等原因就會補 [4]。工會統計，到 12 月 15 日它被罰 21 件，共 84 萬元，九成以上的檢舉還沒結案 [5]。\n\nUber Eats 12 月 3 日公布上路百日的數字：兩張單順路一起送的情形變少，每單報酬的中位數多了約 35%，每單花的時間也多了約三成。換成每小時，回到上路以前的水準。這是平台自己的統計，沒有說明期間和樣本 [6]。\n\n法定每小時保障只算手上有單的時候。上線以後等下一張單的時間，不在元旦起的法定 256.25 元裡 [2]。",
+  "notes": [
+   "兩家平台 2026-12-24 宣布；foodpanda 12/28 11:00 同時提前調高每單與時間報酬，TVBS：https://news.tvbs.com.tw/life/4069971 。《自由時報》高嘉和：https://ec.ltn.com.tw/article/breakingnews/5682870 ；中央社江明晏：https://www.cna.com.tw/news/afe/202612240269.aspx",
+   "《外送員權益保障及外送平臺管理法》2026-01-21 公布，第 3 條把「外送服務期間」（接受訂單到完成訂單）和「上線期間」分開，第 5 條的基本報酬只按前者計算：https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020024 。等餐、等客人取餐計入，見基隆市政府轉載的問答：https://www.klcg.gov.tw/wSite/public/Attachment/03603/f1787545034657.pdf 。勞動部 2026-11-03 公告 47.1 元，2027-01-01 生效，foodpanda 提前四天。勞動部官方新制表第5項：https://www.mol.gov.tw/media/kt5pvclc/%E9%99%84%E4%BB%B6_2027%E5%B9%B41%E6%9C%88%E8%B5%B7%E6%96%B0%E5%AF%A6%E6%96%BD%E4%B9%8B%E9%87%8D%E5%A4%A7%E6%94%BF%E7%AD%96%E6%88%96%E6%83%A0-%E4%BE%BF-%E6%B0%91%E6%8E%AA%E6%96%BD.pdf?mediaDL=true#page=2",
+   "本報計算：47.1 ÷ 256.25 × 60 ≒ 11.03 分鐘。47.1 元則是 45 元乘上最低時薪的漲幅（196 元到 205 元）。",
+   "勞動部認定，FTNN 2026-09-09：https://tw.news.yahoo.com/foodpanda%E9%81%AD%E6%8E%A7%E6%9C%AA%E8%A3%9C%E8%B6%B3%E5%A4%96%E9%80%81%E5%93%A1%E6%B3%95%E5%AE%9A%E5%A0%B1%E9%85%AC-%E5%8B%9E%E5%8B%95%E9%83%A8%E8%AA%8D%E5%AE%9A%E9%81%95%E6%B3%95-%E8%A9%B2%E7%B5%A6%E5%A4%9A%E5%B0%91%E5%B0%B1%E7%B5%A6%E5%A4%9A%E5%B0%91-103600412.html 。foodpanda 回應，《聯合報》馬瑞璿同日；公司舉過一例，系統估 8 分鐘的單子送了 110 多分鐘：https://udn.com/news/story/7266/9744676",
+   "台灣外送產業權益協進聯盟與全國外送產業工會 2026-12-15 公布，工會另稱有檢舉人被永久停權。勞動部說各地方政府已受理調查，會加速審查：https://udn.com/news/story/7266/9941959 ；https://www.chinatimes.com/realtimenews/20261215004270-260405",
+   "立報傳媒潘韜宇 2026-12-03，文中註明平台未說明完整統計區間與樣本規模：https://tw.news.yahoo.com/%E5%A4%96%E9%80%81%E5%B0%88%E6%B3%95%E6%96%BD%E8%A1%8C%E9%80%BE%E7%99%BE%E6%97%A5-uber-eats%E6%AF%8F%E5%96%AE%E5%A0%B1%E9%85%AC%E4%B8%AD%E4%BD%8D%E6%95%B8%E5%A2%9E35-%E6%9C%8D%E5%8B%99%E6%99%82%E8%96%AA%E5%9B%9E%E5%8E%9F%E6%B0%B4%E6%BA%96-094207188.html ；鉅亨網王莞甯同日：https://news.cnyes.com/news/id/6679270"
+  ],
+  "ednote": "延伸｜勞動部報酬權益篇問答（原45元／245元標準）https://www.klcg.gov.tw/wSite/public/Attachment/03603/f1787545034657.pdf",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261228-0333-news.webp",
+    "href": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0020024",
+    "alt": "折線圖「兩條底線，取比較高的一條」：橫軸是接受至完成訂單的分鐘數，縱軸是每單最低基本報酬。前段是 47.1 元的水平線，到 11.03 分鐘的紅點後，改沿按時間計算的斜線往上。",
+    "caption": "每單及按時間計算的最低保障，取兩條線的較高者：47.1 ÷ (256.25/60) ≈ 11.03 分鐘。示意，非實測報酬。本報製圖，依附註 1–3。"
+   }
+  ]
+ },
+ "astro": {
+  "domain": "塔羅",
+  "question": "",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: VI. The Lovers",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar06.htm"
+  },
+  "tags": [
+   "塔羅",
+   "藝術史",
+   "符號",
+   "宗教"
+  ],
+  "title": "戀人牌上沒有牽手的兩個人",
+  "pre": "從偉特戀人牌的圖像、牌義與雙子座對應，認識它與早期塔羅戀人牌的不同。",
+  "body": "偉特塔羅大阿爾克那第六號是戀人，牌頂印 VI，牌底印 THE LOVERS [1]。\n\n最上面是一顆很大的太陽。太陽前面有一個紅翅膀的人，張開兩隻手，腰以下被雲遮住。底下站著一女一男，都沒有穿衣服。兩人中間空著，沒有牽手，遠處是一座尖尖的紅色山峰。男人看著女人，女人抬頭看有翅膀的人 [1]。\n\n女人背後的樹結著果子，一條蛇繞在樹幹上；男人背後的樹，枝上是一團團火焰。Waite 說，這是伊甸園的兩棵樹，一棵是分辨善惡的知識之樹，一棵是生命之樹，兩個人是還沒被慾望沾染的青春和愛。他給這張牌的說法很短：人的愛 [2]。\n\n現代塔羅的一種占星對應，把它連到雙子座 [3]。雙子是風象，講想法和溝通；也是變動星座，講轉換和調整。由水星守護，管的是傳話。放在戀人身上，愛就多了一層：兩個人說不說得通，要選什麼。\n\n正位常讀成愛、和諧、關係，也讀成選擇，選的事和自己看重的合不合。逆位是失和、失衡，或者價值對不上 [4]。Waite 當年寫的正位是吸引、愛、美、通過考驗；逆位是失敗、愚蠢的計畫 [5]。\n\n更早的戀人牌是另一個場面。十五世紀米蘭的一張，一對戴帽子的男女握著右手，蒙眼的愛神站在上面，兩手拿箭 [6]。十八世紀初的馬賽牌變成三個人，中間那個被左右兩人各伸一隻手靠近 [7]。\n\nWaite 寫明，他以新的圖像取代舊牌的婚姻場面 [2]。1909 年這一張，箭不見了，手也鬆開了。",
+  "notes": [
+   "牌面由 Pamela Colman Smith 繪製，偉特塔羅 1909 年出版。圖像細節依 1910 年 Pamela-A 版掃描，公有領域：https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_06_The_Lovers.png",
+   "Waite《The Pictorial Key to the Tarot》VI. The Lovers：the card of human love。常見的說法把有翅膀的人叫作大天使拉斐爾，Waite 這一段只寫有翅膀的人，沒有寫名字：https://sacred-texts.com/tarot/pkt/pktar06.htm",
+   "雙子座、風象、水星與選擇：https://tarot.com/tarot/lovers-tarot-card-gemini-zodiac-sign",
+   "現代關鍵詞：Love, harmony, relationships, values alignment, choices；逆位 Self-love, disharmony, imbalance, misalignment of values：https://biddytarot.com/tarot-card-meanings/major-arcana/lovers/",
+   "Waite 占卜義：Attraction, love, beauty, trials overcome；逆位 Failure, foolish designs，另有一說是婚姻受阻：https://www.theemeraldtablet.com/books/waite-pictorial-key-tarot-1910/part-3-section-3/",
+   "摩根圖書館 MS M.630.7，維斯康提－斯福爾扎塔羅，約 1450–1480 年：https://ica.themorgan.org/manuscript/page/7/158525",
+   "Jean Dodal 馬賽塔羅，1701–1715 年，上方也有蒙眼、拿弓箭的愛神：https://commons.wikimedia.org/wiki/File:Jean_Dodal_M06.jpg"
+  ],
+  "ednote": "延伸｜摩根圖書館 M.630.7 戀人牌：https://ica.themorgan.org/manuscript/page/7/158525",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261228-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_06_The_Lovers.png",
+    "alt": "偉特塔羅戀人牌：黃色大太陽前，紅翅膀的人張開雙手，腰以下是雲；左下裸身女人站在有蛇的果樹前，抬頭往上看，右下裸身男人站在長著火焰的樹前，看著女人，兩人中間是一座紅色尖山。",
+    "caption": "1910 年 Pamela-A 偉特戀人牌，Pamela Colman Smith，公有領域。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261228-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M06.jpg",
+    "alt": "馬賽塔羅戀人牌：上方蒙眼的愛神倒掛在放射光芒裡，拉弓把箭朝下；下方站著三個人，左右兩人各把一隻手伸到中間那人身上。",
+    "caption": "Jean Dodal 馬賽戀人牌，1701–1715，公有領域。"
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "tags": [
+   "女性",
+   "勞動",
+   "法律"
+  ],
+  "title": "1974 年 1 月，照年資往下裁",
+  "pre": "通用汽車一律按年資裁員的結果，說明相同規則不一定能消除過去的雇用歧視。",
+  "body": "1973 年 6 月 12 日，艾瑪・德格拉芬里德（Emma DeGraffenreid）進了通用汽車在聖路易的工廠。七個月後，1974 年 1 月 15 日，她被裁員 [1]。\n\n那年景氣不好。工廠照年資裁，晚進來的先走。這種規則保護工人：主管不能挑自己不喜歡的人下手，也不問你是男是女、什麼膚色。\n\n那一輪裁到 1968 年 5 月 24 日以後進廠的人。結果，廠裡黑人女性生產工人全被裁，唯一留下的黑人女性是一名清潔工 [1]。\n\n原因要往前找。大約 1970 年 5 月以前，生產線大多不收女性。縫椅墊的部門有女工，但沒有一個是黑人。工廠後來才開始錄用黑人女性做生產工作：1970 年 6 個，1971 年 11 個，1972 年沒有，1973 年 137 個 [1]。\n\n想靠年資留下來，得在 1968 年 5 月以前進廠。那時候，那扇門對她們幾乎沒有開過。\n\n德格拉芬里德和另外四名黑人女性提告。1976 年，地方法院說，她們可以告種族歧視，也可以告性別歧視，但不能把兩個合在一起告。公司早就在用女性了，所以不算歧視女性 [2]。那些早就在椅墊部門的女性，沒有一個是黑人。\n\n隔年上訴，依最高法院新的判決及時效等理由，維持駁回性別與年資相關主張；但依 42 U.S.C. §1981 提出的錄用種族歧視部分，撤銷駁回並發回再審 [3]。\n\n規則那天對每個人都一樣，卻不表示它足以消除先前的性別與種族不平等。名單上誰排前面、誰排後面，是更早以前決定的，看的是誰進得了那扇門。",
+  "notes": [
+   "聯邦第八巡迴上訴法院 1977 年判決，558 F.2d 480，日期與數字都依判決書。原文「all of GM's black women production employees, save the one janitor」，留下的是一名清潔工。1970 至 1973 年的數字是每年錄用人數，不是在職人數；1973 年底全廠約 8,500 人，黑人女性 155 人。五名原告被裁的時間不同，不是都在 1974 年 1 月：https://law.justia.com/cases/federal/appellate-courts/F2/558/480/165330/",
+   "密蘇里東區聯邦地院，413 F. Supp. 142：「but not a combination of both」。金柏莉・克倫肖（Kimberlé Crenshaw）1989 年的論文用這件案子，說明只看單一身分會漏掉誰：https://law.justia.com/cases/federal/district-courts/FSupp/413/142/1660699/ ；https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8/",
+   "上訴法院維持的理由是最高法院的新判例和時效，沒有完全採用地院的說法。發回以後的結果，本報沒有查到，見附註 1 的判決書。"
+  ],
+  "ednote": "延伸｜上訴判決：https://law.justia.com/cases/federal/appellate-courts/F2/558/480/165330/",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261228-0333-main.webp",
+    "href": "https://law.justia.com/cases/federal/appellate-courts/F2/558/480/165330/",
+    "alt": "長條圖「錄用發生在年資分界之後」：1968 年 5 月 24 日有一條紅色虛線，標著裁員年資分界；線後各年錄用的黑人女性生產工人是 1970 年 6 人、1971 年 11 人、1972 年 0 人、1973 年 137 人。",
+    "caption": "1974 年裁員的年資界線，與 1970–1973 年黑人女性生產工人錄用人數（非在職總數）。本報製圖，來源 1977 年上訴判決 558 F.2d 480（附註 1）。"
+   }
+  ]
+ },
+ "craft": {
+  "domain": "畫",
+  "question": "",
+  "source": {
+   "title": "Cleveland Museum of Art: Umber-Black",
+   "url": "https://www.clevelandart.org/art/2022.142"
+  },
+  "tags": [
+   "繪畫",
+   "韓國",
+   "墨與顏料",
+   "材料"
+  ],
+  "title": "滲進麻布的藍和褐",
+  "pre": "韓國畫家尹亨根用群青與深褐色顏料在未打底的布上層層疊畫，讓顏色自己滲進纖維。",
+  "body": "1993 年 11 月，紐約 Spring Street 101 號一樓掛出六張畫，是美國藝術家賈德（Donald Judd）和韓國畫家尹亨根一起挑的。三十三年後，其中五張回到同一個地方，再加一張同年、同系列、同尺寸的，展到 2027 年 1 月 16 日 [1]。\n\n他最有名的畫，是幾道很深的直柱，從上面一直到底，看起來是黑的。1970 年代後期起，他長年只用兩種顏色：群青，一種很深的藍；和 umber，一種深褐色的土。兩種混在一起疊，就深到接近黑。他把藍當成天，把褐當成地，叫這系列「天地門」[1][2]。\n\n畫油畫，一般會先在布上打一層底，免得油被布吸進去。他不打底。第一輪刷下去，柱子的形狀就定了；之後隔一段時間再疊一次，一次比一次深，有些畫了好幾年 [1]。\n\n克里夫蘭美術館有一張 1975 年的，不大，寬 113 公分，四道柱子，粗細都不一樣。上一層還沒乾，他就塗下一層，再把顏料調稀，讓它滲進粗麻布的纖維 [3]。所以柱子的邊是糊的：刷子停下來以後，顏料自己又走了一段。\n\n他本來是高中美術老師，早期的畫顏色很淺。1973 年他批評學校不當招生，被中央情報部帶走，關進西大門監獄。出來以後專心畫畫，淺色換成了黑 [2]。\n\n大約 1977 年，他在筆記裡談自然，用的詞是「褪了色」[1]。\n\n到 1980 年代末，他調進去的油越來越少，畫面變乾，顏色幾乎就是黑 [2]。用的還是那兩種顏料，只是藍和褐更難分出來了。",
+  "notes": [
+   "Judd Foundation 展覽頁：「ultramarine and umber as the sole colors」「unprimed canvas」「Some took years to complete」；筆記原詞 discolored or decolorized。原展 1993-11-14 開幕，這次展期 2026-10-08 至 2027-01-16：https://juddfoundation.org/program/yun-hyong-keun/",
+   "韓國國立現代美術館 2018 年回顧展說明。中央情報部是當時的情報機關；批評招生與被捕的經過依館方說明：https://www.mmca.go.kr/eng/exhibitions/exhibitionsDetail.do?exhId=201808080001076",
+   "《Umber-Black》，1975 年，油彩、麻布，93.5 × 113 公分，2022.142，不在紐約這次的展覽資料裡。畫仍有著作權，可在館藏頁看：https://www.clevelandart.org/art/2022.142"
+  ],
+  "ednote": "延伸｜《Umber-Black》館藏：https://www.clevelandart.org/art/2022.142 ；展覽：https://juddfoundation.org/program/yun-hyong-keun/",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261228-0333-craft.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Ultramarinblau_Pigment.JPG",
+    "alt": "淺色檯面上一堆深藍色粉末，中間有一塊結塊，細粒散在四周。",
+    "caption": "群青粉末，Marco Almbauer（A,Ocram），2015，CC BY-SA 3.0。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261228-0333-craft-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Terra_ombra_naturale_umber.jpg",
+    "alt": "白紙上一堆深褐色的土粉，表面有細小的裂痕和顆粒。",
+    "caption": "天然褐土（umber）粉末，Gixie，2009，CC BY-SA 3.0。兩圖為顏料類型示例，非尹亨根實際使用的樣本。"
+   }
+  ]
+ },
+ "own": {
+  "kind": "散文",
+  "public": true,
+  "source": {
+   "title": "侯百千・材料",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-31.html"
+  },
+  "tags": [
+   "散文",
+   "材料"
+  ],
+  "title": "材料・差別",
+  "body": "下班經過m7出口的天橋，我在中間欄杆的交界處，數著汽車的顏色。\n\n黑色28、白色16、銀色6、紅色7、藍色2計程車5還有一輛Aries停在水果攤前面，是墨綠色 。\n\n沒有對上任何人的眼，只是聽見他在說話。\n\n他說，你與這個世界的距離，在於我們之間的差別。\n\n而所有差別，都是相同的想像。",
+  "notes": []
+ },
+ "alt": {
+  "id": "20261228-0333-en",
+  "label": "English"
+ }
+}
