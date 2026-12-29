@@ -25,8 +25,8 @@
   addEventListener('message', function(e){ if (e.origin !== location.origin || e.data !== 'hw-close') return; // 工具自己的離開鍵
     Array.prototype.forEach.call(document.querySelectorAll('.hw-embed iframe,.hw-full iframe'), function(f){ if (f.contentWindow !== e.source) return; if (f._back) f._back(); else f.parentNode._shut(); }); });
   function build(){ Array.prototype.forEach.call(document.querySelectorAll('.hw-embed[data-src]'), function(b){
-    var src = b.dataset.src, t = b.dataset.t, k = document.createElement('button'); k.type = 'button';
-    k.innerHTML = '<img alt="" loading="lazy" src="' + src + 'poster.webp"><span></span>'; var say = function(){ k.lastChild.textContent = window.hundredLang ? hundredLang.t(b.dataset.go, b.dataset.en || b.dataset.go) : b.dataset.go; }; say(); document.addEventListener('hundredlang', say);
+    var src = b.dataset.src, t = b.dataset.t, en = b.dataset.en, k = document.createElement('button'); k.type = 'button'; b.removeAttribute('data-en'); // 不拿掉的話，切換語言時 lang.js 會把整塊換成字，圖和按鈕就不見了
+    k.innerHTML = '<img alt="" loading="lazy" src="' + src + 'poster.webp"><span></span>'; var say = function(){ k.lastChild.textContent = window.hundredLang ? hundredLang.t(b.dataset.go, en || b.dataset.go) : b.dataset.go; }; say(); document.addEventListener('hundredlang', say);
     k.onclick = function(){ if (innerWidth < 900) full(src, t, b.hasAttribute('data-bare')); else { var f = frame(src, t); f._back = function(){ b.replaceChildren(k); }; b.replaceChildren(f); } }; b.replaceChildren(k);
   }); }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', build) : build();
