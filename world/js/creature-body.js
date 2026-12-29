@@ -19,10 +19,9 @@ export function join(a, b) { // a、b：{R, L}
 export const SMALL = 40; const far = k => k.k === 'f' ? Math.abs(k.v - .5) * 2 : k.v;
 export const studs = (K, R) => { K = (K || []).map(k => ({ ...k })); return R < SMALL && K.length > 1 ? [K.sort((a, b) => far(b) - far(a))[0]] : K; };
 const melt = (a, b) => { const wa = a.R ** 2, wb = b.R ** 2, o = (a.K || []).map(k => ({ ...k })); for (const k of b.K || []) { const m = o.find(z => z.k === k.k); m ? m.v = (m.v * wa + k.v * wb) / (wa + wb) : o.push({ ...k }); } return o; };
-// 速度：第一顆有拍子的當底，後來每一顆拉過去兩成；差一倍的當成同樣快。seen 是已經算在底裡的
-export const fold = (b, t) => { while (b / t > 1.4143) b /= 2; while (b / t < .7071) b *= 2; return b; };
-export function tempo(tp, L, now) { // L：[{ item, bpm }]，只放有拍子的
-  if (!L.length) { if (!tp.user) { tp.base = null; tp.seen = []; } return tp.base ?? now; } if (tp.base == null) { tp.base = L[0].bpm; tp.seen = [L[0].item]; } let t = tp.base; for (const q of [...L].sort((a, b) => a.item < b.item ? -1 : 1)) if (!tp.seen.includes(q.item)) t += (fold(q.bpm, t) - t) * .2; return Math.max(50, Math.min(200, t));
+// 速度：全空的時候，第一個有拍子的聲音決定，之後只有自己調才會變。any：蛋裡（或手上）還有沒有聲音
+export function tempo(tp, L, now, any = L.length > 0) { // L：[{ item, bpm }]，只放有拍子的
+  if (!any && !tp.user) tp.base = null; if (tp.base == null && L.length) tp.base = Math.max(50, Math.min(200, L[0].bpm)); return tp.base ?? now;
 }
 // 放一顆光球進去：原本的聲音收在 own，光球全拿出來就回來。l 有給就是從別顆拿來的（帶著它的頻段和格子）
 export function eat(c, id, l) { const old = c.L.filter(fed), own = c.own || c.L.filter(q => !fed(q)), n = l ? { ...l, f0: l.f0 } : { f: id, st: 0, bd: 7, mk: FULL, f0: freq(c.R) }; return { R: c.R, own: own.length ? own : [bare()], L: tidy([...(l ? old : old.filter(q => q.f !== id)), n]).slice(-4) }; }
