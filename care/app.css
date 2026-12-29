@@ -9,9 +9,14 @@
 html{background:var(--out);-webkit-text-size-adjust:100%;overflow-x:hidden;overscroll-behavior-x:none}
 body{min-height:calc(100*var(--vh));display:flex;flex-direction:column;align-items:center;overflow-x:hidden;font:300 16px/1.7 var(--zh);color:var(--ink)}
 header,footer{width:var(--w);height:42px;flex:none;display:flex;align-items:center;justify-content:flex-end;color:var(--mid)}
-header{margin-top:auto;height:44px}footer{margin-bottom:auto;height:40px;justify-content:flex-start}
+header{margin-top:auto;height:44px}footer{position:relative;margin-bottom:auto;height:40px;justify-content:flex-start}
 #lang-slot .lang-btn{margin:0;color:var(--mid)}
 small{font:400 12px/1 var(--num)}
+nav{position:absolute;left:50%;top:0;display:flex;transform:translateX(-50%)}
+nav button{width:60px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+nav button::before{content:'';display:block;width:11px;height:11px;margin:auto;border:solid;border-width:0 0 1px 1px;transform:translateX(3px) rotate(45deg)}
+#next::before{transform:translateX(-3px) rotate(225deg)}
+nav button:disabled{opacity:.25;cursor:default}
 
 #book{position:relative;width:var(--w);height:var(--h);flex:none;outline:0;cursor:pointer;perspective:calc(var(--w)*5);perspective-origin:50% 45%;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 #book::before{content:'';position:absolute;top:2px;bottom:2px;left:100%;width:calc(var(--left,7)*1px);background:repeating-linear-gradient(90deg,#f1ede6 0 1px,#bfb7a9 1px 2px)} /* 右邊看得到還剩幾張紙 */
@@ -40,3 +45,5 @@ h1 [data-l=en]{display:block;font:400 calc(var(--u)*12)/1.1 var(--num);letter-sp
 .b{background:var(--paper) url(img/paper.jpg);transform:rotateY(180deg)}
 .f::after,.b::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,30,14,var(--d,0)),rgba(42,30,14,var(--e,0)))}.b::after{transform:scaleX(-1)}
 .cast{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,rgba(42,30,14,.34),rgba(42,30,14,.1) 55%,transparent);opacity:0}
+
+@media(min-height:525px){html,body,#book,#book *{touch-action:pinch-zoom}} /* 一個畫面放得下整本：手指斜斜地滑也不會被當成上下捲，翻到一半不會被打斷。放不下（橫放）才照舊能上下捲 */
