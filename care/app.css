@@ -12,7 +12,7 @@ header,footer{width:var(--w);height:42px;flex:none;display:flex;align-items:cent
 header{margin-top:auto;height:44px}footer{position:relative;margin-bottom:auto;height:40px;justify-content:flex-start}
 #lang-slot .lang-btn{margin:0;color:var(--mid)}
 small{font:400 12px/1 var(--num)}
-nav{position:absolute;left:50%;top:0;display:flex;transform:translateX(-50%)}
+nav{position:absolute;left:50%;bottom:0;display:flex;transform:translateX(-50%)}
 nav button{width:60px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
 nav button::before{content:'';display:block;width:11px;height:11px;margin:auto;border:solid;border-width:0 0 1px 1px;transform:translateX(3px) rotate(45deg)}
 #next::before{transform:translateX(-3px) rotate(225deg)}

@@ -1,5 +1,5 @@
 // 刺青照顧小冊：左右滑、點左右邊、下面的箭頭、方向鍵都能翻。存進手機，沒網路也打得開。不收資料、不記客人是誰
-const VER = '12/29 18:13', N = 10, book = document.getElementById('book'), P = [...book.querySelectorAll('.pg')], last = P.length - 1, prev = document.getElementById('prev'), next = document.getElementById('next'), still = matchMedia('(prefers-reduced-motion:reduce)');
+const VER = '12/29 18:25', N = 10, book = document.getElementById('book'), P = [...book.querySelectorAll('.pg')], last = P.length - 1, prev = document.getElementById('prev'), next = document.getElementById('next'), still = matchMedia('(prefers-reduced-motion:reduce)');
 let at = 0, turn = null, raf = 0;
 const show = (...on) => { P.forEach((p, i) => { p.classList.toggle('on', on.includes(i)); p.style.zIndex = i === at ? 2 : 1; p.inert = i !== at; p.setAttribute('aria-hidden', i !== at); }); book.style.setProperty('--left', last - at); prev.disabled = !at; next.disabled = at === last; };
 // 拿第 i 張出來翻。t：0 平放、1 翻過去
