@@ -57,7 +57,7 @@ nav.solid #lang-slot,nav.solid .lang-btn{color:var(--ink)}
 
 section{padding:8rem 3rem;max-width:1200px;margin:0 auto}
 .world-band{max-width:none;padding:0;background:#28324a;color:#f7f0e2;display:grid;grid-template-columns:1fr 1fr}
-.world-film{display:block;height:min(88vh,780px);min-height:460px;overflow:hidden}
+.world-film{display:block;height:min(88vh,calc(50vw * 860 / 780));min-height:460px;overflow:hidden}
 .world-film video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
 .world-text{align-self:center;max-width:600px;margin-left:auto;padding:4rem 4rem 4rem 3rem}
 .world-name{font-size:clamp(2.7rem,6vw,5rem);font-weight:500;letter-spacing:.14em;line-height:1.3;color:#f7f0e2}
@@ -271,7 +271,7 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
   <h1 class="hero-title">百</h1>
   <p class="hero-sub">侯百千 · 刺青 · 文字 · 聲音</p>
   <div class="hero-line"></div>
-  <a class="hero-world" href="world/"><img src="world/icon-192.png" alt="" width="46" height="46">百千世界</a>
+  <a class="hero-world" href="world/"><img src="world/film/night-card.webp" alt="" width="46" height="46">百千世界</a>
 </section>
 
 <!-- 百千世界 -->
@@ -284,10 +284,10 @@ footer{flex-direction:column;gap:1.5rem;align-items:center}
     <a class="world-go" href="world/">進百千世界 Enter</a>
     <p class="world-tools"><a href="try/" data-en="Try a tattoo on">刺青試貼</a><a href="dj/" data-en="DJ decks">DJ 台</a><a href="beast/" data-en="Synthbeast">合成獸</a><a href="draw/" data-en="Draw tarot">抽塔羅</a><a href="stars/" data-en="Birth chart">星盤</a></p>
   </div>
-  <a class="world-film" href="world/" aria-label="進百千世界"><video id="world-film" muted loop playsinline autoplay preload="auto" poster="world/film/drive.webp" src="world/film/drive.mp4"></video></a>
+  <a class="world-film" href="world/" aria-label="進百千世界"><video id="world-film" muted loop playsinline autoplay preload="auto" poster="world/film/night.webp"></video></a>
   <script>
-  // 看得到才放，離開就停；使用者關掉動態效果時只放靜止畫面
-  (function(){ var v = document.getElementById('world-film'); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; } if (!('IntersectionObserver' in window)) return;
+  // 三支影片每次打開抽一支，只載抽到的那支；看得到才放，離開就停；使用者關掉動態效果時只放靜止畫面
+  (function(){ var v = document.getElementById('world-film'); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.removeAttribute('autoplay'); return; } v.src = 'world/film/night-' + (1 + Math.floor(Math.random() * 3)) + '.mp4'; if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function(e){ if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function(){}); } else v.pause(); }, {threshold:.15}).observe(v); })();
   </script>
 </section>
