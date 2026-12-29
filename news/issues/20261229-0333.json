@@ -1,0 +1,267 @@
+{
+ "published": "2026-12-29T03:33:00+08:00",
+ "date": "2026-12-29",
+ "weekday": "星期二",
+ "edition": "morning",
+ "issue_no": 59,
+ "art": 58,
+ "order": [
+  "far",
+  "tattoo",
+  "music",
+  "now",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "opening": "落腳",
+ "far": {
+  "question": "",
+  "pre": "1963 年海底火山造出一座新島。研究者限制人類登島，要觀察植物怎麼自然移入；一株番茄卻揭露人無意間帶進種子的方式。",
+  "source": {
+   "title": "Iceland Review: Dirty Secret Uncovered: Doing Business on Surtsey",
+   "url": "https://www.icelandreview.com/news/dirty-secret-uncovered-doing-business-surtsey/"
+  },
+  "tags": [
+   "科學",
+   "環境",
+   "演化"
+  ],
+  "title": "熔岩底下的番茄",
+  "body": "1969 年夏天，負責觀察島上植物的 Ágúst Bjarnason 在冰島首都聽到消息：敘爾特塞島（Surtsey）的熔岩裡，長出一株沒有人認得的植物。\n\n1963 年 11 月，海底火山在冰島南岸外約 32 公里噴發，把它堆出海面。1965 年，噴發還沒停，政府把它列為保護區 [1]。上得去的只有研究者和少數人，入島必須獲許可，以免人為帶進生物 [2]。大家想看的是，一塊什麼都沒有的地，東西會怎麼自己長出來。\n\n他趕到島上，第一眼以為是馬鈴薯。搬開兩塊熔岩，底下是一團軟的，是人的糞便。上面長的是番茄，大約 15 公分高 [3]。\n\n有人在這裡方便過，種子就這樣上了島。他把番茄和底下那一團全部裝袋帶走，一點都不留，怕打亂植物自己來的順序。這件事，他過了 45 年才在當地報紙上寫出來 [3]。\n\n1977 年，沙地裡又冒出奇怪的葉子，這次真的是馬鈴薯。附近島上的男孩划船過來種的 [2]。\n\n其他植物就慢慢自己來。最早的是海芥，1965 年發現，研究者推測是隨海流漂到 [1]。後來多半靠鳥：2025 年一份研究整理了上過島的 78 種植物，認為大部分可能是鳥吞下種子後，隨排遺或吐出的食團帶來的 [4]。",
+  "notes": [
+   "噴發到 1967 年 6 月才停。海芥（sea rocket）是島上第一種維管束植物。Magnússon 等，Biogeosciences 11, 5521，2014：https://bg.copernicus.org/articles/11/5521/2014/bg-11-5521-2014.pdf 。噴發中就列入保護：https://whc.unesco.org/en/news/451/",
+   "The Christian Science Monitor，2008-10-24。這篇也提到番茄，植物生態學家 Borgþór Magnússon 開玩笑說，那株植物旁邊的肥料一定很多：https://www.csmonitor.com/The-Culture/2008/1024/iceland-s-new-island-is-an-exclusive-club-for-scientists-only ；保護區官方說明：https://ust.is/english/visiting-iceland/protected-areas/south/surtsey/protection/",
+   "依當事人 45 年後的回憶。Iceland Review，2015-02-12，轉述韋斯特曼群島報紙 Eyjafréttir；報導沒有寫是誰留下的：https://www.icelandreview.com/news/dirty-secret-uncovered-doing-business-surtsey/",
+   "Wasowicz 等，Ecology Letters，2025。多數是依這些植物在別處的紀錄推斷；在島上鳥的排出物（糞便、吐出的食團）裡直接找到種子的，有 9 種：https://www.ebd.csic.es/en/outreach/news/study-overturns-long-held-assumptions-about-how-plants-colonise-islands ；論文：https://onlinelibrary.wiley.com/doi/full/10.1111/ele.70234"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-far.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Surtsey_in_1966.jpg",
+    "alt": "火山口的遠景照片：近處黑色火山錐裡噴出一小柱橘紅色岩漿，旁邊有熔岩流和藍灰色煙霧，遠方海面上有另一座小島。",
+    "caption": "1966 年 8 月 27 日的敘爾特塞島。Richie Williams／USGS，公有領域。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-far-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Surtsey_by_Brian_Gratwicke_in_2014.jpg",
+    "alt": "從船上拍的全景：甲板上幾個人拿著相機和望遠鏡，朝海上一座平頂的黑色島嶼看，島的右側低處有一片綠。",
+    "caption": "2014 年從船上看敘爾特塞島。Brian Gratwicke，CC BY 2.0。"
+   }
+  ]
+ },
+ "tattoo": {
+  "question": "",
+  "pre": "和彫的「額」是包圍主圖的背景，「見切り」是刺青與留白的交界。彫みつ談的是虎與背景的畫法如何相稱，不是虎畫得越真就越好。",
+  "source": {
+   "title": "Inkers: Horimitsu",
+   "url": "https://inkers.app/en-US/mag/category/portraits/content/95"
+  },
+  "tags": [
+   "日本",
+   "創作",
+   "藝術"
+  ],
+  "title": "太寫實的虎",
+  "topic": "構圖（額）",
+  "body": "和彫裡，主圖常常不是單獨存在。虎、花或佛像刺在中間，四周用波、雲、火焰做成一整片背景。這片背景叫「額」，這種做法叫額彫り。額一路鋪到有刺和沒刺的交界，那條邊叫「見切り」 [1]。\n\n日本刺青師彫みつ（Horimitsu）喜歡動畫，喜歡它的配色、光線和角度，想把這些放進和彫。講到虎，他有一條界線：如果畫得非常寫實，就跟額不相稱，那樣不好 [2]。\n\n波和雲是用線和色塊畫出來的，不管真的水長什麼樣子。旁邊放一隻毛髮、光影都照真的來的虎，就成了兩種畫法。他的做法是改虎，讓牠配合背景。\n\n他的師傅是初代彫俊。他說自己留著那一門的結構：額的線要細，白色的亮部要強。顏色通常用手彫，背景用機器；客人想要全部手彫，他也做 [2]。\n\n他另外有一批虎，叫 1000 Tiger Club。有的踩滑板，有的在吸拉麵。這些虎用的是另一種做法，抜き彫り，只刺主圖。四周沒有額，也沒有見切り [1]。",
+  "notes": [
+   "Sea-port Magazine 訪談。額彫り原文「背景に化粧彫りといわれる波、雲、炎などが施される」；虎的部分「スケートボードに乗ってたり、ラーメンを美味しそうにすすったり」。訪談說抜き彫り在西式刺青也常見：https://www.sea-portmagazine.com/interview",
+   "Inkers 訪談。原文「if I draw a very realistic tiger, it’s not relevant with the gaku. It’s not good.」講的是他自己的構圖習慣，不是所有和彫師的規矩；為什麼不相稱，他沒有細講，正文第三段前半是本報的說明：https://inkers.app/en-US/mag/category/portraits/content/95"
+  ],
+  "ednote": "延伸｜彫みつ訪談與作品照片：https://inkers.app/en-US/mag/category/portraits/content/95 ；https://www.sea-portmagazine.com/interview",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Utagawa_Kuniyoshi_-_%E6%B0%B4%E6%BB%B8%E5%82%B3_-_%E9%98%AE%E5%B0%8F%E4%BA%94.jpg",
+    "alt": "浮世繪：手臂和背上有藍色花紋刺青的長髮男子，在水裡頭下腳上地抓住一名穿盔甲的人，左上方有兩條黑色鯉魚，水流畫成一道道斜線。",
+    "caption": "歌川國芳《水滸傳》阮小五（約 1827–1830），水流與人物刺青的歷史圖像，非彫みつ作品。公有領域。"
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "pre": "2020 年 GAZZI 的《In The Club》由秘魯廠牌發行，〈Pomegranates〉有原曲與兩首重混。三個版本來自不同地方的創作者，可以並排聽。",
+  "source": {
+   "title": "Spotify: GAZZI — Pomegranates",
+   "url": "https://open.spotify.com/track/1aQLT8uS6zGj6AjaGT9XCW"
+  },
+  "tags": [
+   "創作",
+   "群體"
+  ],
+  "title": "曲目表上出現三次的〈Pomegranates〉",
+  "topic": "唱片與場景（廠牌與重混）",
+  "body": "《In The Club》的曲目表上，〈Pomegranates〉出現了三次。第三首是原曲，5 分 09 秒；第七首和第八首是別人重做的版本，一個長一點，一個短一點 [1]。\n\n重混（remix）是把原曲的素材交給另一個人，讓他拆開重做。這張 2020 年 7 月的唱片有六首原曲、四首重混。\n\n寫原曲的 GAZZI 來自西班牙南部的利納雷斯（Linares），出唱片時住在格拉納達 [2]。做第七首的 Chico Blanco 也是格拉納達人。做第八首的 Oldyungmayn 是埃及與巴勒斯坦裔，在杜拜長大 [3]。\n\n發行的廠牌 Terror Negro 卻在秘魯利馬。創辦人 Deltatron 2016 年說過當初為什麼成立：想替自己的城市做出一種聲音，受夠了身邊的人一直抄美國和歐洲 [4]。\n\nGAZZI 走的是另一條路。他說自己一直在看英國的電子音樂；家鄉安達魯西亞的傳統音樂他很愛，但跟他做的東西沒有關係 [5]。發行時的一篇介紹說，這張唱片裡有阿拉伯節奏，有 garage，也有很暗的低音 [2]。\n\n四首重混裡，兩首由秘魯人做，其中一首就是 Deltatron 自己。〈Pomegranates〉的兩首，一首給了格拉納達人，一首給了在杜拜長大的人。",
+  "notes": [
+   "Chico Blanco 版 5 分 38 秒，Oldyungmayn 版 4 分 55 秒，2020-07-31 發行：https://terrornegro.bandcamp.com/album/in-the-club 。可聽，原曲：https://open.spotify.com/track/1aQLT8uS6zGj6AjaGT9XCW ；Chico Blanco 版：https://open.spotify.com/track/3R80OXPlP8hljcOQDNZqZH ；Oldyungmayn 版：https://open.spotify.com/track/0jWtDOfPhEU2C3SRXWP0LS",
+   "Couvre x Chefs，2020-07-28，原文「ambient, tribal, Arabic rhythms, garage and dark basses」，講的是整張唱片，不是單指這首：https://couvrexchefs.com/en/gazzi-terror-negro-records-in-the-club/",
+   "Chico Blanco，Fred Perry 訪談：https://www.fredperry.com/eu-de/subculture/articles/chico-blanco ；Oldyungmayn，XLR8R：https://xlr8r.com/podcasts/podcast-813-oldyungmayn/",
+   "Norient，Philipp Rhensius 訪談，2016-06-30：「we wanted to create a sound for our city」：https://norient.com/blog/anti-dub-perus-music-pirates",
+   "When We Dip，2025 年 1 月，這時他已搬到馬德里：「I always was looking at the UK electronic music scene」：https://whenwedip.com/2025/01/interview-gazzi/"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/1aQLT8uS6zGj6AjaGT9XCW",
+    "title": "GAZZI〈Pomegranates〉（Terror Negro，2020）",
+    "caption": "GAZZI〈Pomegranates〉（Terror Negro，2020）"
+   },
+   {
+    "url": "https://open.spotify.com/track/3R80OXPlP8hljcOQDNZqZH",
+    "title": "GAZZI〈Pomegranates (Chico Blanco Remix)〉",
+    "caption": "GAZZI〈Pomegranates (Chico Blanco Remix)〉"
+   },
+   {
+    "url": "https://open.spotify.com/track/0jWtDOfPhEU2C3SRXWP0LS",
+    "title": "GAZZI〈Pomegranates (Oldyungmayn Remix)〉",
+    "caption": "GAZZI〈Pomegranates (Oldyungmayn Remix)〉"
+   }
+  ]
+ },
+ "now": {
+  "question": "",
+  "pre": "微隕石是穿過大氣仍落到地面的細小宇宙物質。研究團隊從南極乾淨的雪估算，每年落到地表約 5,200 公噸。",
+  "source": {
+   "title": "CNRS: More than 5,000 tons of extraterrestrial dust fall to Earth each year",
+   "url": "https://www.cnrs.fr/en/press/more-5000-tons-extraterrestrial-dust-fall-earth-each-year"
+  },
+  "tags": [
+   "科學",
+   "物理"
+  ],
+  "title": "每秒 165 公克的太空灰",
+  "body": "太空的灰塵一直在落到地面上。常見的顆粒只有幾百分之一到幾十分之一公釐，落下來不會有感覺。整個地球加起來，平均每秒約 165 公克，一年約 5,200 公噸 [1]。撿得到的那種隕石，一年不到 10 公噸。\n\n這個數字是在南極內陸量的。那裡的雪積得很慢，幾乎沒有地球自己的灰。研究者二十年間去了六次，把這些小顆粒從雪裡分出來，再推算到整個地球 [2]。\n\n研究者估計，大約八成來自彗星。",
+  "notes": [
+   "每年 5,200 公噸是研究的估計；每秒 165 公克是本報換算（5,200 公噸除以一年的秒數）。這是能落到地面的部分。",
+   "地點是 Dome C，法義合營的康科迪亞站附近；研究辨識的顆粒直徑為 30 到 350 微米，CNRS 新聞稿描述 30 到 200 微米；全球總量依 12 到 700 微米範圍外推。原論文：https://doi.org/10.1016/j.epsl.2021.116794 。Rojas 等，Earth & Planetary Science Letters，2021，法國國家科學研究中心 2021-04-08 新聞稿：https://www.cnrs.fr/en/press/more-5000-tons-extraterrestrial-dust-fall-earth-each-year"
+  ],
+  "ednote": "延伸｜研究團隊的南極採樣與顯微圖：https://www.cnrs.fr/en/press/more-5000-tons-extraterrestrial-dust-fall-earth-each-year",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-now.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Light_microscope_images_of_stony_cosmic_spherules.png",
+    "alt": "顯微照片：橘褐色底上散著十顆圓球和橢圓球，有的透明像玻璃，有的乳白，有的全黑發亮；上方比例尺標示約 300 微米。",
+    "caption": "微隕石熔融後形成的球粒光學顯微照，最大球粒約 300 微米；非該次南極採樣。Shaw Street，2013，CC BY-SA 3.0。"
+   }
+  ]
+ },
+ "news": {
+  "question": "",
+  "pre": "美國政府與托霍諾奧哈姆族爭議的不只是牆要蓋在哪裡，而是政府能不能越過部族土地通往工地。上訴法院暫時限制通行，尚未判決實體爭議。",
+  "source": {
+   "title": "KJZZ: Border-wall construction plans paused as court blocks feds’ access to Tohono O’odham land",
+   "url": "https://www.kjzz.org/tribal-natural-resources/2026-12-28/border-wall-construction-plans-paused-as-court-blocks-feds-access-to-tohono-oodham-land"
+  },
+  "tags": [
+   "原住民",
+   "土地",
+   "法律"
+  ],
+  "title": "亞利桑那，通往牆邊的那幾條路",
+  "body": "美國政府要在亞利桑那州南邊蓋邊境牆，有一段約 100 公里，正好是原住民族托霍諾奧哈姆（Tohono O'odham）保留地和墨西哥的交界 [1]。\n\n牆址是貼著國界、18 公尺寬的一條地，政府說那是聯邦的。可是工程車要到那裡，得先開過部族的路 [1]。\n\n8 月，地方法院沒有答應部族停工的請求。12 月 9 日，上訴法院也沒有答應，但法官米利特（Patricia Millett）寫明，包商沒有部族同意，不能穿過保留地 [2]。\n\n兩個星期後，同意這一關被拿掉了。12 月 23 日，國土安全部長穆林（Markwayne Mullin）宣布，蓋這段牆不適用「路權要經部族同意」的法律。用的是 1996 年移民法及其後續修正所授予的權力：為了蓋牆，部長可以免除自己認為必要的法律 [3]。同一天，國土安全部的律師告知法院，已從內政部印地安事務局取得路權，並預計支付約 4.1 億元台幣給內政部，寫明用於部族 [4]。\n\n部族主席何塞（Verlon Jose）說，印地安事務局「背著我們，偷偷把我們的權利簽給了國土安全部」[4]。\n\n12 月 26 日，原定動工的前一天，上訴法院下令：除了那 18 公尺與部族原先同意、且符合政府向法院陳述用途的路權外，政府暫時不能通行或占用其餘部族土地。三名法官有一人反對 [1]。\n\n這道命令只是讓法院有時間看雙方的書狀，還沒有判誰對。政府主張，部長免除法律的決定，這個法院無權審查 [1]。",
+  "notes": [
+   "62 英里、60 英尺。上訴法院為哥倫比亞特區聯邦巡迴上訴法院，反對的是卡薩斯（Gregory Katsas）。命令原文「does not reflect any determination on the merits」；政府要在美東 12 月 28 日下午 5 點前回應（台北 12 月 29 日 06:00），部族再有 24 小時答覆。部族也主張 18 公尺那條地是自己的，報導說法官對這點看來不太買帳。KJZZ，Howard Fischer，2026-12-28：https://www.kjzz.org/tribal-natural-resources/2026-12-28/border-wall-construction-plans-paused-as-court-blocks-feds-access-to-tohono-oodham-land 。原定 12 月 27 日動工，見 KVOA：https://www.kvoa.com/news/top-stories/federal-court-halts-border-wall-work-on-tohono-o-odham-land/article_b6dae384-dba8-4fcd-853c-674044f6e862.html",
+   "米利特原文「may not cross the Tohono O'odham Reservation to access the project area without the Nation's consent」；東西兩側是山，要到那段國界，只能走保留地的路。AZ Luminaria，2026-12-11：https://azluminaria.org/2026/12/11/federal-judge-tells-dhs-they-cant-trespass-on-sovereign-tohono-oodham-nation/ 。地方法院 8 月的決定：https://www.azfamily.com/2026/12/10/court-wont-pause-border-wall-work-tohono-oodham-border-now/",
+   "《聯邦公報》2026-12-23，免除 25 U.S.C. 324 與 25 CFR part 169，範圍從第 163 號界碑到第 140 號界碑：https://www.federalregister.gov/documents/2026/12/23/2026-26175/determination-pursuant-to-section-102-of-the-illegal-immigration-reform-and-immigrant-responsibility 。被免除的第 324 條寫，部族土地的路權要有部族官員同意：https://www.law.cornell.edu/uscode/text/25/324",
+   "12,397,517 美元，約新台幣 4.1 億元（概算）；國土安全部律師稱將支付給內政部，原文「for the benefit of the tribe」，出處同附註 1 的 KJZZ。何塞的話與部族立場（不反對邊境安全，已同意設監視塔與巡邏隊基地；擔心炸山、鑿井和幾百株巨人柱仙人掌被毀），Native News Online：https://nativenewsonline.net/sovereignty/federal-appeals-court-issues-temporary-injunction-restricting-border-wall-construction-on-tribal-lands/"
+  ],
+  "ednote": "延伸｜部族官方聲明：https://www.tonation-nsn.gov/tohono-oodham-nation-wins-emergency-court-order/",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-news.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Map_of_the_Districts_of_the_Tohono_O%27odham_Nation.svg",
+    "alt": "地圖：紅色區塊是托霍諾奧哈姆族保留地，分成標有英文名稱的各行政區，最南邊的幾區貼著一條斜斜的粗灰線，線的另一側是墨西哥；東邊與北邊另有兩塊分開的小區。",
+    "caption": "托霍諾奧哈姆族各行政區位置圖，非本案爭議地界或工地精確圖。Flagvisioner，2022，CC0。"
+   }
+  ]
+ },
+ "astro": {
+  "domain": "塔羅",
+  "question": "",
+  "pre": "戰車是偉特塔羅第七張大牌。兩隻黑白人面獅身獸前面沒有韁繩，現代牌義以意志、行動與方向理解它；早期牌面與偉特文字卻有差異。",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: VII. The Chariot",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar07.htm"
+  },
+  "tags": [
+   "塔羅",
+   "藝術史",
+   "符號"
+  ],
+  "title": "沒有韁繩的戰車",
+  "body": "戰車是偉特塔羅的第七張大牌，上面印 VII，下面印 THE CHARIOT [1]。\n\n一個穿盔甲的人直直站在車裡，正面對著我們。他頭上戴著有星星的冠，頭頂的車篷是藍色的，也畫滿星星，四根柱子架著。兩邊肩膀各有一彎月亮，胸前一塊白色方形。背後有一條河，河的後面是有城牆和塔樓的城 [1]。\n\n車身像一塊灰色的方石頭，正面畫著帶翅膀的圓盤。拉車的不是馬，是兩隻人面獅身獸，一黑一白，趴在地上。他手裡握著一支杖，沒有韁繩 [1]。\n\n現代牌義常從這一點解讀：沒有繩子，兩隻獸顏色又相反，車要往前，靠的是他的意志。所以正位多半讀成控制、意志力、行動、決心和成功；逆位是自律、阻力，或者沒有方向 [2]。Waite 當年寫得沒那麼順：正位有援助和勝利，也有戰爭、自負、報復和麻煩；逆位是暴亂、爭吵、官司、失敗 [3]。\n\n在常見的塔羅與占星對應系統中，它對到巨蟹座。巨蟹屬水，講感受；屬開創，講先動起來；守護星是月亮。肩上的月亮、背後的河，還有像殼一樣的盔甲，都這樣對上 [4]。\n\n人面獅身獸並不是最初的牌面畫法。約 1450 到 1480 年的米蘭牌，車上是戴皇冠的女人，由兩匹飛馬拉著 [5]。1700 年代初里昂印的馬賽牌，也還是馬 [6]。Waite 說，換成人面獅身獸，是照法國神祕學作者 Éliphas Lévi 的畫法 [7]。\n\nWaite 在書裡寫，這個人拿的是一把出鞘的劍。牌上畫的，是一支杖。",
+  "notes": [
+   "Pamela Colman Smith 繪，1909 年出版。圖像細節依 1910 年版掃描，公有領域：https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_07_The_Chariot.png",
+   "現代關鍵詞：Control, willpower, success, action, determination；逆位 Self-discipline, opposition, lack of direction。同一頁也講到沒有韁繩：https://biddytarot.com/tarot-card-meanings/major-arcana/chariot/",
+   "Waite 占卜義：Succour, providence; also war, triumph, presumption, vengeance, trouble；逆位 Riot, quarrel, dispute, litigation, defeat：https://www.theemeraldtablet.com/books/waite-pictorial-key-tarot-1910/part-3-section-3/",
+   "月亮、水、開創與蟹殼：https://www.tarot.com/tarot/chariot-tarot-card-cancer-zodiac-sign",
+   "摩根圖書館 M.630.6，維斯康提－斯福爾扎塔羅，約 1450–1480 年；她左手拿著頂端有十字的圓球：https://ica.themorgan.org/manuscript/page/6/158525",
+   "Jean Dodal 馬賽塔羅，里昂，1701–1715 年：https://commons.wikimedia.org/wiki/File:Jean_Dodal_Tarot_trump_07.jpg",
+   "Waite《The Pictorial Key to the Tarot》：https://en.wikisource.org/wiki/Page:The_Pictorial_Key_to_the_Tarot.pdf/109 。同一段說他是「triumph in the mind」，贏的是頭腦和外面的世界；女祭司的問題，他答不出來：https://sacred-texts.com/tarot/pkt/pktar07.htm"
+  ],
+  "ednote": "延伸｜摩根圖書館 M.630.6：https://ica.themorgan.org/manuscript/page/6/158525",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_07_The_Chariot.png",
+    "alt": "偉特塔羅戰車牌：黃色天空前，頭戴星冠、身穿盔甲的人站在藍色星星車篷下，手握一支杖；車前趴著一黑一白兩隻人面獅身獸，背後是河與有塔樓的城。",
+    "caption": "1910 年偉特戰車牌，Pamela Colman Smith，公有領域。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_Tarot_trump_07.jpg",
+    "alt": "馬賽塔羅戰車牌：戴皇冠的人站在有柱子和布篷的車上，右手拿權杖；車前是兩匹灰藍色的馬，身體朝外、頭轉向中間，牌底印著 LE CHARIOR。",
+    "caption": "Jean Dodal 馬賽戰車牌，1701–1715，公有領域。"
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "pre": "如果一個人說兩張圖相同，就能證明她沒有察覺任何差異嗎？1988 年到 2025 年的兩次研究顯示，口頭回答與偏好可以不一致，但偏好也不等於辨認出火的危險。",
+  "tags": [
+   "意識",
+   "大腦",
+   "心理學"
+  ],
+  "title": "左邊著火的那間房子",
+  "body": "桌上有兩張房子的線描，一上一下。兩間一模一樣，只是其中一間的左邊冒著紅色的火。\n\n看圖的人四十九歲，論文裡叫 P.S.。她腦出血以後，左半邊的東西常常不會去注意。她說，兩張一樣。\n\n研究者問她想住哪一間。她覺得這個問題沒道理，既然一樣，要怎麼選。還是請她選。最初 17 次選擇中，她有 14 次選了沒著火的那間 [1]。\n\n這是 1988 年的事。這個例子常被這樣解讀：她不知道自己看到了火，但有一部分的她知道。\n\n2025 年，另一組研究者重做，找了 54 名中風過的人。圖換成房子、汽車、書、披薩和電視，每樣三種：完整的、著火的、左邊或右邊塗上一塊黑影的 [2]。\n\n照事先定好的標準，只有一個人跟 P.S. 一樣，說兩張相同，卻一直選完整的。在這名參與者說兩張相同的試次中，完整的和著火的比，58 次選了 51 次；完整的和有黑影的比，42 次選了 35 次 [2]。\n\n黑影在實驗中被設定為不代表損壞，這個人照樣避開。所以研究者認為，讓人避開的不見得是「火」這個意思，也可能只是那張圖看起來不完整。\n\n一個人可以說不出兩張圖差在哪裡，卻一直選其中一張。光憑本人說不出差別，不能判定她完全沒感覺；光憑她的選擇，也不能斷定她辨認出了火。",
+  "notes": [
+   "Marshall、Halligan，Nature 336:766–767，1988。她可以自由轉頭和移動視線。火改畫在右邊，她每次都看到；再換回左邊，試到第五次，她說出其中一間著火了，所以不是永遠看不見：https://pubmed.ncbi.nlm.nih.gov/3205302/ ；原文掃描：https://static1.squarespace.com/static/5db07d25de0a1a60673fb0c7/t/68c3002af142971fe2703067/1778060135001/Marshall%2B%26%2BHalligan%2B1988.pdf#page=2",
+   "Moore 等，Cortex 190，2025。重做時，這個人並沒有左側忽略的症狀。研究者事後放寬範圍，又找到 5 個類似的人，其中 1 人有忽略。沒說出差別，也不等於證明完全沒有感覺到：https://www.sciencedirect.com/science/article/pii/S0010945225001352 ；全文：https://lirias.kuleuven.be/retrieve/d62b91f9-7dd4-4060-b4bf-c320e9bb5760"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-main.webp",
+    "href": "https://doi.org/10.1016/j.cortex.2025.05.005",
+    "alt": "實驗用的線描圖，五列三欄：房子、電視、書、汽車、披薩；左欄完整，中欄左側塗了一塊黑影，右欄左側畫著火焰。欄底標著 Intact、Shaded、Burning。",
+    "caption": "2025 年實驗中的完整、著火與遮影刺激圖。Moore 等，Cortex 190，Figure 2，CC BY 4.0。"
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-main-2.webp",
+    "href": "https://doi.org/10.1016/j.cortex.2025.05.005",
+    "alt": "實驗流程圖，六個畫面依序排開：十字、上下兩本書、問兩張圖是否相同、問比較想要上面還是下面那個、十字、上下兩間房子，下面那間著火。",
+    "caption": "2025 年實驗程序。Moore 等，Cortex 190，Figure 3，CC BY 4.0。"
+   }
+  ]
+ },
+ "own": {
+  "kind": "散文",
+  "public": true,
+  "source": {
+   "title": "侯百千・一千個名字的貓",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-36.html"
+  },
+  "tags": [
+   "散文",
+   "一千個名字的貓"
+  ],
+  "title": "一千個名字的貓・白白的夢筆記",
+  "body": "（他有著細長的尾巴，與永不放棄飛行的心。）\n\n虎圍繞著樹。旋轉。直到成為黑色與黃色的線條，成為綿密的奶油。睡著，呼吸在黑夜與白晝交替。醒來。用世紀為尺度的時間，了解自己是細胞的邊緣，是蟻巢的巨浪，是湖裡的水滴。\n\n在儲水的高塔上，他說忘記了傍晚在河堤散步，忘記了陽光灑在他們身後，忘記他們靜默的並肩而行。忘記了草與泥土的味道。忘記了時間和記憶。忘記了連續假期已經開始了。\n\n在連假第二天清晨。刷牙，泡咖啡。醒來。寫下花店的營業時間。拖地。仔細擦拭窗台。是不是忘記了細節？忘記了扮演角色。忘記了表現得像正常人。想起來。然後縱身一躍，張開翅膀往郵局的方向飛去，要先去寄信，然後去拿網購的東西。\n\n睡著。想起自己住在迷宮裡。想起生活本身就是謎題。想起關於道路。關於新的道路。捷徑。起司。性。黑色，藍色的紙片。細長手臂的女人，身形巨大的男人。沉睡在細節裡。來來回回在細節裡。在細節裡看見在細節裡。偶爾抬頭，那裏，有一雙雙眼睛。偶爾想起在迷宮裡的生活。然後忘記在迷宮裡生活。若無其事地聊著起司的種類，討論最佳路線。認識新朋友，想像有新的機會，為社交社交，禮貌的微笑，自我防衛。或是敞開空無一物的心。無所謂的自我安慰。感受手指之間的縫隙。感受角色扮演快感的累積。在睡夢中嘗試專心的清醒。\n\n通常是在早上五點，街道上的聲音開始作動，由馬達啟動引擎，早餐店的鐵捲門開啟，讓他在鐵牢裡面伸展。感受身體。再一次出門上班。穿越一個又一個作業區。深呼吸，吃兩顆茶葉蛋。想著晚上再去便利商店買隔天的早餐。將大部分中間過程省略，因為活在幻想世界，蒙太奇的時候自動戴著耳機，聽串流音樂，聽別人寫好的組曲。想著每一天的開始與結束的時刻，關於如何舒適活下去，如何遠離痛苦，如何看起來還可以。暫停尋找出口，好像從未在尋找出口。害怕出口。在迷宮裡面安逸。直到夜色來臨。躺下休息。\n\n以為自己隨時都可以睡著。以為睡著之前要先醒來，醒來之前要先忘記。忘記愛情，忘記憂傷，忘記恐懼也忘記火焰燃燒著，冒出藍色、紫色的煙，快樂開心，直到看見老虎的眼睛。迷宮裡，為了躲避森林的黑暗，逃到美麗的樹上，看著底下圍繞著樹的黑影，速度越來越快，融化成液體。發出濃稠的香。用手指沾上一些品嘗那甜味在臉頰兩邊，成為方向，成為沒有恐懼。\n\n他往深處走去。撫摸著迷宮透明的牆，無限透明，無限深也是無限寬廣的面。永無止盡。無止盡的白洞，白色的明天在等待著他。他張開翅膀。在同一個平面。飛行。飛行。旋轉。旋轉。直到聞到奶油的味道。他被包圍在無限美好的起司片裡。",
+  "notes": []
+ },
+ "alt": {
+  "id": "20261229-0333-en",
+  "label": "English"
+ }
+}

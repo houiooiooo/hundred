@@ -1,0 +1,269 @@
+{
+ "published": "2026-12-29T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 59,
+ "art": 58,
+ "order": [
+  "far",
+  "tattoo",
+  "music",
+  "now",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "id": "20261229-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261229-0333",
+  "label": "中文版"
+ },
+ "opening": "Setting foot",
+ "far": {
+  "question": "",
+  "pre": "In 1963, a submarine volcano created a new island. Researchers restricted access to observe how plants arrived naturally; one tomato showed how people can bring in seeds without meaning to.",
+  "source": {
+   "title": "Iceland Review: Dirty Secret Uncovered: Doing Business on Surtsey",
+   "url": "https://www.icelandreview.com/news/dirty-secret-uncovered-doing-business-surtsey/"
+  },
+  "tags": [
+   "Science",
+   "Environment",
+   "Evolution"
+  ],
+  "title": "A tomato beneath the lava",
+  "body": "In the summer of 1969, Ágúst Bjarnason, who was responsible for observing plants on the island, heard news in the Icelandic capital: a plant nobody recognised was growing among the lava rocks on Surtsey.\n\nIn November 1963, a volcano erupted beneath the sea about 32 kilometres off Iceland's southern coast, building the island above the water. In 1965, before the eruption had ended, the government declared it a nature reserve [1]. Only researchers and a few others could go there; permission was required to prevent people from introducing organisms [2]. What everyone wanted to see was how things would grow on their own on a piece of land with nothing on it.\n\nHe hurried to the island. At first he thought it was a potato plant. He moved two lava rocks aside. Underneath was something soft: human faeces. What was growing on it was a tomato, about 15 centimetres tall [3].\n\nSomeone had relieved themselves here, and that was how the seed reached the island. He put the tomato and everything beneath it in a bag and took them away, leaving nothing behind, for fear of disturbing the order in which plants arrived on their own. He did not write about the incident in the local newspaper until 45 years later [3].\n\nIn 1977, strange leaves appeared again in the sand. This time they really were potatoes. Boys from a nearby island had rowed over and planted them [2].\n\nOther plants slowly arrived on their own. The earliest was sea rocket, discovered in 1965; researchers infer that ocean currents carried it there [1]. Later, most came by bird: a 2025 study examined the 78 plant species that had reached the island and concluded that most may have been carried in the droppings or regurgitated pellets of birds that had swallowed their seeds [4].",
+  "notes": [
+   "The eruption did not end until June 1967. Sea rocket was the island's first vascular plant. Magnússon et al., Biogeosciences 11, 5521, 2014: https://bg.copernicus.org/articles/11/5521/2014/bg-11-5521-2014.pdf ; designation as a reserve during the eruption: https://whc.unesco.org/en/news/451/",
+   "The Christian Science Monitor, 24 October 2008. It also mentions the tomato; plant ecologist Borgþór Magnússon joked there must have been a lot of fertiliser around the plant: https://www.csmonitor.com/The-Culture/2008/1024/iceland-s-new-island-is-an-exclusive-club-for-scientists-only ; official information on the reserve: https://ust.is/english/visiting-iceland/protected-areas/south/surtsey/protection/",
+   "Based on the recollections of the person involved, 45 years later. Iceland Review, 12 February 2015, recounting a report in the Vestmannaeyjar newspaper Eyjafréttir; the report does not say who left it: https://www.icelandreview.com/news/dirty-secret-uncovered-doing-business-surtsey/",
+   "Wasowicz et al., Ecology Letters, 2025. Most cases are inferred from records of these plants elsewhere; for nine species, seeds were directly found in bird droppings or regurgitated pellets on Surtsey: https://www.ebd.csic.es/en/outreach/news/study-overturns-long-held-assumptions-about-how-plants-colonise-islands ; paper: https://onlinelibrary.wiley.com/doi/full/10.1111/ele.70234"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-far.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Surtsey_in_1966.jpg",
+    "alt": "A distant view of volcanic cones: a small burst of orange-red lava rises from a black cone, with lava flows and blue-grey smoke around it and another small island far out at sea.",
+    "caption": "Surtsey on 27 August 1966. Richie Williams / USGS, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-far-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Surtsey_by_Brian_Gratwicke_in_2014.jpg",
+    "alt": "A panorama from a boat: several people on deck point cameras and binoculars at a flat-topped black island, with a patch of green low on its right side.",
+    "caption": "Surtsey seen from a boat in 2014. Brian Gratwicke, CC BY 2.0."
+   }
+  ]
+ },
+ "tattoo": {
+  "question": "",
+  "pre": "In traditional Japanese tattooing, the gaku is the background surrounding the main motif; mikiri is the boundary between the tattoo and bare skin. Horimitsu discusses how the treatment of a tiger fits its background, rather than whether greater realism is always better.",
+  "source": {
+   "title": "Inkers: Horimitsu",
+   "url": "https://inkers.app/en-US/mag/category/portraits/content/95"
+  },
+  "tags": [
+   "Japan",
+   "Making things",
+   "Art"
+  ],
+  "title": "A tiger that is too realistic",
+  "topic": "Composition (gaku)",
+  "body": "In wabori, or traditional Japanese tattooing, the main motif often does not stand alone. A tiger, flower or Buddhist figure is tattooed at the centre, with waves, clouds and flames making up a continuous background. This background is called gaku, and the technique is called gaku-bori. The gaku extends to the boundary between tattooed and untattooed skin, called mikiri [1].\n\nJapanese tattoo artist Horimitsu likes animation, its colours, lighting and angles, and wants to bring them into wabori. With tigers, he has a limit: draw it very realistically and it does not go with the gaku, and that is not good [2].\n\nWaves and clouds are drawn with lines and areas of colour, regardless of what actual water looks like. Put a tiger beside them with fur, light and shadow all taken from life, and there are two ways of drawing in one picture. His answer is to change the tiger so that it goes with the background.\n\nHis teacher was Horitoshi I. He says he retains the structure of that school: fine lines in the gaku and strong white highlights. He usually applies colour by hand (tebori), using a machine for the background; he will also do the whole piece by hand if the client wants it [2].\n\nHe has another group of tigers, called the 1000 Tiger Club. Some ride skateboards; some slurp ramen. These tigers use a different approach, nuki-bori, tattooing only the main motif. There is no gaku or mikiri around them [1].",
+  "notes": [
+   "Sea-port Magazine interview. The original describes waves, clouds and flames as background embellishments, and tigers riding skateboards or happily slurping ramen (our translation). The interview says nuki-bori is also common in Western tattoos: https://www.sea-portmagazine.com/interview",
+   "Inkers interview. He says, 'if I draw a very realistic tiger, it’s not relevant with the gaku. It’s not good.' This is his own approach to composition, not a rule for all wabori artists; he does not elaborate on why the styles do not fit, and the first part of paragraph three is this paper's explanation: https://inkers.app/en-US/mag/category/portraits/content/95"
+  ],
+  "ednote": "Further reading | Horimitsu interviews and photographs of his work: https://inkers.app/en-US/mag/category/portraits/content/95 ; https://www.sea-portmagazine.com/interview",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Utagawa_Kuniyoshi_-_%E6%B0%B4%E6%BB%B8%E5%82%B3_-_%E9%98%AE%E5%B0%8F%E4%BA%94.jpg",
+    "alt": "A Japanese woodblock print: a long-haired man with blue patterned tattoos on his arms and back, upside down in the water, grips a man in armour. Two black carp swim at upper left, and the current is drawn as slanting lines.",
+    "caption": "Utagawa Kuniyoshi, Ruan Xiaowu from Water Margin (about 1827–1830). A historical image of water and tattooed skin, not a work by Horimitsu. Public domain."
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "pre": "GAZZI's In The Club came out on a Peruvian label in 2020, with 'Pomegranates' in its original version and two remixes. The three versions, by artists from different places, can be heard side by side.",
+  "source": {
+   "title": "Spotify: GAZZI — Pomegranates",
+   "url": "https://open.spotify.com/track/1aQLT8uS6zGj6AjaGT9XCW"
+  },
+  "tags": [
+   "Making things",
+   "Groups"
+  ],
+  "title": "'Pomegranates' appears three times on the tracklist",
+  "topic": "Records and scenes (labels and remixes)",
+  "body": "On the tracklist of In The Club, 'Pomegranates' appears three times. Track three is the original, 5 minutes 09 seconds long; tracks seven and eight are versions remade by other people, one a little longer and the other a little shorter [1].\n\nA remix hands the material of an original track to another person to take apart and remake. This July 2020 release contains six original tracks and four remixes.\n\nGAZZI, who wrote the original, is from Linares in southern Spain and lived in Granada when the record came out [2]. Chico Blanco, who made track seven, is also from Granada. Oldyungmayn, who made track eight, is of Egyptian and Palestinian descent and grew up in Dubai [3].\n\nBut the label that released the record, Terror Negro, is in Lima, Peru. In 2016 its founder Deltatron described why he had started it: 'we wanted to create a sound for our city'; he was tired of people around him copying the US and Europe [4].\n\nGAZZI took a different path. He said he had always looked to the UK electronic music scene; he loved the traditional music of his home in Andalusia, but it had nothing to do with the music he made [5]. An article introducing the record at its release described Arabic rhythms, garage and very dark basses [2].\n\nTwo of the four remixes were made by Peruvians, one by Deltatron himself. Of the two versions of 'Pomegranates', one went to an artist from Granada, the other to an artist who grew up in Dubai.",
+  "notes": [
+   "Chico Blanco's version is 5 minutes 38 seconds, Oldyungmayn's 4 minutes 55 seconds, released 31 July 2020: https://terrornegro.bandcamp.com/album/in-the-club ; original https://open.spotify.com/track/1aQLT8uS6zGj6AjaGT9XCW ; Chico Blanco version https://open.spotify.com/track/3R80OXPlP8hljcOQDNZqZH ; Oldyungmayn version https://open.spotify.com/track/0jWtDOfPhEU2C3SRXWP0LS",
+   "Couvre x Chefs, 28 July 2020. The original reads 'ambient, tribal, Arabic rhythms, garage and dark basses', referring to the entire record, not this track alone: https://couvrexchefs.com/en/gazzi-terror-negro-records-in-the-club/",
+   "Chico Blanco, Fred Perry interview: https://www.fredperry.com/eu-de/subculture/articles/chico-blanco ; Oldyungmayn, XLR8R: https://xlr8r.com/podcasts/podcast-813-oldyungmayn/",
+   "Norient, interview by Philipp Rhensius, 30 June 2016: 'we wanted to create a sound for our city': https://norient.com/blog/anti-dub-perus-music-pirates",
+   "When We Dip, January 2025, by which time he had moved to Madrid: 'I always was looking at the UK electronic music scene': https://whenwedip.com/2025/01/interview-gazzi/"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/1aQLT8uS6zGj6AjaGT9XCW",
+    "title": "GAZZI, 'Pomegranates' (Terror Negro, 2020)",
+    "caption": "GAZZI, 'Pomegranates' (Terror Negro, 2020)"
+   },
+   {
+    "url": "https://open.spotify.com/track/3R80OXPlP8hljcOQDNZqZH",
+    "title": "GAZZI, 'Pomegranates (Chico Blanco Remix)'",
+    "caption": "GAZZI, 'Pomegranates (Chico Blanco Remix)'"
+   },
+   {
+    "url": "https://open.spotify.com/track/0jWtDOfPhEU2C3SRXWP0LS",
+    "title": "GAZZI, 'Pomegranates (Oldyungmayn Remix)'",
+    "caption": "GAZZI, 'Pomegranates (Oldyungmayn Remix)'"
+   }
+  ]
+ },
+ "now": {
+  "question": "",
+  "pre": "Micrometeorites are tiny particles of extraterrestrial matter that survive their passage through the atmosphere and reach the ground. From clean Antarctic snow, researchers estimated that about 5,200 tonnes reach the Earth's surface each year.",
+  "source": {
+   "title": "CNRS: More than 5,000 tons of extraterrestrial dust fall to Earth each year",
+   "url": "https://www.cnrs.fr/en/press/more-5000-tons-extraterrestrial-dust-fall-earth-each-year"
+  },
+  "tags": [
+   "Science",
+   "Physics"
+  ],
+  "title": "165 grams of space dust per second",
+  "body": "Dust from space is always falling to the ground. Typical particles measure only a few hundredths to a few tenths of a millimetre; we cannot feel them falling. Across the whole Earth, that averages about 165 grams a second, or about 5,200 tonnes a year [1]. Meteorites large enough to pick up account for less than 10 tonnes a year.\n\nThe figure was measured in the Antarctic interior. Snow accumulates very slowly there, and there is almost no dust from Earth itself. Researchers visited six times over twenty years, separated these small particles from the snow and extrapolated to the entire Earth [2].\n\nThe researchers estimate that about 80 per cent comes from comets.",
+  "notes": [
+   "5,200 tonnes per year is the study's estimate; 165 grams per second is this paper's conversion (5,200 tonnes divided by the number of seconds in a year). This is the portion that reaches the ground.",
+   "The location is Dome C, near the French-Italian Concordia Station. The particles identified in the study measure 30 to 350 micrometres in diameter; the CNRS release describes 30 to 200 micrometres. The global estimate extrapolates across a size range of 12 to 700 micrometres. Paper: https://doi.org/10.1016/j.epsl.2021.116794 ; Rojas et al., Earth & Planetary Science Letters, 2021; CNRS release, 8 April 2021: https://www.cnrs.fr/en/press/more-5000-tons-extraterrestrial-dust-fall-earth-each-year"
+  ],
+  "ednote": "Further reading | The research team's Antarctic sampling and microscope images: https://www.cnrs.fr/en/press/more-5000-tons-extraterrestrial-dust-fall-earth-each-year",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-now.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Light_microscope_images_of_stony_cosmic_spherules.png",
+    "alt": "A microscope photograph: ten round and oval beads on an orange-brown ground, some clear as glass, some milky white, some shiny black. A scale bar above reads about 300 micrometres.",
+    "caption": "Light microscope image of cosmic spherules produced by melting micrometeorites; the largest is about 300 micrometres across. Not samples from the Antarctic study. Shaw Street, 2013, CC BY-SA 3.0."
+   }
+  ]
+ },
+ "news": {
+  "question": "",
+  "pre": "The dispute between the US government and the Tohono O'odham Nation is not only about where the wall will be built, but whether the government can cross tribal land to reach the construction site. An appeals court has temporarily restricted access; it has not ruled on the merits.",
+  "source": {
+   "title": "KJZZ: Border-wall construction plans paused as court blocks feds’ access to Tohono O’odham land",
+   "url": "https://www.kjzz.org/tribal-natural-resources/2026-12-28/border-wall-construction-plans-paused-as-court-blocks-feds-access-to-tohono-oodham-land"
+  },
+  "tags": [
+   "Indigenous peoples",
+   "Land",
+   "Law"
+  ],
+  "title": "Arizona, the roads leading to the wall",
+  "body": "The US government plans to build a border wall in southern Arizona, on a roughly 100-kilometre stretch along the boundary between the Tohono O'odham reservation and Mexico [1].\n\nThe site is a strip of land 18 metres wide adjoining the international border, which the government says is federal land. But construction vehicles need to cross the Nation's roads to get there [1].\n\nIn August, a district court did not grant the Nation's request to halt work. On 9 December, the appeals court also declined, but Judge Patricia Millett wrote that contractors could not cross the reservation without the Nation's consent [2].\n\nTwo weeks later, that consent requirement was removed. On 23 December, Homeland Security Secretary Markwayne Mullin announced that the laws requiring tribal consent for rights-of-way would not apply to construction on this stretch. The authority comes from the 1996 immigration law and its later amendments: to build the wall, the Secretary can waive whatever laws he deems necessary [3]. On the same day, lawyers for Homeland Security told the court that they had obtained rights-of-way from the Interior Department's Bureau of Indian Affairs and planned to pay the Interior Department about NT$410 million for the benefit of the tribe [4].\n\nThe Nation's chairman, Verlon Jose, said the Bureau of Indian Affairs had 'secretly signed our rights over to DHS behind our backs' [4].\n\nOn 26 December, the day before work was due to begin, the appeals court ordered that, except for the 18-metre strip and rights-of-way already granted by the Nation that were consistent with the government's representations to the court, the government may not, for the time being, cross or occupy the rest of the Nation's land. One of the three judges dissented [1].\n\nThis order only gives the court time to consider the parties' briefs. It does not decide who is right. The government argues that the court has no jurisdiction to review the Secretary's decision to waive laws [1].",
+  "notes": [
+   "62 miles, 60 feet. The appeals court is the US Court of Appeals for the District of Columbia Circuit; the dissenting judge was Gregory Katsas. The order reads 'does not reflect any determination on the merits'. The government's response was due by 5 pm Eastern time on 28 December (6 am Taipei time on 29 December), with another 24 hours for the Nation to reply. The Nation also claims the 18-metre strip as its own; the report suggests the judges appear unpersuaded on that point. KJZZ, Howard Fischer, 28 December 2026: https://www.kjzz.org/tribal-natural-resources/2026-12-28/border-wall-construction-plans-paused-as-court-blocks-feds-access-to-tohono-oodham-land ; for the originally scheduled start on 27 December, see KVOA: https://www.kvoa.com/news/top-stories/federal-court-halts-border-wall-work-on-tohono-o-odham-land/article_b6dae384-dba8-4fcd-853c-674044f6e862.html",
+   "Millett's words: 'may not cross the Tohono O'odham Reservation to access the project area without the Nation's consent'. Mountains lie to the east and west; the reservation roads are the only way to reach that stretch of the border. AZ Luminaria, 11 December 2026: https://azluminaria.org/2026/12/11/federal-judge-tells-dhs-they-cant-trespass-on-sovereign-tohono-oodham-nation/ ; the district court's August decision: https://www.azfamily.com/2026/12/10/court-wont-pause-border-wall-work-tohono-oodham-border-now/",
+   "Federal Register, 23 December 2026, waiver of 25 U.S.C. 324 and 25 CFR part 169, from boundary monument 163 to boundary monument 140: https://www.federalregister.gov/documents/2026/12/23/2026-26175/determination-pursuant-to-section-102-of-the-illegal-immigration-reform-and-immigrant-responsibility ; the waived section 324 requires the consent of tribal officials for rights-of-way on tribal lands: https://www.law.cornell.edu/uscode/text/25/324",
+   "US$12,397,517, about NT$410 million (approximate conversion). Homeland Security's lawyers said it would pay the Interior Department 'for the benefit of the tribe'; source: KJZZ in note 1. For Jose's words and the Nation's position (not opposed to border security, it has already agreed to surveillance towers and Border Patrol bases; it fears mountain blasting, well drilling and the destruction of hundreds of saguaro cacti), see Native News Online: https://nativenewsonline.net/sovereignty/federal-appeals-court-issues-temporary-injunction-restricting-border-wall-construction-on-tribal-lands/"
+  ],
+  "ednote": "Further reading | The Nation's official statement: https://www.tonation-nsn.gov/tohono-oodham-nation-wins-emergency-court-order/",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-news.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Map_of_the_Districts_of_the_Tohono_O%27odham_Nation.svg",
+    "alt": "A map: the Tohono O'odham reservation in red, divided into named districts. The southernmost districts lie along a thick slanting grey line, with Mexico on the other side; two small separate areas lie to the east and north.",
+    "caption": "Map of the districts of the Tohono O'odham Nation, not a precise map of the disputed boundary or construction site. Flagvisioner, 2022, CC0."
+   }
+  ]
+ },
+ "astro": {
+  "domain": "Tarot",
+  "question": "",
+  "pre": "The Chariot is card seven of the major arcana in the Rider–Waite–Smith tarot. Its two sphinxes, one black and one white, have no reins. Modern readings take it as a card of will, action and direction; earlier cards, and Waite's own text, differ from the picture.",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: VII. The Chariot",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar07.htm"
+  },
+  "tags": [
+   "Tarot",
+   "Art history",
+   "Symbols"
+  ],
+  "title": "The chariot without reins",
+  "body": "The Chariot is card seven of the major arcana in the Rider–Waite–Smith tarot, with VII at the top and THE CHARIOT at the bottom [1].\n\nA figure in armour stands upright in the chariot, facing us. On his head is a crown with a star. The blue canopy above him is full of stars, supported by four pillars. There is a crescent moon on each shoulder and a white square on his chest. Behind him is a river, and beyond the river a city with walls and towers [1].\n\nThe chariot looks like a grey block of stone, with a winged disc on the front. It is drawn not by horses but by two sphinxes, one black and one white, lying on the ground. He holds a wand, with no reins [1].\n\nModern meanings often begin here: there are no reins, and the two creatures are opposite in colour. Getting the chariot to move forward depends on his will. The upright card is therefore often read as control, willpower, action, determination and success; reversed, it means self-discipline, opposition or lack of direction [2]. Waite's original account was less straightforward: upright it has succour and triumph, but also war, presumption, vengeance and trouble; reversed it has riot, quarrel, litigation and defeat [3].\n\nIn a common system of correspondence between tarot and astrology, the card corresponds to Cancer. Cancer is a water sign, concerned with feeling; it is cardinal, concerned with taking the first action; its ruling body is the Moon. The moons on the shoulders, the river behind him, and the armour like a shell are all read in this way [4].\n\nThe earliest cards did not have sphinxes. On a Milanese card dating from about 1450 to 1480, a crowned woman rides in a chariot drawn by two winged horses [5]. The Marseille card printed in Lyon in the early 1700s still has horses [6]. Waite said the change to sphinxes followed the design of the French occult writer Éliphas Lévi [7].\n\nIn his book Waite writes that the figure holds a drawn sword. The card shows a wand.",
+  "notes": [
+   "Drawn by Pamela Colman Smith, published in 1909. Visual details are from a scan of the 1910 edition, in the public domain: https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_07_The_Chariot.png",
+   "Modern keywords: Control, willpower, success, action, determination; reversed Self-discipline, opposition, lack of direction. The same page discusses the absence of reins: https://biddytarot.com/tarot-card-meanings/major-arcana/chariot/",
+   "Waite's divinatory meanings: Succour, providence; also war, triumph, presumption, vengeance, trouble; reversed Riot, quarrel, dispute, litigation, defeat: https://www.theemeraldtablet.com/books/waite-pictorial-key-tarot-1910/part-3-section-3/",
+   "Moon, water, cardinal quality and the crab's shell: https://www.tarot.com/tarot/chariot-tarot-card-cancer-zodiac-sign",
+   "Morgan Library M.630.6, Visconti-Sforza tarot, about 1450–1480; the woman holds an orb topped with a cross in her left hand: https://ica.themorgan.org/manuscript/page/6/158525",
+   "Jean Dodal Tarot de Marseille, Lyon, 1701–1715: https://commons.wikimedia.org/wiki/File:Jean_Dodal_Tarot_trump_07.jpg",
+   "Waite, The Pictorial Key to the Tarot: https://en.wikisource.org/wiki/Page:The_Pictorial_Key_to_the_Tarot.pdf/109 ; the same passage calls it 'triumph in the mind', what he has won is the mind and the outer world; he cannot answer the High Priestess's question: https://sacred-texts.com/tarot/pkt/pktar07.htm"
+  ],
+  "ednote": "Further reading | Morgan Library M.630.6: https://ica.themorgan.org/manuscript/page/6/158525",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_07_The_Chariot.png",
+    "alt": "The Chariot from the Rider–Waite–Smith tarot: against a yellow sky, an armoured figure with a star crown stands under a blue starry canopy, holding a wand. A black sphinx and a white sphinx lie in front; behind are a river and a city with towers.",
+    "caption": "The Chariot, Rider–Waite–Smith tarot, 1910. Pamela Colman Smith, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_Tarot_trump_07.jpg",
+    "alt": "The Chariot from a Marseille tarot: a crowned figure holding a sceptre stands in a chariot with pillars and a cloth canopy. In front are two grey-blue horses, bodies turned outwards and heads turned in. The foot of the card reads LE CHARIOR.",
+    "caption": "Jean Dodal, The Chariot, Tarot de Marseille, 1701–1715, public domain."
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "pre": "If someone says two pictures are identical, does that prove she noticed no difference at all? Two studies, from 1988 and 2025, show that what people say and what they choose can disagree, but choosing is not the same as recognising the danger of fire.",
+  "tags": [
+   "Consciousness",
+   "The brain",
+   "Psychology"
+  ],
+  "title": "The house burning on the left",
+  "body": "On the table are two line drawings of houses, one above the other. The houses are identical except that red flames are coming out of the left side of one.\n\nThe person looking at them is 49, and is called P.S. in the paper. Following a brain haemorrhage, she often failed to attend to things on her left. She said the two drawings were identical.\n\nThe researchers asked which house she would like to live in. She thought the question made no sense: if they were the same, how could she choose? They asked her to choose anyway. In the first 17 choices, she chose the house that was not burning 14 times [1].\n\nThis was in 1988. The example is often interpreted in this way: she did not know she had seen the fire, but some part of her knew.\n\nIn 2025, another group of researchers repeated the experiment with 54 people who had had a stroke. The pictures were houses, cars, books, pizzas and televisions, with three versions of each: intact, burning, and with a patch of black shading on either the left or the right [2].\n\nBy the prespecified criteria, only one person resembled P.S., saying two pictures were identical but consistently choosing the intact one. In trials where this participant said the pictures were identical, they chose the intact picture over the burning picture 51 times out of 58, and the intact picture over the shaded picture 35 times out of 42 [2].\n\nThe shading was designed not to represent damage, but the person avoided it just the same. The researchers therefore suggest that what people avoid may not be the meaning of fire; it may simply be that the picture looks incomplete.\n\nA person can be unable to describe the difference between two pictures but still keep choosing one of them. Being unable to describe the difference does not prove that she sensed nothing at all; nor does her choice alone prove that she recognised the fire.",
+  "notes": [
+   "Marshall and Halligan, Nature 336:766–767, 1988. She was free to turn her head and move her gaze. When the flames were drawn on the right, she saw them every time; when they were switched back to the left, on the fifth trial she said one house was on fire. Thus she was not always unable to see it: https://pubmed.ncbi.nlm.nih.gov/3205302/ ; scan of the original paper: https://static1.squarespace.com/static/5db07d25de0a1a60673fb0c7/t/68c3002af142971fe2703067/1778060135001/Marshall%2B%26%2BHalligan%2B1988.pdf#page=2",
+   "Moore et al., Cortex 190, 2025. In the replication, this participant did not have symptoms of left-sided neglect. When the researchers relaxed the criteria after the fact, they found five more comparable people, one with neglect. Not describing a difference also does not prove an absolute absence of perception: https://www.sciencedirect.com/science/article/pii/S0010945225001352 ; full text https://lirias.kuleuven.be/retrieve/d62b91f9-7dd4-4060-b4bf-c320e9bb5760"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-main.webp",
+    "href": "https://doi.org/10.1016/j.cortex.2025.05.005",
+    "alt": "Line drawings from the experiment in five rows and three columns: a house, a television, a book, a car and a pizza. The left column is intact; in the middle column a patch on the left is shaded black; in the right column there are flames on the left. The columns are labelled Intact, Shaded and Burning.",
+    "caption": "Intact, burning and shaded stimuli in the 2025 experiment. Moore et al., Cortex 190, Figure 2, CC BY 4.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261229-0333-main-2.webp",
+    "href": "https://doi.org/10.1016/j.cortex.2025.05.005",
+    "alt": "A diagram of the procedure in six screens: a cross; two books, one above the other; a question asking whether the items were the same; a question asking which the viewer would prefer, top or bottom; a cross; two houses, the lower one on fire.",
+    "caption": "Procedure in the 2025 experiment. Moore et al., Cortex 190, Figure 3, CC BY 4.0."
+   }
+  ]
+ },
+ "own": {
+  "kind": "Prose",
+  "public": true,
+  "source": {
+   "title": "Hou Bai-Cian, The Cat with a Thousand Names",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-36.html"
+  },
+  "tags": [
+   "Prose",
+   "The Cat with a Thousand Names"
+  ],
+  "title": "The Cat with a Thousand Names · Baibai's Dream Notes",
+  "body": "(He has a long thin tail, and a heart that never gives up flying.)\n\nTigers go round a tree. Turning. Until they become lines of black and yellow, become smooth thick butter. Asleep, breathing goes back and forth between dark night and daytime. Awake. Time on the scale of centuries, understanding that he himself is the edge of a cell, a huge wave in an anthill, a drop of water in a lake.\n\nUp on the high water tower, he said he'd forgotten walking on the river embankment in the evening, forgotten the sunlight spilling behind them, forgotten how they walked side by side in silence. Forgotten the smell of grass and earth. Forgotten time and memory. Forgotten that the long weekend had already begun.\n\nEarly on the second morning of the long weekend. Brush teeth, make coffee. Awake. Write down the opening hours of the flower shop. Mop the floor. Carefully wipe the windowsill. Has some detail been forgotten? Forgotten to play the part. Forgotten to act like a normal person. Remember. Then one leap, open the wings and fly in the direction of the post office, first to post a letter, then to pick up what he'd bought online.\n\nAsleep. Remembers that he lives in a maze. Remembers that life itself is a riddle. Remembers about the road. About the new road. Short cuts. Cheese. Sex. Black, blue slips of paper. A woman with long thin arms, a man with a huge body. Fast asleep in the details. Going back and forth in the details. In the details seeing the details. Now and then he looks up, and there, are pair after pair of eyes. Now and then he remembers the life in the maze. Then forgets that he's living in the maze. Chatting about kinds of cheese as if nothing was the matter, discussing the best route. Getting to know new friends, imagining there's a new chance, socialising for the sake of socialising, smiling politely, self-defence. Or opening up a heart with nothing in it. Comforting himself that he doesn't mind. Feeling the gaps between his fingers. Feeling the thrill of playing a part build up. Trying in his sleep to be awake and concentrate.\n\nUsually it's at five in the morning, that the sounds in the street start working, an engine starts up, the breakfast shop's iron shutter opens, and lets him stretch inside the iron cage. Feel his body. Go out to work once more. Cross one work area after another. Take a deep breath, eat two tea eggs. Think about going to the convenience store again in the evening to buy the next day's breakfast. Leave out most of the process in between, because he lives in a world of fantasy, and during the montage he puts his headphones on automatically, listens to streaming music, listens to suites that other people have written. Thinks about the moments when each day begins and ends, about how to go on living comfortably, how to keep away from pain, how to look as if he's all right. Stops looking for the exit for a while, as if he had never been looking for the exit. Afraid of the exit. At ease in the maze. Until night comes. Lies down and rests.\n\nThought he could fall asleep any time. Thought that before falling asleep he had to wake up first, and before waking up he had to forget first. Forget love, forget sorrow, forget fear and also forget the burning flames, giving off blue, purple smoke, happy and glad, until he sees the tiger's eyes. In the maze, to get away from the dark of the forest, he escapes up a beautiful tree, looks at the black shadows below going round the tree, faster and faster, melting into liquid. Giving off a thick fragrance. He dips a finger in it and tastes that sweetness on the inside of both cheeks, it becomes a direction, it becomes no fear.\n\nHe walks deeper in. Stroking the maze's transparent walls, infinitely transparent, infinitely deep and also infinitely wide surfaces. Never ending. A never-ending white hole, a white tomorrow is waiting for him. He opens his wings. On the same plane. Flying. Flying. Turning. Turning. Until he smells butter. He is surrounded by infinitely lovely slices of cheese.",
+  "notes": [],
+  "own_en": "一千個名字的貓・白白的夢筆記"
+ },
+ "title": "A tomato beneath the lava"
+}
