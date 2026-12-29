@@ -90,6 +90,7 @@ export const SETS = { // rest：收起來休息的場景（後面是篇名代號
   mirror: { w: 4.4, d: 3.4, g: '' },
   quanta: { w: 4.0, d: 3.2, g: 'sand' },
   await: { w: 4.1, d: 3.1, g: 'grass' },
+  owls: { w: 3.6, d: 2.9, g: 'grass', lamp: [[2.1, 1.8, -.4, 2.1, [2.0, 1.05, .42]], [.36, 2.97, -.45, 3.1, [1.5, .9, .46]], [-.9, 2.65, .5, 3, [2.5, 1.62, .92]]] }, // 〈夜貓子〉，land-two.js。沒有連到哪一篇，名字寫在 book.js 的 real()
   orange: { w: 3.9, d: 3.2, g: 'grass' },
   fire: { w: 4.4, d: 2.9, g: 'stone' },
   dance: { w: 4.2, d: 3.3, g: 'grass' },

@@ -84,7 +84,7 @@ export const go = q => { const t = performance.now(); do { if (!q.J[0]()) q.J.sh
 export const evict = (own, put) => own.spots.forEach(p => { const a = p.busy; if (!a) return; a.sit ? a.leave() : a.going = null; p.busy = null; put(a); }); // 坐在上面的先起來
 export const BENCH = { n: 2, mb: 45, // 備幾個、總共多大
   not: ['toys', 'tower', 'goats', 'cliff', 'lingo', 'mirror', 'studio', 'monster', 'dino', 'squirrel'], // 太重的、會跟路上的角色重複的不備（一開始抽到還是會來）
-  cover: ['dolphin', 'flowers', 'orange', 'room', 'dust', 'bakery', 'ideal', 'dustbath', 'rail', 'button', 'years', 'angel', 'summer', 'elephant', 'brick', 'rolls', 'maze', 'redway', 'dance', 'aries', 'spring', 'tender', 'detail', 'micro', 'bank', 'fire', 'breathe'], // 有一整段拆不開的（可能到 0.05 秒以上）：只在讀取畫面底下蓋
+  cover: ['owls', 'dolphin', 'flowers', 'orange', 'room', 'dust', 'bakery', 'ideal', 'dustbath', 'rail', 'button', 'years', 'angel', 'summer', 'elephant', 'brick', 'rolls', 'maze', 'redway', 'dance', 'aries', 'spring', 'tender', 'detail', 'micro', 'bank', 'fire', 'breathe'], // 有一整段拆不開的（可能到 0.05 秒以上）：只在讀取畫面底下蓋
   halt: ['stage', 'ghost', 'moonsea', 'stain', 'green', 'paper', 'brulee', 'bird', 'hollow'] }; // 那一段短一點的：車停著、貓站著的時候才開始蓋
 // ── 工地（主編 2026-12-27：「好，做無限版」）：路上一次慢慢蓋一個新的，蓋好就去旁邊等著換上去 ──
 // 一格只做幾毫秒：讀檔 → 排好要做的事（head）→ 一點一點算形狀、畫貼圖、上色（kit.js 的 Job）→ 一格編一種材質 → 好了。送上顯示卡等換上去那時候再一小份一小份送（lots）。
