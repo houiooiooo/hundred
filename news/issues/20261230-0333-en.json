@@ -1,0 +1,236 @@
+{
+ "published": "2026-12-30T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 60,
+ "art": 52,
+ "order": [
+  "tattoo",
+  "now",
+  "music",
+  "news",
+  "main",
+  "astro",
+  "own"
+ ],
+ "id": "20261230-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261230-0333",
+  "label": "中文版"
+ },
+ "opening": "Loose thread",
+ "tattoo": {
+  "question": "",
+  "pre": "Duda Lozano tattoos the details of satin stitch, edging and loose threads onto skin. This piece looks at why one extra thread makes the tattoo look more like a real patch.",
+  "source": {
+   "title": "My Modern Met: Duda Lozano patch tattoos",
+   "url": "https://mymodernmet.com/duda-lozano-patch-tattoos/"
+  },
+  "tags": [
+   "Craft",
+   "Materials",
+   "Making things"
+  ],
+  "title": "The loose thread on the lion's ear",
+  "topic": "Texture (imitation embroidery)",
+  "body": "A little orange lion in a golden crown, its edge wrapped in a ring of grey-black thread, like a patch sewn onto a jacket. Above its ear, a short end of thread has come loose. It is actually tattooed on skin [1].\n\nThe person who tattooed it is the Brazilian tattoo artist Duda Lozano. He used to airbrush realistic pictures onto motorcycles and draw designs for embroidery at a clothing factory, where he says he learnt a great deal about light and shade [2]. Later he tried making a 'patch' of Garfield. On the same day he made the dog from the cartoon Courage the Cowardly Dog, and improved the technique [1].\n\nWhat he imitates is satin stitch. In real satin stitch, straight parallel stitches are laid one against the next until an area of colour is filled [3]. So his areas of colour are not flat; they are rows and rows of fine lines. The outline imitates the edging that keeps a patch from fraying, and highlights and shadows make the whole thing stand up from the skin.\n\nIn a 2019 interview, he said he used a rotary tattoo machine and RL needles, or round liners: several needles grouped in a circle, for drawing lines. Which way the lines run, he works out on the spot as he goes [2].\n\nHe says he was not the first person to make embroidery tattoos. His signature is the broken threads and the parts that have come unstitched [2].\n\nWithout that thread, it is a very neatly tattooed picture of a patch. With it, it looks like a piece of cloth that has been sewn on and used.",
+  "notes": [
+   "My Modern Met, Sara Barnes, 29 April 2019. Satin stitch, edging, loose threads, highlights and shadows are the author's descriptions; the little lion is the first image in the article: https://mymodernmet.com/duda-lozano-patch-tattoos/",
+   "Tattoo2me interview (Portuguese), 1 July 2019. In the original: 'minha assinatura são as linhas quebradas e as partes descosturadas' (my signature is the broken lines and the unstitched parts); 'Vou criando os movimentos do efeito na hora' (I create the direction of the effect on the spot); 'Não sou pioneiro na tattoo bordada' (I am not a pioneer of embroidery tattoos); our translations. At the time he worked at Tattoo You in Brazil; a later studio page says he is in Barcelona. The final paragraph is this paper's observation: https://blog.tattoo2me.com/patch-tattoo-as-tatuagens-bordadas-s%C3%A3o-sucesso-6f79e9bae538",
+   "The stitch database of the Royal School of Needlework in the UK. An outline can be stitched underneath first to keep the edges clear: https://rsnstitchbank.org/stitch/satin-stitch"
+  ],
+  "ednote": "Further viewing | Duda Lozano's orange lion tattoo: https://mymodernmet.com/duda-lozano-patch-tattoos/",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261230-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Satin_stitch_01.png",
+    "alt": "A stitch diagram: a needle with thick thread fills half of a leaf with straight parallel stitches; the other leaves are only dashed outlines.",
+    "caption": "Satin stitch diagram. Grace Christie, Samplers and Stitches (1921), p. 10, CC0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261230-0333-tattoo-2.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/81782",
+    "alt": "A deep purple silk panel. The front edge, pocket and pocket flap are embroidered with yellow and pink flowers and brown-green leaves; embroidered button covers run down the right side.",
+    "caption": "Embroidered panel for a man's suit, French, 1780s, in satin stitch and other stitches. The Metropolitan Museum of Art, 1982.290d, public domain."
+   }
+  ]
+ },
+ "now": {
+  "question": "",
+  "pre": "Calcium carbonate crystals about a hundredth of a millimetre across, deep in the inner ear, tug on sensory cells as the head tilts, letting us sense gravity and linear acceleration.",
+  "source": {
+   "title": "NCBI Bookshelf, Neuroscience: The Otolith Organs",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK10792/"
+  },
+  "tags": [
+   "The body",
+   "Perception",
+   "Science"
+  ],
+  "title": "The little stones inside your ears",
+  "body": "Deep inside the ears are many little stones, telling the brain right now which way is down.\n\nThey are mostly calcium carbonate, the main component of seashells too, and average about 0.01 millimetres across [1]. The stones are spread over a layer of gel, and under the gel are sensory cells with fine hairs. The stones are heavier than what surrounds them. When the head tilts, they slide a little towards the lower side, taking the gel with them and bending the hairs [2]. Sitting, lying down, asleep, it is always like this. The stones also sense linear acceleration; from them alone, a tilt of the head cannot be told apart from the body speeding up.\n\nThese stones begin to form late in embryonic development. With age, their volume and number slowly decrease [1].",
+  "notes": [
+   "They are called otoconia, and sit in the utricle and saccule of the inner ear. For average size, more than 90 per cent calcite (a crystalline form of calcium carbonate), and decline with age: Walther et al., PLoS ONE, 2014: https://pmc.ncbi.nlm.nih.gov/articles/PMC4105460 . In mammals they start forming late in embryonic development; in mice they are still growing after birth: Lundberg et al., Developmental Dynamics, 2015: https://pmc.ncbi.nlm.nih.gov/articles/PMC4482761 . The latter paper says some maintenance may be needed after they have formed; there is little research on this.",
+   "Purves et al. (eds), Neuroscience, second edition. The book also says that without help from the eyes, tilting the head back and accelerating forwards can feel the same: https://www.ncbi.nlm.nih.gov/books/NBK10792/ ; Lundberg et al. also describe the otoconial complex and the shear forces on the hair bundles: https://anatomypubs.onlinelibrary.wiley.com/doi/full/10.1002%2Fdvdy.24195"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261230-0333-now.webp",
+    "href": "https://doi.org/10.1371/journal.pone.0102516.g001",
+    "alt": "A single otoconium under an electron microscope: a grey, elongated crystal with flat, slanting facets at both ends and fine grains on its surface. A white scale bar sits at lower right.",
+    "caption": "Electron micrograph of a single human otoconium; scale bar 5 micrometres. Walther et al. (2014), Fig. 1B, cropped from the original paper, CC BY."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261230-0333-now-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Otoliths_w_CrossSection.jpg",
+    "alt": "Three greyscale pictures side by side. The left and middle ones are curved surfaces covered in black arrows pointing different ways; the right one is a cross-section labelled, from top to bottom, endolymph fluid, otolith membrane with white crystals, gel layer, and hair cells.",
+    "caption": "Cross-section of the otolith membrane, gel layer and hair cells; an illustration, not measured data. Drawn by Rudi Jaeger, uploaded by Thomas.haslwanter, CC BY-SA 3.0."
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "pre": "Youandewan arranged ten tracks into a record that is not only for the dance floor. Starting from the fifth, '10405 (Alice)', this piece looks at how track order turns the record towards the light, and at a critic who disagreed with part of the arrangement.",
+  "source": {
+   "title": "Spotify: Youandewan — 10405 (Alice)",
+   "url": "https://open.spotify.com/track/22qCFSccuoaO2lN6YABM0J"
+  },
+  "tags": [
+   "Making things",
+   "Europe"
+  ],
+  "title": "'10405 (Alice)', placed fifth",
+  "topic": "Records (track order)",
+  "body": "The British producer Ewan Smith left London and moved to Berlin. It was winter, money was tight, he had just been through a break-up, and he spent most of four months alone in his flat. Some of the music that ended up on his first album began to take shape then [1].\n\nHe makes house under the name Youandewan. In the dance-floor culture of house, DJs often mix one track into another. But he did not want to carry that approach over into an album as it was. In October 2016 he released There Is No Right Time, ten tracks. He said he definitely did not want to fall into the trap of lining up one track after another: 'An album has to be more, or at least something different.' [2]\n\nThe label, Aus Music, says outright that this is a listening album. By the label's account, it starts somewhere rather gloomy and slowly grows more optimistic in the second half [1].\n\n'10405 (Alice)' is the fifth track, right in the middle, 5 minutes 55 seconds long. The label says it shimmers and keeps building; one reviewer says tracks like this bring 'cautious optimism'. The same review also feels that the last few tracks do not fit with what came before and should have been placed elsewhere [3].\n\nSmith took the cover photograph himself in Steglitz, in the south of Berlin: a building with a very strange façade. Photography was not actually allowed there. He said that to this day he did not know what went on behind the wall [2].",
+  "notes": [
+   "Aus Music release notes, catalogue number AUSLP008. They say only that some of the music began in that period, not which tracks. 'Listening album' and 'a shimmering, crescendoing piece' are the label's words: https://ausmusic.co.uk/release/youandewan-there-is-no-right-time . We could not find out what 10405 and Alice in the title refer to.",
+   "Das Filter interview, 24 October 2016, in German, our translation. In the original: 'Ein Album muss mehr sein oder zumindest etwas anderes'; 'Ich weiß bis heute nicht, was hinter diesen bizarren Fassade vorgeht'. 'To this day' means at the time of the interview in 2016. The interview does not discuss why each track sits where it does: https://www.dasfilter.com/sounds/von-house-aus-anders-im-portrait-youandewan-ueber-sein-debuetalbum-there-is-no-right-time",
+   "Resident Advisor, Kristan Caryl, 30 October 2016; the original reads 'cautious optimism': https://ra.co/reviews/19989?comments=2 . Track list and lengths: https://youandewan.bandcamp.com/album/there-is-no-right-time . To listen, track five: https://open.spotify.com/track/22qCFSccuoaO2lN6YABM0J ; track six, 'Our Odyssey': https://open.spotify.com/track/6aIUAZaJgtGpQpdbMazFwO"
+  ],
+  "ednote": "Further listening | The official album page: https://youandewan.bandcamp.com/album/there-is-no-right-time",
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/22qCFSccuoaO2lN6YABM0J",
+    "title": "Youandewan, '10405 (Alice)' (Aus Music, 2016)",
+    "caption": "Youandewan, '10405 (Alice)' (Aus Music, 2016)"
+   },
+   {
+    "url": "https://open.spotify.com/track/6aIUAZaJgtGpQpdbMazFwO",
+    "title": "Youandewan, 'Our Odyssey' (Aus Music, 2016)",
+    "caption": "Youandewan, 'Our Odyssey' (Aus Music, 2016)"
+   }
+  ]
+ },
+ "news": {
+  "question": "",
+  "pre": "Taiwan's Ministry of Digital Affairs says the household registration data of about 450,000 households may have been read, and people have to check for themselves. The timing of the announcement and the way people are notified show how a public body handles its duty to protect personal data.",
+  "source": {
+   "title": "Ministry of Digital Affairs press release, 29 December 2026 (in Chinese)",
+   "url": "https://moda.gov.tw/press/press-releases/21940"
+  },
+  "tags": [
+   "Taiwan",
+   "Technology",
+   "Law"
+  ],
+  "title": "Suspected MyData leak: 450,000 households wait for a link to check",
+  "body": "Taiwan's Ministry of Digital Affairs says that MyData's personal data enquiry service opened at 10 am on 30 December. To find out whether someone has read your family's household registration data, you have to go and check for yourself [1].\n\nMyData is a government data platform. Once people have verified their identity, they can call up their own records held by different agencies and use them for things such as applying for a loan [2]. The platform itself stores no data. Household registration data is held by the Ministry of the Interior, and the two sides are connected by a program interface.\n\nOn 29 December the Ministry of Digital Affairs announced that someone had got round the identity check and, through that interface, may have read the household registration data of 458,986 households, about 4.6 per cent of the national total according to the ministry. These are the fields found on a household registration transcript; they do not include bank accounts, mobile phone numbers or email addresses [1].\n\nThe ministry believes the intruder began in early November, reading a little at a time, many times a day. On the afternoon of 16 December it noticed an abnormal volume of traffic and blocked the attack. The faulty verification program had only been in use since July. It had been tested three times without the flaw being found; it was found afterwards, with a different AI tool. The Investigation Bureau is looking into the case [1][3].\n\nThirteen days passed between discovery and announcement, and the ministry's statement does not say why. Chen Ching-lung, a legislator from the Taiwan People's Party, questioned whether leaving people to check for themselves fulfils the duty to notify them [4]. The ministry says the data suspected to have leaked does not include digital contact details such as mobile phone numbers and email addresses, so it will not notify anyone by text message, email or messaging app; if you receive such a message, beware of a scam [1].\n\nThe Personal Data Protection Act requires an agency, once it has established the facts, to notify the people concerned by appropriate means. The enforcement rules list written notice, telephone and text message; where the cost would be excessive, the agency may, taking into account technical feasibility and the privacy of those concerned, notify them instead through the internet, the news media or other appropriate public means [5].",
+  "notes": [
+   "Ministry of Digital Affairs press release, 29 December 2026 (in Chinese). 'May have been improperly downloaded or read' is the official wording; where the data actually went is still under investigation. The unit is households; no number of people has been announced. The release says about 4.6 per cent, and more than 9.4 million households nationwide; dividing one by the other gives about 4.9 per cent. The ministry has not explained the difference, and the main text quotes the official 4.6 per cent. On notification, the release says the ministry will not inform those concerned by text message, email, messaging app or any other such means: https://moda.gov.tw/press/press-releases/21940 ; the Administration for Cyber Security's full text of the same day: https://moda.gov.tw/ACS/press/news/press/21938 . On the morning of 30 December the ministry said the service was open: https://check.moda.gov.tw/ ; see the Central News Agency (CNA) report and screenshot, 11:38 on 30 December, updated 11:48: https://www.cna.com.tw/news/afe/202612300074.aspx ; this paper has not carried out an identity enquiry.",
+   "On the uses of MyData and the fields in household registration data: Business Next, an introduction from the platform's launch in 2020 (in Chinese); the services may have changed since: https://www.bnext.com.tw/article/58662/mydata-nat-gov",
+   "Testing and timeline: iThome, Su Wen-pin, 29 December 2026 (in Chinese). The three tests were before launch, in September and in November. The interface (API) was built and launched by the National Development Council in April 2021, taken over by the Ministry of Digital Affairs in August 2022, and changed maintenance contractor in April 2026: https://www.ithome.com.tw/news/181788 ; CNA, Chao Min-ya, 29 December 2026 (in Chinese): https://www.cna.com.tw/news/afe/202612290251.aspx",
+   "Chen Ching-lung is convener of the Taiwan People's Party caucus in the legislature; he cited Article 12 of the Personal Data Protection Act: https://www.ctwant.com/article/513559/ ; Hsu Yu-chen, secretary-general of the Kuomintang caucus, called on the Executive Yuan to investigate where the data went and any administrative negligence: https://www.cna.com.tw/news/aipl/202612290329.aspx",
+   "Article 12 of the Personal Data Protection Act applies where an agency has violated the Act and personal data has been stolen or leaked as a result. A Ministry of Justice interpretation says notification need not wait until the agency has confirmed that it broke the law: https://laws.gov.taipei/Law/Interpretation/Content/FE299164 ; Article 22 of the enforcement rules allows notice through the internet, the news media or other appropriate public means where the cost would be excessive: https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL010628"
+  ],
+  "ednote": "Further information | MyData's official homepage: https://mydata.nat.gov.tw/ ; the personal data enquiry service: https://check.moda.gov.tw/ (the ministry says it is open; this paper has not tested an identity enquiry)",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261230-0333-news.webp",
+    "href": "https://www-api.moda.gov.tw/File/Get/acs/zh-tw/Bcs498D8hRbY7EA",
+    "alt": "A presentation slide in Chinese titled 'For the public: how to protect yourself after a data leak', in four boxes: change your password when told of a leak; use different passwords for different sites; watch out for the scams that follow and call 165 if in doubt; turn on two-step verification.",
+    "caption": "Page 13 of the Ministry of Digital Affairs' press conference presentation on its response to the incident, 29 December 2026 (labels in Chinese). Ministry of Digital Affairs, used under the government's open data declaration."
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "pre": "Can a sculpture that does not look like a bird be art? In 1928 the United States Customs Court re-examined the standard that a sculpture must imitate nature to count as art, and ruled that an original work by Brancusi was exempt from a 40 per cent import duty.",
+  "tags": [
+   "Art",
+   "Art history",
+   "Law"
+  ],
+  "title": "The bird that owed 40 per cent duty",
+  "body": "In the autumn of 1926, a bronze was shipped from Paris to New York to be shown in a gallery. It was slender, polished until it shone, swelling slightly in the middle and narrowing to a point at the top. Constantin Brancusi, a Romanian sculptor working in Paris, called it Bird in Space [1].\n\nThe customs officials could not see a bird. It had no head, no feet and no feathers. American law let works of art in duty-free, but customs classed it under 'kitchen utensils and hospital supplies' and, as a metal article, charged duty at 40 per cent of its value [1][2]. The dispute went to the Customs Court.\n\nIn court, the government's lawyer asked the sculptor Jacob Epstein: couldn't a mechanic polish this thing up just as well? A mechanic could polish it up, he answered, but he could not conceive of the object.\n\nThe lawyer asked again: if Brancusi called it a fish, would you call it a fish too? Epstein said: 'If he called it a fish I would call it a fish.' And if he called it a tiger? No. [3]\n\nThe government found two witnesses of its own who had worked as sculptors. Both said this was not sculpture, and not art [2].\n\nA precedent from 1916 said that sculpture was chiefly made in the likeness of natural objects. On 26 November 1928, Judge Waite acknowledged in his decision that under the earlier decisions this piece would have been turned away. But a new school of art had since appeared, one that tried to express abstract ideas; whether or not the court was in sympathy with it, it existed, and it had influence [2].\n\nThe court found that this was the original work of a professional sculptor, made only to be looked at, with no practical use. It was a little hard to connect it with a bird, but it was pleasing to look at. Duty-free [2].\n\nThe bronze was the same piece from beginning to end. In 1926 customs taxed it as a metal article; in 1928 the court found it to be an original sculpture and let it in free. What changed in between was the definition the court used. The case shows that a sculpture does not have to be made in the likeness of a natural object to count as art.",
+  "notes": [
+   "The 1926 version in the case is now in the Seattle Art Museum, accession number 2000.221. The photographer Edward Steichen bought it from Brancusi in France, and it was shown at the Brummer Gallery in New York from 17 November to 15 December 1926: https://art.seattleartmuseum.org/objects/27374/bird-in-space ; for the kitchen utensils and hospital supplies classification, see the Museum of Modern Art (MoMA), 24 July 2014: https://www.moma.org/explore/inside_out/2014/07/24/but-is-it-art-constantin-brancusi-vs-the-united-states/",
+   "C. Brancusi v. United States, T.D. 43063, United States Customs Court, 26 November 1928. The duty was formally charged under paragraph 399 of the Tariff Act of 1922 (metal articles, 40 per cent); the court allowed free entry under paragraph 1704 (original sculptures). The 1916 precedent is United States v. Olivotti. The decision reads: 'under the earlier decisions this importation would have been rejected as a work of art'. We read a reprint of the decision, not a scan of the court's original; the decision deals only with the duty on this one piece: https://dequeviveunartista.wordpress.com/wp-content/uploads/2022/10/c.-brancusi-v.-united-states.pdf",
+   "Jacob Epstein's testimony is taken from excerpts of the hearing published in The Art Newspaper in 1996 and reproduced on a Bellevue College course page; it is not the full transcript. In the original: 'He can polish it up, but he cannot conceive of the object.' 'If he called it a fish I would call it a fish.' https://www2.bellevuecollege.edu/artshum/materials/art/Tanzi/Summer04/203T/BrancusiCourtCase.htm"
+  ],
+  "ednote": "Further viewing | Seattle Art Museum, the 1926 Bird in Space in the case: https://art.seattleartmuseum.org/objects/27374/bird-in-space ; National Gallery of Art audio guide to a different version, from 1927: https://www.nga.gov/node/856061?lang=en",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261230-0333-main.webp",
+    "href": "https://dequeviveunartista.wordpress.com/wp-content/uploads/2022/10/c.-brancusi-v.-united-states.pdf",
+    "alt": "A page of the court's decision, marked Page 3. It quotes the definition of sculpture from the 1916 Olivotti case, says a new school of art now tries to portray abstract ideas, and concludes that the piece is entitled to free entry.",
+    "caption": "C. Brancusi v. United States, page 3, United States Customs Court, 26 November 1928. Reprinted text, not a scan of the original document; the text of the decision is in the public domain."
+   }
+  ]
+ },
+ "astro": {
+  "question": "",
+  "pre": "On Strength, card eight in the Rider–Waite–Smith tarot, a woman touches a lion's mouth with her bare hands. This piece compares Waite's religious fortitude, modern upright and reversed meanings and the link with Leo, and looks at how early cards differ from today's.",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: VIII. Strength, or Fortitude",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar08.htm"
+  },
+  "tags": [
+   "Tarot",
+   "Art history",
+   "Symbols"
+  ],
+  "title": "The two hands at the lion's mouth",
+  "domain": "Tarot",
+  "body": "Strength is card eight of the major arcana in the Rider–Waite–Smith tarot, with VIII printed at the top and STRENGTH at the bottom [1].\n\nA woman wears a long white robe and a crown woven of flowers and leaves, with another chain of flowers and leaves hanging at her waist. Above her head floats a figure 8 on its side, the same as the one above the Magician on card one. She is looking down at an orange-red lion, her two hands on its muzzle and jaw. There is no knife and no club, and she wears no armour. The lion's head is raised and its tongue shows; all four paws are on the ground. The background is yellow, with a blue mountain in the distance [1].\n\nWaite says she is closing the lion's mouth, and that the lion has already been subdued by her gentleness; what leads it is a chain of flowers. The lion is the passions, and the woman is the higher part of a human being. He makes a point of saying that the card has nothing to do with self-confidence in the ordinary sense; what he means is the fortitude of those who trust in God [2].\n\nThe modern reading here is less religious. Upright, it is courage, patience and compassion, influence without force; reversed, it is inner strength, self-doubt, low energy and raw emotion [3]. Waite's list for the reversed card is rather different: the first word is despotism, then abuse of power, and only then weakness and discord [4]. Too much force and no force are both there in the reversed card.\n\nIn the symbolic correspondences between Western astrology and tarot, it is matched with Leo. Leo is a fire sign, concerned with passion and expression; it is fixed, concerned with endurance; its ruling body is the Sun, concerned with the self [5].\n\nIn the old Marseille tarot, Strength is card eleven and card eight is Justice. Waite swapped the two, and in his book wrote only that it was for reasons which satisfied himself [2]. The usual explanation is that it was to fit the astrological order used by the Golden Dawn, in which Leo has to come before Libra [6].\n\nA Milanese card from about 1450 to 1480 shows another kind of strength: a man raising a club in both hands, with the lion beneath him [7].",
+  "notes": [
+   "Drawn by Pamela Colman Smith, published in 1909. Visual details are from a scan of the 1910 edition, in the public domain: https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_08_Strength.png",
+   "Waite, The Pictorial Key to the Tarot, 1911 edition. In the original: 'The card has nothing to do with self-confidence in the ordinary sense'; 'For reasons which satisfy myself, this card has been interchanged with that of Justice': https://sacred-texts.com/tarot/pkt/pktar08.htm",
+   "Modern keywords: Strength, courage, persuasion, influence, compassion; reversed inner strength, self-doubt, low energy, raw emotion: https://biddytarot.com/tarot-card-meanings/major-arcana/strength/",
+   "Waite's divinatory meanings: Power, energy, action, courage, magnanimity; reversed Despotism, abuse of power, weakness, discord: https://en.wikisource.org/wiki/Page:The_Pictorial_Key_to_the_Tarot.pdf/297",
+   "Fire, fixed, ruled by the Sun: https://www.astrology.com/us/editorial/zodiac-sign/leo-sun-sign.aspx",
+   "The Golden Dawn was a British occult society of the late nineteenth century; Waite was once a member. Strength corresponds to Leo and Justice to Libra: https://en.wikipedia.org/wiki/Strength_(tarot_card) , an entry that cites Decker and Dummett, A History of the Occult Tarot. For a Marseille example, Jean Dodal, 1701–1715, with Strength numbered XI: https://commons.wikimedia.org/wiki/File:Jean_Dodal_M11.jpg",
+   "Morgan Library M.630.8, Visconti-Sforza tarot. The catalogue reads 'raises club in both hands, above lion': https://ica.themorgan.org/manuscript/page/8/158525"
+  ],
+  "ednote": "Further viewing | Morgan Library M.630.8, about 1450–1480, an early Strength card with a man raising a club: https://ica.themorgan.org/manuscript/page/8/158525",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261230-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_08_Strength.png",
+    "alt": "Strength from the Rider–Waite–Smith tarot: against a yellow sky, a woman in white with a crown of flowers and leaves looks down, both hands on the muzzle and jaw of an orange-red lion. A sideways 8 floats above her head, a blue mountain stands in the distance, and the foot of the card reads STRENGTH.",
+    "caption": "Strength, VIII, Rider–Waite–Smith tarot, 1910. Pamela Colman Smith, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261230-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M11.jpg",
+    "alt": "Strength from a Marseille tarot: a standing woman in a wide-brimmed hat and red cape holds the muzzle of a lion in front of her with both hands. XI is printed at the top, FORCE at the foot, and F·P·LE·TRANGE down the right side.",
+    "caption": "Jean Dodal, Strength, XI, Tarot de Marseille, 1701–1715, public domain; the colours of this scan were adjusted in 2026."
+   }
+  ]
+ },
+ "own": {
+  "source": {
+   "title": "Hou Bai-Cian, Material",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-27.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "title": "Material · Directions for the Zoo",
+  "kind": "Prose",
+  "public": true,
+  "body": "Go in, take the koala slope, get on the shuttle train, get off, walk along the outside of the reptile house (there are cranes, tortoises), see the wolves first, Wolf and Lola, then the penguins, the bears (there's an outdoor area for the red pandas here, but it depends on luck and the weather), after the puma and the lynx, you'll get to the red pandas' home, you can stay a bit longer here.\n\nAfter that go past the family of otters, who are a bit mad, and the shelter by Kulong the crocodile (in a heap of duckweed, looks a lot like a log), head for the lemur walk, and you'll get to the African animals (at three in the afternoon the elephants have class), on the left are the hyenas Xiaobai and Xiaoguai, usually going round in circles (they aren't on the map), next to the antelopes are Djeeco the gorilla and his family (two little babies), the monkeys (gang), then the lions and the hippos (at Hippo Square the birds steal your chips), the zebras and the giraffes (one of the zebras lives with the giraffes), after that go round the Australian animals, to the tropical ones and see the tiger (soaks in the water when it's hot), skip the panda house.\n\nLast of all, because of the time, choose either the pangolin house (there are little monkeys, birds and sloths inside) or the Taiwan animals, I'd personally recommend the Taiwan animals, there's a chance of seeing the clouded leopard and the leopard cat.",
+  "own_en": "材料・動物園路線指引"
+ },
+ "title": "The loose thread on the lion's ear"
+}
