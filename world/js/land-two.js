@@ -61,7 +61,7 @@ export function cat(who, poses = ['sit'], { q = LITE.k < 1 ? .4 : 1, em = .35 } 
       tg.visible = c.lick > .02; if (tg.visible) { tg.position.z = 5.4 + .9 * c.lick; tg.rotation.x = .5 - .7 * c.lick; } } };
   c.set(poses[0]); c.lid(0); return c; }
 export const SCN = {};
-// ══════ 工具 ══════ （跟 land-linger.js 同一份；兩邊都上線以後，那邊改成從這裡拿）
+// ══════ 工具 ══════ （land-linger.js 也從這裡拿，只有這一份）
 // ── 天色：走近了，整個世界慢慢變成這一景的時間；走開又變回來。首頁道路上天是首頁的，只有這塊地自己暗下來、點起燈。
 // to：mood() 的名字；o：把 to 改幾樣；tint/r：路上這塊地的顏色和範圍；lamps：路上的燈 [[x, y, z, 多遠, 顏色]]（場景自己的座標，已經縮過）。書世界的燈寫在 land-places.js 的 SETS
 const KEY = ['Z', 'M', 'H', 'G', 'body'], NUM = ['hi', 'si', 'near', 'far', 'cloud', 'star', 'lamp', 'moon', 'wave', 'rain', 'grey', 'sat', 'zK'];
