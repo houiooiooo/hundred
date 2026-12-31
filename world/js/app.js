@@ -309,6 +309,7 @@ export const hear = k => openPage(k).then(() => { S.hear = true; }); // 從「�
 
 // ── 開場 ──
 const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () => openHome(true, 'door'), charlie: () => openCar(), mix: () => openHome(true, 'speaker'), hall: () => stage.soft || openHall() }; // hall：查理自己開到美術館（首頁百千NEWS 的新作品）
+addEventListener('news-hall', () => HASH.hall()); // 世界裡的百千NEWS 點新作品
 store.on(async w => {
   if (w === 'ready') {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
