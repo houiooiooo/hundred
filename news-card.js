@@ -13,7 +13,8 @@
   var ITEMS = [
     '<a class="hn-i" href="world/"><img src="img/news/2027-fire-s.webp" alt="" width="96" height="124"><div><h3>' + L('百千世界放煙火', 'Fireworks in Hundred World') + '</h3><p>' + L('放到 1/11 凌晨 1:11。<br>路上、書裡、動物世界都有。', 'Until 1:11 am, 11 January, Taipei time.<br>Over the road, the book and the animals.') + '</p></div></a>',
     '<div class="hn-i"><button type="button" class="hn-p"><img src="img/news/2027-poster-s.webp" alt="" width="96" height="124"></button><div><h3>' + L('元旦清晨，四系統跨年', 'New Year\'s dawn, four sound systems') + '</h3><p>' + L('1/1（五）', 'Fri 1 Jan') + '<br><a href="' + MAP + '" target="_blank" rel="noopener">' + L('關渡', 'Guandu') + '</a>' + L('，鋰烯惡魔舞台', ', Lithium Soundsystem stage') + '</p><small>DJ IOO 04:30<br>' + L('自由入場，隨心付費', 'Free entry, pay what you want') + '</small></div></div>',
-    '<a class="hn-i" href="world/#hall"><img src="img/news/2027-art-s.webp" alt="" width="96" height="124"><div><h3>' + L('新作品上線', 'New work') + '</h3><p>' + L('隨機在美術館刊出。<br>這期作品依然是無題，開放詮釋。', 'Turns up at random in the museum.<br>Untitled again, open to interpretation.') + '</p></div></a>'
+    '<a class="hn-i" href="world/#hall"><img src="img/news/2027-art-s.webp" alt="" width="96" height="124"><div><h3>' + L('新作品上線', 'New work') + '</h3><p>' + L('隨機在美術館刊出。<br>這期作品依然是無題，開放詮釋。', 'Turns up at random in the museum.<br>Untitled again, open to interpretation.') + '</p></div></a>',
+    '<a class="hn-i" href="recent.html"><img src="img/news/2027-recent-s.webp" alt="" width="96" height="124"><div><h3>' + L('近期作品回顧', 'Recent work') + '</h3><p>' + L('演出、刺青、畫作、文字。', 'Shows, tattoos, paintings, writing.') + '</p></div></a>'
   ];
   if (now >= Date.parse('2027-01-02T00:00:00+08:00')) ITEMS.splice(1, 1); // 放歌那一則，過了就不掛
   ITEMS = ITEMS.map(function(h){ return h.replace(/(src|href)="(?!https?:)/g, '$1="' + B); });
