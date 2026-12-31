@@ -348,7 +348,7 @@ def main():
         WORKS.write_text(wn, encoding="utf-8")
 
     # 從 works.html 拿掉的作品：刪掉它的單獨頁與圖
-    keep = {p.lower() for p in order} | {"works", "life"}  # life 是 life.html 的分享圖，不是作品，別刪
+    keep = {p.lower() for p in order} | {"works"} | {q.stem for q in ROOT.glob("*.html")}  # 根目錄那幾頁自己的分享圖（像 recent.html 的）不是作品，別刪
     removed = []
     for p in list(OUT.glob("*.html")) + list(OUT.glob("og/*.jpg")):
         if p.stem not in keep:
