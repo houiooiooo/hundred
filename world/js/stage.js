@@ -16,7 +16,7 @@ export const stage = {
       requestAnimationFrame(loop); if (this.lazy && now - this.clock < this.lazy) return; // lazy：旁邊開著文章，世界畫慢一點（aside.js 的 leaf）
       const dt = Math.min(this.soft ? .12 : this.lazy ? .1 : .05, (now - this.clock) / 1000); this.clock = now;
       if (!this.view || this.hold || document.hidden) return; // hold：還在備料，地圖先不動
-      this.aim?.(dt); const more = this.view.tick(dt);
+      this.aim?.(dt); const more = [this.view.tick(dt), this.fire?.(dt, this.view)].some(Boolean); /* fire：跨年煙火（fireworks.js） */
       const draw = () => { if (this.view.paint) this.view.paint(this.r); else this.r.render(this.view.scene, this.view.camera); };
       if (this.soft) { if (more || this.need) { this.need = !!more; this.rough = now; this.r.begin(); draw(); this.r.end(); } else if (this.rough && now - this.rough > 160) { this.rough = 0; this.r.begin(this.r.fine()); draw(); this.r.end(false); } return; } // 停下來就重畫一次細的
       if (this.jobs?.length && (this.nj = (this.nj || 0) + 1) % 5 === 0) { this.jobs.shift()(); this.need = true; } // 逛的時候順手備料，隔幾格做一件（warm.js）

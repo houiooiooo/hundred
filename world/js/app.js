@@ -15,6 +15,7 @@ import { shade } from './taipei.js';
 import * as fog from './fog.js';
 import { trip } from './fog.js';
 import { SEATS } from './maru.js';
+import { fw } from './fireworks.js'; // 跨年煙火，兩天就收（2026-12-31）
 import { soak, sip, breath, settled, room, bring, fetched, clear, stow } from './warm.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), en = self.bwLang?.get() === 'en'; // en：打開的時候是英文
@@ -307,7 +308,7 @@ export async function toRoad(k, q_) { // 小冊點了只在路上的那幾段（
 export const hear = k => openPage(k).then(() => { S.hear = true; }); // 從「聲音」那張桌子點進去的，離開就回到桌子前面
 
 // ── 開場 ──
-const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () => openHome(true, 'door'), charlie: () => openCar(), mix: () => openHome(true, 'speaker') };
+const HASH = { spots: () => openGym(), home: () => openHome(true), calendar: () => openHome(true, 'door'), charlie: () => openCar(), mix: () => openHome(true, 'speaker'), hall: () => stage.soft || openHall() }; // hall：查理自己開到美術館（首頁百千NEWS 的新作品）
 store.on(async w => {
   if (w === 'ready') {
     await Promise.race([Promise.all([document.fonts?.load('600 40px "Cormorant Garamond"', '0123456789'), document.fonts?.load('600 40px "Noto Serif TC"', '百千')]).catch(() => { }), new Promise(r => setTimeout(r, 1800))]);
