@@ -1,0 +1,283 @@
+{
+ "published": "2026-12-31T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 61,
+ "art": 79,
+ "order": [
+  "craft",
+  "now",
+  "tattoo",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "id": "20261231-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20261231-0333",
+  "label": "中文版"
+ },
+ "opening": "Footsteps",
+ "craft": {
+  "question": "",
+  "domain": "Film",
+  "title": "Yang Kuei-mei's high heels, Hu Ding-yi's feet",
+  "pre": "In the film, the sound of Yang Kuei-mei's footsteps was in fact made by Hu Ding-yi, walking in a recording studio. See how a Foley artist follows an actor's movements and feelings to make the sound of a pair of shoes all over again.",
+  "body": "In Tsai Ming-liang's film Vive L'Amour, Yang Kuei-mei walks alone through Daan Forest Park in Taipei, her high heels sounding step after step for several minutes. Those footsteps were walked by Hu Ding-yi, in a recording studio [1].\n\nIt was actually very noisy on location. The camera was moving on rails, and the director and crew were walking along with it; together they were louder than Yang's footsteps [1]. So once the filming is over, someone else has to watch the picture and walk the whole way again for that pair of shoes. This work is called Foley.\n\nHu joined the Central Motion Picture Corporation in 1975. He had wanted to be a cinematographer, but he wore glasses and could not get his eye up against the camera's viewfinder, so he went into sound instead. He watches the whole film first and notes down which sound is needed at what moment, then goes and gets things ready. During recording the picture is silent; he watches the actor and moves along with them. A sequence runs five or six minutes, and if one spot does not match, the whole thing is done again [1].\n\nIn Yang's scene, the heavier the character's heart, the more his steps dragged. It took two takes [1].\n\nWalking takes practice. Waiting at a red light, he watches where passers-by put their weight and what shoes they have on, then learns to walk that way himself. Once a director complained that his shoes sounded too heavy; what was wanted was a very light pair of trainers. That same evening he spent NT$2,000 on a pair and did it again [2].\n\nHe finds other sounds in the same way. The cellophane around a cigarette packet, rubbed slowly in the palm of the hand, is firewood burning. When he did the Foley for Eight Hundred Heroes, he also used equipment from the film itself to record the sound of gear shaking as someone runs [2].\n\nVive L'Amour won best sound recording at the 31st Golden Horse Awards. The jury singled out the sound of the high heels, saying you could hear the loneliness inside the main character. In 2017 Hu was named Outstanding Taiwanese Filmmaker of the Year at the Golden Horse Awards. The person who handed him the award was Yang Kuei-mei. She said she had only learnt later that he was the one who had walked that road with her [3].",
+  "source": {
+   "title": "Smile Taiwan: interview with Hu Ding-yi (in Chinese)",
+   "url": "https://smiletaiwan.cw.com.tw/article/1116"
+  },
+  "notes": [
+   "Smile Taiwan's interview with Hu Ding-yi (in Chinese). Accounts differ on how long the scene is: the interview says seven minutes; the Central News Agency (CNA), quoting the jury, says the sound of the heels lasts more than three. The main text says several minutes: https://smiletaiwan.cw.com.tw/article/1116",
+   "Mirror Media interview, 14 April 2017 (in Chinese). Of the cellophane, he said that once you explain it, it is not worth anything, but it was handed down by the people who came before (our translation). Eight Hundred Heroes, directed by Ting Shan-hsi, was the first film he did Foley for: https://www.mirrormedia.mg/story/20170414ent012",
+   "CNA, 25 November 2017 (in Chinese). The 31st awards were in 1994. In the jury's words, the sound of Yang Kuei-mei's high heels, walking through Daan Forest Park for more than three minutes, reflects the loneliness deep inside the main character (our translation). Hu is the subject of the documentary A Foley Artist, directed by Wang Wan-jo: https://www.cna.com.tw/news/amov/201711250231.aspx"
+  ],
+  "tags": [
+   "Film",
+   "Taiwan",
+   "Craft"
+  ],
+  "ednote": "Further viewing | Hu Ding-yi receiving his award at the Golden Horse Awards in 2017, Taiwan Cultural Memory Bank (in Chinese): https://tcmb.culture.tw/zh-tw/detail?id=623504&indexCode=Culture_Object",
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/B8u8NDb6JzI",
+   "href": "https://www.youtube.com/watch?v=B8u8NDb6JzI",
+   "title": "Official trailer for the documentary A Foley Artist",
+   "caption": "Video | Official trailer for the documentary A Foley Artist, from the distributor Swallow Wings Films (in Chinese)."
+  }
+ },
+ "now": {
+  "question": "",
+  "title": "The brain floating in water",
+  "pre": "An adult brain does not press on the skull with its full weight. The buoyancy of the cerebrospinal fluid makes its effective weight much smaller, and the fluid is constantly being made and taken back.",
+  "body": "Inside the skull, the brain is floating right now.\n\nAround the brain, and in the chambers inside it, is a clear liquid called cerebrospinal fluid. In an adult it comes to about 150 millilitres in all, less than half a can of fizzy drink. The brain is about 1,500 grams. Held up by the buoyancy of this fluid, its effective weight is only about 50 grams, roughly one egg [1].\n\nIt is not always the same fluid. The body keeps making more, 400 to 600 millilitres a day, and the old fluid keeps being taken back. In an adult it is replaced about three to four times a day [1][2].",
+  "source": {
+   "title": "StatPearls: Physiology, Cerebral Spinal Fluid",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK519007/"
+  },
+  "notes": [
+   "StatPearls, on the US National Library of Medicine's Bookshelf, updated 9 August 2025. The original term for the 50 grams is 'effective weight', meaning the weight left once buoyancy is taken off; the brain itself has not become lighter. A can of fizzy drink is taken as 330 millilitres, and the egg is this paper's comparison: https://www.ncbi.nlm.nih.gov/books/NBK519007/",
+   "Physiological Reviews, 'Fluid transport in the brain', DOI 10.1152/physrev.00031.2020. The review gives a volume of about 130–150 millilitres and a turnover of three to five times a day, and says buoyancy brings the effective weight of a brain of about 1,400 grams down to about 46 grams. The main text uses rounded estimates, not measurements of any one person: https://journals.physiology.org/doi/full/10.1152/physrev.00031.2020"
+  ],
+  "tags": [
+   "The body",
+   "The brain",
+   "Science"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-now.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:CSF_circulation.png",
+    "alt": "A colour diagram. On the left is a brain from the side: pale blue cerebrospinal fluid fills the chambers in the middle and wraps around the outside, with white arrows showing the flow. On the right a small patch under the skull is enlarged, showing a blood vessel, nerve cells and the paths by which the fluid drains away. The labels are in English.",
+    "caption": "How cerebrospinal fluid circulates around the brain and its chambers; an illustration, not measured data. Mark D. Shen, 2018, CC BY 4.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-now-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Gray734.png",
+    "alt": "A black-and-white line drawing of a brain from the side. The curving lateral ventricle, the third ventricle and, lower down, the fourth ventricle are shaded grey, with labels in English.",
+    "caption": "Where the ventricles are. Henry Gray, Anatomy of the Human Body, 1918, public domain."
+   }
+  ]
+ },
+ "tattoo": {
+  "question": "",
+  "topic": "Composition (black and bare skin)",
+  "title": "The bright circle in the middle of the belly",
+  "pre": "How does Gakkin use large areas of black to bring out a bright circle in the middle of the belly? The skin left bare, the curves of the body and his own interviews show what black ink does in a composition.",
+  "body": "The person in the photograph stands facing us, chest and both arms almost entirely black. At the middle of the belly the black gives way and leaves a bright circle. Fine lines radiate from the edge of the circle, with waves below. Inside it you can see the skin's own colour, and a few small spots [1].\n\nThe tattooist is called Gakkin. He is from Wakayama, has lived in Amsterdam since 2016, and uses almost nothing but black ink [1][2].\n\nWith black ink alone, the bright parts have to be left. That circle stands out because everything beside it is dark enough, and because a ring of fine lines comes in between. The black does two things here: it is the image itself, and it draws an edge for the skin that has no ink.\n\nHe uses no stencil and makes no sketch beforehand. He draws straight onto the body, following its curves and lines [1][2]. The belly is curved; a perfect circle on paper, moved onto it, will not necessarily look round.\n\nIn 2015 Total Tattoo magazine asked him whether he had stopped using colour. He said that black was his favourite colour at the time, and that making a picture of his own with only the contrast of black and white, and the space left in between, was a lot of fun. He was also taken with the line work of Victorian prints, but those pictures could not be tattooed just as they were, and nor could Japanese woodblock prints [3].\n\nA large area of solid black, he said, is technically less difficult. The hard part is moving smoothly from black to grey over a large area of skin [3].",
+  "source": {
+   "title": "Art & Object: Skin Deep, the Art of Japanese Tattoos",
+   "url": "https://www.artandobject.com/articles/skin-deep-art-japanese-tattoos"
+  },
+  "notes": [
+   "Art & Object's feature on Japanese tattooing, with two photographs of Gakkin's work; the captions give no date and do not name the clients. The circle, radiating lines and waves are a description of the picture, not a title; the photograph does not show whether white ink was used. In the original: 'working directly on the body, conforming to and molding its curves and lines': https://www.artandobject.com/articles/skin-deep-art-japanese-tattoos",
+   "The publisher Ligne Noire Editions' introduction. His real name is Kenji Nishigaki; 'no stencils, no pre-drawn sketches'; he takes only one appointment a day: https://ln-editions.com/en/gakkin-en/",
+   "Total Tattoo, issue 134, December 2015, interview by Travellin' Mick; we read a full copy of the text posted online. What is hard and what is easy is his own experience. In the original: 'solid black areas are less difficult than creating a smooth gradation from black to grey over a large area': https://doczz.net/doc/2644873/total-tattoo---december-2015-uk"
+  ],
+  "tags": [
+   "The body",
+   "Making things",
+   "Japan"
+  ],
+  "ednote": "Further viewing | Two photographs of Gakkin's work: https://www.artandobject.com/articles/skin-deep-art-japanese-tattoos",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-tattoo.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/69367",
+    "alt": "A dark brown paper stencil, cut through in the middle: slanting lines, thick and thin, rush towards the centre like fast water, with chrysanthemums, leaves, bubbles and curling waves among them.",
+    "caption": "A Japanese textile stencil from the 19th century: chrysanthemums in rushing water. Shown for the contrast between solid and open areas; it is not Gakkin's work. The Metropolitan Museum of Art, 42.91.164, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-tattoo-2.webp",
+    "href": "https://www.metmuseum.org/art/collection/search/56186",
+    "alt": "An upright monochrome woodblock print: a great wave curls inwards in an arc, its body made of dense fine lines, surrounded by foam in the shape of little hooks. Three characters at upper left read 'the seventh night'.",
+    "caption": "Katsushika Hokusai, Wave, a monochrome woodblock print from the Edo period, inscribed 'the seventh night'. Shown for comparison with the waves; it is not Gakkin's work. The Metropolitan Museum of Art, JP1863, public domain."
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "topic": "Production (the players)",
+  "title": "The name beside 'Watercolours'",
+  "pre": "LTJ Bukem is not the only musician on his album Journey Inwards. Starting from Andy Ross, the saxophonist on 'Watercolours', this piece reads the list of players and production credits on a drum & bass album.",
+  "body": "LTJ Bukem is a British drum & bass DJ and producer. In 2000 he released the double CD Journey Inwards, fourteen tracks, with his real name, Daniel Williamson, in the credits for both writing and production [1].\n\nRead further down and there are other people beside him. The second track, 'Watercolours', is 7 minutes 38 seconds long. The saxophone is credited to Andy Ross, and the mixing to Dan Duncan [1].\n\nAndy Ross appears more than once. He is on six of the fourteen tracks, sometimes playing saxophone, sometimes flute, and on two of them both. There are also people playing bass, guitar and cello [1].\n\nDrum & bass often begins with sampling: cutting a short piece out of someone else's record and using it. Bukem worked that way in his early days too, first caught by a stretch of drums, a synthesizer sound or a line of voice, and building from there [2]. On this record, some of the sounds were made by people asked in to blow and to bow.\n\nHe said, 'I spent about one year in the studio' [3]. He had drawn up no blueprint: 'I just knew that inside of me there's loads of different styles.' [4] A review at the time said of the album that 'it never settles into a kind of sonic wallpaper' [5].\n\nAfter it came out, he still toured as a DJ. Taking a band on stage would have to wait; first, he said, it had to reach the quality he wanted [3].",
+  "source": {
+   "title": "Spotify: LTJ Bukem — Watercolours",
+   "url": "https://open.spotify.com/track/1444onOjS2vvrBP874CWuT"
+  },
+  "notes": [
+   "Track-by-track list of players and mixing credits; label Good Looking Records, catalogue number GLRAA001: https://blog.funkygog.de/ltj-bukem-journey-inwards-00/ . We have not seen the original inlay. The Helsinki library catalogue also lists Andy Ross on flute and saxophone, but not track by track: https://www.finna.fi/Record/helmet.1382837 . We could not find out anything else about Andy Ross's career. To listen: https://open.spotify.com/track/1444onOjS2vvrBP874CWuT",
+   "XLR8R Q&A. He is talking about how he generally works, not the recipe for this track. His early equipment included a Rhodes electric piano and an Akai sampler: https://xlr8r.com/features/ask-the-experts-ltj-bukem/",
+   "Billboard magazine, 6 May 2000, printed page 31: https://www.worldradiohistory.com/Archive-All-Music/Billboard/00s/2000/BB-2000-05-06.pdf",
+   "Phoenix New Times interview: https://www.phoenixnewtimes.com/music/riding-the-rhythm-6420224/",
+   "Exclaim!, Prasad Bidaye, 1 May 2000: https://exclaim.ca/music/article/ltj_bukem-journey_inwards"
+  ],
+  "tags": [
+   "Making things",
+   "Sampling",
+   "Europe"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/1444onOjS2vvrBP874CWuT",
+    "title": "LTJ Bukem, 'Watercolours' (Journey Inwards, 2000)",
+    "caption": "LTJ Bukem, 'Watercolours' (Journey Inwards, 2000)"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/y12iyaU684E",
+   "href": "https://www.youtube.com/watch?v=y12iyaU684E",
+   "title": "LTJ Bukem, 'Watercolours'",
+   "caption": "Audio | The official release of 'Watercolours', provided by Virgin Music Group."
+  }
+ },
+ "news": {
+  "question": "",
+  "title": "Before you go up on a metal roof, report it first",
+  "pre": "From New Year's Day in Taiwan, dangerous work has to be assessed, made safe and reported beforehand. For roof jobs under NT$500,000, the period of guidance without fines has been extended to at least a year, but the existing duties to prevent falls have not changed. A group for injured workers questions the concession.",
+  "body": "Some workers go up on a roof to look for a leak or clear a gutter. The old sheet metal or skylight gives way under their feet, and they fall. According to Taiwan's Ministry of Labor, 74 people died in falls while working on roofs from 2024 to 2026 [1].\n\nFrom 1 January, before employers send anyone up onto a roof that can give way like this, they have to assess the danger, put protection in place, and then report the job to the labour inspection agency. Also on the list are work in confined spaces such as sewers, where there is a danger of oxygen deficiency or poisoning, and putting up or taking down scaffolding 50 metres high or more. Reporting is not applying for a permit; there is no need to wait for approval. Failing to do it means a fine of NT$50,000 to NT$3 million, with guidance first for the first three months [2].\n\nOn 29 December, a week after the new system was announced, the ministry relaxed it: for roof jobs under NT$500,000 there will be at least a year of guidance, with no fines for now for failing to assess or report. The ministry's Occupational Safety and Health Administration said that small operators had raised concerns, that every site is very different, and that it needs more time to teach people. It will subsidise protective equipment and build a way to report by phone [3].\n\nThe Taiwan Association for Victims of Occupational Injuries does not oppose guidance and subsidies. It asks: if someone else falls during this year, who is responsible? It also wants the ministry to make public who lobbied it, and how the decision was made [4].\n\nThe rules on preventing falls were already there, and they have not been postponed with the rest. On a roof that can give way, there must be walkway boards at least 30 centimetres wide, a grating or safety net underneath, and a designated roof work supervisor to direct or oversee the job [5].\n\nHow many of the 74 died on jobs under NT$500,000, this paper could not find out.",
+  "source": {
+   "title": "Central News Agency, 30 December 2026 (in Chinese)",
+   "url": "https://www.cna.com.tw/news/ahel/202612300057.aspx"
+  },
+  "notes": [
+   "The 74 deaths are the total for 2024 to 2026, from the Occupational Safety and Health Administration's original announcement of 29 December (in Chinese): https://www.osha.gov.tw/48110/48417/48419/221796/ . See also Liberty Times, Lee Ching-hui, 30 December 2026 (in Chinese): https://ec.ltn.com.tw/article/breakingnews/5687743 . On stepping through sheet metal or skylights while looking for leaks or clearing gutters: China Times, Lin Liang-chi, 29 December 2026 (in Chinese): https://tw.news.yahoo.com/%E5%BE%AE%E5%9E%8B%E5%B1%8B%E9%A0%82%E5%B7%A5%E7%A8%8B%E6%9C%AA%E9%80%9A%E5%A0%B1%E5%BB%B6%E9%95%B71%E5%B9%B4%E5%85%8D%E7%BD%B0-%E5%B7%A5%E5%82%B7%E5%8D%94%E6%9C%83-%E5%8B%9E%E5%B7%A5%E5%A2%9C%E8%90%BD%E8%AA%B0%E8%B2%A0%E8%B2%AC-071254836.html",
+   "Article 21-3 of the Regulations for the Occupational Safety and Health Equipment and Measures, amended 30 June 2026, in force from 1 January 2027. The Ministry of Labor's announcement of 22 December (in Chinese): https://www.osha.gov.tw/48110/48417/48419/221497/ . Scaffolding means putting up and taking down at a height of 50 metres or more: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060009 . On the fines and the three months of guidance: United Daily News, Yeh Kuan-yu, 23 December 2026 (in Chinese): https://udn.com/news/story/7266/9956505",
+   "The new system was announced on 22 December; see the Central News Agency (CNA) (in Chinese): https://udn.com/news/story/7269/9955890 . On the relaxation, see United Daily News, Yeh Kuan-yu, 29 December 2026 (in Chinese): https://udn.com/news/story/7269/9969224 . On reporting by phone and the subsidies, see CNA, Wu Hsin-yun, 30 December 2026 (in Chinese): https://www.cna.com.tw/news/ahel/202612300057.aspx . Whether there will be fines if someone is hurt or a complaint is made during this period, two China Times reports from the same day disagree: the early evening one says there still will be; the late-night one quotes the administration's head, Lin Yu-tang, as saying there will be no fine for not having reported.",
+   "Ho Kuang-wan, a specialist at the association, said that on average about 25 people a year die in falls during roof work, and asked whether workers' lives matter less than others' (our translation). United Daily News, Yeh Kuan-yu, 30 December 2026 (in Chinese): https://udn.com/news/story/7266/9969636 . For the questions about who lobbied and how the decision was made, see the China Times report in [1].",
+   "Article 227 of the same regulations. It does not apply where walkway boards already cover every part that can give way, or where another safe method is used and there is no danger of falling. Same source as [2]."
+  ],
+  "tags": [
+   "Taiwan",
+   "Labour",
+   "Law"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-news.webp",
+    "href": "https://www.osha.gov.tw/48110/48129/182502/182511/182917/",
+    "alt": "A poster in Chinese on preventing falls during roof work: a worker in a hard hat and safety harness stands on boards laid across a sloping roof, with yellow guard rails all round, a safety net under the roof, and a mobile scaffold beside it for getting up and down.",
+    "caption": "A poster on preventing falls during roof work, with walkway boards, guard rails, a safety net and access equipment marked on the picture (labels in Chinese). Occupational Safety and Health Administration, Ministry of Labor, Taiwan; Open Government Data License, version 1."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-news-2.webp",
+    "href": "https://www.osha.gov.tw/48110/48417/48419/221796/",
+    "alt": "A question-and-answer card in Chinese: when the new system starts on 1 January 2027, will you be fined for not assessing or reporting? The first three months are for publicity and guidance, with no fines for now; for small roof jobs this is extended to at least a year; the safety measures already required must still be carried out.",
+    "caption": "From the administration's announcement of 29 December 2026: three months in general, at least a year for small roof jobs (labels in Chinese). Occupational Safety and Health Administration, Ministry of Labor, Taiwan; Open Government Data License, version 1."
+   }
+  ]
+ },
+ "astro": {
+  "question": "",
+  "domain": "Tarot",
+  "title": "The blue sphinx sitting on top of the wheel",
+  "pre": "On card ten, the Wheel of Fortune, what do the wheel, the snake, the sphinx and the four fixed signs each stand for? This piece compares Waite's own book, modern upright and reversed meanings, and two early versions of the card.",
+  "body": "The Wheel of Fortune is card ten of the major arcana in the Rider–Waite–Smith tarot, with X printed at the top and WHEEL of FORTUNE at the bottom [1].\n\nIn the middle, a large orange-yellow wheel floats between blue sky and grey clouds. On top sits a blue sphinx in a striped headcloth, holding a sword. On the left a yellow snake winds its way down; on the right a red-orange figure with a dog's head rises with the wheel. Nobody in the picture is turning it [1].\n\nT, A, R and O are written around the outer ring. Depending on which letter you start from, it can be TARO, or ROTA, Latin for wheel. Between them are four Hebrew letters that spell the name of God. On the ring inside are four signs, now mostly read as the alchemical signs for mercury, sulphur, water and salt [2].\n\nIn each of the four corners is a creature with wings: a man, an eagle, a bull and a lion, every one of them with a book. Waite says they come from Ezekiel [3]. Modern readings also match them with the four fixed signs of the zodiac: Aquarius, Scorpio, Taurus and Leo [2]. Fixed is about lasting. The wheel moves; the four corners do not.\n\nWaite says the wheel is the unending flux of human life, and the sphinx is the balance within it. He also says that what this card denies is chance: behind the rise and fall there is providence [3].\n\nModern readings do not always speak of providence. Upright, it is a turning point, cycles, good luck; reversed, it is bad luck, resistance to change, breaking cycles [2]. Waite's own reversed meaning is very different, only three words: increase, abundance, superfluity [4].\n\nOn Jean Dodal's Marseille card from the early eighteenth century, the wheel is made of wood, with a crank sticking out on the right. The creature on top holds a sword too, and the corners are empty [5].\n\nOn an earlier card from Milan, about 1450 to 1480, the goddess Fortune stands at the centre of the wheel, blindfolded and winged. Around her are four men, each with a line of writing. On the left: I shall reign. At the top: I reign. On the right: I have reigned. And the one lying on the ground at the bottom: I am without a kingdom. The one reigning at the top has donkey's ears [6].",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: X. Wheel of Fortune",
+   "url": "https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_2"
+  },
+  "notes": [
+   "Drawn by Pamela Colman Smith, 1909. Visual details are from a scan of the 1909 edition, in the public domain: https://commons.wikimedia.org/wiki/File:RWS1909_-_10_Wheel_of_Fortune.jpeg",
+   "Modern meanings, the alchemical signs and the four fixed signs of the zodiac: https://biddytarot.com/tarot-card-meanings/major-arcana/wheel-of-fortune/ . The page identifies the dog-headed figure on the right as the Egyptian god Anubis.",
+   "Waite, The Pictorial Key to the Tarot, 1911 edition. In the original: 'the flux of human life'; 'the denial of chance and the fatality which is implied therein'. He says this version follows a reconstruction by the French occultist Éliphas Lévi: https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_2",
+   "Upright: Destiny, fortune, success, elevation, luck, felicity; reversed: Increase, abundance, superfluity: https://en.wikisource.org/wiki/Page:The_Pictorial_Key_to_the_Tarot.pdf/298",
+   "Jean Dodal, 1701–1715: https://commons.wikimedia.org/wiki/File:Jean_Dodal_M10.jpg",
+   "Morgan Library M.630.9, Visconti-Sforza tarot. The Latin reads, in order, REGNABO, REGNO, REGNAVI, SUM SINE REGNO; the man on the left has donkey's ears as well: https://ica.themorgan.org/manuscript/page/9/158525"
+  ],
+  "tags": [
+   "Tarot",
+   "Art history",
+   "Symbols"
+  ],
+  "ednote": "Further viewing | Morgan Library M.630.9, the Milanese card of about 1450–1480: https://ica.themorgan.org/manuscript/page/9/158525",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS1909_-_10_Wheel_of_Fortune.jpeg",
+    "alt": "The Wheel of Fortune from the Rider–Waite–Smith tarot: an orange-yellow wheel floats among blue sky and grey clouds. A blue sphinx with a sword sits on top; a yellow snake goes down on the left, and a red-orange figure with a dog's head rises on the right. In the corners are a winged man, eagle, bull and lion, each with a book.",
+    "caption": "Wheel of Fortune, X, Rider–Waite–Smith tarot, 1909. Pamela Colman Smith; scan by Saskia Jansen, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M10.jpg",
+    "alt": "The Wheel of Fortune from a Marseille tarot: a spoked wheel on a wooden frame. A crowned creature with a sword sits on top, one creature hangs head down on the left, another climbs on the right, and a crank sticks out at the right. The foot of the card reads LA ROVE DE FORTVN.",
+    "caption": "Wheel of Fortune, X, from Jean Dodal's Marseille tarot, 1701–1715. Scan from the Bibliothèque nationale de France / Gallica, public domain."
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "title": "A woman's hat, sent to the year 6939",
+  "pre": "Is it enough for what we do to have meaning now? A time capsule from 1938 and the thought experiments of two philosophers suggest that some values can be realised today, but that some work is worth doing only because we believe someone will still need it after we die.",
+  "body": "At noon on 23 September 1938, in Queens, New York, the Westinghouse Electric company lowered a metal capsule 15 metres into the ground and asked people to open it about five thousand years later: in 6939, five thousand years on from the year of the World's Fair [1][2].\n\nThe fair was to be held here the following year, and this was also publicity for Westinghouse. Inside were a woman's hat, a razor, a golf ball, cosmetics, a packet of cigarettes, and about 22,000 pages on microfilm [1][3].\n\nThey thought very carefully about the people who would open it. In case no one remembered where it was buried, they printed 3,650 copies of a book of record, giving the latitude and longitude, and sent them to libraries, museums and religious institutions around the world. In case the calendar had changed, they listed the positions of the planets and the eclipses of 1939, so that the year could be worked out. In case there was too much groundwater, they explained how to freeze the earth before digging. In case no one understood English, they put in a way to reconstruct it [1][2][3].\n\nEinstein wrote a letter that went in too. He said that people in different countries kill one another at intervals, and so anyone who thinks about the future can hardly help feeling fear. In his last sentence he trusted that those who came after would read these words with a sense of proud and justified superiority [2][4].\n\nLess than a year later, the Second World War began.\n\nOf the people who buried the capsule, not one will see it opened, or know whether anyone came.\n\nIn 2012 the philosopher Samuel Scheffler gave a lecture at Berkeley and asked everyone to imagine something: you will live out your whole life in good order, but thirty days after you die, the Earth will be destroyed. He guessed that there are things you would find it hard to go on doing today, such as looking for a cure for cancer. At the same event the philosopher Susan Wolf put forward another possibility: even with humanity about to die out, people might go on singing to one another, putting on plays, cooking, growing flowers and looking after each other, and still live lives with meaning. [5]\n\nFor some things, it is enough that someone enjoys them today, like singing to one another. Other things you do only if you believe there will be people afterwards, like writing out how to dig the earth, for someone five thousand years from now.",
+  "source": {
+   "title": "Library of Congress: Time Capsule",
+   "url": "https://blogs.loc.gov/inside_adams/2023/07/time-capsule/"
+  },
+  "notes": [
+   "Library of Congress, July 2023. The book of record was sent to about 3,000 institutions: https://blogs.loc.gov/inside_adams/2023/07/time-capsule/",
+   "Westinghouse's own book, The Book of Record of the Time Capsule of Cupaloy, 1938. The moment chosen for the burial was noon on the day of the autumn equinox; the ways of finding the capsule also include detecting the metal with an electromagnetic coil: https://en.wikisource.org/wiki/Book_of_Record_of_the_Time_Capsule_of_Cupaloy",
+   "Chicago Journal of History, autumn 2015; in the original, 'designed as a public relation stunt'. The number of copies printed is also from here: https://cjh.uchicago.edu/issues/fall15/5.2.pdf",
+   "The letter is printed in The Book of Record of the Time Capsule of Cupaloy: https://en.wikisource.org/wiki/Book_of_Record_of_the_Time_Capsule_of_Cupaloy . What Einstein describes is the fear felt by people thinking about the future at the time; he was not predicting that later generations would have to live in fear.",
+   "Neither of them mentions the time capsule; it is this paper that puts them together. Scheffler himself says that how large the effect would be is only conjecture: https://tannerlectures.org/documents/the-afterlife/ ; Wolf's comments, 13 March 2012: https://tannerlectures.berkeley.edu/2011-2012/"
+  ],
+  "tags": [
+   "Nihilism",
+   "Time",
+   "People"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-main.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Time_Capsule_of_Cupaloy.jpg",
+    "alt": "A black-and-white photograph: a long, slender metal capsule, pointed at both ends, hangs upright in mid-air while a group of men below look up at it.",
+    "caption": "Westinghouse's time capsule, Cupaloy, in a photograph from 1939. Westinghouse Electric, CC BY-SA 3.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20261231-0333-main-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Time_capsule_internment_plan.png",
+    "alt": "A black-and-white line drawing: a crowd gathers in front of the Westinghouse building at the fair. In the middle a deep shaft runs straight down, and a pointed capsule is being lowered to the bottom on a cable.",
+    "caption": "The burial, as drawn on page 5 of the 1938 book of record. Westinghouse / Prelinger Library, public domain."
+   }
+  ]
+ },
+ "own": {
+  "kind": "Prose",
+  "public": true,
+  "title": "Material · Details",
+  "body": "Get up, pull the curtains, shut out the sunlight that was falling on the face. Get up after the alarm has gone off the third time. Fold the quilt, put water in the dog's bowl. Sweep the floor, open the notebook, write, write down the first memory from childhood, about his grandfather's photograph, and about cutting his own hair.\n\nAfter a walk go out again, skin burning hot. Ride along one street after another, go to the embankment to look at the sunset, on the grass there's the Dog Gang taking a rest. On the way home it rained a little. The convenience store was being done up, and he found that he couldn't remember, the one he used to see every day, the face of that shop assistant.\n\nHe found that he couldn't remember any face, because just like other things, a face too has more details than you can count, he isn't good at details.\n\nAnd then he opened the notebook again, and wrote down some memories, about details. The mole on the back of her neck, and the side of her face in certain fragments. And then the chat history.\n\nI love you. I love you too. Same time tomorrow? Yes. See you tomorrow then. See you tomorrow. Last online seven years ago.",
+  "source": {
+   "title": "Hou Bai-Cian, Material",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-54.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "own_en": "材料・細節"
+ },
+ "title": "Yang Kuei-mei's high heels, Hu Ding-yi's feet"
+}
