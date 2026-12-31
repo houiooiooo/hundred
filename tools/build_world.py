@@ -67,7 +67,7 @@ for d, (page_, name, desc) in TOOLS.items():
     sub(r'href="manifest\.json"', f'href="../{d}/manifest.json"'); sub(r'href="icon-192\.png"', f'href="../{d}/icon-192.png"'); sub(r'href="icon-180\.png"', f'href="../{d}/icon-180.png"')
     sub(r'(?<=class="boot"><b>)百千世界', name)
     sub(r'<script type="module" src="js/murmur\.js"></script>\n' if d == 'beast' else r'<script type="module" src="js/murmur\.js"></script>', '' if d == 'beast' else LATE)  # 合成獸不接平常的聲音
-    sub(r'<script defer src="\.\./news-card\.js"></script>\n', '')  # 百千NEWS 只在首頁和世界跳，工具頁不跳（拿掉小卡時這行一起刪）
+    sub(r'<script defer src="\.\./news-card\.js[^"]*"></script>\n', '')  # 百千NEWS 只在首頁和世界跳，工具頁不跳（拿掉小卡時這行一起刪）
     if d == 'beast': sub(r'</body>', '<script defer src="../beast/off.js"></script>\n</body>')  # 離線版，只有從主畫面打開才動
     if d in ('draw', 'stars'): sub(r'</body>', f'<script defer src="../offline.js" data-k="{d}"></script>\n</body>')  # 抽塔羅、星盤的離線版，同樣只有從主畫面打開才動
     os.makedirs(f'{R}/{d}', exist_ok=True); open(f'{R}/{d}/index.html', 'w').write(s)

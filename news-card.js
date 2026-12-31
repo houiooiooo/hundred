@@ -1,6 +1,6 @@
 /* 百千NEWS（主編 2026-12-31「進首頁是不是要跳出一個百千NEWS」）：首頁和百千世界（world/）跳出的小卡，台北時間 12/31、1/1 兩天，1/2 00:00 自己不再出現。
    右上角 × 或點卡片外面就關，關掉後同一台裝置不再跳（localStorage「hundred-news」）。兩邊共用。先看用 ?news=1。
-   整個拿掉：刪這個檔、index.html 和 world/index.html 各一行 script、img/news/。下次有新消息：改 ID、時間、ITEMS。 */
+   整個拿掉：刪這個檔、index.html 和 world/index.html 各一行 script、img/news/。下次有新消息：改 ID、時間、ITEMS。 改了內容要把那兩行 script 後面的 ?3 加一，不然剛看過的人會拿到舊的。 */
 (function(){
   var ID = '2027-ny', FROM = Date.parse('2026-12-31T00:00:00+08:00'), TO = Date.parse('2027-01-02T00:00:00+08:00'), test = /[?&]news=1\b/.test(location.search), now = Date.now(), seen = null;
   // B：網站根目錄；IN：現在在百千世界裡
