@@ -1,10 +1,10 @@
-// 跨年煙火（主編 2026-12-31「做個煙火，這兩日限定，在整個百千世界放」）：台北時間 12/31、1/1 兩天，1/2 00:00 自己收掉。
+// 跨年煙火（主編 2026-12-31「做個煙火，這兩日限定，在整個百千世界放」）：台北時間 12/31 00:00 起；同一天 15:36 他改「放到1月11日的1:11分好了」，2027-01-11 01:11 自己收掉。
 // 整個拿掉：刪這個檔、app.js 的 import、stage.js 的 this.fire 那一句。先看用 ?fw=1，關掉用 ?fw=0。
 // 沒有聲音。路、書世界、動物世界、家（屋子外面）。每一朵是一個 mesh、一次繪製；同時最多六朵；畫面沒在畫就不算時間。
 import * as T from '../vendor/three.js';
 import { stage } from './stage.js';
 
-const FROM = Date.parse('2026-12-31T00:00:00+08:00'), TO = Date.parse('2027-01-02T00:00:00+08:00'), NOON = Date.parse('2027-01-01T00:00:00+08:00'), Q = new URLSearchParams(location.search).get('fw');
+const FROM = Date.parse('2026-12-31T00:00:00+08:00'), TO = Date.parse('2027-01-11T01:11:00+08:00'), NOON = Date.parse('2027-01-01T00:00:00+08:00'), Q = new URLSearchParams(location.search).get('fw');
 const open = () => Q === '0' ? false : Q === '1' || Date.now() >= FROM && Date.now() < TO, big = () => { const d = Date.now() - NOON; return d >= 0 && d < 3e5; }; // 1/1 00:00 起五分鐘放得密一點
 const calm = matchMedia?.('(prefers-reduced-motion:reduce)').matches, R1 = Math.random, rr = (a, b) => a + (b - a) * R1(), of = L => L[Math.floor(R1() * L.length)], TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 

@@ -1,8 +1,8 @@
-/* 百千NEWS（主編 2026-12-31「進首頁是不是要跳出一個百千NEWS」）：首頁和百千世界（world/）跳出的小卡，台北時間 12/31、1/1 兩天，1/2 00:00 自己不再出現。
+/* 百千NEWS（主編 2026-12-31「進首頁是不是要跳出一個百千NEWS」）：首頁和百千世界（world/）跳出的小卡，跟煙火一起，台北時間 2027-01-11 01:11 自己不再出現；放歌那一則 1/2 00:00 先拿掉。
    右上角 × 或點卡片外面就關，關掉後同一台裝置不再跳（localStorage「hundred-news」）。兩邊共用。先看用 ?news=1。
-   整個拿掉：刪這個檔、index.html 和 world/index.html 各一行 script、img/news/。下次有新消息：改 ID、時間、ITEMS。 改了內容要把那兩行 script 後面的 ?3 加一，不然剛看過的人會拿到舊的。 */
+   整個拿掉：刪這個檔、index.html 和 world/index.html 各一行 script、img/news/。下次有新消息：改 ID、時間、ITEMS。 改了內容要把那兩行 script 後面的數字加一，不然剛看過的人會拿到舊的。 */
 (function(){
-  var ID = '2027-ny', FROM = Date.parse('2026-12-31T00:00:00+08:00'), TO = Date.parse('2027-01-02T00:00:00+08:00'), test = /[?&]news=1\b/.test(location.search), now = Date.now(), seen = null;
+  var ID = '2027-ny', FROM = Date.parse('2026-12-31T00:00:00+08:00'), TO = Date.parse('2027-01-11T01:11:00+08:00'), test = /[?&]news=1\b/.test(location.search), now = Date.now(), seen = null;
   // B：網站根目錄；IN：現在在百千世界裡
   var B = new URL('.', document.currentScript.src).href, IN = location.href.indexOf(B + 'world/') === 0, via = null;
   try { seen = localStorage.getItem('hundred-news'); via = sessionStorage.getItem('hundred-news-via'); if (IN) sessionStorage.removeItem('hundred-news-via'); } catch (e) {}
@@ -11,10 +11,11 @@
   function L(zh, en){ return '<span data-l="zh">' + zh + '</span><span data-l="en">' + en + '</span>'; }
   var MAP = 'https://www.google.com/maps/search/?api=1&query=25.126875,121.487308';
   var ITEMS = [
-    '<a class="hn-i" href="world/"><img src="img/news/2027-fire-s.webp" alt="" width="96" height="124"><div><h3>' + L('百千世界放煙火', 'Fireworks in Hundred World') + '</h3><p>' + L('12/31 和 1/1，只有這兩天。<br>路上、書裡、動物世界都有。', '31 Dec and 1 Jan, two days only.<br>Over the road, the book and the animals.') + '</p></div></a>',
+    '<a class="hn-i" href="world/"><img src="img/news/2027-fire-s.webp" alt="" width="96" height="124"><div><h3>' + L('百千世界放煙火', 'Fireworks in Hundred World') + '</h3><p>' + L('放到 1/11 凌晨 1:11。<br>路上、書裡、動物世界都有。', 'Until 1:11 am, 11 January, Taipei time.<br>Over the road, the book and the animals.') + '</p></div></a>',
     '<div class="hn-i"><button type="button" class="hn-p"><img src="img/news/2027-poster-s.webp" alt="" width="96" height="124"></button><div><h3>' + L('元旦清晨，四系統跨年', 'New Year\'s dawn, four sound systems') + '</h3><p>' + L('1/1（五）', 'Fri 1 Jan') + '<br><a href="' + MAP + '" target="_blank" rel="noopener">' + L('關渡', 'Guandu') + '</a>' + L('，鋰烯惡魔舞台', ', Lithium Soundsystem stage') + '</p><small>DJ IOO 04:30<br>' + L('自由入場，隨心付費', 'Free entry, pay what you want') + '</small></div></div>',
     '<a class="hn-i" href="world/#hall"><img src="img/news/2027-art-s.webp" alt="" width="96" height="124"><div><h3>' + L('新作品上線', 'New work') + '</h3><p>' + L('隨機在美術館刊出。<br>這期作品依然是無題，開放詮釋。', 'Turns up at random in the museum.<br>Untitled again, open to interpretation.') + '</p></div></a>'
   ];
+  if (now >= Date.parse('2027-01-02T00:00:00+08:00')) ITEMS.splice(1, 1); // 放歌那一則，過了就不掛
   ITEMS = ITEMS.map(function(h){ return h.replace(/(src|href)="(?!https?:)/g, '$1="' + B); });
   var css = 'html[data-lang=zh] .hn [data-l=en],html[data-lang=en] .hn [data-l=zh]{display:none!important}.hn{position:fixed;right:24px;bottom:24px;z-index:900;width:384px;max-width:calc(100vw - 28px);background:#f5f2ed;color:#1a1a1a;border:1px solid #1a1a1a;box-shadow:0 14px 44px rgba(20,18,14,.28);opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);line-height:1.7;display:flex;flex-direction:column;max-height:min(600px,calc(100vh - 110px));max-height:min(600px,calc(100svh - 110px))}'
     + '.hn.on{opacity:1;transform:none}.hn-h{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 0 0 18px;height:54px;border-bottom:1px solid #1a1a1a}.hn-h h2{font-size:1.18rem;font-weight:700;letter-spacing:.12em;line-height:1}.hn-h h2 i{font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:600;font-size:1.32rem;letter-spacing:.14em;margin-left:.1em}'
@@ -35,7 +36,7 @@
     function down(e){ if (big || el.contains(e.target) || e.target.id !== 'gl') return; e.preventDefault(); e.stopPropagation(); if (Date.now() - t0 > 800) shut(); }
     function key(e){ if (e.key !== 'Escape') return; if (big) { big.remove(); big = null; } else shut(); }
     el.querySelector('.hn-x').onclick = shut;
-    el.querySelector('.hn-p').onclick = function(){ setTimeout(function(){ big = document.createElement('div'); big.className = 'hn-z'; big.innerHTML = '<img src="' + B + 'img/news/2027-poster.jpg" alt="">'; document.body.appendChild(big); }, 0); };
+    var p = el.querySelector('.hn-p'); if (p) p.onclick = function(){ setTimeout(function(){ big = document.createElement('div'); big.className = 'hn-z'; big.innerHTML = '<img src="' + B + 'img/news/2027-poster.jpg" alt="">'; document.body.appendChild(big); }, 0); };
     el.addEventListener('click', function(e){
       var a = e.target.closest('a'); if (!a || a.href.indexOf(B + 'world/') !== 0) return;
       if (!IN) { try { sessionStorage.setItem('hundred-news-via', '1'); } catch (x) {} return; }
