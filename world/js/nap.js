@@ -103,3 +103,5 @@ export class Wake {
   }
   stop() { this.on = false; this.g.visible = false; this.V.dog.fade.value = 0; this.V.dog.mesh.visible = true; }
 }
+
+export const lying = o => ({ K: frame(o, 'lie'), names: o.rest.map(r => r[0]) }); // 趴著的那一副骨頭：丸之屋廣場的司令台上也用（plaza.js）
