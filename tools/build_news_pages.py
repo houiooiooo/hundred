@@ -808,7 +808,7 @@ def toc(a, arts):
 
 
 def first_para(s, n=110):
-    p = next((q.strip() for q in re.split(r"\n\s*\n", str(s or "")) if q.strip()), "")
+    p = next((q.strip() for q in re.split(r"\n\s*\n", str(s or "")) if q.strip() and not re.fullmatch(r"【([圖音影]\d{1,2}|播放器|空)】", q.strip())), "")  # 放圖、短片的位置標記不當摘要
     p = INL_RE.sub(r"\1", re.sub(r"\s*\[\d{1,2}\]", "", p))
     return p if len(p) <= n else p[:n].rstrip() + "⋯"
 
