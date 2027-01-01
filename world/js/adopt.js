@@ -12,6 +12,9 @@ const AGE = { 貓: { CHILD: ['幼貓', 'kitten'], ADULT: ['成貓', 'adult'] }, 
 // 官方的「幼貓」是進來那天填的，等了一年以上就不寫年紀、也不畫成小貓（跟廣場一樣）
 export const color = q => en() ? hue(q.animal_colour) : String(q.animal_colour || '').trim(), young = q => q.animal_age === 'CHILD' && days(q) < 365, age = q => q.animal_age === 'CHILD' && !young(q) ? '' : AGE[q.animal_kind]?.[q.animal_age]?.[+en()] || '', sex = q => SEX[q.animal_sex]?.[+en()] || '', say = q => [color(q), sex(q), age(q)].filter(Boolean).join(en() ? ', ' : '・');
 export const pageOf = q => { const id = String(q.animal_subid || ''); return /^[A-Z0-9]{6,20}$/i.test(id) ? `https://www.pet.gov.tw/AnimalApp/AnnounceSingle.aspx?PageType=Adopt&AcNum=${b64(id)}&UT=${b64(/^[A-Z]+/.exec(id)?.[0] || 'VAAAG')}` : SITE; }; // 牠自己的那一頁
+// 場景裡的一隻 → 名單上真的在等家的一隻（主編 2027-01-01：「所有貓咪狗狗點下去都能連結到一隻狗狗貓貓或是幫助頁面」）。rx：花色接近的先挑；used：這一趟給過的不重複
+// 編號有所別代碼（VAAAG…）的，單頁網址對過官方的寫法；舊的純數字編號沒對過，有別隻就先不給
+export const sure = q => /^[A-Z]{3,}\d{6,}$/i.test(String(q.animal_subid || '')), near = (L, rx, used = new Set()) => { const id = q => String(q.animal_subid), P = L.filter(sure), A = P.filter(q => !used.has(id(q))), S = [A.filter(q => rx?.test(String(q.animal_colour || ''))), A, P, L].find(a => a.length) || [], q = S[Math.floor(Math.random() * S.length)]; if (q) used.add(id(q)); return q || null; };
 const ymd = () => { const d = taipei(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, '0')).join('-'); }, at = q => String(q.animal_opendate || '').slice(0, 10).replace(/\//g, '-');
 export const open_ = (L, today, kind = '貓') => L.filter(q => q.animal_kind === kind && +q.animal_shelter_pkid === 49 && q.animal_status === 'OPEN' && at(q) <= today); // 還在等飼主來找的，不列
 export const days = (q, today = ymd()) => { const n = Math.round((Date.parse(today) - Date.parse(at(q))) / 864e5); return n > 0 && n < 5500 ? n : 0; }, longest = L => L.reduce((a, q) => days(q) > (a ? days(a) : 0) ? q : a, null);

@@ -1,11 +1,11 @@
 // 丸之屋廣場：進出、手勢、小卡、公布欄（等家的狗，農業部開放資料直接讀）、捐款箱（主編 2026-12-31：「一樣可以連結讓狗狗被認養」「四間都放」「設計一些機制讓人理解相關資訊與議題但別說教」「把字都拿掉」「還是美感先行好嗎」：場景裡沒有字，點了才有小卡）。地方和狗在 plaza.js
 import { stage, clamp } from './stage.js';
 import { room } from './warm.js';
-import { openSheet, closeSheet, esc, toast } from './app.js';
+import { openSheet, closeSheet, esc } from './app.js';
 import { taipei } from './store.js';
 import { PlazaView, drawBoard, Pal } from './plaza.js';
 import { coatOf } from './dog-body.js';
-import { pageOf } from './cat-door.js';
+import { pageOf, near, sure } from './cat-door.js';
 
 let V, el, on = false, wait = 0; const $ = s => el.querySelector(s), en = () => self.bwLang?.get() === 'en';
 const CSS = '.pz-b{position:absolute;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;pointer-events:none;transition:opacity .3s}.pz-b .pill{pointer-events:auto;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%}.pz-b.off{opacity:0}.pz-b.off .pill{pointer-events:none}.pz p{margin:0 0 12px;line-height:1.7}.pz h2 small{font:500 14px/1.5 var(--zh);opacity:.65;margin-left:8px}.pz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}.pz-g a{display:block;border-radius:14px;overflow:hidden;background:#fffaf0;color:var(--ink);text-decoration:none;box-shadow:0 1px 8px rgba(60,40,20,.14)}.pz-g i{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1;background:#e3e2c6;color:#5b563c;font:600 19px/1.4 var(--zh);overflow:hidden}.pz-g i span{font-weight:500;font-size:15px}.pz-g i small{font:400 11.5px/1.4 var(--zh);opacity:.7}.pz-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.pz-g img.ok{opacity:1}.pz-g b{display:block;padding:9px 12px 0;font:600 14px/1.45 var(--zh)}.pz-g em{display:block;padding:1px 12px 11px;font:400 12.5px/1.5 var(--zh);opacity:.7}.pz-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pz-f .pill{box-shadow:none;text-decoration:none}.pz-f .pill:not(.dark){background:#efe7d8}.pz-d{display:grid;gap:10px}.pz-d a{display:grid;grid-template-columns:14px 1fr;gap:2px 12px;align-items:baseline;padding:14px 16px;border-radius:14px;background:#fffaf0;color:var(--ink);text-decoration:none;box-shadow:0 1px 8px rgba(60,40,20,.14)}.pz-d a i{width:12px;height:12px;border-radius:4px;background:var(--c)}.pz-d a b{font:600 16px/1.5 var(--zh)}.pz-d a span{grid-column:2;font:400 13.5px/1.6 var(--zh);opacity:.75}';
@@ -25,26 +25,28 @@ export const bodyOf = q => { const n = num(q.animal_subid), pup = young(q), size
 let L0 = null, busy = null; async function arrive() {
   const L = L0 = await (busy ||= ask().catch(() => null).finally(() => { busy = null; })); if (!on || !V) return; drawBoard(V.A, L);
   if (!L) { if (!V.shy) await V.guests([{ kind: 'mix', coat: 'yelwhite', size: .92, shy: 1 }]); return; } // 讀不到資料的時候，只留那隻怕生的
-  const S = seen(), here = new Set(L.map(q => String(q.animal_subid))), gone = Object.keys(S).filter(k => !here.has(k)), rest = L.slice(1), pick = []; for (let i = 0; i < 40 && pick.length < 3 && rest.length; i++) { const q = rest[Math.floor(Math.random() * rest.length)]; if (!pick.includes(q) && (i > 24 || !pick.some(p => p.animal_colour === q.animal_colour))) pick.push(q); }
-  await V.guests([{ ...bodyOf(L[0]), first: 1 }, ...pick.slice(1).map(bodyOf), ...(pick[0] ? [{ ...bodyOf(pick[0]), shy: 1 }] : [])]); V.dent(gone); if (!on) return; for (const q of [L[0], ...pick]) S[q.animal_subid] = 1; const K = Object.keys(S).slice(-24); keep(Object.fromEntries(K.map(k => [k, 1])));
+  pair = new Map(); used = new Set(); const S = seen(), here = new Set(L.map(q => String(q.animal_subid))), gone = Object.keys(S).filter(k => !here.has(k)), rest = L.slice(1), pick = []; for (let i = 0; i < 40 && pick.length < 3 && rest.length; i++) { const q = rest[Math.floor(Math.random() * rest.length)]; if (!pick.includes(q) && (i > 24 || !pick.some(p => p.animal_colour === q.animal_colour))) pick.push(q); }
+  await V.guests([{ ...bodyOf(L[0]), first: 1 }, ...pick.slice(1).map(bodyOf), ...(pick[0] ? [{ ...bodyOf(pick[0]), shy: 1 }] : [])]); V.dent(gone); if (!on) return; for (const q of [L[0], ...pick]) { S[q.animal_subid] = 1; used.add(String(q.animal_subid)); } const K = Object.keys(S).slice(-24); keep(Object.fromEntries(K.map(k => [k, 1])));
 }
 
 // ── 點到什麼 ──
 export function tap(k) {
-  clearTimeout(wait); const later = (f, ms = 850) => { $('.pz-b').classList.add('off'); wait = setTimeout(() => on && f(), ms); };
-  if (k.ear) return say('', '耳朵剪一角，是結紮過的記號。', '', 1); if (k.mat) { V.look(k); return later(() => { const S = seen(); delete S[k.mat]; keep(S); say('', '牠不在名單上了。'); }); }
-  V.look(k); if (k === 'board') return later(board, 560); if (k === 'box') return later(boxes, 560); if (k === 'maru') { V.bother(.3); return; }
-  if (k instanceof Pal) { if (k.o.gang) return later(() => V.at === k && tale('material-54'), 1100); if (k === V.shy && k.st !== 'near') { V.bother(.3); return later(() => say('', '牠怕生。先別動。')); } later(() => V.at === k && guest(k), 950); }
+  clearTimeout(wait); const later = (f, ms = 850) => { $('.pz-b').classList.add('off'); const w = wait = setTimeout(async () => { if (!L0 && busy) await Promise.race([busy, new Promise(r => setTimeout(r, 3000))]); on && w === wait && f(); }, ms); }; // 名單還在路上就等一下
+  if (k.ear) return later(() => say('', '耳朵剪一角，是結紮過的記號。', one(k.ear, 1), 1), 0); if (k.mat) { V.look(k); return later(() => { const S = seen(); delete S[k.mat]; keep(S); say('', '牠不在名單上了。', one(k.mat, 1)); }); }
+  V.look(k); if (k === 'board') return later(board, 560); if (k === 'box') return later(boxes, 560); if (k === 'maru') { V.bother(.3); return later(() => lives(k, en() ? 'This one has a home' : '這隻有家了', /虎斑/), 950); }
+  if (k instanceof Pal) { if (k.o.gang) return later(() => V.at === k && lives(k, en() ? 'The dog gang is resting' : '太狗幫在休息', HUES[k.o.coat]), 1100); if (k === V.shy && k.st !== 'near') { V.bother(.3); return later(() => say('', '牠怕生。先別動。', one(k))); } later(() => V.at === k && guest(k), 950); }
 }
 const off = () => { $('.pz-b').classList.remove('off'); V.look(null); }, shutBack = () => { if (on) off(); };
-const say = (h, p, f = '', stay) => { $('.pz-b').classList.add('off'); return openSheet(`<div class="pz">${h ? `<h2>${h}</h2>` : ''}<p>${p}</p>${f}</div>`, stay ? () => { if (on) $('.pz-b').classList.remove('off'); } : shutBack); };
+const say = (h, p, f = '', stay) => { $('.pz-b').classList.add('off'); const b = openSheet(`<div class="pz">${h ? `<h2>${h}</h2>` : ''}<p>${p}</p>${f}</div>`, stay ? () => { if (on) $('.pz-b').classList.remove('off'); } : shutBack), on_ = (s, k) => { const e = b.querySelector(s); if (e) e.onclick = () => tap(k); }; on_('[data-all]', 'board'); on_('[data-box]', 'box'); return b; };
 const days = q => { const m = /^(\d{4})[-/](\d\d?)[-/](\d\d?)/.exec(q.animal_opendate || ''); if (!m) return 0; const d = taipei(); return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(+m[1], m[2] - 1, +m[3])) / 864e5); }; // 從開放認養那天算到今天
 const wait_ = q => { const n = days(q); return n > 0 ? en() ? `Waiting for ${n.toLocaleString('en')} ${n > 1 ? 'days' : 'day'}` : `等了 ${n.toLocaleString('en')} 天` : en() ? 'Opened for adoption today' : '今天開放認養'; };
-function guest(p) { const q = p.o.q; if (!q) return say('', '牠過來了。'); const b = say(p.o.first ? esc(wait_(q)) : esc(who(q)), '同花色的樣子，不是牠本人。', `<div class="pz-f"><a class="pill dark" href="${esc(pageOf(q))}" target="_blank" rel="noopener noreferrer">看牠本人</a><button class="pill" data-all>今天全部</button></div>`); b.querySelector('[data-all]').onclick = () => tap('board'); }
-let D = null; async function tale(id) { // 太狗幫：跳小卡寫篇名，點了翻開〈細節〉；看完還在廣場
-  D = D || await fetch('books/book.json').then(r => r.json()).catch(() => null); const a = D?.a[id]; if (!a || !on) return; const k = await import('./books.js').catch(() => null); await k?.piece?.ready?.(); const e = k?.piece?.en?.(id); if (!on || k?.piece?.off?.(id)) return;
-  const b = say(e ? esc(e.t) : esc(a.t), '草地上有太狗幫在休息。', '<div class="pz-f"><button class="pill dark" data-go>讀這一篇</button></div>'); b.querySelector('[data-go]').onclick = async () => { closeSheet(); try { const t = await import('./tome.js'); if (k?.piece) t.source(k.piece); await t.readPage(id); } catch (e) { console.error(e); toast('這一篇打不開，再按一次'); } };
-}
+// 點哪一隻都到得了一隻真的在等家的狗；讀不到名單（裏世界一定讀不到）就給幫助頁面（主編 2027-01-01：「所有貓咪狗狗點下去都能連結到一隻狗狗貓貓或是幫助頁面，不用放我的作品沒關係」）
+let pair = new Map(), used = new Set(); const HUES = { black: /^黑色?$/, yellow: /^[黃米]/, darkbrindle: /虎斑/, brnpied: /[棕咖褐].*白|白.*[棕咖褐]|花/, red: /[棕咖褐紅]/, tan: /黑.*[黃棕咖褐]|[黃棕咖褐].*黑/ };
+const other = (k, rx) => { if (!L0) return null; if (!pair.has(k)) pair.set(k, near(L0, rx, used)); return pair.get(k); }; // 同一趟點同一隻，是同一隻
+const page = (q, t) => A_(esc(pageOf(q)), t, 1) + (sure(q) ? '' : A_(SITE, '官方認養網站')), help = () => `<div class="pz-f">${A_(SITE, '官方認養網站', 1)}${A_(HOW, '怎麼認養')}${A_(MAP, '台灣認養地圖')}<button class="pill" data-box>捐款給狗舍</button></div>`;
+const one = (k, tip) => { const q = k.o?.q; if (q) return `<div class="pz-f">${page(q, '看牠本人')}</div>`; const o = tip && other(k, HUES[k.o?.coat]); return o ? `<div class="pz-f">${page(o, '看一隻等家的狗')}</div>` : help(); }; // 小卡底下那一排
+function lives(k, h, rx) { const q = other(k, rx), z = en(); q ? say(h, z ? `Another dog is waiting for a home: ${esc(who(q)).toLowerCase()}. ${wait_(q)}.` : `等家的是另一隻：${esc(who(q))}，${wait_(q)}。`, `<div class="pz-f">${page(q, '去牠的認養頁')}<button class="pill" data-all>今天全部</button></div>`) : say(h, '等家的狗在這些網站上。', help()); } // 住在這裡的：說清楚等家的是另一隻
+function guest(p) { const q = p.o.q; if (!q) return say('', '牠過來了。', help()); say(p.o.first ? esc(wait_(q)) : esc(who(q)), '同花色的樣子，不是牠本人。', `<div class="pz-f">${page(q, '看牠本人')}<button class="pill" data-all>今天全部</button></div>`); }
 let g0 = null; const ptr = {
   down(e, P) { if (P.size === 2) { const [a, b] = [...P.values()]; g0 = { pinch: Math.hypot(a.x - b.x, a.y - b.y), z: V.zmW }; } else g0 = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now() }; },
   move(e, P) { if (!g0) return; if (g0.pinch) { if (P.size < 2) return; const [a, b] = [...P.values()]; V.zoom(clamp(g0.z * Math.hypot(a.x - b.x, a.y - b.y) / g0.pinch, 1, 7)); return; } const dx = e.clientX - g0.lx, dy = e.clientY - g0.ly; if (Math.hypot(e.clientX - g0.x, e.clientY - g0.y) > 7) g0.mv = 1; if (!g0.mv) return; V.drag(dx, dy); g0.lx = e.clientX; g0.ly = e.clientY; },

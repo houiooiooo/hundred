@@ -2,8 +2,8 @@
 import { stage, clamp } from './stage.js';
 import { room } from './warm.js';
 import { trip } from './fog.js';
-import { openSheet, closeSheet, esc, toast } from './app.js';
-import { ask, SITE, HOW, MAP, en, color, age, sex, say, pageOf, days, longest, met } from './adopt.js';
+import { openSheet, closeSheet, esc } from './app.js';
+import { ask, SITE, HOW, MAP, en, color, age, sex, say, pageOf, days, longest, met, near, sure } from './adopt.js';
 import { like } from './cat-kin.js';
 import { CatView } from './cat-house.js';
 
@@ -19,20 +19,25 @@ let cs = 0; const css = () => { if (cs) return; cs = 1; const s = document.creat
 export const view = () => V, dreaming = () => false, now = () => ({ a: V.azW }), wake = () => { }, show = async () => { };
 export function leave() { on = false; clearTimeout(wait); if (el) el.hidden = true; }
 // 等家的貓住進來：照當天的名單，等最久的那一隻一定在；三秒內問不到就先不放（主編 2026-12-31：「點他們就有資訊可以去」）
-async function homes(seed) { const L = await Promise.race([ask('貓').catch(() => null), new Promise(r => setTimeout(r, 3000))]); if (!L) return {}; const top = longest(L), S = L.map((q, i) => [q, Math.sin(seed * .001 + i * 12.9898 + String(q.animal_subid).charCodeAt(9)) * 43758.5 % 1]).sort((a, b) => a[1] - b[1]).map(q => q[0]).filter(q => q !== top && like(q)), pick = [], hu = new Set(); for (const q of S) { if (pick.length >= (Math.min(innerWidth, innerHeight) < 700 ? 2 : 3)) break; if (hu.has(q.animal_colour)) continue; hu.add(q.animal_colour); pick.push(q); } const all = [...(top && like(top) ? [top] : []), ...pick]; return { homes: all.map(q => ({ id: q.animal_subid, o: like(q), home: q, top: q === top })), gone: met('貓', L, all).length > 0 }; }
-const say_ = (h, p, btn = '') => { $('.den-b').classList.add('off'); return openSheet(`<div class="ad"><h2>${esc(h)}</h2>${p ? `<p>${esc(p)}</p>` : ''}${btn ? `<div class="ad-f">${btn}</div>` : ''}</div>`, () => { if (on) off(); }); }, link = (u, t, dark) => `<a class="pill${dark ? ' dark' : ''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
-function meet(k) { const q = k.home, z = en(); if (k.top && days(q)) return say_(z ? `Waiting for ${days(q)} days` : `等了 ${days(q)} 天`, '', link(pageOf(q), z ? 'Its adoption page' : '去牠的認養頁', 1)); say_(say(q), z ? 'Drawn from its colour only. Its own photo is on the adoption page.' : '這隻只照花色做，牠自己的照片在認養頁。', link(pageOf(q), z ? 'Its adoption page' : '去牠的認養頁', 1)); }
+async function homes(seed) { pair = new Map(); used = new Set(); const L = await Promise.race([ask('貓').catch(() => null), new Promise(r => setTimeout(r, 3000))]); if (!L) return {}; const top = longest(L), S = L.map((q, i) => [q, Math.sin(seed * .001 + i * 12.9898 + String(q.animal_subid).charCodeAt(9)) * 43758.5 % 1]).sort((a, b) => a[1] - b[1]).map(q => q[0]).filter(q => q !== top && like(q)), pick = [], hu = new Set(); for (const q of S) { if (pick.length >= (Math.min(innerWidth, innerHeight) < 700 ? 2 : 3)) break; if (hu.has(q.animal_colour)) continue; hu.add(q.animal_colour); pick.push(q); } const all = [...(top && like(top) ? [top] : []), ...pick]; used = new Set(all.map(q => String(q.animal_subid))); return { homes: all.map(q => ({ id: q.animal_subid, o: like(q), home: q, top: q === top })), gone: met('貓', L, all).length > 0 }; }
+const say_ = (h, p, btn = '', stay) => { $('.den-b').classList.add('off'); return openSheet(`<div class="ad"><h2>${esc(h)}</h2>${p ? `<p>${esc(p)}</p>` : ''}${btn ? `<div class="ad-f">${btn}</div>` : ''}</div>`, () => { if (on) stay ? $('.den-b').classList.remove('off') : off(); }); }, link = (u, t, dark) => `<a class="pill${dark ? ' dark' : ''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+const LATE = () => ask('貓').then(L => L, () => null), soon = ms => new Promise(r => setTimeout(r, ms, null));
+// 點哪一隻都到得了一隻真的在等家的貓；讀不到名單（裏世界一定讀不到）就給幫助頁面（主編 2027-01-01：「所有貓咪狗狗點下去都能連結到一隻狗狗貓貓或是幫助頁面，不用放我的作品沒關係」）
+let pair = new Map(), used = new Set(); const RX = [[/^黑色?$/, o => o.fur === '黑' && !o.p && !o.w], [/三花/, o => o.two], [/玳瑁|黑[黃橘]|[黃橘]黑/, o => o.p === 'tortie'], [/黑.*白|白.*黑/, o => o.fur === '黑'], [/^[黃橘米]/, o => /橘|奶油/.test(o.fur)], [/^白/, o => o.fur === '白'], [/^虎斑/, o => o.p && o.p !== 'point'], [/[灰藍]/, o => o.fur === '藍']], hue_ = o => RX.find(([, f]) => o && f(o))?.[0]; // 場景裡的花色 → 名單上找什麼花色
+async function other(k, rx) { const L = await Promise.race([LATE(), soon(3000)]); if (!L) return null; if (!pair.has(k)) pair.set(k, near(L, rx, used)); return pair.get(k); } // 同一趟點同一隻，是同一隻
+const help = z => link(SITE, z ? 'Official adoption site' : '官方認養網站', 1) + link(HOW, z ? 'How to adopt' : '怎麼認養') + link(MAP + 'cat', z ? 'Taiwan adoption map' : '台灣認養地圖'), since = q => days(q) ? en() ? `, waiting ${days(q).toLocaleString('en')} days` : `，等了 ${days(q).toLocaleString('en')} 天` : '';
+async function lives(k, h, rx, still) { const w = wait, q = await other(k, rx), stay = !!k.shy || V.at === 'two'; if (!on || w !== wait || !still()) return; const z = en(); // 住在這裡的：說清楚等家的是另一隻
+  q ? say_(h, z ? `Another cat is waiting for a home: ${say(q).toLowerCase()}${since(q)}.` : `等家的是另一隻：${say(q)}${since(q)}。`, link(pageOf(q), z ? 'Its adoption page' : '去牠的認養頁', 1), stay) : say_(h, z ? 'The cats waiting for a home are on these sites.' : '等家的貓在這些網站上。', help(z), stay); }
+async function tip(k, rx, h, p, more = '') { const w = wait, q = await other(k, rx); if (!on || w !== wait) return; const z = en(); say_(h, p, more + (q ? link(pageOf(q), z ? 'Meet a cat waiting for a home' : '看一隻等家的貓', !more) : help(z))); } // 小知識照舊，底下多一隻等家的
+function meet(k) { const q = k.home, z = en(), go = link(pageOf(q), z ? 'Its adoption page' : '去牠的認養頁', 1) + (sure(q) ? '' : link(SITE, z ? 'Official adoption site' : '官方認養網站')); if (k.top && days(q)) return say_(z ? `Waiting for ${days(q).toLocaleString('en')} days` : `等了 ${days(q).toLocaleString('en')} 天`, '', go); say_(say(q), z ? 'Drawn from its colour only. Its own photo is on the adoption page.' : '這隻只照花色做，牠自己的照片在認養頁。', go); }
 const TIP = 'https://www.tcapo.gov.taipei/News_Content.aspx?n=10457D24D71EC09E&sms=87415A8B9CE81B16&s=88342907A4A37AC3'; // 剪耳「公左母右」：臺北市動物保護處
-export function tap(k) { clearTimeout(wait); const later = f => { V.look(k); wait = setTimeout(() => on && V.at === k && f(), 950); };
-  if (k.ear) { V.look(k.ear); wait = setTimeout(() => on && (en() ? say_('A clipped ear means it has been neutered.', 'Males on the left, females on the right.', link(TIP, 'Taipei City Animal Protection Office')) : say_('剪掉一角的耳朵，是絕育過的記號。', '公的剪左耳，母的剪右耳。', link(TIP, '臺北市動物保護處'))), 500); return; }
-  if (k === 'gone') return void say_(en() ? 'No longer on the list' : '牠不在名單上了', ''); if (k.home) return later(() => meet(k));
-  if (k.tale) { V.look(k); wait = setTimeout(() => on && V.at === k && tale(k.tale), 950); return; } if (k === 'pc') { V.look('pc'); $('.den-b').classList.add('off'); setTimeout(() => on && adopt(), 520); return; } V.look(k); }
-let wait = 0, D = null; // 故事裡的貓：先動一下，再跳小卡寫篇名，點了才翻開；看完還在貓窩（主編 2026-12-31：「點到我的故事的貓則是文章」）
-async function tale(id) {
-  D = D || await fetch('books/book.json').then(r => r.json()).catch(() => null); const a = D?.a[id]; if (!a || !on) return; const k = await import('./books.js').catch(() => null); await k?.piece?.ready?.(); const e = k?.piece?.en?.(id); if (!on || k?.piece?.off?.(id)) return;
-  $('.den-b').classList.add('off'); const b = openSheet(`<div class="ad"><h2>${e ? esc(e.t) : esc(a.t)}</h2>${a.d ? `<p>${esc(e?.d || a.d)}</p>` : ''}<div class="ad-f"><button class="pill dark" data-go>讀這一篇</button></div></div>`, () => { if (on) off(); });
-  b.querySelector('[data-go]').onclick = async () => { closeSheet(); try { const t = await import('./tome.js'); if (k?.piece) t.source(k.piece); await t.readPage(id); } catch (e) { console.error(e); toast('這一篇打不開，再按一次'); } };
-}
+export function tap(k) { clearTimeout(wait); const later = (f, ms = 950, me = k) => { V.look(k); wait = setTimeout(() => on && V.at === me && f(), ms); };
+  if (k.ear) { const c = k.ear; V.look(c); wait = setTimeout(() => on && (en() ? tip(c, hue_(c.o), 'A clipped ear means it has been neutered.', 'Males on the left, females on the right.', link(TIP, 'Taipei City Animal Protection Office')) : tip(c, hue_(c.o), '剪掉一角的耳朵，是絕育過的記號。', '公的剪左耳，母的剪右耳。', link(TIP, '臺北市動物保護處'))), 500); return; }
+  if (k === 'gone') return void tip('gone', null, en() ? 'No longer on the list' : '牠不在名單上了', ''); if (k.home) return later(() => meet(k));
+  if (k === 'pc') { V.look('pc'); $('.den-b').classList.add('off'); setTimeout(() => on && adopt(), 520); return; }
+  if (k === 'ju' || k === 'mi') return later(() => lives(k, en() ? 'This one has a home' : '這隻有家了', k === 'ju' ? /^[黃橘]/ : /^黑色?$/, () => V.at === 'two'), 2300, 'two'); // 先讓牠們動一下
+  later(() => lives(k, k.shy ? en() ? 'This one is shy' : '牠怕生' : en() ? 'This one lives here' : '這隻住在這裡', hue_(k.o), () => V.at === k)); }
+let wait = 0;
 const off = () => { $('.den-b').classList.remove('off'); V.look(null); };
 let g0 = null; const ptr = {
   down(e, P) { V.stir(); if (P.size === 2) { const [a, b] = [...P.values()]; g0 = { pinch: Math.hypot(a.x - b.x, a.y - b.y), z: V.zmW }; } else g0 = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now() }; },
@@ -45,6 +50,8 @@ export const hand = () => ptr;
 // ── 等家的貓 ── 每次打開都重新問官方，不存、不補、讀不到就說讀不到
 // 照片還沒來、來不了的時候，格子裡寫花色和年紀，不留破圖（主編 2026-12-31：「想辦法解決」）
 export { pageOf } from './adopt.js'; // 廣場（plaza-door.js）從這裡拿
+export { near } from './adopt.js';
+export { sure } from './adopt.js';
 export const card = q => { const hu = color(q), ag = age(q); const u = String(q.album_file || ''), ok = /^https:\/\/([\w-]+\.)*gov\.tw\/[^\s"'<>]+$/i.test(u); return `<a href="${esc(pageOf(q))}" target="_blank" rel="noopener noreferrer"><i>${esc(hu)}${ag ? `<span>${esc(ag)}</span>` : ''}<small>照片在牠的認養頁</small>${ok ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</i><b>${esc([hu, sex(q), ag].filter(Boolean).join(en() ? ', ' : '・'))}</b></a>`; };
 export const foot = '<div class="ad-f"><a class="pill dark" href="' + SITE + '" target="_blank" rel="noopener noreferrer">官方認養網站</a><a class="pill" href="' + HOW + '" target="_blank" rel="noopener noreferrer">怎麼認養</a><a class="pill" href="' + MAP + 'cat" target="_blank" rel="noopener noreferrer">台灣認養地圖</a></div><p class="note">資料：農業部動物認領養開放資料，直接讀取</p>';
 export const list = (L, n) => `<div class="ad"><h2>等家的貓</h2><p><span>臺北市動物之家現在開放認養的貓。</span><br><span>點一隻，看牠在官方網站的那一頁。</span></p><div class="ad-g">${L.slice(0, n).map(card).join('')}</div>${L.length > n ? '<div class="ad-f"><button class="pill" data-more>再看一些</button></div>' : ''}${foot}</div>`;
