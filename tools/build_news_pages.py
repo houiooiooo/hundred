@@ -42,7 +42,7 @@ INL_RE = re.compile(r"\[([^\[\]\n]{1,80})\]\((https://[^\s()<>]+|mailto:[\w.+-]+
 
 
 def inlinks(h):
-    """正文句子裡的連結「[文字](https://…)」或 mailto（2027-01-01〈We're No Here〉起，與滑卡 news/index.html 的 inlinks 一致）。吃已經 esc 過的字串。"""
+    """正文句子裡的連結「[文字](https://…)」或 mailto（2027-01-01 起，與滑卡 news/index.html 的 inlinks 一致）。吃已經 esc 過的字串。"""
     return INL_RE.sub(lambda m: f'<a href="{m[2]}"' + (' target="_blank" rel="noopener"' if m[2].startswith("http") else "") + f">{m[1]}</a>", h)
 
 
@@ -257,7 +257,7 @@ def sound_html(a):
 
 
 def clip_html(c):
-    """本站的靜音短片（2027-01-01〈We're No Here〉起）：正文單獨一段「【影N】」＝該篇 clips 第 N 支 {src, poster, title, w, h}，只放本站 news/fig/ 的 mp4；自動循環、沒有聲音，按一下停／播。"""
+    """本站的靜音短片（2027-01-01 起）：正文單獨一段「【影N】」＝該篇 clips 第 N 支 {src, poster, title, w, h}，只放本站 news/fig/ 的 mp4；自動循環、沒有聲音，按一下停／播。"""
     R = r"^https://houiooiooo\.github\.io/hundred/news/fig/[\w.-]+\."
     if not isinstance(c, dict) or not re.match(R + "mp4$", c.get("src") or "") or not re.match(R + "(webp|jpg)$", c.get("poster") or ""):
         return ""
@@ -567,7 +567,7 @@ ul.list{list-style:none;padding:0}ul.list li{border-bottom:1px solid var(--line)
 # 停留欄的版面，只有放了作品的頁面才帶（舊期的頁不用重寫）
 CSS_ONE = ".work.one{margin:6px 0 18px}.work.one img{border-radius:0;background:none;max-height:88vh;object-fit:contain}.onet{margin:0 0 2px}.oneb{margin:0 0 14px;color:var(--ink2);font-size:15px}.onec{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--ink3)}.onec a{color:inherit}@media(max-width:640px){.work.one{margin-left:-22px;margin-right:-22px}.work.one.snd{margin-left:0;margin-right:0}.work.one.vid .vf{border-radius:0}}"
 
-# 排鬆的一篇（JSON 寫 "airy": true）：段距、行距拉開，手機上圖和短片滿版；只有用到的頁面才帶（2027-01-01〈We're No Here〉起，滑卡 news/index.html 有同名樣式）
+# 排鬆的一篇（JSON 寫 "airy": true）：段距、行距拉開，手機上圖和短片滿版；只有用到的頁面才帶（2027-01-01 起，滑卡 news/index.html 有同名樣式）
 CSS_AIRY = ".airy .body{line-height:2}.airy .body p{margin:0 0 26px}.airy .target{margin-bottom:24px}.airy .work{margin:38px 0 42px}.airy .target+.work{margin-top:0}.airy .work figcaption:empty{display:none}.airy .gap{height:64px}.airy .gap+.work{margin-top:0}.airy .work+.gap{height:30px}@media(max-width:640px){.airy .work{margin-left:-22px;margin-right:-22px}.airy .work img,.airy .work video{border-radius:0!important}.airy .work figcaption{padding:0 22px}}"
 
 MODE_JS = """<script>

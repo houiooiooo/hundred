@@ -204,7 +204,7 @@ window.hundredLangGuess = function(){
     return out + esc(t.slice(last));
   };
   const GO_RE = /^([^\n｜]{1,20})｜(https:\/\/houiooiooo\.github\.io\/hundred\/[\w\/#.?=&-]*)$/; // 正文單獨一段「文字｜本站網址」＝一顆按鈕（2026-12-23《百千世界如何玩？》起，與 tools/build_news_pages.py 一致）
-  const inlinks = h => h.replace(/\[([^\[\]\n]{1,80})\]\((https:\/\/[^\s()<>]+|mailto:[\w.+-]+@[\w.-]+)\)/g, (_, t, u) => '<a href="'+u+'"'+(u[0]==='h'?' target="_blank" rel="noopener"':'')+'>'+t+'</a>'); // 正文句子裡的連結「[文字](https://…)」或 mailto（2027-01-01〈We're No Here〉起，與 tools/build_news_pages.py 的 inlinks 一致）
+  const inlinks = h => h.replace(/\[([^\[\]\n]{1,80})\]\((https:\/\/[^\s()<>]+|mailto:[\w.+-]+@[\w.-]+)\)/g, (_, t, u) => '<a href="'+u+'"'+(u[0]==='h'?' target="_blank" rel="noopener"':'')+'>'+t+'</a>'); // 正文句子裡的連結「[文字](https://…)」或 mailto（2027-01-01 起，與 tools/build_news_pages.py 的 inlinks 一致）
   const paras = s => String(s ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean)
     .map(p=>/^### /.test(p) ? '<h4 class="chap sec" style="font-size:1.1em;font-weight:500;line-height:1.5;margin:28px 0 12px;letter-spacing:.02em">'+esc(p.slice(4).trim())+'</h4>' : /^## /.test(p) ? '<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">'+esc(p.slice(3).trim())+'</h3>'  : GO_RE.test(p) ? p.replace(GO_RE, (_, t, u) => '<p class="go"><a class="bkb" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' →</a></p>'): '<p>'+inlinks(esc(p)).replace(/\n/g,'<br>').replace(curX.lang === 'en' ? / ?\[(\d{1,2})\]/g : /\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>')+'</p>').join(''); // 「## 」章名（2026-12-08 起）
   const bodyHtml = s => {
