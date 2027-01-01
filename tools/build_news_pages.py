@@ -38,6 +38,14 @@ def when(x):
 URL_RE = re.compile(r"https?://[^\s<>\"'，。；：、（）「」『』【】《》〈〉！？\u3000]+")
 
 
+INL_RE = re.compile(r"\[([^\[\]\n]{1,80})\]\((https://[^\s()<>]+|mailto:[\w.+-]+@[\w.-]+)\)")
+
+
+def inlinks(h):
+    """正文句子裡的連結「[文字](https://…)」或 mailto（2027-01-01〈We're No Here〉起，與滑卡 news/index.html 的 inlinks 一致）。吃已經 esc 過的字串。"""
+    return INL_RE.sub(lambda m: f'<a href="{m[2]}"' + (' target="_blank" rel="noopener"' if m[2].startswith("http") else "") + f">{m[1]}</a>", h)
+
+
 GO_RE = re.compile(r"([^\n｜]{1,20})｜(https://houiooiooo\.github\.io/hundred/[\w/#.?=&-]*)")
 
 
@@ -74,7 +82,7 @@ def paras(s):
         if g:  # 正文裡單獨一段「文字｜本站網址」＝一顆按鈕（2026-12-23《百千世界如何玩？》起，與滑卡 news/index.html 的 paras 一致）
             out.append(f'<p class="go"><a class="bkb" href="{esc(g[2])}" target="_blank" rel="noopener">{esc(g[1])} →</a></p>')
             continue
-        p = esc(p).replace("\n", "<br>")
+        p = inlinks(esc(p)).replace("\n", "<br>")
         p = re.sub(r" ?\[(\d{1,2})\]" if EN else r"\[(\d{1,2})\]", r'<sup class="fn">\1</sup>', p)
         out.append(f"<p>{p}</p>")
     return "".join(out)
@@ -248,6 +256,16 @@ def sound_html(a):
             f'style="width:100%;display:block"></audio><figcaption>{esc(a.get("caption") or "")}</figcaption></figure>')
 
 
+def clip_html(c):
+    """本站的靜音短片（2027-01-01〈We're No Here〉起）：正文單獨一段「【影N】」＝該篇 clips 第 N 支 {src, poster, title, w, h}，只放本站 news/fig/ 的 mp4；自動循環、沒有聲音，按一下停／播。"""
+    R = r"^https://houiooiooo\.github\.io/hundred/news/fig/[\w.-]+\."
+    if not isinstance(c, dict) or not re.match(R + "mp4$", c.get("src") or "") or not re.match(R + "(webp|jpg)$", c.get("poster") or ""):
+        return ""
+    return (f'<figure class="work clip"><video src="{esc(c["src"])}" poster="{esc(c["poster"])}" width="{int(c["w"])}" height="{int(c["h"])}" aria-label="{esc(c.get("title") or "短片")}" '
+            f'autoplay muted loop playsinline preload="metadata" onclick="this.paused?this.play():this.pause()" style="display:block;width:100%;height:auto;border-radius:6px;background:#000"></video>'
+            + (f'<figcaption>{esc(c["caption"])}</figcaption>' if c.get("caption") else "") + "</figure>")
+
+
 def spotify_list(o):
     """該篇 spotify 欄：歌曲網址字串，或 {url, caption}；可放多首。"""
     v = o.get("spotify") or []
@@ -390,11 +408,20 @@ def inner(o):
     if o.get("pre"):  # 讀前小卡：正文前的獨立導讀（2026-11-18《世界的晶片》兩集試行）
         h.append(f'<aside class="pre"><div class="pret">{"Before you read" if EN else "讀前｜這篇在說什麼"}</div>{paras(o["pre"])}</aside>')
     snds = o.get("sounds") or []
-    if inline or re.search(r"(?m)^【(播放器|音\d{1,2})】$", str(o.get("body") or "")):
+    clips = o.get("clips") or []
+    if inline or re.search(r"(?m)^【(播放器|空|[音影]\d{1,2})】$", str(o.get("body") or "")):
         chunk = []
         for p in re.split(r"\n\s*\n", str(o.get("body") or "")):
             m = re.fullmatch(r"【圖(\d{1,2})】", p.strip())
             ms = re.fullmatch(r"【音(\d{1,2})】", p.strip())
+            mc = re.fullmatch(r"【影(\d{1,2})】|【空】", p.strip())
+            if mc:  # 本站靜音短片「【影N】」、換場景留白「【空】」（2027-01-01 起）
+                if chunk:
+                    h.append(body_html("\n\n".join(chunk)))
+                    chunk = []
+                k = int(mc.group(1) or 0)
+                h.append('<div class="gap" aria-hidden="true"></div>' if not k else clip_html(clips[k - 1]) if k <= len(clips) else "")
+                continue
             if ms:  # 現場錄音小播放器（2026-12-12 起；資料在該篇 sounds 欄）
                 if chunk:
                     h.append(body_html("\n\n".join(chunk)))
@@ -428,7 +455,7 @@ def inner(o):
     src = o.get("source") or {}
     if re.match(r"^https?://", src.get("url") or ""):
         h.append(f'<div class="src">{"Source: " if EN else "來源："}<a href="{esc(src["url"])}" rel="noopener">{esc(src.get("title") or src["url"])}</a></div>')
-    return "".join(h)
+    return f'<div class="airy">{"".join(h)}</div>' if o.get("airy") else "".join(h)  # airy：這一篇排鬆一點（2027-01-01 起，樣式 CSS_AIRY）
 
 
 def sections(x):
@@ -539,6 +566,9 @@ ul.list{list-style:none;padding:0}ul.list li{border-bottom:1px solid var(--line)
 
 # 停留欄的版面，只有放了作品的頁面才帶（舊期的頁不用重寫）
 CSS_ONE = ".work.one{margin:6px 0 18px}.work.one img{border-radius:0;background:none;max-height:88vh;object-fit:contain}.onet{margin:0 0 2px}.oneb{margin:0 0 14px;color:var(--ink2);font-size:15px}.onec{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--ink3)}.onec a{color:inherit}@media(max-width:640px){.work.one{margin-left:-22px;margin-right:-22px}.work.one.snd{margin-left:0;margin-right:0}.work.one.vid .vf{border-radius:0}}"
+
+# 排鬆的一篇（JSON 寫 "airy": true）：段距、行距拉開，手機上圖和短片滿版；只有用到的頁面才帶（2027-01-01〈We're No Here〉起，滑卡 news/index.html 有同名樣式）
+CSS_AIRY = ".airy .body{line-height:2}.airy .body p{margin:0 0 26px}.airy .target{margin-bottom:24px}.airy .work{margin:38px 0 42px}.airy .target+.work{margin-top:0}.airy .work figcaption:empty{display:none}.airy .gap{height:64px}.airy .gap+.work{margin-top:0}.airy .work+.gap{height:30px}@media(max-width:640px){.airy .work{margin-left:-22px;margin-right:-22px}.airy .work img,.airy .work video{border-radius:0!important}.airy .work figcaption{padding:0 22px}}"
 
 MODE_JS = """<script>
 /* 日夜：依台北日出日落自動切換；按「日」「夜」手動切換，維持到下一次日出或日落 */
@@ -699,7 +729,7 @@ def _page(title, desc, canonical, body, og=None, ld=None, tags_btn=False, alt_ta
 <meta property="og:type" content="article">
 <meta property="og:url" content="{esc(canonical)}">
 {img}
-<style>{CSS}{CSS_ONE if 'class="onet"' in body else ''}</style>
+<style>{CSS}{CSS_ONE if 'class="onet"' in body else ''}{CSS_AIRY if 'class="airy"' in body else ''}</style>
 {ld_tag(ld)}<link rel="alternate" type="application/rss+xml" title="百千報 The Hundred" href="{SITE}news/feed.xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
 {MODE_JS}
@@ -779,7 +809,7 @@ def toc(a, arts):
 
 def first_para(s, n=110):
     p = next((q.strip() for q in re.split(r"\n\s*\n", str(s or "")) if q.strip()), "")
-    p = re.sub(r"\s*\[\d{1,2}\]", "", p)
+    p = INL_RE.sub(r"\1", re.sub(r"\s*\[\d{1,2}\]", "", p))
     return p if len(p) <= n else p[:n].rstrip() + "⋯"
 
 

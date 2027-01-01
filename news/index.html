@@ -52,6 +52,7 @@
   h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:23px;line-height:1.5;margin:0 0 14px}
   .target{font-size:13px;color:var(--ink2);border-left:2px solid var(--seal);padding-left:10px;margin:0 0 14px}
   .work{margin:6px 0 22px}.work img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;border-radius:6px}.work figcaption{font-size:12px;line-height:1.6;color:var(--ink2);margin-top:8px}.work figcaption a{color:var(--ink2)}.vid .vf{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .airy .body{line-height:2}.airy .body p{margin:0 0 26px}.airy .target{margin-bottom:24px}.airy .work{margin:38px 0 42px}.airy .target+.work{margin-top:0}.airy .work figcaption:empty{display:none}.airy .gap{height:64px}.airy .gap+.work{margin-top:0}.airy .work+.gap{height:30px} /* 排鬆的一篇（JSON airy），與 tools/build_news_pages.py 的 CSS_AIRY 一致 */
   .work.one{margin:4px -22px 18px}.work.one img{border-radius:0;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}.work.one.vid .vf{border-radius:0}.onet{margin:0 0 2px}.oneb{margin:0 0 14px;color:var(--ink2);font-size:15px}.onec{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--ink3)}.onec a{color:inherit}@media(min-width:645px){.work.one{margin-left:0;margin-right:0}}
   .pre{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--seal);border-radius:8px;padding:12px 16px 0;margin:4px 0 22px;font-size:15px;line-height:1.8;color:var(--ink2)}
   .pre .pret{font-size:12px;font-weight:600;color:var(--seal);letter-spacing:.12em;margin-bottom:6px}
@@ -203,8 +204,9 @@ window.hundredLangGuess = function(){
     return out + esc(t.slice(last));
   };
   const GO_RE = /^([^\n｜]{1,20})｜(https:\/\/houiooiooo\.github\.io\/hundred\/[\w\/#.?=&-]*)$/; // 正文單獨一段「文字｜本站網址」＝一顆按鈕（2026-12-23《百千世界如何玩？》起，與 tools/build_news_pages.py 一致）
+  const inlinks = h => h.replace(/\[([^\[\]\n]{1,80})\]\((https:\/\/[^\s()<>]+|mailto:[\w.+-]+@[\w.-]+)\)/g, (_, t, u) => '<a href="'+u+'"'+(u[0]==='h'?' target="_blank" rel="noopener"':'')+'>'+t+'</a>'); // 正文句子裡的連結「[文字](https://…)」或 mailto（2027-01-01〈We're No Here〉起，與 tools/build_news_pages.py 的 inlinks 一致）
   const paras = s => String(s ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean)
-    .map(p=>/^### /.test(p) ? '<h4 class="chap sec" style="font-size:1.1em;font-weight:500;line-height:1.5;margin:28px 0 12px;letter-spacing:.02em">'+esc(p.slice(4).trim())+'</h4>' : /^## /.test(p) ? '<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">'+esc(p.slice(3).trim())+'</h3>'  : GO_RE.test(p) ? p.replace(GO_RE, (_, t, u) => '<p class="go"><a class="bkb" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' →</a></p>'): '<p>'+esc(p).replace(/\n/g,'<br>').replace(curX.lang === 'en' ? / ?\[(\d{1,2})\]/g : /\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>')+'</p>').join(''); // 「## 」章名（2026-12-08 起）
+    .map(p=>/^### /.test(p) ? '<h4 class="chap sec" style="font-size:1.1em;font-weight:500;line-height:1.5;margin:28px 0 12px;letter-spacing:.02em">'+esc(p.slice(4).trim())+'</h4>' : /^## /.test(p) ? '<h3 class="chap" style="font-size:1.3em;font-weight:500;line-height:1.5;margin:36px 0 16px;letter-spacing:.02em">'+esc(p.slice(3).trim())+'</h3>'  : GO_RE.test(p) ? p.replace(GO_RE, (_, t, u) => '<p class="go"><a class="bkb" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' →</a></p>'): '<p>'+inlinks(esc(p)).replace(/\n/g,'<br>').replace(curX.lang === 'en' ? / ?\[(\d{1,2})\]/g : /\[(\d{1,2})\]/g,'<sup class="fn">$1</sup>')+'</p>').join(''); // 「## 」章名（2026-12-08 起）
   const bodyHtml = s => {
     const ps = String(s ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
     const i = ps.findIndex(p => /^(背景|小筆記|一眼看懂)｜|^(Background|Note|At a glance) \| /.test(p)); // 「小筆記｜」「一眼看懂｜」方框（2026-12-13 第 43 期起）
@@ -319,7 +321,9 @@ window.hundredLangGuess = function(){
     const inl = new Set(bps.map(p => (p.match(/^【圖(\d{1,2})】$/)||[])[1]).filter(Boolean).map(Number));
     const snds = [].concat(o.sounds||[]); // 現場錄音小播放器：正文單獨一段「【音N】」（2026-12-12 起，與 tools/build_news_pages.py 一致）
     const sndHtml = a => (a && /^https:\/\/houiooiooo\.github\.io\/hundred\/news\/snd\/[\w.-]+\.mp3$/.test(a.src||'')) ? '<figure class="work snd"><audio controls preload="none" src="'+esc(a.src)+'" title="'+esc(a.title||'現場錄音')+'" style="width:100%;display:block"></audio><figcaption>'+esc(a.caption||'')+'</figcaption></figure>' : '';
-    const hasMark = inl.size || bps.includes('【播放器】') || bps.some(p => /^【音\d{1,2}】$/.test(p));
+    // 本站靜音短片「【影N】」（該篇 clips 欄）、換場景留白「【空】」（2027-01-01 起，與 tools/build_news_pages.py 一致）
+    const clipHtml = c => (c && /^https:\/\/houiooiooo\.github\.io\/hundred\/news\/fig\/[\w.-]+\.mp4$/.test(c.src||'') && /^https:\/\/houiooiooo\.github\.io\/hundred\/news\/fig\/[\w.-]+\.(webp|jpg)$/.test(c.poster||'')) ? '<figure class="work clip"><video src="'+esc(c.src)+'" poster="'+esc(c.poster)+'" width="'+(+c.w)+'" height="'+(+c.h)+'" aria-label="'+esc(c.title||'短片')+'" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;height:auto;border-radius:6px;background:#000"></video>'+(c.caption?'<figcaption>'+esc(c.caption)+'</figcaption>':'')+'</figure>' : '';
+    const hasMark = bps.some(p => /^【(空|影\d{1,2})】$/.test(p)) || inl.size || bps.includes('【播放器】') || bps.some(p => /^【音\d{1,2}】$/.test(p));
     figs.forEach((fg, i) => { if(!inl.has(i+1)) h += figHtml(fg); });
     if(o.video && /^https:\/\/(www\.nfb\.ca|www\.youtube-nocookie\.com|player\.vimeo\.com)\//.test(o.video.embed||'')){ // 影片作品（2026-11-26 夜刊起：只嵌官方播放器）
       let cap = esc(o.video.caption||''); const vu = safeUrl(o.video.href); if(vu) cap += '　<a href="'+esc(vu)+'" target="_blank" rel="noopener">'+T('官方頁面','Official page')+'</a>';
@@ -350,6 +354,8 @@ window.hundredLangGuess = function(){
         const m = p.match(/^【圖(\d{1,2})】$/), ms = p.match(/^【音(\d{1,2})】$/);
         if(m){ flush(); h += figHtml(figs[Number(m[1])-1]); }
         else if(ms){ flush(); h += sndHtml(snds[Number(ms[1])-1]); }
+        else if(p === '【空】'){ flush(); h += '<div class="gap" aria-hidden="true"></div>'; }
+        else if(/^【影\d{1,2}】$/.test(p)){ flush(); h += clipHtml([].concat(o.clips||[])[Number(p.slice(2,-1))-1]); }
         else if(p === '【播放器】'){ flush(); const a = o.audio || {};
           if(/^https:\/\/player-widget\.mixcloud\.com\/widget\/iframe\//.test(a.embed||'')){
             let cap = esc(a.caption||''); const au = safeUrl(a.href); if(au) cap += '　<a href="'+esc(au)+'" target="_blank" rel="noopener">'+esc(a.href_label||'歌單')+'</a>';
@@ -370,7 +376,7 @@ window.hundredLangGuess = function(){
     h += svcHtml(o, key);
     h += metaHtml(o, key);
     if(o.title) h += worldHtml(key, '在百千世界裡讀這篇');
-    return {label, html:h};
+    return {label, html: o.airy ? '<div class="airy">'+h+'</div>' : h};
   }
 /* 分享到 IG 限動：複製這篇的網址，再把直式限動圖交給手機的分享選單（選 Instagram → 限時動態，再加「連結」貼紙貼上網址）。
      手機不支援分享圖片時，改成下載圖片＋複製網址。圖先在手機上畫好（story.js，畫什麼寫在 story.json），點下去才不會因為等待而被瀏覽器擋掉。

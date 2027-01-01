@@ -356,7 +356,8 @@ OWN_KNOWN = {frozenset({"20261128-0334", "20261222-1832"})}  # 〈百的某日�
 
 
 def runs(text):
-    t = re.sub(r"[\W_]+", "", MARK.sub("", text or "")).lower()
+    text = re.sub(r"\]\((?:https?|mailto):[^)\s]*\)|https?://[^\s，。；：、（）「」]+", "", text or "")  # 網址不算正文（2027-01-01：同一個合成獸連結被當成重複）
+    t = re.sub(r"[\W_]+", "", MARK.sub("", text)).lower()
     return {t[i:i + RUN_N] for i in range(len(t) - RUN_N + 1)}
 
 
