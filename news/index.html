@@ -52,6 +52,7 @@
   h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:23px;line-height:1.5;margin:0 0 14px}
   .target{font-size:13px;color:var(--ink2);border-left:2px solid var(--seal);padding-left:10px;margin:0 0 14px}
   .work{margin:6px 0 22px}.work img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;border-radius:6px}.work figcaption{font-size:12px;line-height:1.6;color:var(--ink2);margin-top:8px}.work figcaption a{color:var(--ink2)}.vid .vf{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .work.one{margin:4px -22px 18px}.work.one img{border-radius:0;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}.work.one.vid .vf{border-radius:0}.onet{margin:0 0 2px}.oneb{margin:0 0 14px;color:var(--ink2);font-size:15px}.onec{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--ink3)}.onec a{color:inherit}@media(min-width:645px){.work.one{margin-left:0;margin-right:0}}
   .pre{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--seal);border-radius:8px;padding:12px 16px 0;margin:4px 0 22px;font-size:15px;line-height:1.8;color:var(--ink2)}
   .pre .pret{font-size:12px;font-weight:600;color:var(--seal);letter-spacing:.12em;margin-bottom:6px}
   .pre p{margin:0 0 12px}
@@ -226,10 +227,10 @@ window.hundredLangGuess = function(){
   if(LG !== 'zh' && LG !== 'en') LG = window.hundredLangGuess();
   const T = (z, e) => curX.lang === 'en' ? e : z;
   // 欄名英譯照 tools/build_news_pages.py 的 COL_EN，改一邊要改另一邊
-  const COL_EN = {'新聞':'News','反方':'Counterpoint','入門':'Primer','意識科學':'Science of consciousness','刺青':'Tattoo','音樂':'Music','此刻':'Now','塔羅與占星':'Tarot & Astrology','百千':'Hundred','文學':'Literature','興趣的藝術':'Arts','遠方':'Far away','夜刊':'Night edition'};
+  const COL_EN = {'新聞':'News','反方':'Counterpoint','入門':'Primer','意識科學':'Science of consciousness','刺青':'Tattoo','音樂':'Music','此刻':'Now','塔羅與占星':'Tarot & Astrology','百千':'Hundred','文學':'Literature','興趣的藝術':'Arts','遠方':'Far away','作品':'Artwork','夜刊':'Night edition'};
   // 欄位標籤（2026-12-16 主編：每篇第一個標籤是它所在的欄，點了看同一欄全部）。規則照 tools/build_news_pages.py 的 column()／article_tags()，改一邊要改另一邊
-  const COLUMNS = ['新聞','反方','入門','意識科學','刺青','音樂','此刻','塔羅與占星','百千','文學','興趣的藝術','遠方','夜刊'];
-  const COLKEY = {news:'新聞',tattoo:'刺青',music:'音樂',own:'百千',craft:'興趣的藝術',lit:'文學',far:'遠方',now:'此刻',astro:'塔羅與占星'};
+  const COLUMNS = ['新聞','反方','入門','意識科學','刺青','音樂','此刻','塔羅與占星','百千','文學','興趣的藝術','遠方','作品','夜刊'];
+  const COLKEY = {news:'新聞',tattoo:'刺青',music:'音樂',own:'百千',craft:'興趣的藝術',lit:'文學',far:'遠方',now:'此刻',astro:'塔羅與占星',work:'作品'};
   const CON = ['反方','Counterpoint'];
   const seriesOf = s => String(s).split(/[：:（(・]/)[0].trim() || String(s);
   function colOf(key, o){
@@ -269,17 +270,41 @@ window.hundredLangGuess = function(){
   function svcHtml(o, key){
     if(curX.lang === 'en') return '';
     let k = o.service;
-    if(k == null){ const ts = Array.isArray(o.tags) ? o.tags : []; k = key === 'tattoo' ? 'tattoo' : (colOf(key, o) === '音樂' ? 'music' : ((key === 'astro' || ts.includes('塔羅') || ts.includes('占星')) ? 'tarot' : null)); }
+    if(k == null && key !== 'work'){ const ts = Array.isArray(o.tags) ? o.tags : []; k = key === 'tattoo' ? 'tattoo' : (colOf(key, o) === '音樂' ? 'music' : ((key === 'astro' || ts.includes('塔羅') || ts.includes('占星')) ? 'tarot' : null)); }
     if(!SVC[k]) return '';
     return '<aside class="bk"><div class="bkt">'+esc(SVC[k][0])+'</div><a class="bkb" href="'+esc(SVC[k][2])+'">'+esc(SVC[k][1])+' →</a></aside>';
   }
   // 百千世界：封面到那一期的路邊、每一篇到百千世界裡的同一篇（2026-12-23 主編：首頁、滑卡、最下端都要能連過去）
   const ROAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21c0-5 8-5 8-10S9 7 9 3"/><path d="M14 21c1-4 6-5 6-10S15 7 15 3"/></svg>';
   const worldHtml = (key, text) => curId && curX.lang !== 'en' ? '<a class="wl" href="../world/#'+esc(curId)+(key?'-'+esc(key):'')+'">'+ROAD+text+'</a>' : '';
+  // 作品欄（2027-01-01 主編定：夜刊併入日刊）：圖放滿一張卡、不裁，音樂與影片用官方播放器，下面只有作品名、作者・年份、兩三句、小字署名。照 tools/build_news_pages.py 的 work_player()／work_html()，改一邊要改另一邊
+  function workPlayer(url){
+    const u = String(url||'').trim();
+    const yt = u.match(/^https:\/\/(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)([\w-]{11})(?![\w-])/) || u.match(/^https:\/\/(?:www\.)?youtube-nocookie\.com\/embed\/([\w-]{11})(?![\w-])/) || u.match(/^https:\/\/youtu\.be\/([\w-]{11})(?![\w-])/);
+    const vm = u.match(/^https:\/\/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)(?:(?:\/|\?h=)([0-9a-f]+))?/);
+    const e = yt ? 'https://www.youtube-nocookie.com/embed/'+yt[1] : vm ? 'https://player.vimeo.com/video/'+vm[1]+(vm[2]?'?h='+vm[2]:'') : /^https:\/\/www\.nfb\.ca\/[^\s"<>]*embed/.test(u) ? u : '';
+    if(e) return '<figure class="work vid one"><div class="vf"><iframe src="'+esc(e)+'" title="'+T('播放器','Player')+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></figure>';
+    const fr = (src, hgt, t) => '<figure class="work snd"><iframe src="'+esc(src)+'" title="'+t+'" width="100%" height="'+hgt+'" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;display:block;border-radius:12px"></iframe></figure>';
+    const sp = u.match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-z]{2})?\/)?(track|album|episode)\/([A-Za-z0-9]{22})(?:[\/?#].*)?$/);
+    if(sp) return fr('https://open.spotify.com/embed/'+sp[1]+'/'+sp[2], sp[1]==='track'?152:352, 'Spotify');
+    if(/^https:\/\/bandcamp\.com\/EmbeddedPlayer\/(?:album|track)=\d+[\w=\/#.-]*$/.test(u)) return fr(u, 120, 'Bandcamp');
+    const sc = u.split('?')[0];
+    if(/^https:\/\/soundcloud\.com\/[\w-]+\/[\w-]+(?:\/s-[\w]+)?\/?$/.test(sc)) return fr('https://w.soundcloud.com/player/?url='+encodeURIComponent(sc)+'&color=%23b0342a&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&visual=false', 166, 'SoundCloud');
+    return '';
+  }
+  function workHtml(o){
+    const m = o.media || {}, u = String(m.url||'').trim(), by = [o.artist, o.year].filter(Boolean).join(T('，',', ')), su = o.source && safeUrl(o.source.url), nn = Array.isArray(o.notes) ? o.notes : [];
+    const small = [linkify(m.credit), su ? '<a href="'+esc(su)+'" target="_blank" rel="noopener">'+esc(o.source.title||su)+'</a>' : ''].filter(Boolean).join('<br>');
+    return (m.type === '圖' ? (/^https:\/\/[^\s"<>]+$/.test(u) ? '<figure class="work one"><img src="'+esc(u)+'" alt="'+esc(m.alt || [o.title, o.artist, o.year].filter(Boolean).join(', '))+'" decoding="async"></figure>' : '') : workPlayer(u))
+      + '<h2 class="onet">'+esc(o.title)+'</h2>' + (by ? '<p class="oneb">'+esc(by)+'</p>' : '') + bodyHtml(o.body)
+      + (nn.length ? '<details class="notes"><summary>'+T('附註（'+nn.length+'）','Notes ('+nn.length+')')+'</summary><ol>'+nn.map(t=>'<li>'+linkify(t)+'</li>').join('')+'</ol></details>' : '')
+      + (small ? '<p class="onec">'+small+'</p>' : '');
+  }
   function card(label, sub, o, key){
     if(!o) return null;
     if(o.tag) label = o.tag; if(o.sub != null) sub = o.sub; // 特輯可在欄位裡改卡片標籤
     let h = '<div class="tag"><b>'+esc(label)+'</b><span>'+esc(sub||'')+'</span></div>';
+    if(key === 'work') return {label, html: h + workHtml(o) + svcHtml(o, key) + metaHtml(o, key) + worldHtml(key, '在百千世界裡讀這篇')};
     if(o.title) h += '<h2>'+esc(o.title)+'</h2>';
     if(curX.lang === 'en' && o.untranslated) h += '<aside class="pre"><p>Hou Bai-Cian\'s own work is not translated. Please copy the Chinese and come to your own understanding of it.</p><p><button type="button" class="cpzh">Copy the Chinese text</button></p></aside>';
     if(o.target) h += '<div class="target">'+esc(o.target)+'</div>';
@@ -387,11 +412,11 @@ window.hundredLangGuess = function(){
     let items = [];
     if(night){ (x.items||[]).forEach((it,i) => { const c = card(it.tag, it.sub, it, 'n'+(i+1)); if(c) items.push(c); }); }
     else {
-      const ks = ['news','main','lesson','tattoo','music','own','craft','lit','far','now','astro'];
+      const ks = ['news','main','lesson','tattoo','music','own','craft','lit','far','now','astro','work'];
       const cs = [card(T('新聞','News'),T('值得知道','Worth knowing'),x.news,'news'), card(T('主食','Main'),x.main&&x.main.label||T('反方','Counterpoint'),x.main,'main'),
        card(T('主線','Thread'),x.lesson?(x.lesson.series||'')+(x.lesson.no?T('・第 '+x.lesson.no+' 課',', lesson '+x.lesson.no):''):'',x.lesson,'lesson'),
        card(T('刺青','Tattoo'),x.tattoo&&x.tattoo.topic||'',x.tattoo,'tattoo'), card(T('音樂','Music'),x.music&&x.music.topic||'',x.music,'music'),
-       card(T('百千','Hundred'),x.own&&x.own.kind||T('自己寫的',''),x.own,'own'), card(T('興趣的藝術','Arts'),x.craft&&x.craft.domain||'',x.craft,'craft'), card(T('文學','Literature'),x.lit&&x.lit.kind||T('讀',''),x.lit,'lit'), card(T('調味','Far away'),T('遠方',''),x.far,'far'), card(T('此刻','Now'),'',x.now,'now'), card(T('塔羅與占星','Tarot & Astrology'),x.astro&&x.astro.domain||'',x.astro,'astro')];
+       card(T('百千','Hundred'),x.own&&x.own.kind||T('自己寫的',''),x.own,'own'), card(T('興趣的藝術','Arts'),x.craft&&x.craft.domain||'',x.craft,'craft'), card(T('文學','Literature'),x.lit&&x.lit.kind||T('讀',''),x.lit,'lit'), card(T('調味','Far away'),T('遠方',''),x.far,'far'), card(T('此刻','Now'),'',x.now,'now'), card(T('塔羅與占星','Tarot & Astrology'),x.astro&&x.astro.domain||'',x.astro,'astro'), card(T('作品','Artwork'),'',x.work,'work')];
       // 期數 JSON 有 order（欄位名陣列）時照它排，沒寫的欄位接在後面；沒有 order 的舊期維持原順序
       const idx = ks.map((k,i)=>i);
       if(Array.isArray(x.order)) idx.sort((i,j)=>{const a=x.order.indexOf(ks[i]),b=x.order.indexOf(ks[j]);return (a<0?99+i:a)-(b<0?99+j:b);});

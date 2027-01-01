@@ -144,6 +144,7 @@ const D = {
   '刺青': 'Tattoo',
   '文學': 'Literature',
   '遠方': 'Far away',
+  '作品': 'Artwork',
   '活動': 'Event',
   '混音': 'Mixes',
   '回上一頁': 'Back',

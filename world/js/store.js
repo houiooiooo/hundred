@@ -10,8 +10,8 @@ export const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return
 export const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 
 // 每一欄在路邊是什麼東西、整月那頁的小島是什麼顏色
-export const SEC = { main: ['反方', 'balance', 'read'], news: ['新聞', 'news', 'read'], now: ['此刻', 'globe', 'car'], lesson: ['意識科學', 'mind', 'body'], craft: ['興趣的藝術', 'art', 'food'], music: ['音樂', 'record', 'music'], tattoo: ['刺青', 'tattoo', 'tattoo'], lit: ['文學', 'book', 'read'], far: ['遠方', 'planet', 'car'], astro: ['塔羅與占星', 'tarot', 'music'], own: ['百千', 'pen', 'life'], alt: ['反方', 'balance', 'read'] };
-const ORDER = ['main', 'news', 'now', 'lesson', 'craft', 'music', 'tattoo', 'lit', 'far', 'astro', 'own'];
+export const SEC = { main: ['反方', 'balance', 'read'], news: ['新聞', 'news', 'read'], now: ['此刻', 'globe', 'car'], lesson: ['意識科學', 'mind', 'body'], craft: ['興趣的藝術', 'art', 'food'], music: ['音樂', 'record', 'music'], tattoo: ['刺青', 'tattoo', 'tattoo'], lit: ['文學', 'book', 'read'], far: ['遠方', 'planet', 'car'], astro: ['塔羅與占星', 'tarot', 'music'], work: ['作品', 'art', 'food'], own: ['百千', 'pen', 'life'], alt: ['反方', 'balance', 'read'] };
+const ORDER = ['main', 'news', 'now', 'lesson', 'craft', 'music', 'tattoo', 'lit', 'far', 'astro', 'work', 'own'];
 export function digest(id, d, meta = {}) { // 一期的 JSON → 路上要用的幾個字
   const at = id.slice(9, 11) + ':' + id.slice(11, 13), o = { id, at, ed: d.edition === 'night' ? 'night' : d.special ? 'sp' : 'day', no: +d.issue_no || meta.issue_no || null, art: d.art || null, o: d.opening || '', it: [] }; if (d.special) o.t = d.special;
   if (Array.isArray(d.items)) d.items.forEach((x, i) => x.title && x.public !== false && o.it.push(['n' + (i + 1), x.tag || '夜刊', x.title]));

@@ -25,14 +25,15 @@ import argparse
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ISSUES = ROOT / "news" / "issues"
 
-KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro"]
+KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro", "work"]
 NAME = {"news": "新聞", "main": "反方", "lesson": "意識科學", "tattoo": "刺青", "music": "音樂",
-        "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星"}
+        "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星", "work": "作品"}
 # 每欄字數（下限, 上限）。own 是侯百千的原作，不數。
 LIMITS = {"main": (300, 650), "lesson": (450, 650), "craft": (450, 650),
           "news": (300, 450), "far": (300, 450), "tattoo": (300, 450), "music": (300, 450),
@@ -81,6 +82,31 @@ def columns(doc):
 
 # ---------- 單期檢查 ----------
 
+def check_work(col, doc):
+    """作品欄：{title, artist, year, media:{type, url, credit}, body, source}。回傳（要擋的, 提醒）。"""
+    block, warn = [], []
+    m = col.get("media") if isinstance(col.get("media"), dict) else {}
+    for k, v in (("作者（artist）", col.get("artist")), ("年份（year）", col.get("year")), ("授權與署名（media.credit）", m.get("credit"))):
+        if not str(v or "").strip():
+            block.append(f"沒有{k}")
+    if m.get("type") not in ("圖", "音樂", "影片"):
+        block.append("media.type 要寫「圖」「音樂」或「影片」")
+    else:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import build_news_pages
+        if not build_news_pages.work_media(col):
+            block.append(f"media.url 網站放不出來：{m.get('url') or '沒寫'}（圖要 https 圖檔；音樂、影片要 Spotify、YouTube、Vimeo、NFB、Bandcamp 播放器或 SoundCloud 的網址）")
+    n = len(re.findall(r"[。！？!?]+|\.(?=\s|$)", main_text(col.get("body") or ""))) or 1
+    if n > 3:
+        warn.append(f"正文有 {n} 句，只寫兩三句")
+    try:
+        d = date.fromisoformat(str(doc.get("published") or doc.get("date") or "")[:10])
+        if not doc.get("special") and d.weekday() not in (1, 3):
+            warn.append("只在星期二、星期四出")
+    except ValueError:
+        pass
+    return block, warn
+
 def check(doc):
     block, warn, sizes = [], [], []
     special = bool(doc.get("special"))
@@ -98,6 +124,12 @@ def check(doc):
         if not body.strip():
             block.append(f"{name}：沒有正文")
             continue
+
+        # 作品欄（2027-01-05 起，星期二、四）：不看字數，看作品資料齊不齊、文字是不是只有兩三句
+        if key == "work":
+            b, w = check_work(col, doc)
+            block += [f"{name}：{t}" for t in b]
+            warn += [f"{name}：{t}" for t in w]
 
         # 字數
         n = count(main_text(body))
@@ -285,6 +317,12 @@ def dedupe(doc, past):
         if key == "own":
             continue
         col = doc[key]
+        if key == "work":  # 正文只有兩三句，稀有詞比不出來：直接找作品名與作者
+            for what, t in (("作品名", col.get("title")), ("作者", col.get("artist"))):
+                t = re.split(r"[（(]", str(t or ""))[0].strip()
+                for p in [p for p in past if len(t) > 1 and t.lower() in p["text"]][:PER_COL]:
+                    out.append(f"作品〈{col.get('title') or ''}〉→ {p['tag']} {p['name']}〈{p['title']}〉：寫過{what}「{t}」")
+            continue
         text = col_text(col)
         mine = grams(text)
         rows = []

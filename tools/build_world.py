@@ -5,8 +5,8 @@
 import json, os, re
 from PIL import Image, ImageOps
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = os.path.join(R, 'world/data')
-SEC = {'main': '反方', 'news': '新聞', 'now': '此刻', 'lesson': '意識科學', 'craft': '興趣的藝術', 'music': '音樂', 'tattoo': '刺青', 'lit': '文學', 'far': '遠方', 'astro': '塔羅與占星', 'own': '百千', 'alt': '反方'}
-ORDER = ['main', 'news', 'now', 'lesson', 'craft', 'music', 'tattoo', 'lit', 'far', 'astro', 'own']
+SEC = {'main': '反方', 'news': '新聞', 'now': '此刻', 'lesson': '意識科學', 'craft': '興趣的藝術', 'music': '音樂', 'tattoo': '刺青', 'lit': '文學', 'far': '遠方', 'astro': '塔羅與占星', 'work': '作品', 'own': '百千', 'alt': '反方'}
+ORDER = ['main', 'news', 'now', 'lesson', 'craft', 'music', 'tattoo', 'lit', 'far', 'astro', 'work', 'own']
 page = lambda i, k: os.path.exists(f'{R}/news/a/{i}-{k}.html')
 out, outen, IX = [], [], json.load(open(f'{R}/news/issues/index.json'))['issues']; HAS = {m['id'] for m in IX}
 for m in IX:  # 中文的進 press.json，英文版進 press-en.json（選英文的時候讀）；還沒有英文版的那一期，英文清單先放中文標題，標 Chinese only

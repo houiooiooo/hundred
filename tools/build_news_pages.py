@@ -95,21 +95,21 @@ EN = False  # 英文版（每期 JSON 的 lang 為 "en"）時切換介面文字
 
 
 COL_EN = {"新聞": "News", "反方": "Counterpoint", "入門": "Primer", "意識科學": "Science of consciousness", "刺青": "Tattoo", "音樂": "Music", "此刻": "Now",
-          "塔羅與占星": "Tarot & Astrology", "百千": "Hundred", "文學": "Literature", "興趣的藝術": "Arts", "遠方": "Far away", "夜刊": "Night edition"}
+          "塔羅與占星": "Tarot & Astrology", "百千": "Hundred", "文學": "Literature", "興趣的藝術": "Arts", "遠方": "Far away", "作品": "Artwork", "夜刊": "Night edition"}
 EN_NAMES = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Music",
-             "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology"})
+             "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology", "work": "Artwork"})
 
 
 CUR = None  # 正在產生的那一期 id；section() 用它組出單篇網址
 SPECIAL = None  # 正在產生的那一期若是特輯（中文版），放特輯名；column()／article_tags() 用它給特輯的文章掛特輯標籤
 
-KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro"]
-COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星"}
+KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro", "work"]
+COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星", "work": "作品"}
 CON = ("反方", "Counterpoint")
 
 
 # 固定欄位（標籤頁「欄位」區照這個順序）。每篇的第一個標籤就是它所在的欄（2026-12-16 主編：想看同一欄的人要能一次看到全部）
-COLUMNS = ["新聞", "反方", "入門", "意識科學", "刺青", "音樂", "此刻", "塔羅與占星", "百千", "文學", "興趣的藝術", "遠方", "夜刊"]
+COLUMNS = ["新聞", "反方", "入門", "意識科學", "刺青", "音樂", "此刻", "塔羅與占星", "百千", "文學", "興趣的藝術", "遠方", "作品", "夜刊"]
 
 
 def series(sp):
@@ -182,7 +182,9 @@ def svc_kind(o, key):
     k = o.get("service")
     if k is None:
         ts = o.get("tags") or []
-        if key == "tattoo":
+        if key == "work":  # 作品欄只放作品，不放預約卡
+            k = None
+        elif key == "tattoo":
             k = "tattoo"
         elif column(key, o) == "音樂":  # 音樂欄（2026-12-19 主編定）：連 Sound 頁
             k = "music"
@@ -207,6 +209,8 @@ def section(label, sub, o, key=None):
     label = o.get("tag") or label
     sub = o.get("sub") if o.get("sub") is not None else sub
     h = [f'<section><div class="tag"><b>{esc(label)}</b><span>{esc(sub)}</span></div>']
+    if key == "work":
+        return "".join(h) + work_html(o) + svc(o, key) + tag_chips(o, key) + "</section>"
     if o.get("title"):
         h.append(f"<h2>{esc(o['title'])}</h2>")
     h.append(inner(o))
@@ -294,6 +298,59 @@ def soundcloud_html(it):
         return ""
     src = "https://w.soundcloud.com/player/?url=" + quote(u, safe="") + "&color=%23b0342a&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false&visual=false"
     return _listen_fig(src, it.get("title") or "SoundCloud", 166, it.get("caption"), u)
+
+
+# ───────── 作品欄（work，2027-01-01 主編定：夜刊併入日刊，星期二、四一件）─────────
+# 欄位 {title 作品名, artist, year, media:{type, url, credit, alt（可省）}, body 兩三句, source}。
+# 畫面：圖放滿一張卡、不裁；音樂、影片用官方播放器；下面只有作品名、作者・年份、兩三句，授權署名用小字。
+# 滑卡 news/index.html 的 workPlayer()／workHtml() 照這裡，改一邊要改另一邊。
+
+def work_player(url):
+    """音樂、影片的官方網址 → 官方播放器；認不得的回空字串。"""
+    u = str(url or "").strip()
+    yt = (re.match(r"^https://(?:www\.|m\.|music\.)?youtube\.com/(?:watch\?(?:[^#]*&)?v=|embed/|shorts/)([\w-]{11})(?![\w-])", u)
+          or re.match(r"^https://(?:www\.)?youtube-nocookie\.com/embed/([\w-]{11})(?![\w-])", u) or re.match(r"^https://youtu\.be/([\w-]{11})(?![\w-])", u))
+    vm = re.match(r"^https://(?:vimeo\.com/|player\.vimeo\.com/video/)(\d+)(?:(?:/|\?h=)([0-9a-f]+))?", u)
+    e = (f"https://www.youtube-nocookie.com/embed/{yt[1]}" if yt else
+         f"https://player.vimeo.com/video/{vm[1]}" + (f"?h={vm[2]}" if vm[2] else "") if vm else
+         u if re.match(r"^https://www\.nfb\.ca/[^\s\"<>]*embed", u) else "")
+    if e:
+        return (f'<figure class="work vid one"><div class="vf"><iframe src="{esc(e)}" title="{"Player" if EN else "播放器"}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" '
+                f'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></figure>')
+    return spotify_html(u) or bandcamp_html(u) or soundcloud_html({"url": u}).replace(f'<figcaption>　<a href="{esc(u.split("?")[0])}" rel="noopener">{"Official page" if EN else "官方頁面"}</a></figcaption>', "")
+
+
+def work_media(o):
+    """作品本身：圖或播放器；網站畫不出來的回空字串（check_final.py 用同一支判斷，會擋）。"""
+    m = o.get("media") if isinstance(o.get("media"), dict) else {}
+    u = str(m.get("url") or "").strip()
+    if m.get("type") == "圖":
+        if not re.match(r"^https://[^\s\"<>]+$", u):
+            return ""
+        alt = m.get("alt") or ", ".join(x for x in (o.get("title"), o.get("artist"), str(o.get("year") or "")) if x)
+        return f'<figure class="work one"><img src="{esc(u)}" alt="{esc(alt)}" decoding="async"></figure>'
+    return work_player(u)
+
+
+def work_by(o):
+    return (", " if EN else "，").join(str(x) for x in (o.get("artist"), o.get("year")) if x)
+
+
+def work_html(o, h="h2"):
+    m = o.get("media") if isinstance(o.get("media"), dict) else {}
+    out = [work_media(o), f'<{h} class="onet">{esc(o.get("title"))}</{h}>']
+    if work_by(o):
+        out.append(f'<p class="oneb">{esc(work_by(o))}</p>')
+    out.append(body_html(o.get("body")))
+    notes = o.get("notes") or []
+    if notes:
+        out.append('<div class="notes"><div class="nt">' + ("Notes" if EN else "附註") + "</div><ol>" + "".join(f"<li>{linkify(n)}</li>" for n in notes) + "</ol></div>")
+    src = o.get("source") or {}
+    link = f'<a href="{esc(src["url"])}" rel="noopener">{esc(src.get("title") or src["url"])}</a>' if re.match(r"^https?://", src.get("url") or "") else ""
+    small = "<br>".join(x for x in (linkify(m.get("credit")), link) if x)
+    if small:
+        out.append(f'<p class="onec">{small}</p>')
+    return "".join(out)
 
 
 UNTRANSLATED = ('<aside class="pre"><p>Hou Bai-Cian\'s own work is not translated. Please copy the Chinese and come to your own understanding of it.</p>'
@@ -385,7 +442,7 @@ def sections(x):
     g = lambda k, f, d="": (x.get(k) or {}).get(f) or d
     T = (EN_NAMES if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
-          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星"})
+          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星", "work": "作品"})
     parts = [
         ("news", section(T["news"], "Worth knowing" if EN else "值得知道", x.get("news"), "news")),
         ("main", section(T["main"], g("main", "label", "Counterpoint" if EN else "反方"), x.get("main"), "main")),  # 特輯的主食可另標（如「入門」）
@@ -398,6 +455,7 @@ def sections(x):
         ("far", section(T["far"], "" if EN else "遠方", x.get("far"), "far")),
         ("now", section(T["now"], "", x.get("now"), "now")),
         ("astro", section(T["astro"], g("astro", "domain"), x.get("astro"), "astro")),  # 2026-12-16 起每期固定欄
+        ("work", section("Artwork" if EN else "作品", "", x.get("work"), "work")),  # 2027-01-05 起，星期二、四
     ]
     # 期數 JSON 有 order 時照它排；沒有 order 的舊期維持原順序
     order = x.get("order")
@@ -478,6 +536,9 @@ form.msg button{font:inherit;font-size:15px;padding:8px 20px;border:0;border-rad
 ul.list{list-style:none;padding:0}ul.list li{border-bottom:1px solid var(--line);padding:10px 2px}ul.list small{display:block;color:var(--ink3)}ul.list a.sw{float:right;margin:2px 0 0 12px;color:var(--ink2);line-height:0}ul.list a.sw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 """
 
+
+# 作品欄的版面，只有放了作品的頁面才帶（舊期的頁不用重寫）
+CSS_ONE = ".work.one{margin:6px 0 18px}.work.one img{border-radius:0;background:none;max-height:88vh;object-fit:contain}.onet{margin:0 0 2px}.oneb{margin:0 0 14px;color:var(--ink2);font-size:15px}.onec{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--ink3)}.onec a{color:inherit}@media(max-width:640px){.work.one{margin-left:-22px;margin-right:-22px}.work.one.snd{margin-left:0;margin-right:0}.work.one.vid .vf{border-radius:0}}"
 
 MODE_JS = """<script>
 /* 日夜：依台北日出日落自動切換；按「日」「夜」手動切換，維持到下一次日出或日落 */
@@ -638,7 +699,7 @@ def _page(title, desc, canonical, body, og=None, ld=None, tags_btn=False, alt_ta
 <meta property="og:type" content="article">
 <meta property="og:url" content="{esc(canonical)}">
 {img}
-<style>{CSS}</style>
+<style>{CSS}{CSS_ONE if 'class="onet"' in body else ''}</style>
 {ld_tag(ld)}<link rel="alternate" type="application/rss+xml" title="百千報 The Hundred" href="{SITE}news/feed.xml">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGQ2CTBMT4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-SGQ2CTBMT4');</script>
 {MODE_JS}
@@ -670,11 +731,11 @@ def labels(x, key, o):
         return o.get("tag", ""), o.get("sub", "")
     T = (EN_NAMES if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
-          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星"})
+          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星", "work": "作品"})
     sub = {"news": "Worth knowing" if EN else "值得知道", "main": o.get("label") or ("Counterpoint" if EN else "反方"),
            "lesson": (o.get("series") or "") + ((f", lesson {o['no']}" if EN else f"・第 {o['no']} 課") if o.get("no") else ""),
            "tattoo": o.get("topic") or "", "music": o.get("topic") or "", "own": o.get("kind") or ("" if EN else "自己寫的"),
-           "craft": o.get("domain") or "", "lit": o.get("kind") or ("" if EN else "讀"), "far": "" if EN else "遠方", "now": "", "astro": o.get("domain") or ""}[key]
+           "craft": o.get("domain") or "", "lit": o.get("kind") or ("" if EN else "讀"), "far": "" if EN else "遠方", "now": "", "astro": o.get("domain") or "", "work": ""}[key]
     label = o.get("tag") or T[key]
     sub = o.get("sub") if o.get("sub") is not None else sub
     return label, sub
@@ -878,7 +939,9 @@ def build_articles(arts):
         body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>'
                 f'<div class="crumb"><a href="../p/{esc(a["iid"])}.html">{esc(a["L"])}</a>　{esc(a["when"])}</div>'
                 f'<div class="tag"><b>{esc(a["label"])}</b><span>{esc(a["sub"])}</span></div>'
-                f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story, spec=a.get("spec"))}{inner(o)}{svc(o, a["key"])}<div class="meta">{chips}</div>'
+                + (work_html(o, "h1") if a["key"] == "work" else  # 作品欄：作品先出場，標題在下面
+                   f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story, spec=a.get("spec"))}{inner(o)}') +
+                f'{svc(o, a["key"])}<div class="meta">{chips}</div>'
                 f'{share_btn(o["title"], url, end=True, story=story, spec=a.get("spec"))}{"" if EN else world_link(a["slug"], "在百千世界裡讀這篇")}{'<script src="../../story.js"></script>' if story else ""}{SHARE_JS}'
                 f'{nav}{form}{FORM_JS}')
         other = f"{a['alt']}-{a['key']}" if a.get("alt") else None
@@ -886,7 +949,7 @@ def build_articles(arts):
         pair = ((au(other), url) if EN else (url, au(other))) if other in by_slug and a["key"] != "own" else None
         canon = au(other) if EN and o.get("untranslated") and other in by_slug else url  # 沒翻譯的原文，正本是中文頁
         title = (f'{o["title"]}｜百千報 The Hundred {a["L"]}' if not EN else f'{o["title"]} | The Hundred (百千報)')
-        desc = first_para(o.get("body"))
+        desc = first_para(f"{work_by(o)}{'. ' if EN else '。'}{o.get('body')}" if a["key"] == "work" else o.get("body"))
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": o["title"], "url": url,
               "datePublished": a["published"], "inLanguage": "en" if EN else "zh-Hant", "keywords": a["tags"],
               "articleSection": a["col"], "author": {"@type": "Person", "name": "Hou Bai-Cian" if EN else "侯百千", "url": SITE},
@@ -978,7 +1041,7 @@ q.addEventListener('input',f);var h=decodeURIComponent(location.hash.slice(1));i
         link = f"{SITE}news/a/{a['slug']}.html"
         cats = "".join(f"<category>{esc(t)}</category>" for t in a["tags"])
         items.append(f"<item><title>{esc(a['o']['title'])}</title><link>{link}</link><guid isPermaLink=\"true\">{link}</guid>"
-                     f"<pubDate>{pd}</pubDate>{cats}<description>{esc(first_para(a['o'].get('body'), 160))}</description></item>")
+                     f"<pubDate>{pd}</pubDate>{cats}<description>{esc(first_para((work_by(a['o']) + "。" if a['key'] == "work" else "") + str(a['o'].get('body') or ""), 160))}</description></item>")
     rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
            f'<title>百千報 The Hundred</title><link>{SITE}news/</link>'
            f'<atom:link href="{SITE}news/feed.xml" rel="self" type="application/rss+xml"/>'
