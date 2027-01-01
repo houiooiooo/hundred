@@ -95,21 +95,21 @@ EN = False  # 英文版（每期 JSON 的 lang 為 "en"）時切換介面文字
 
 
 COL_EN = {"新聞": "News", "反方": "Counterpoint", "入門": "Primer", "意識科學": "Science of consciousness", "刺青": "Tattoo", "音樂": "Music", "此刻": "Now",
-          "塔羅與占星": "Tarot & Astrology", "百千": "Hundred", "文學": "Literature", "興趣的藝術": "Arts", "遠方": "Far away", "作品": "Artwork", "夜刊": "Night edition"}
+          "塔羅與占星": "Tarot & Astrology", "百千": "Hundred", "文學": "Literature", "興趣的藝術": "Arts", "遠方": "Far away", "停留": "Stay", "夜刊": "Night edition"}
 EN_NAMES = ({"news": "News", "main": "Main", "lesson": "Thread", "tattoo": "Tattoo", "music": "Music",
-             "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology", "work": "Artwork"})
+             "own": "Hundred", "craft": "Arts", "lit": "Literature", "far": "Far away", "now": "Now", "astro": "Tarot & Astrology", "work": "Stay"})
 
 
 CUR = None  # 正在產生的那一期 id；section() 用它組出單篇網址
 SPECIAL = None  # 正在產生的那一期若是特輯（中文版），放特輯名；column()／article_tags() 用它給特輯的文章掛特輯標籤
 
 KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro", "work"]
-COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星", "work": "作品"}
+COL = {"news": "新聞", "tattoo": "刺青", "music": "音樂", "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星", "work": "停留"}
 CON = ("反方", "Counterpoint")
 
 
 # 固定欄位（標籤頁「欄位」區照這個順序）。每篇的第一個標籤就是它所在的欄（2026-12-16 主編：想看同一欄的人要能一次看到全部）
-COLUMNS = ["新聞", "反方", "入門", "意識科學", "刺青", "音樂", "此刻", "塔羅與占星", "百千", "文學", "興趣的藝術", "遠方", "作品", "夜刊"]
+COLUMNS = ["新聞", "反方", "入門", "意識科學", "刺青", "音樂", "此刻", "塔羅與占星", "百千", "文學", "興趣的藝術", "遠方", "停留", "夜刊"]
 
 
 def series(sp):
@@ -182,7 +182,7 @@ def svc_kind(o, key):
     k = o.get("service")
     if k is None:
         ts = o.get("tags") or []
-        if key == "work":  # 作品欄只放作品，不放預約卡
+        if key == "work":  # 停留欄只放作品，不放預約卡
             k = None
         elif key == "tattoo":
             k = "tattoo"
@@ -300,7 +300,7 @@ def soundcloud_html(it):
     return _listen_fig(src, it.get("title") or "SoundCloud", 166, it.get("caption"), u)
 
 
-# ───────── 作品欄（work，2027-01-01 主編定：夜刊併入日刊，星期二、四一件）─────────
+# ───────── 停留欄（work，2027-01-01 主編定：夜刊併入日刊，星期二、四一件）─────────
 # 欄位 {title 作品名, artist, year, media:{type, url, credit, alt（可省）}, body 兩三句, source}。
 # 畫面：圖放滿一張卡、不裁；音樂、影片用官方播放器；下面只有作品名、作者・年份、兩三句，授權署名用小字。
 # 滑卡 news/index.html 的 workPlayer()／workHtml() 照這裡，改一邊要改另一邊。
@@ -442,7 +442,7 @@ def sections(x):
     g = lambda k, f, d="": (x.get(k) or {}).get(f) or d
     T = (EN_NAMES if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
-          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星", "work": "作品"})
+          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星", "work": "停留"})
     parts = [
         ("news", section(T["news"], "Worth knowing" if EN else "值得知道", x.get("news"), "news")),
         ("main", section(T["main"], g("main", "label", "Counterpoint" if EN else "反方"), x.get("main"), "main")),  # 特輯的主食可另標（如「入門」）
@@ -455,7 +455,7 @@ def sections(x):
         ("far", section(T["far"], "" if EN else "遠方", x.get("far"), "far")),
         ("now", section(T["now"], "", x.get("now"), "now")),
         ("astro", section(T["astro"], g("astro", "domain"), x.get("astro"), "astro")),  # 2026-12-16 起每期固定欄
-        ("work", section("Artwork" if EN else "作品", "", x.get("work"), "work")),  # 2027-01-05 起，星期二、四
+        ("work", section("Stay" if EN else "停留", "", x.get("work"), "work")),  # 2027-01-05 起，星期二、四
     ]
     # 期數 JSON 有 order 時照它排；沒有 order 的舊期維持原順序
     order = x.get("order")
@@ -537,7 +537,7 @@ ul.list{list-style:none;padding:0}ul.list li{border-bottom:1px solid var(--line)
 """
 
 
-# 作品欄的版面，只有放了作品的頁面才帶（舊期的頁不用重寫）
+# 停留欄的版面，只有放了作品的頁面才帶（舊期的頁不用重寫）
 CSS_ONE = ".work.one{margin:6px 0 18px}.work.one img{border-radius:0;background:none;max-height:88vh;object-fit:contain}.onet{margin:0 0 2px}.oneb{margin:0 0 14px;color:var(--ink2);font-size:15px}.onec{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--ink3)}.onec a{color:inherit}@media(max-width:640px){.work.one{margin-left:-22px;margin-right:-22px}.work.one.snd{margin-left:0;margin-right:0}.work.one.vid .vf{border-radius:0}}"
 
 MODE_JS = """<script>
@@ -731,7 +731,7 @@ def labels(x, key, o):
         return o.get("tag", ""), o.get("sub", "")
     T = (EN_NAMES if EN else
          {"news": "新聞", "main": "主食", "lesson": "主線", "tattoo": "刺青", "music": "音樂",
-          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星", "work": "作品"})
+          "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "調味", "now": "此刻", "astro": "塔羅與占星", "work": "停留"})
     sub = {"news": "Worth knowing" if EN else "值得知道", "main": o.get("label") or ("Counterpoint" if EN else "反方"),
            "lesson": (o.get("series") or "") + ((f", lesson {o['no']}" if EN else f"・第 {o['no']} 課") if o.get("no") else ""),
            "tattoo": o.get("topic") or "", "music": o.get("topic") or "", "own": o.get("kind") or ("" if EN else "自己寫的"),
@@ -939,7 +939,7 @@ def build_articles(arts):
         body = (f'<a class="brand" href="../">百千報<span class="en">The Hundred</span></a>'
                 f'<div class="crumb"><a href="../p/{esc(a["iid"])}.html">{esc(a["L"])}</a>　{esc(a["when"])}</div>'
                 f'<div class="tag"><b>{esc(a["label"])}</b><span>{esc(a["sub"])}</span></div>'
-                + (work_html(o, "h1") if a["key"] == "work" else  # 作品欄：作品先出場，標題在下面
+                + (work_html(o, "h1") if a["key"] == "work" else  # 停留欄：作品先出場，標題在下面
                    f'<h1>{esc(o["title"])}</h1>{share_btn(o["title"], url, story=story, spec=a.get("spec"))}{inner(o)}') +
                 f'{svc(o, a["key"])}<div class="meta">{chips}</div>'
                 f'{share_btn(o["title"], url, end=True, story=story, spec=a.get("spec"))}{"" if EN else world_link(a["slug"], "在百千世界裡讀這篇")}{'<script src="../../story.js"></script>' if story else ""}{SHARE_JS}'

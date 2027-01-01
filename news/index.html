@@ -227,10 +227,10 @@ window.hundredLangGuess = function(){
   if(LG !== 'zh' && LG !== 'en') LG = window.hundredLangGuess();
   const T = (z, e) => curX.lang === 'en' ? e : z;
   // 欄名英譯照 tools/build_news_pages.py 的 COL_EN，改一邊要改另一邊
-  const COL_EN = {'新聞':'News','反方':'Counterpoint','入門':'Primer','意識科學':'Science of consciousness','刺青':'Tattoo','音樂':'Music','此刻':'Now','塔羅與占星':'Tarot & Astrology','百千':'Hundred','文學':'Literature','興趣的藝術':'Arts','遠方':'Far away','作品':'Artwork','夜刊':'Night edition'};
+  const COL_EN = {'新聞':'News','反方':'Counterpoint','入門':'Primer','意識科學':'Science of consciousness','刺青':'Tattoo','音樂':'Music','此刻':'Now','塔羅與占星':'Tarot & Astrology','百千':'Hundred','文學':'Literature','興趣的藝術':'Arts','遠方':'Far away','停留':'Stay','夜刊':'Night edition'};
   // 欄位標籤（2026-12-16 主編：每篇第一個標籤是它所在的欄，點了看同一欄全部）。規則照 tools/build_news_pages.py 的 column()／article_tags()，改一邊要改另一邊
-  const COLUMNS = ['新聞','反方','入門','意識科學','刺青','音樂','此刻','塔羅與占星','百千','文學','興趣的藝術','遠方','作品','夜刊'];
-  const COLKEY = {news:'新聞',tattoo:'刺青',music:'音樂',own:'百千',craft:'興趣的藝術',lit:'文學',far:'遠方',now:'此刻',astro:'塔羅與占星',work:'作品'};
+  const COLUMNS = ['新聞','反方','入門','意識科學','刺青','音樂','此刻','塔羅與占星','百千','文學','興趣的藝術','遠方','停留','夜刊'];
+  const COLKEY = {news:'新聞',tattoo:'刺青',music:'音樂',own:'百千',craft:'興趣的藝術',lit:'文學',far:'遠方',now:'此刻',astro:'塔羅與占星',work:'停留'};
   const CON = ['反方','Counterpoint'];
   const seriesOf = s => String(s).split(/[：:（(・]/)[0].trim() || String(s);
   function colOf(key, o){
@@ -277,7 +277,7 @@ window.hundredLangGuess = function(){
   // 百千世界：封面到那一期的路邊、每一篇到百千世界裡的同一篇（2026-12-23 主編：首頁、滑卡、最下端都要能連過去）
   const ROAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21c0-5 8-5 8-10S9 7 9 3"/><path d="M14 21c1-4 6-5 6-10S15 7 15 3"/></svg>';
   const worldHtml = (key, text) => curId && curX.lang !== 'en' ? '<a class="wl" href="../world/#'+esc(curId)+(key?'-'+esc(key):'')+'">'+ROAD+text+'</a>' : '';
-  // 作品欄（2027-01-01 主編定：夜刊併入日刊）：圖放滿一張卡、不裁，音樂與影片用官方播放器，下面只有作品名、作者・年份、兩三句、小字署名。照 tools/build_news_pages.py 的 work_player()／work_html()，改一邊要改另一邊
+  // 停留欄（2027-01-01 主編定：夜刊併入日刊）：圖放滿一張卡、不裁，音樂與影片用官方播放器，下面只有作品名、作者・年份、兩三句、小字署名。照 tools/build_news_pages.py 的 work_player()／work_html()，改一邊要改另一邊
   function workPlayer(url){
     const u = String(url||'').trim();
     const yt = u.match(/^https:\/\/(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)([\w-]{11})(?![\w-])/) || u.match(/^https:\/\/(?:www\.)?youtube-nocookie\.com\/embed\/([\w-]{11})(?![\w-])/) || u.match(/^https:\/\/youtu\.be\/([\w-]{11})(?![\w-])/);
@@ -416,7 +416,7 @@ window.hundredLangGuess = function(){
       const cs = [card(T('新聞','News'),T('值得知道','Worth knowing'),x.news,'news'), card(T('主食','Main'),x.main&&x.main.label||T('反方','Counterpoint'),x.main,'main'),
        card(T('主線','Thread'),x.lesson?(x.lesson.series||'')+(x.lesson.no?T('・第 '+x.lesson.no+' 課',', lesson '+x.lesson.no):''):'',x.lesson,'lesson'),
        card(T('刺青','Tattoo'),x.tattoo&&x.tattoo.topic||'',x.tattoo,'tattoo'), card(T('音樂','Music'),x.music&&x.music.topic||'',x.music,'music'),
-       card(T('百千','Hundred'),x.own&&x.own.kind||T('自己寫的',''),x.own,'own'), card(T('興趣的藝術','Arts'),x.craft&&x.craft.domain||'',x.craft,'craft'), card(T('文學','Literature'),x.lit&&x.lit.kind||T('讀',''),x.lit,'lit'), card(T('調味','Far away'),T('遠方',''),x.far,'far'), card(T('此刻','Now'),'',x.now,'now'), card(T('塔羅與占星','Tarot & Astrology'),x.astro&&x.astro.domain||'',x.astro,'astro'), card(T('作品','Artwork'),'',x.work,'work')];
+       card(T('百千','Hundred'),x.own&&x.own.kind||T('自己寫的',''),x.own,'own'), card(T('興趣的藝術','Arts'),x.craft&&x.craft.domain||'',x.craft,'craft'), card(T('文學','Literature'),x.lit&&x.lit.kind||T('讀',''),x.lit,'lit'), card(T('調味','Far away'),T('遠方',''),x.far,'far'), card(T('此刻','Now'),'',x.now,'now'), card(T('塔羅與占星','Tarot & Astrology'),x.astro&&x.astro.domain||'',x.astro,'astro'), card(T('停留','Stay'),'',x.work,'work')];
       // 期數 JSON 有 order（欄位名陣列）時照它排，沒寫的欄位接在後面；沒有 order 的舊期維持原順序
       const idx = ks.map((k,i)=>i);
       if(Array.isArray(x.order)) idx.sort((i,j)=>{const a=x.order.indexOf(ks[i]),b=x.order.indexOf(ks[j]);return (a<0?99+i:a)-(b<0?99+j:b);});

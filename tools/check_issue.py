@@ -33,7 +33,7 @@ ISSUES = ROOT / "news" / "issues"
 
 KEYS = ["news", "main", "lesson", "tattoo", "music", "own", "craft", "lit", "far", "now", "astro", "work"]
 NAME = {"news": "新聞", "main": "反方", "lesson": "意識科學", "tattoo": "刺青", "music": "音樂",
-        "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星", "work": "作品"}
+        "own": "百千", "craft": "興趣的藝術", "lit": "文學", "far": "遠方", "now": "此刻", "astro": "塔羅與占星", "work": "停留"}
 # 每欄字數（下限, 上限）。own 是侯百千的原作，不數。
 LIMITS = {"main": (300, 650), "lesson": (450, 650), "craft": (450, 650),
           "news": (300, 450), "far": (300, 450), "tattoo": (300, 450), "music": (300, 450),
@@ -83,7 +83,7 @@ def columns(doc):
 # ---------- 單期檢查 ----------
 
 def check_work(col, doc):
-    """作品欄：{title, artist, year, media:{type, url, credit}, body, source}。回傳（要擋的, 提醒）。"""
+    """停留欄：{title, artist, year, media:{type, url, credit}, body, source}。回傳（要擋的, 提醒）。"""
     block, warn = [], []
     m = col.get("media") if isinstance(col.get("media"), dict) else {}
     for k, v in (("作者（artist）", col.get("artist")), ("年份（year）", col.get("year")), ("授權與署名（media.credit）", m.get("credit"))):
@@ -125,7 +125,7 @@ def check(doc):
             block.append(f"{name}：沒有正文")
             continue
 
-        # 作品欄（2027-01-05 起，星期二、四）：不看字數，看作品資料齊不齊、文字是不是只有兩三句
+        # 停留欄（2027-01-05 起，星期二、四）：不看字數，看作品資料齊不齊、文字是不是只有兩三句
         if key == "work":
             b, w = check_work(col, doc)
             block += [f"{name}：{t}" for t in b]

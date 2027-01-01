@@ -92,7 +92,7 @@ def render(doc, doc_id="", version="v1（03:33 排程初稿）"):
         out += ["", f"## {heading(k, col)}｜{col.get('title') or ''}", ""]
         if col.get("target"):
             out += [col["target"], ""]
-        if k == "work":  # 作品欄：作品資料排在正文前面
+        if k == "work":  # 停留欄：作品資料排在正文前面
             m = col.get("media") or {}
             out += [f"作者：{col.get('artist') or ''}", f"年份：{col.get('year') or ''}", f"{m.get('type') or '媒體'}：{m.get('url') or ''}", f"授權與署名：{m.get('credit') or ''}", ""]
         out.append((col.get("body") or "").strip())

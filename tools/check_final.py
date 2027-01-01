@@ -171,7 +171,7 @@ def media_of(o):
     """一篇在網站上真的會出現的圖影音：[(種類, 是不是聲音)]。"""
     b = _bnp()
     out = []
-    if isinstance(o.get("media"), dict):  # 作品欄
+    if isinstance(o.get("media"), dict):  # 停留欄
         return [(o["media"].get("type") or "作品", o["media"].get("type") == "音樂")] if b.work_media(o) else []
     figs = o.get("figure") or []
     for f in (figs if isinstance(figs, list) else [figs]):
@@ -209,7 +209,7 @@ def check_media(doc):
             continue
         name = f"〈{o.get('title') or key}〉"
         if key == "work" and not str((o.get("media") or {}).get("credit") or "").strip():
-            block.append(f"{name}（作品）沒有授權與署名（media.credit）")
+            block.append(f"{name}（停留）沒有授權與署名（media.credit）")
         got = media_of(o)
         if not got:
             block.append(f"{name}（{key}）網站上沒有任何圖影音：要補一張圖、一支影片播放器或一個聲音播放器，附註裡的連結不算")
@@ -276,7 +276,7 @@ def main():
         code = 1
     else:
         print("附註通過" + ("（含初稿比對）。" if draft else "（沒給初稿，未比初稿）。"))
-    for key, o in articles(issue):  # 作品欄的作者、年份、署名也要跟定稿一樣
+    for key, o in articles(issue):  # 停留欄的作者、年份、署名也要跟定稿一樣
         if key == "work":
             for k, v in (("作者", o.get("artist")), ("年份", o.get("year")), ("授權與署名", (o.get("media") or {}).get("credit"))):
                 if norm(str(v or "")) not in final:
