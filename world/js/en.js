@@ -400,7 +400,7 @@ const D = {
   '「聲音」裡的光球，往上拖給牠': 'Drag a light up to it from Sounds',
   '在牠身上，上下滑大小聲': 'On its body, slide up and down for volume',
   '左右滑快慢': 'Slide left and right for speed',
-  '「珠子」也能往上拖，嵌在牠身上': 'You can drag beads up too and set them in its body',
+  '右邊的珠子，拖到牠身上就嵌住': 'Drag a bead from the right onto its body and it sets in',
   '抓著牠的邊邊往外拉，越長音越高': 'Pull it out by the edge. The longer it gets, the higher the note.',
   '錄音': 'Record',
   '存進聲音台…': 'Saving to the DJ decks…',
@@ -483,8 +483,8 @@ const D = {
   '拿起來。身體、光球、珠子都一樣。拖到最下面是丟掉': 'Picks it up: a body, a light or a bead. Drag it to the very bottom to throw it away',
   '點肚子裡的光球': 'Tap a light in its belly',
   '換到那個聲音的下一段': 'Moves to the next part of that sound',
-  '珠子往上拖': 'Drag a bead up',
-  '嵌在牠身上。推上去多，推下來少。濾波在中間是原聲，往上剩高頻，往下剩低頻': 'Set it in its body. Push up for more, down for less. The filter is neutral in the middle, only highs at the top, only lows at the bottom',
+  '右邊的三顆珠子': 'The three beads on the right',
+  '拖到牠身上就嵌住，可以一直拿。嵌好的推上去多，推下來少，按住拖到外面就拿掉。濾波在中間是原聲，往上剩高頻，往下剩低頻。點兩下珠子看名字': 'Drag one onto a body and it sets in. There are always more. Once set, push up for more and down for less, or hold it and drag it off to remove it. The filter is neutral in the middle: up leaves the highs, down leaves the lows. Double tap a bead to see its name',
   '兩指開合': 'Two fingers in and out',
   '變大變小，越大越低。電腦上用滾輪': 'Bigger or smaller. The bigger, the lower the note. On a computer, use the wheel',
   '推進另一顆，停一下': 'Push it into another and wait',
@@ -1552,7 +1552,7 @@ const D = {
 
 // ── 同一個中文，在某個地方要換個說法 ──
 const S = [
-  ['.zo-c', { 聲音: 'Sounds', 蛋: 'Eggs', 珠子: 'Beads', 場: 'Scenes', 我的: 'Mine', 打底: 'Beat', 低音: 'Bass', 長音: 'Tones', 環境: 'Field', 節奏: 'Loops', 旋律: 'Tunes' }],
+  ['.zo-c', { 聲音: 'Sounds', 蛋: 'Eggs', 場: 'Scenes', 我的: 'Mine', 打底: 'Beat', 低音: 'Bass', 長音: 'Tones', 環境: 'Field', 節奏: 'Loops', 旋律: 'Tunes' }],
   ['.zo', { 循環: 'Loop', 敲: 'Hit', 鋪: 'Spread' }],
   ['.cal-g i', { 日: 'S', 一: 'M', 二: 'T', 三: 'W', 四: 'T', 五: 'F', 六: 'S' }],
   ['.z-m', { 星盤: 'Chart' }],

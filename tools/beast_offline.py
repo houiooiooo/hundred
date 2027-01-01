@@ -3,7 +3,7 @@
 world/js、world/css、world/vendor、world/food、world/skin 或 beast/ 有改，推之前跑一次，主畫面上的合成獸才會知道有新版。
 只查不寫：python3 tools/beast_offline.py --check（清單跟檔案對不上就回報錯誤）"""
 import datetime, glob, hashlib, json, os, sys, zoneinfo
-NAME = '2027二版 '  # 合成獸這一版的名字，寫在右下角版本小字的最前面。2027-01-01 主編把改版前那一版叫「2027一版」（標記 beast-2027-1），之後換大版就改這裡
+NAME = '2027三版 '  # 合成獸這一版的名字，寫在右下角版本小字的最前面。2027-01-01 主編把改版前那一版叫「2027一版」（標記 beast-2027-1），之後換大版就改這裡
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = f'{R}/beast/files.json'
 L = [p for g in ('world/js/*.js', 'world/css/*.css', 'world/vendor/*', 'world/food/*', 'world/skin/*') for p in sorted(glob.glob(f'{R}/{g}')) if os.path.isfile(p)] + [f'{R}/world/data/{f}.json' for f in ('press', 'press-en', 'dog', 'events', 'gallery')] + [f'{R}/beast/{f}' for f in ('index.html', 'off.js', 'manifest.json', 'manifest-en.json', 'icon-180.png', 'icon-192.png')]
 f = [[os.path.relpath(p, R), os.path.getsize(p), hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]] for p in L]
