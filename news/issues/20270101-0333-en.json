@@ -1,0 +1,286 @@
+{
+ "published": "2027-01-01T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 62,
+ "art": 46,
+ "order": [
+  "far",
+  "now",
+  "tattoo",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "id": "20270101-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20270101-0333",
+  "label": "中文版"
+ },
+ "opening": "Former site",
+ "far": {
+  "question": "",
+  "title": "The red church that went onto the road",
+  "pre": "The Swedish city of Kiruna is being moved because of iron ore mining. A wooden church more than a century old was moved five kilometres in one piece in 2025, and its congregation is still waiting for it to reopen.",
+  "body": "On 19 August 2025, a red wooden church went onto the road. It had not been taken apart. The whole building sat on a vehicle, with steel beams and rows of wheels underneath. Thousands of people stood along the route to watch, and Swedish television broadcast it live [1][2].\n\nThis is Kiruna, in northern Sweden. Under the city there is iron ore. The deeper the mine went, the more the rock moved with it; the ground cracked and sank, and the old centre gradually became impossible to live in. Since 2004 the whole city has been moving east, a part at a time. The church was finished in 1912, its shape drawing on Norway's wooden stave churches and the traditional dwellings of the Sámi. Of the old buildings that were moved, it is the largest [2][3].\n\nAccording to the mining company, the church weighed about 672 tonnes and had five kilometres to go. The company first widened and strengthened the road. The vehicle drove for two days and arrived on 20 August. At the new place the church was turned 180 degrees. The altar used to face east; now it faces west, so that the church still faces the city [1][2].\n\nThe bell tower is a separate building and did not set out until six days later [2]. More than a year after the move, the church has still not opened. The congregation first borrowed another place for services, then moved to yet another on 20 December 2026. The parish notice said this was while waiting 'to get Kiruna Church back'. Another notice says it will reopen in 2027, without saying which day [4].",
+  "source": {
+   "title": "Kiruna Municipality: Kiruna kyrka (in Swedish)",
+   "url": "https://kiruna.se/konst-och-kulturhistoria/startsida/kulturmiljoer/kulturstigar/kiruna-stadsvandring/kiruna-kyrka.html"
+  },
+  "notes": [
+   "The figures of 672.4 tonnes, five kilometres and thousands of people all come from the mining company LKAB, 20 August 2025: https://lkab.com/en/press/kiruna-church-has-found-a-new-home-a-historic-move-completed-as-planned/ . Mammoet, which carried out the move, gives 713 tonnes and does not explain how it was worked out: https://www.mammoet.com/news/mammoet-successfully-relocates-kiruna-church/ . The red exterior, steel beams and wheels are from a photograph TorbjørnS took that day: https://commons.wikimedia.org/wiki/File:Kiruna20250819-06-kirkeflytting.jpg",
+   "Kiruna Municipality's page on the church (in Swedish). The architect was Gustaf Wickman; the Sámi dwelling is called a goahti; the broadcaster was SVT; the bell tower was moved on 26 August: https://kiruna.se/konst-och-kulturhistoria/startsida/kulturmiljoer/kulturstigar/kiruna-stadsvandring/kiruna-kyrka.html",
+   "Kiruna Municipality on the move and the former site (in Swedish). Before the church took to the road, 23 heritage buildings had already been moved; some old buildings were demolished: https://kiruna.se/konst-och-kulturhistoria/startsida/kulturmiljoer/kulturstigar/kiruna-stadsvandring/flytten-av-kyrkan-och-staden-den-tidigare-kyrkplatsen.html",
+   "Parish notice, 8 December 2026, in the original 'i väntan på att vi får tillbaka Kiruna kyrka' (while waiting to get Kiruna Church back; our translation): https://www.svenskakyrkan.se/jukkasjarvi/nyheter/ny-tillfallig-gudstjanstlokal-kiruna-forsamlingshem ; 27 November 2026, in the original 'tills kyrkan återöppnas 2027' (until the church reopens in 2027; our translation): https://www.svenskakyrkan.se/jukkasjarvi/nyheter/valkommen-till-forsamlingens-veckomassor"
+  ],
+  "tags": [
+   "Europe",
+   "Travel",
+   "Land"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-far.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Kiruna20250819-06-kirkeflytting.jpg",
+    "alt": "A dark red wooden church with steep pointed roofs stands whole at a road junction, on yellow steel beams and rows of wheels. Gilded statues line its wall, and a person in a high-visibility vest stands in front.",
+    "caption": "Kiruna Church on the move, with steel beams and wheels underneath. TorbjørnS, 19 August 2025, CC BY 4.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-far-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Kiruna20250819-11-kirkeflytting.jpg",
+    "alt": "The red wooden church seen straight on: a large latticed window in the middle of the triangular roof and five gilded statues above the eaves. The whole building rests on a long line of red multi-wheeled trailers, passing beside a small bridge.",
+    "caption": "The church on its vehicle, the same day. TorbjørnS, 19 August 2025, CC BY 4.0."
+   }
+  ]
+ },
+ "now": {
+  "question": "",
+  "title": "Air that is leaking away",
+  "pre": "Hydrogen and helium in the outermost layer of the Earth's atmosphere escape into space. This piece uses two physical mechanisms to explain why they can leave the Earth.",
+  "body": "The air above our heads is leaking. In 2009, planetary scientists estimated that every second about 3 kilograms of hydrogen and 50 grams of helium run off from the Earth's atmosphere into space [1].\n\nWhat leaks away are the two lightest gases. At the very top of the atmosphere, some hydrogen atoms move fast enough that the Earth cannot hold them. More of the hydrogen starts out electrically charged and is held by the Earth's magnetic field. Later it takes an electron from another atom and is no longer charged; the magnetic field has no hold on it, and it flies away [2].\n\nSeen in ultraviolet light, the Earth is wrapped in a halo of hydrogen atoms [3].",
+  "source": {
+   "title": "Scientific American: How Planets Lose Their Atmospheres",
+   "url": "https://www.scientificamerican.com/article/how-planets-lose-their-atmospheres/"
+  },
+  "notes": [
+   "Planetary scientists Catling and Zahnle, Scientific American, May 2009. In the original: 'only about three kilograms of hydrogen and 50 grams of helium (the two lightest gases) per second'. They say the amount is small at present: https://www.scientificamerican.com/article/how-planets-lose-their-atmospheres/",
+   "The hydrogen that flies away by taking an electron makes up 60 to 90 per cent of the hydrogen now being lost. The authors' own copy of the same article: https://faculty.washington.edu/dcatling/Catling2009_SciAm.pdf",
+   "A 2019 report from the Solar and Heliospheric Observatory (SOHO), on NASA's site: hydrogen atoms scatter the Sun's Lyman-alpha ultraviolet light, forming the hydrogen halo around the Earth: https://soho.nascom.nasa.gov/hotshots/2019_02_20/ . This is a separate observation of the halo, not a measurement of the escape rate above."
+  ],
+  "tags": [
+   "Science",
+   "Physics"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-now.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:EXPERIMENT_-_APOLLO_XVI_(UV)_(S72-40818).jpg",
+    "alt": "A false-colour image on black: a yellowish-white crescent Earth in the middle, wrapped in turn in green and red light, with scattered blue at the outer edge.",
+    "caption": "The Earth photographed from the Moon, wrapped in a halo of hydrogen. An ultraviolet image; the colours were added later and cannot be seen by eye. NASA, Apollo 16, 1972, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-now-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:EXPERIMENT_-_APOLLO_16_(UV)_(S72-40820).jpg",
+    "alt": "A false-colour spectrum on black: a long bright band slants across the picture, yellow where it is brightest in the middle and turning to green, red and blue further out.",
+    "caption": "A far-ultraviolet spectrum from the same mission; the long bright band is the Lyman-alpha light given off by hydrogen. NASA, 1972, public domain."
+   }
+  ]
+ },
+ "tattoo": {
+  "question": "",
+  "topic": "Colour (dancheong)",
+  "title": "The blue and green of the eaves, tattooed to the elbow",
+  "pre": "The Korean tattooist Pitta carries the colours of dancheong, the painting on buildings, and the green of Buddhism over onto skin. Starting from eaves and beams, see how these colours came about.",
+  "body": "In 2018 the Seoul tattooist Pitta was talking to a reporter while mixing blue ink with green, getting ready to tattoo a lotus. Later the flower began to go onto the client's elbow [1].\n\nThese colours come from the temples and palaces of Korea. The wooden eaves and beams are covered, section by section, in coloured patterns called dancheong. Dancheong uses five colours: blue, red, yellow, black and white. First of all it is a layer of protection that makes the wood last; it also lets people see the rank of the building [2].\n\nThere are four main ways of painting dancheong, and the difference is how much pattern goes on. The simplest has only the ground colour and no lines. Next is ground colour with lines added. One gathers the patterns at the two ends of a beam and leaves the middle mostly in the ground colour. The most elaborate fills the whole beam [2].\n\nWhat Pitta mostly uses is black, white, yellow, blue and red, plus a lot of green. The green comes from Buddhism. Many temples in Korea use green, close to the colour of the wooded hills around them [1].\n\nPitta often went to temples as a child; a grandfather worked at one, Naksansa. In 2021 Pitta spoke of not simply copying Buddhist art but changing it, and adding new patterns and colours. What sets the work furthest apart from other tattoos is making dancheong look good on skin too [3].\n\nAt the very beginning, a friend let Pitta do four tattoos a week, and that was how the skill came quickly [1].",
+  "source": {
+   "title": "Tricycle: The Outlaw Buddhist Art of a Korean Tattooist",
+   "url": "https://tricycle.org/article/buddhist-tattoo/"
+  },
+  "notes": [
+   "Tricycle, Paulina Cachero, 10 May 2018. In the original: 'I use a lot of black, white, yellow, blue, and red'; 'I also use a lot of green from Buddhism'; 'He got four tattoos a week from me, so my skills grew really fast'. This article speaks only of the five cardinal colours and does not use the word dancheong: https://tricycle.org/article/buddhist-tattoo/",
+   "The National Folk Museum of Korea's encyclopedia of folk culture. Ground colour only is called gachil; patterns gathered at the two ends, moro; filled all over, geum; there is also one that only adds lines, called geutgi. What dancheong helps to last is wood, not skin: https://folkency.nfm.go.kr/en/topic/detail/8287",
+   "Korea.net, Dayviana Diaz, 10 November 2021. Pitta's real name is Kim Gyeong-mo, and the working name is PittaKKM: https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=206251 . The official website also says the work draws on dancheong and the five cardinal colours, and that Pitta has tattooed full-time since 2015: https://www.pittakkm.com/about"
+  ],
+  "tags": [
+   "Colour",
+   "Korea",
+   "Religion"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-tattoo.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung-05.jpg",
+    "alt": "The corner of a palace roof seen from below: rows of rafters painted green and orange-red with flowers on their ends, and brackets covered in blue, green, red and yellow patterns.",
+    "caption": "Dancheong on the eaves of Gyeongbokgung Palace, Seoul. This is a building, not a tattoo by Pitta. Nagyman, 24 April 2005, CC BY-SA 2.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-tattoo-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Dancheong_on_the_ceiling_of_the_front_house_of_Huijeongdang.jpg",
+    "alt": "A ceiling painted in squares: each has a dark blue ground with an orange circle and a green character-like design in the middle, and a pink four-petalled flower sits wherever the bars cross.",
+    "caption": "Dancheong on the ceiling of the front building of Huijeongdang, Changdeokgung Palace, Seoul. Jjw, 24 September 2016, CC BY-SA 4.0."
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "topic": "Records (the first take)",
+  "title": "The opening of Promises, played on first hearing",
+  "pre": "The first movement of Promises comes from what Pharoah Sanders played when he first heard the piece. This article is about that recording, and the strings that were added later.",
+  "body": "June 2019, a recording studio in Los Angeles. The saxophonist Pharoah Sanders asked when would be a good time to come in. Sam Shepherd said they could let the chords keep going; you listen, and tell me when you want to play. Then he said, 'See you in 40 minutes!' [1]\n\nSanders had not heard the piece before. It was the first time he heard it, and the first time he played on it. That take was kept and became the opening of the album, 'Movement 1' [1].\n\nShepherd is the British producer Floating Points, and the piece is his. The album is called Promises. It came out in March 2021: one piece running for 46 minutes without a break, divided into nine movements [2]. One review describes a very short piano phrase underneath that keeps coming back [3].\n\nThe strings were not in that room. The London Symphony Orchestra recorded them separately, in London [2].\n\nThe release material includes a conversation between the two as they listened to the recording. Shepherd liked one particular place and said it sounded like 'two musicians that are trying to guide each other'. Sanders said, 'It came out different. It came out good though.' [4]\n\nSanders played in John Coltrane's group in the 1960s. He died in September 2022, aged 81 [5].",
+  "source": {
+   "title": "Spotify: Floating Points, Pharoah Sanders & LSO — Movement 1",
+   "url": "https://open.spotify.com/track/0QkT7SfXL9eR6tuQ7xb9ya"
+  },
+  "notes": [
+   "In Sheep's Clothing, 27 October 2021, quoting the video and caption from the label, Luaka Bop. In the original: 'This was the first moment Pharoah Sanders ever heard the Promises composition, and his first take on playing'; 'See you in 40 minutes!': https://insheepsclothinghifi.com/pharoah-sanders-floating-points-video/ . The label's description of its official video also confirms that this was the first hearing and the first take: https://www.youtube.com/watch?v=h8GHGw8sSms . To listen: https://open.spotify.com/track/0QkT7SfXL9eR6tuQ7xb9ya",
+   "The list of players and recording credits at the time of release. The strings were conducted by Sally Herbert, and Shepherd also played harpsichord, celesta, organ and several synthesizers: https://shorefire.com/releases/entry/more-details-floating-points-pharoah-sanders-collaboration-featuring-the-london-symphony-orchestra . The nine tracks on Spotify add up to 46 minutes 33 seconds: https://open.spotify.com/album/3ShtO5VCYa3ctlR5uzLWBa",
+   "JazzTimes, Michael J. West, 30 March 2021. In the original: 'a delicate, seven-note piano phrase that repeats every nine-and-a-half seconds': https://www.jazztimes.com/reviews/albums/floating-points-pharoah-sanders-london-symphony-orchestra-promises-luaka-bop/?v=0b3b97fa6688",
+   "In the original: 'two musicians that are trying to guide each other'; 'It came out different. It came out good though.': https://onesheets.luakabop.com/promises-onesheet.pdf",
+   "NPR obituary, 24 September 2022: https://www.npr.org/2022/09/24/1124925662/pharoah-sanders-dies-at-81-obituary"
+  ],
+  "tags": [
+   "Making things",
+   "Ambient music",
+   "People"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/0QkT7SfXL9eR6tuQ7xb9ya",
+    "title": "Floating Points, Pharoah Sanders and the London Symphony Orchestra, 'Movement 1' (Promises, 2021)",
+    "caption": "Floating Points, Pharoah Sanders and the London Symphony Orchestra, 'Movement 1' (Promises, 2021)"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/h8GHGw8sSms",
+   "href": "https://www.youtube.com/watch?v=h8GHGw8sSms",
+   "title": "The first take of 'Movement 1'",
+   "caption": "Video | The first take of 'Movement 1' in 2019, from the label Luaka Bop."
+  }
+ },
+ "news": {
+  "question": "",
+  "title": "After the Great Kantō Earthquake, a sweet seller's grave",
+  "pre": "A new South Korean law took effect on 31 December 2026. It will investigate the massacre of Koreans at the time of the Great Kantō Earthquake, identify the victims and deal with restoring their honour. Civil society groups are still asking for a stronger system of investigation.",
+  "body": "Gu Hak-yeong was from Ulsan, in Korea, and sold sweets along the streets of Yorii, a town in Saitama Prefecture, Japan. He was killed in the anti-Korean rumours and violence set off by the Great Kantō Earthquake of 1923. A massage practitioner, Kikujiro Miyazawa, claimed his body and buried him at a temple. Cut into the gravestone are his name, his home and his age, twenty-eight [1].\n\nFew of the dead left a name and a home behind like this. On 31 December 2026 a special law took effect in South Korea, and the government is to investigate the massacre, 103 years on. A nine-member commission will be set up under the prime minister to look into the facts and who was responsible, to identify the dead and their families, and also to discuss bringing remains home. Its term is three years, and can be extended by two at most. The members are still being chosen [2].\n\nIt is not only bereaved families who can apply for an investigation. So can relatives of the victims, and anyone who knows of facts that matter to finding out the truth. They have two years from the day the law took effect [3].\n\nOn 10 December, ten South Korean civil society groups said the law was only an outer shell. In their view, with none of the nine members full-time and no independent secretariat, it will be hard to investigate material held in Japan. The law's name says 'sacrifice'; they want it changed to 'massacre' [4]. The government says it will set up a support team of civil servants and outside specialists [2].\n\nThe commission is to gather material inside and outside South Korea. In July 2026, answering a member of the House of Councillors, the Japanese government said that as far as it had been able to look, it had found no records within the government from which the facts could be established, and so it was difficult to answer the question [5].\n\nThe Japanese government's own disaster management council put out an expert report in 2009. It says that soldiers, police and civilians all used force or violence, and that how many people died cannot be established [6].",
+  "source": {
+   "title": "South Korea's Ministry of the Interior and Safety, 30 December 2026 (in Korean)",
+   "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148979031&pWise=mSub&pWiseSub=I1"
+  },
+  "notes": [
+   "That Gu Hak-yeong made his living selling sweets, and that Kikujiro Miyazawa buried him at Shōju-in: Saitama Shimbun, 25 March 2023 (in Japanese): https://www.saitama-np.co.jp/articles/19596/postDetail . The inscription gives his home as Ulsan County, South Gyeongsang, Korea, and his age as twenty-eight; see the website September, on the Streets of Tokyo (in Japanese; our translation of the title): http://tokyo1923-2013.blogspot.com/2013/09/1923962.html",
+   "The full name of the law, translated literally, is the Special Act on Finding the Truth about the Incident of the Sacrifice of Koreans in the Great Kantō Earthquake and Restoring the Honour of Those Sacrificed (our translation). Enacted 30 December 2025, in force 31 December 2026. Of the nine members, five are recommended by the National Assembly and the other four are specialists. South Korea's Ministry of the Interior and Safety, 30 December 2026 (in Korean): https://m.korea.kr/news/policyNewsView.do?newsId=148979031&pWise=mSub&pWiseSub=I1 ; The Korea Times, Jhoo Dong-chan, 30 December 2026: https://www.koreatimes.co.kr/southkorea/law-crime/20261230/korea-launches-state-probe-into-1923-massacre-of-koreans-in-japan",
+   "Korean Law Information Center, Article 14 of the special act (in Korean), and the Ministry of the Interior and Safety's announcement of 30 December 2026, which set a two-year period for applications: https://www.law.go.kr/LSW/lsInfoP.do?efYd=20261231&lsiSeq=281871 ; https://m.korea.kr/news/policyNewsView.do?newsId=148979031&pWise=mSub&pWiseSub=I1",
+   "Statement by ten groups, among them the Korean International Network (KIN), and 18 individuals. In the original: '법의 외피만 갖추었을 뿐' (it has only the outer shell of a law; our translation). Dongpo Segye Sinmun, 10 December 2026 (in Korean): https://www.ekw.co.kr/news/articleView.html?idxno=21175",
+   "The answer to a written question from Yoshiko Kira (吉良よし子), member of the House of Councillors; Cabinet answer no. 93, 221st Diet (in Japanese): https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/221/touh/t221093.htm",
+   "Report of the expert panel of the Central Disaster Management Council, March 2009, chapter 4, section 2 (in Japanese). The report states that the exact number of people killed cannot be confirmed, and that the whole picture cannot be traced from official records alone; its purpose is to hand on lessons about disasters, not to establish the entire history: https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1923_kanto_daishinsai_2/pdf/19_chap4-2.pdf"
+  ],
+  "tags": [
+   "Korea",
+   "Japan",
+   "Colonialism",
+   "Law"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-news.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Kanto_massacre_memorial_ceremony_Kuboyama_Cemetery_03.jpg",
+    "alt": "A slender stone monument among shrubs, with bouquets on both sides and apples, a watermelon and pears on a white-clothed table in front. Behind hangs a banner in Japanese for the Kanagawa memorial gathering for the massacre of Koreans at the time of the Great Kantō Earthquake.",
+    "caption": "The memorial to Koreans at Kuboyama Cemetery in Yokohama, on the day of the gathering. This is not Gu Hak-yeong's grave. KQuhen, 5 September 2026, CC BY-SA 4.0."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-news-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Kanto_massacre_memorial_ceremony_Kuboyama_Cemetery_01.jpg",
+    "alt": "Someone in a white hanbok, back to the camera, raises a white cloth and dances towards the stone monument; a long cloth on the ground is covered in flowers.",
+    "caption": "A dance at the same gathering. KQuhen, 5 September 2026, CC BY-SA 4.0."
+   }
+  ]
+ },
+ "astro": {
+  "question": "",
+  "domain": "Astrology",
+  "title": "The ram and the scorpion at Mars's feet",
+  "pre": "In astrology Mars stands for action and desire, and is read through signs, houses and aspects. Two Renaissance engravings turn its rulership of Aries and Scorpio into something you can see.",
+  "body": "You want something, and then you actually reach out and take it. The force in between, the one that pushes you, is what astrology calls Mars. Its symbol is a circle with an arrow coming out at the upper right: ♂.\n\nMars is in charge of action and desire, and of fighting for yourself and protecting yourself. When the same force goes too far, it is rashness, impatience, temper, pushing things through. It is often talked about together with Venus: Venus is liking and appreciating; Mars leans towards physical attraction, and going after someone [1].\n\nMars rules Aries. Aries is a fire sign; when something comes up, it moves first. Scorpio used to belong to Mars as well. Modern astrology has mostly given it to Pluto, though some people use both [2]. Scorpio is a water sign, usually read as force drawn inwards, not necessarily where others can see it.\n\nIn reading a birth chart, there are three things to look at for Mars.\n\nThe first is which sign it falls in, which is about how you move. With Mars in Aries, the first reaction is to go and do it. With Mars in Taurus it is slow but steady, and when pushed too far, the temper is fierce [3].\n\nThe second is which house it falls in, which is about where the force is spent. The third house is speech, learning and everyday comings and goings; Mars here is often read as speaking bluntly and loving a debate [4].\n\nThe third is which planets it makes an angle with. Whichever one Mars touches gets a little more drive [1].\n\nIn 1539 the German printmaker Sebald Beham engraved a Mars. He wears a helmet and has his face turned to the right. At his feet are a ram on the left and a scorpion on the right: Aries and Scorpio [5].\n\nIn the later sixteenth century Theodor de Bry engraved one too, after Beham's picture. This time Mars has his back to us, a torch raised in his right hand, a sword in his left, and a ring of light around his head. The ram and the scorpion are still at his feet, but have changed sides. Below is a line of Latin meaning the author of wars [5].",
+  "source": {
+   "title": "Cafe Astrology: Mars",
+   "url": "https://cafeastrology.com/mars.html"
+  },
+  "notes": [
+   "A modern astrological reading, Cafe Astrology. In the original: 'Mars is the planet of energy, action, and desire'; 'impulsive, rash, impatient, aggressive, and forceful': https://cafeastrology.com/mars.html",
+   "Scorpio's two ruling planets: https://www.elitedaily.com/lifestyle/zodiac-signs-2-ruling-planets . Classical astrology counts Mars as a malefic, a category from the older system: https://www.astro.com/astrowiki/en/Mars",
+   "In the original: 'The first instinct for Mars in Aries natives is to take action'; the passage on Taurus uses 'Slow and steady wins the race': https://cafeastrology.com/articles/marsinsigns.html",
+   "https://www.astrology.com/planets/mars-in-3rd-house",
+   "Both are in the National Gallery of Art, Washington, and in the public domain. Beham, 1539: https://www.nga.gov/artworks/4281-mars ; De Bry, about 1570–1598, with the words BELLORVM AVTOR at the foot: https://www.nga.gov/artworks/4355-mars . The ram and the scorpion are Mars's day and night 'houses'; see the Metropolitan Museum's note on another engraving of Mars: https://www.metmuseum.org/art/collection/search/748914"
+  ],
+  "tags": [
+   "Astrology",
+   "Art history",
+   "Symbols"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-astro.webp",
+    "href": "https://www.nga.gov/artworks/4281-mars",
+    "alt": "An engraving: Mars in a helmet, face turned to the right, a curved sword in one hand and a long polearm in the other, with a shining star and the sign ♂ at upper left. At his feet are a ram on the left and a scorpion on the right.",
+    "caption": "Sebald Beham, Mars, 1539. National Gallery of Art, Washington, 1943.3.1063, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-astro-2.webp",
+    "href": "https://www.nga.gov/artworks/4355-mars",
+    "alt": "An engraving: Mars stands among clouds with his back to us, a curved sword in his left hand, a torch raised in his right, and a ring of light around his head. At his feet are a scorpion on the left and a ram on the right; below are the words BELLORVM AVTOR.",
+    "caption": "Theodor de Bry, Mars, after Beham, about 1570–1598. National Gallery of Art, Washington, 1943.3.1137, public domain."
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "title": "The person with a bag of gaming pieces in their lap",
+  "pre": "The claim under challenge: when archaeologists decide what someone in the past did for a living, they do not use different standards of evidence depending on the sex of the person in the grave. The research on grave 581 at Birka shows that the same grave goods met new doubts once the person was identified as female. DNA alone cannot prove an occupation, but the standard of evidence asked for should be the same.",
+  "body": "In 1878 the archaeologist Stolpe opened a tenth-century grave at Birka in Sweden. Its number is 581.\n\nIn the dead person's lap was a bag of gaming pieces, with a gaming board propped beside it. Around the body were a sword, an axe, a fighting knife, two spears, two shields and twenty-five arrows that could pierce armour. At the edge of the chamber were two horses, one of them bridled, ready to be ridden. Stolpe wrote that this was perhaps the most remarkable of all the graves in the field [1].\n\nFrom the time it was dug up, everyone took this to be a man. For more than a hundred years afterwards it stood as the model of a high-ranking Viking warrior's grave. As far as the researchers know, no one had questioned whether the person in it was a warrior [1].\n\nIn the 1970s someone looked at the bones and said they were female. This did not cause much discussion [2].\n\nIn 2017 a group of researchers took DNA from a canine tooth and an upper arm bone. Both were from the same person, and there was no Y chromosome [2].\n\nThe news appeared in more than 130 media outlets around the world. Some people asked whether the wrong bones had been picked up. Some asked whether there had once been a second person in the grave [1].\n\nNo injuries were seen on the bones. But of the 49 skeletons from the graves at Birka confirmed as male, only 2 had wounds from a sharp weapon either [2].\n\nIn 2019 the same group went over the grave plans and the bones again. Their answer: it was the right person, and there was only one person in the grave. They still think that in life this was a professional warrior. They also wrote that there is no way to be sure how this person saw their own gender [1].\n\nThe sword, the horses and the gaming pieces have been the same ones from 1878 until now. When the person in the grave was a man, they were enough to say that this was a warrior. Only when it turned out to be a woman did people start asking about anything else.",
+  "source": {
+   "title": "Antiquity: Viking warrior women? Reassessing Birka chamber grave Bj.581",
+   "url": "https://www.cambridge.org/core/journals/antiquity/article/viking-warrior-womenreassessing-birka-chamber-grave-bj581/7CC691F69FAE51DDE905D27E049FADCD"
+  },
+  "notes": [
+   "Price et al., Antiquity, volume 93, 2019. Stolpe's words in English translation: 'perhaps the most remarkable of all the graves in this field'. From the paper: 'As far as we are aware, this warrior interpretation has never been challenged'; 'Can we be sure that the person in Bj.581 was a woman, in a gendered sense? No, we cannot.' That this was a warrior is their interpretation; DNA cannot show an occupation: https://www.cambridge.org/core/journals/antiquity/article/viking-warrior-womenreassessing-birka-chamber-grave-bj581/7CC691F69FAE51DDE905D27E049FADCD",
+   "Hedenstierna-Jonson et al., American Journal of Physical Anthropology, volume 164, 2017. The person was at least thirty years old. One reason the earlier study of the bones was little discussed is that it was still uncertain which bones belonged to which grave. Having no injuries does not prove that someone never fought, either: https://onlinelibrary.wiley.com/doi/10.1002/ajpa.23308"
+  ],
+  "tags": [
+   "Women",
+   "Europe",
+   "Scientific tests"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-main.webp",
+    "href": "https://samlingar.shm.se/media/c8944dd1-7622-4d2a-b323-5365d956327c",
+    "alt": "A pencil sketch on yellowed squared paper: red lines mark out the chamber; in the upper part is a skeleton lying on its side with bent legs, with a sword, an axe, a round bowl and a small heap of gaming pieces drawn around it; in the lower part are the bones of horses, and the margins are full of notes in Swedish.",
+    "caption": "Grave 581, in Stolpe's own field drawing. Swedish History Museum, public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270101-0333-main-2.webp",
+    "href": "https://samlingar.shm.se/media/5CDBBBE5-9BC5-42C9-B374-67D7603F2C55",
+    "alt": "A black-and-white engraving looking down into the chamber: horse bones on the left; on the right, a skeleton on its side with bent legs, a small heap of gaming pieces by the legs, and a round bowl, an axe and a sword nearby.",
+    "caption": "The grave as drawn by Evald Hansen after the plan, 1889. Swedish History Museum, public domain."
+   }
+  ]
+ },
+ "own": {
+  "kind": "Prose",
+  "public": true,
+  "title": "Material · The City I'm Going to Leave",
+  "body": "The city I'm going to leave, has the stationery shop where I stole something for the first time, has the breakfast shop that stays open until noon, and has a tower block that's been going up for a long time. The café with the bad attitude, the cooking smoke at dusk by the embankment, and the forest park that I went round and round, one autumn, some year or other.\n\nThe city I'm going to leave, has some traces, some impressions, some moods, some graffiti, some wrecked and replaced and then wrecked again, play equipment and me.\n\nThere are comic shops there, there are cinemas, there are souped-up scooters, there's a retirement estate that looks the same and not the same, some questions with no answers.\n\nDoes New Taipei count as Taipei or doesn't it? How many curry places are there really? Where did you go? Some people and some conversations. Some things that happened and some moods, some light thin memories. As if they didn't exist.\n\nBecause it happened, so all of it exists! That's what I tell myself. And then slowly I forget it as well. Just like other things, like the city I'm going to leave.",
+  "source": {
+   "title": "Hou Bai-Cian, Material",
+   "url": "https://houiooiooo.github.io/hundred/writing/material-66.html"
+  },
+  "tags": [
+   "Prose",
+   "Materials"
+  ],
+  "own_en": "材料・要離開的城市"
+ },
+ "title": "The red church that went onto the road"
+}
