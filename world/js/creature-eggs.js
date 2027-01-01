@@ -1,13 +1,13 @@
 // 現成的蛋：裡面已經放好鼓、低、中、高四顆光球。[食材, 第幾段, 多大聲]，第一個帶拍子；K 是先嵌好的珠子
 import { bands, colour } from './creature-orb.js';
 export const EGGS = [
-  { id: 'tech', name: '鐵克諾', bpm: 130, F: [['tkd', 0, 1], ['acid', 0, .9], ['stab', 0, .42], ['arp', 3, .3]], K: {} },
-  { id: 'house', name: 'House', bpm: 122, F: [['hsd', 0, 1], ['round', 0, .9], ['organ', 0, .4], ['arp', 1, .28]], K: {} },
-  { id: 'dnb', name: 'DnB', bpm: 170, F: [['dnd', 0, 1], ['reese', 0, .95], ['air', 0, .38], ['vib', 0, .33]], K: {} },
-  { id: 'jazz', name: 'Jazz', bpm: 120, F: [['jzd', 0, .7], ['walk', 0, 1], ['ep', 0, .55], ['fl', 0, .47]], K: {} },
-  { id: 'lofi', name: 'Lo-fi', bpm: 84, F: [['lfd', 0, 1], ['warm', 0, .9], ['soft', 0, .5], ['vinyl', 0, .45]], K: {} },
-  { id: 'dub', name: 'Dub', bpm: 140, F: [['dbd', 0, 1], ['sub', 0, .85], ['stab', 3, .32], ['drip', 0, .5]], K: { d: .3 } },
-  { id: 'brk', name: '碎拍', bpm: 130, F: [['arD', 0, 1], ['round', 3, .95], ['mar', 0, .45], ['box', 2, .35]], K: { r: .2 } },
+  { id: 'tech', name: '直拍 130', bpm: 130, F: [['tkd', 0, 1], ['acid', 0, .9], ['stab', 0, .42], ['arp', 3, .3]], K: {} },
+  { id: 'house', name: '暖 122', bpm: 122, F: [['hsd', 0, 1], ['round', 0, .9], ['organ', 0, .4], ['arp', 1, .28]], K: {} },
+  { id: 'dnb', name: '快 170', bpm: 170, F: [['dnd', 0, 1], ['reese', 0, .95], ['air', 0, .38], ['vib', 0, .33]], K: {} },
+  { id: 'jazz', name: '搖擺 120', bpm: 120, F: [['jzd', 0, .7], ['walk', 0, 1], ['ep', 0, .55], ['fl', 0, .47]], K: {} },
+  { id: 'lofi', name: '慢 84', bpm: 84, F: [['lfd', 0, 1], ['warm', 0, .9], ['soft', 0, .5], ['vinyl', 0, .45]], K: {} },
+  { id: 'dub', name: '空 140', bpm: 140, F: [['dbd', 0, 1], ['sub', 0, .85], ['stab', 3, .32], ['drip', 0, .5]], K: { d: .3 } },
+  { id: 'brk', name: '碎 130', bpm: 130, F: [['arD', 0, 1], ['round', 3, .95], ['mar', 0, .45], ['box', 2, .35]], K: { r: .2 } },
   { id: 'amb', name: '環境', bpm: 65, still: 1, F: [['air', 1, .9], ['sea', 0, .32], ['box', 0, .43], ['bird', 0, .27]], K: { r: .5 } },
 ];
 export const PACE = [[.25, '×¼'], [.5, '×½'], [.75, '×¾'], [1, '×1'], [1.5, '×1½'], [2, '×2'], [4, '×4']]; // 一顆自己的快慢
