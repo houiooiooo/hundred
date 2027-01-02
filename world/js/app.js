@@ -118,7 +118,7 @@ $('#date').onclick = () => { if (S.gym) return shut(); if (S.mode === 'month') r
 
 // ── 家 ──
 let home = null, homeH = null; const fade = async f => { gl.style.opacity = 0; await new Promise(r => setTimeout(r, 170)); try { await f(); } finally { requestAnimationFrame(() => { gl.style.opacity = 1; }); } };
-const homeHooks = { dog: dogSheet, arts, page(p, o) { openPage(p, o).then(() => { S.deck = true; }).catch(e => { console.error(e); toast('打不開，再按一次'); }); }, shift(n) { const d = store.near(S.date, n); if (d) homeDay(d); }, near: n => store.near(S.date, n),
+const homeHooks = { night: at => bk?.night?.(at) || false, dog: dogSheet, arts, page(p, o) { openPage(p, o).then(() => { S.deck = true; }).catch(e => { console.error(e); toast('打不開，再按一次'); }); }, shift(n) { const d = store.near(S.date, n); if (d) homeDay(d); }, near: n => store.near(S.date, n),
   car() { S.from = 'home'; fade(() => { closeHome(false); stage.show(world); openCar(); }); }, gym() { S.from = 'home'; openGym(); },
   tone(n, bg) { const d = n > .45; app.style.setProperty('--fg', d ? '#f7f2e8' : '#1a1a1a'); app.style.setProperty('--fg2', d ? 'rgba(247,242,232,.7)' : 'rgba(26,26,26,.6)'); app.style.setProperty('--sky', bg); hud.x = null; lastFg = null; } };
 const openPlaza = quick_ => openHome(quick_, 0, 2); // 丸之屋廣場也是同一扇門，裡面換成 plaza-door.js
