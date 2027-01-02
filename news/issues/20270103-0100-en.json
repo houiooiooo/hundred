@@ -1,0 +1,49 @@
+{
+ "published": "2027-01-03T01:00:00+08:00",
+ "edition": "morning",
+ "art": 0,
+ "order": [
+  "craft"
+ ],
+ "id": "20270103-0100-en",
+ "lang": "en",
+ "alt": {
+  "id": "20270103-0100",
+  "label": "中文版"
+ },
+ "cover": "https://houiooiooo.github.io/hundred/news/fig/20270103-0100-cover.webp",
+ "cover_alt": "Inside a wooden house, a black cat and an orange cat sit on a table by the window, next to a laptop, with more cats on the cat tree, the sofa, the rug and in a cardboard box",
+ "opening": "Cushion",
+ "special": "How to play Hundred World (7): A home for cats and dogs",
+ "title": "How to play Hundred World (7): A home for cats and dogs",
+ "craft": {
+  "tag": "Special",
+  "sub": "Hundred World",
+  "title": "How to play Hundred World (7): A home for cats and dogs",
+  "body": "There are two new places in Hundred World. The cats live in the Cat Den of a Thousand Names, and the dogs live in Maru House Plaza. Whichever one you tap, you may meet a real cat or dog that is waiting for a home.\n\nOpen Hundred World｜https://houiooiooo.github.io/hundred/world/\n\nAt the top right there is an icon made of four corners. Tap it to see the whole map. Tap \"Cat Den\" or \"Maru House Plaza\", and Charlie drives there by himself [1]. When he arrives, tap once more, and you are inside.\n\n## The Cat Den\n\nThirty-one cats take turns to come, so you meet different ones each time. Mimi (the black cat) and Juju (the orange cat) are always there, sitting on the table, looking at the computer.\n\nTap a cat, and it moves a little, and sometimes it meows. Then a small card comes up, telling you about another cat, a real one waiting for a home: its colour, its age and how long it has waited. Press \"Its adoption page\" to see its real photo and how to adopt it. The black cat and the orange cat already have a home. The one waiting is the other cat, the one on the card.\n\n【圖1】\n\nTap the computer to see the cats waiting for a home today at the Taipei City Animal Shelter. A few of the cats in the den are drawn from that list too. The colours are the same, but they are not the cats themselves. Their cards link to their own adoption pages, and the other cats who live here introduce another cat from the list. You may meet a different one each time.\n\n## The plaza\n\nA primary school nobody uses any more, covered in vines. On the grass of the playground, the six of the Tai Dog Gang show their bellies, sleep and chase each other. OneOne lies on the platform and watches. Tap one of the gang, or OneOne, and the card introduces another dog, a real one waiting for a home. OneOne has a home, and the gang are not on the adoption list either.\n\nThe other dogs are drawn from the list of dogs waiting for a home. The one lying at the school gate has waited the longest. Tap it, and the card says how many days [2]. On 1 January it was a yellow dog, and it had waited 4,002 days. Press \"See the real one\" to go to its adoption page.\n\n【圖2】\n\nThere is one in the concrete pipe as well, and it is shy. Don't move the screen. Wait a while, and it will come over and have a sniff. Its card, too, can take you to a dog waiting for a home, or to adoption information. If the list can't be read for the moment, the cards in the den and the plaza give you the official adoption site, how to adopt, and the Taiwan Adoption Map. In the plaza there is also a way to donate to a shelter.\n\nTap the noticeboard to the left of the gate for all of today's dogs, each linked to its own adoption page. On the right are four donation boxes, which lead to the websites of Lang Lang Don't Cry, CAWIA, Happy Dog Halfway Home and Animal Rescue Team Taiwan. Not everyone is in a position to take a cat or a dog home. You can also donate, and help the people who look after them locally. Donations go straight to each group, not through Hundred World.\n\n## Cushions\n\nIf a cat or a dog you met last time is not on the list today, it leaves a cushion, with a dent in the middle [3].\n\nTap it, and all it says is that this one is no longer on the list. It doesn't say where it went.",
+  "notes": [
+   "You can also walk straight into the den: https://houiooiooo.github.io/hundred/world/#cats , or the plaza: https://houiooiooo.github.io/hundred/world/#dogs . Some computers have no 3D acceleration and can't go in. On those, these two addresses open the lists of animals waiting for a home.",
+   "Counted from the day it was opened for adoption. The list is the Taipei City Animal Shelter part of the Ministry of Agriculture's open data on animal adoption. Official adoption site (in Chinese): https://www.pet.gov.tw/AnimalApp/AnnounceMent_Announce.aspx",
+   "Who you have met is kept only on your own phone or computer."
+  ],
+  "tags": [
+   "Conservation",
+   "Making things"
+  ],
+  "question": "",
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270103-0100-craft.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20270103-0100-craft.webp",
+    "alt": "A wooden house cut open to show the inside: a pointed roof, green outside the window, a black cat and an orange cat on the table beside a laptop, and cats on the cat tree, the shelves, the sofa and the rug. At the bottom right, a white cat sits in a cardboard box",
+    "caption": "The Cat Den of a Thousand Names. The one in the cardboard box this time is a white cat."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270103-0100-craft-2.webp",
+    "href": "https://houiooiooo.github.io/hundred/news/fig/20270103-0100-craft-2.webp",
+    "alt": "A school playground seen from outside the gate: a building covered in vines, six dogs playing and resting on the grass, a brindle and white dog lying on the platform, a dog in the concrete pipe on the left, a yellow dog at the gate, and a noticeboard and four donation boxes on either side",
+    "caption": "Maru House Plaza. The dogs waiting for a home change from day to day. The ones in the picture are only an illustration."
+   }
+  ]
+ }
+}
