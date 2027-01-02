@@ -1,0 +1,209 @@
+{
+ "published": "2027-01-02T03:33:00+08:00",
+ "edition": "morning",
+ "issue_no": 63,
+ "art": 42,
+ "order": [
+  "tattoo",
+  "music",
+  "news",
+  "astro",
+  "main",
+  "own"
+ ],
+ "id": "20270102-0333-en",
+ "lang": "en",
+ "alt": {
+  "id": "20270102-0333",
+  "label": "中文版"
+ },
+ "opening": "Ivory handle",
+ "tattoo": {
+  "question": "",
+  "topic": "Tools (dividing the work of lines and shading)",
+  "title": "The ivory handle beside the electric instrument",
+  "pre": "A photograph of tools from 1897 shows that the London tattooist Macdonald already had an electric instrument but still kept Japanese hand needles, using them for different work such as outlines and shading.",
+  "body": "In April 1897, Britain's Strand Magazine printed a photograph of some tools. A cylindrical electric instrument lies together with several Japanese needles held by hand [1].\n\nThey belonged to the same tattooist. Sutherland Macdonald worked in Jermyn Street, London, in a studio called The Hammam. He had been a soldier in the Royal Engineers, and had seen fellow soldiers tattooing with very crude needles [1]. In 1894 he was granted a British patent for an electric tattooing machine [2].\n\nOnce he had a machine of his own, he did not put the hand needles away. Gambier Bolton, who wrote the article, said Macdonald used the electric one for outlines; for shading, or where the work had to be heavy, he changed to the Japanese needles, ivory handles and all [1].\n\nBolton said the electric instrument was five to six times faster than a practised hand with ordinary needles, and its lines much more even. Why the shading was left to the hand, we have not found Macdonald's own account [3].\n\nThere were also things the photographs could not catch. Magazines then were black and white, and Bolton wrote that the coloured parts were lost completely. So on the page that follows, the colours are written out in the captions: the dragon is black, green and red, the snake green and black [1].",
+  "source": {
+   "title": "The Strand Magazine, April 1897 (scan)",
+   "url": "https://www.victorianvoices.net/ARTICLES/STRAND/1897A/S1897A-Tattoos.pdf"
+  },
+  "notes": [
+   "Gambier Bolton, 'Pictures on the Human Skin', The Strand Magazine, April 1897, pp. 425–434. The division of work is on p. 432, the photograph of the tools on p. 433, the captions for the dragon and the snake on p. 434. In the original: 'with this instrument he can do outline work'; 'For shading or heavy work he uses the Japanese needles, ivory handles and all'; 'the coloured work is absolutely lost': https://www.victorianvoices.net/ARTICLES/STRAND/1897A/S1897A-Tattoos.pdf",
+   "Patent no. 3035. We have not read the patent itself, so we do not describe how the machine was built: https://www.tattooarchive.com/history/macdonald_sutherland.php",
+   "Five to six times is what Bolton said at the time, not the result of a test. Nor can the photographs show which kind of needle was used on which part."
+  ],
+  "tags": [
+   "Tattoo history",
+   "Equipment",
+   "Craft"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270102-0333-tattoo.webp",
+    "href": "https://www.victorianvoices.net/ARTICLES/STRAND/1897A/S1897A-Tattoos.pdf#page=9",
+    "alt": "A yellowed magazine page. At the top, a black and white photograph of a bare-chested man with folded arms, two fighting eagles tattooed on his chest and tattoos all over his arms. At the bottom, a long photograph of a cylindrical electric instrument on dark cloth, with a dozen or so needles with patterned handles scattered on either side.",
+    "caption": "The Strand Magazine, April 1897, p. 433. Below, the electric instrument and the hand needles, photographed by Gambier Bolton; above, the fighting eagles, photographed by the London Stereoscopic Co. Public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270102-0333-tattoo-2.webp",
+    "href": "https://www.victorianvoices.net/ARTICLES/STRAND/1897A/S1897A-Tattoos.pdf#page=10",
+    "alt": "The next page of the same magazine, with three black and white photographs: a tattooed snake winding round a neck, a falcon with open wings on a back, and a coiling dragon, each with a caption underneath.",
+    "caption": "Page 434 of the same issue: snake, falcon and dragon. The colours are given in the captions. Public domain."
+   }
+  ]
+ },
+ "music": {
+  "question": "",
+  "topic": "Sound material (drums and language)",
+  "title": "The drums in 'Hana' follow the syllables of speech",
+  "pre": "In 'Hana', the Japanese percussionist ASA-CHANG ties the syllables of Japanese to the sound of drums. In interviews, ASA-CHANG explains what Indian classical music brought to the piece, and how the rhythm of language itself is used.",
+  "body": "In Indian classical music, some people speak as they drum. It is performed to listeners this way, and passed on to those who come after this way too. The Japanese percussionist ASA-CHANG said that this was the biggest influence in making 'Hana' [1].\n\n'Hana' is on the 2001 album of the same name. Someone speaks in Japanese, and tabla is laid over the speech. The tabla is a pair of Indian hand drums. A review in the German newspaper taz wrote that the syllables of the language and the strokes of the drum become one and the same thing [2].\n\nIn 2022, ASA-CHANG said the piece could not have been made in English; English cannot be cut up like this. That the syllables of Japanese are short made a big difference [1].\n\nASA-CHANG also writes the words. Speaking of this, ASA-CHANG said it is not so much poems that come to mind as words that sound struck [3].\n\nThe group is called ASA-CHANG & Junray. It was formed in 1998, and the tabla player U-zhaan joined in 2000 [4]. They have a sound system they built themselves, called Junray Tronics, and its main job is to make the instruments and the voices line up [3].\n\nIn 2002 the British label Leaf released the piece too, and the BBC DJ John Peel also played it [3][5]. Before Peel played it, it had been going round on underground radio stations in Britain [3].",
+  "source": {
+   "title": "Spotify: Asa-Chang & Junray — Hana",
+   "url": "https://open.spotify.com/track/49cqMOBC3UWzGJrSftayMC"
+  },
+  "notes": [
+   "Interview with Real Sound, April 2022. In the original: '英語は、こんなふうには切れないので。' (English can't be cut like this); '日本語という音節の短い言葉だったというのは大きかったと思います。' (I think it mattered a great deal that it was Japanese, a language with short syllables; our translations): https://realsound.jp/2022/04/post-1002940.html . To listen: https://open.spotify.com/track/49cqMOBC3UWzGJrSftayMC",
+   "taz, 2018, in the original 'Die Silben von Sprache und die Schläge der Tabla werden eins' (the syllables of language and the strokes of the tabla become one; our translation). The piece mentioned in the same paragraph is 'Hana': https://taz.de/Japanisches-Trio-Asa-ChangJunray/!5538878/",
+   "Tone Glow, interview no. 168. In the original: 'Rather than thinking about poems, I think about words that are percussive.' We have not found out who speaks the words: https://toneglow.substack.com/p/tone-glow-168-asa-chang",
+   "The co-founder was Hidehiko Urayama, a guitarist and programmer: https://www.sonymusic.co.jp/artist/AsaChangJunray/profile/ ; https://commmons.com/alp/artists/asa-chang_jyunrei/index_eng.html",
+   "Sony's official artist profile confirms that Leaf released the single and the album in 2002: https://www.sonymusic.co.jp/artist/AsaChangJunray/profile/"
+  ],
+  "tags": [
+   "Japan",
+   "Making things",
+   "Experimental music"
+  ],
+  "spotify": [
+   {
+    "url": "https://open.spotify.com/track/49cqMOBC3UWzGJrSftayMC",
+    "title": "ASA-CHANG & Junray, 'Hana' (Hana, 2001)",
+    "caption": "ASA-CHANG & Junray, 'Hana' (Hana, 2001)"
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/sPrQ6HSQkAc",
+   "href": "https://www.youtube.com/watch?v=sPrQ6HSQkAc",
+   "title": "ASA-CHANG & Junray, 'Hana'",
+   "caption": "Video | The original music video for 'Hana', from the label Musicmine."
+  }
+ },
+ "news": {
+  "question": "",
+  "title": "The UN Secretary-General until the end of February",
+  "pre": "For the first time, a woman is standing in as UN Secretary-General. Even with nine votes or more in the Security Council, a candidate for the full post can still fail to be recommended because a permanent member is opposed.",
+  "body": "On 1 January the United Nations changed its leader, for a term of only two months. Catherine Pollard, from Guyana, joined the UN in 1989 and until now was the under-secretary-general in charge of budget and personnel. She is the first woman to lead the United Nations in its eighty-one years. Her title is caretaker Secretary-General, and she serves until 28 February [1].\n\nNo one could be chosen for the full post. Her predecessor, António Guterres, finished his term on 31 December; since July the Security Council had held eleven secret straw polls. To recommend someone, at least nine of the fifteen members must vote in favour, and none of the United States, Russia, China, Britain and France may be against. Only then does it go to the General Assembly of 193 countries for appointment [2].\n\nIn the eleventh straw poll, on 16 December, according to results obtained by a civil society group, Rebeca Grynspan of Costa Rica had the support of ten, but two of the five permanent members were against. Lana Nusseibeh of the United Arab Emirates had eight, with one permanent member against [2]. As usual the results were not published. Media reports say that it was the United States and Russia that blocked Grynspan, and Britain that blocked Nusseibeh [3].\n\nThe five could not agree on someone for the full post, so they first agreed on someone to stand in. The Security Council recommended Pollard on 21 December, and the General Assembly appointed her on the 23rd [1]. The last time someone had to stand in was 1961, when Secretary-General Dag Hammarskjöld died in a plane crash; U Thant, who was acting, was given the full post the following year. This time the resolution states that Pollard is not to be considered for the next term [4].\n\nThe UN Charter has no post called 'caretaker Secretary-General', and the resolution does not set out her powers separately [4]. On 1 January some of the non-permanent members of the Security Council changed too, and the count may change with them. The five permanent members have not changed.",
+  "source": {
+   "title": "United Nations",
+   "url": "https://www.un.org/en/desa-en/un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general"
+  },
+  "notes": [
+   "United Nations news, 23 December 2026: appointed by the General Assembly, for a term from 1 January to 28 February 2027; the first woman to lead the UN. https://www.un.org/en/desa-en/un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general . For Pollard's career, and for how the five agreed on a name in private and told the other ten on 18 December, see PassBlue, 21 December 2026. https://passblue.com/2026/12/21/catherine-pollard-un-official-is-recommended-as-caretaker-secretary-general/",
+   "The voting threshold and the eleventh result: Rebeca Grynspan, 10 in favour and 5 against; Lana Nusseibeh, 8 in favour, 5 against and 2 with no opinion. The figures come from the civil society group 1 for 8 Billion; the Security Council has not officially published them. https://1for8billion.org/news/2026/12/16/secretary-general-race-remains-deadlocked-eleventh-straw-poll ; Security Council Report: https://www.securitycouncilreport.org/whatsinblue/2026/12/eleventh-security-council-straw-poll-on-un-secretary-general-candidates.php",
+   "Which countries were against is what media and think tanks say. CNN, 23 December 2026 (carried by KTVZ): https://ktvz.com/news/national-world/cnn-world/2026/12/23/un-names-caretaker-secretary-general-after-failing-to-agree-on-permanent-leader-for-first-time/ ; the Council on Foreign Relations says that neither the United States nor Russia has explained its reasons in public: https://www.cfr.org/articles/a-caretaker-secretary-general-wont-end-the-uns-leadership-deadlock",
+   "The resolution is Security Council resolution 2846. The text: https://www.un.org/pga/81/documents/security-council-letter-caretaker-secretary-general-21-december-2026/ . For the Charter having no such post, the resolution not defining its powers, how this differs from the precedent of U Thant, and the change of members on 1 January, see Security Council Report, 21 December 2026: https://www.securitycouncilreport.org/whatsinblue/2026/12/secretary-general-selection-process-consultations-and-vote-on-a-draft-resolution-recommending-a-caretaker-secretary-general.php"
+  ],
+  "tags": [
+   "Politics",
+   "Women",
+   "Geopolitics"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270102-0333-news.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Catherine_Pollard,_2025.jpg",
+    "alt": "A half-length portrait of Catherine Pollard: short hair, a dark jacket over a blue and white striped shirt, two strings of pearls and a dark blue brooch, smiling and looking to one side, with the pale blue UN flag behind her.",
+    "caption": "Catherine Pollard at an International Atomic Energy Agency event in Vienna, 1 October 2025. Dean Calma / IAEA, CC BY 4.0, cropped and adjusted for brightness and colour on Commons."
+   }
+  ],
+  "video": {
+   "embed": "https://www.youtube-nocookie.com/embed/yDR86Dat5fA",
+   "href": "https://www.youtube.com/watch?v=yDR86Dat5fA",
+   "title": "First Woman to Lead the UN: Catherine Pollard",
+   "caption": "Video | First Woman to Lead the UN: Catherine Pollard, the United Nations' official video."
+  }
+ },
+ "astro": {
+  "question": "",
+  "domain": "Tarot",
+  "title": "On the Justice card, the eyes are open",
+  "pre": "Justice is the eleventh major arcana card of the Waite tarot. The figure holds a sword and scales, and is not blindfolded. From the card, Waite's own book and earlier prints, get to know the symbols of Justice and its upright and reversed meanings.",
+  "body": "Justice is the eleventh major arcana card of the Waite tarot, with XI printed at the top and JUSTICE at the bottom [1].\n\nA figure in a gold crown sits facing us, in a red robe and a green mantle, with a red clasp at the chest. On the crown is a small pale blue square. The right hand raises a double-edged sword, point upwards; the left holds a pair of scales, the two pans at about the same height. There is a grey stone pillar on either side, and a purplish red curtain hangs behind. From under the red robe, one white shoe shows [1].\n\nIn Biddy Tarot's modern reading, the sword is thinking clearly and deciding, and its two edges say that what is done has consequences. The scales are in the left hand, which stands for intuition and balances the logic of the right. The square on the crown is well-ordered thought [2].\n\nWhat Waite himself claims is narrower. He says the card is about moral justice, given to each person according to what they have done. The figure sits between two pillars, like the High Priestess, but what lies behind the pillars of the two cards opens onto different worlds [3].\n\nUpright, Waite gives equity, rightness, probity and the executive, and the deserving side winning in law (the meaning of a card, not a forecast about any actual court case); reversed, legal complications, bigotry, bias and excessive severity [4]. Modern readings mostly make it fairness, truth, and cause and effect when upright, and unfairness, lack of accountability and dishonesty when reversed [2].\n\nIn astrology it is matched with Libra, whose ruling planet is Venus [4].\n\nIn the older Marseille cards, Justice is number eight. The one that Jean Dodal made in the early eighteenth century also sits facing us, sword in one hand and scales in the other, with no pillars or curtain behind [5].\n\nOn Waite's card the eyes are not covered. The Ship of Fools, printed in Basel in 1494, has a woodcut of a fool blindfolding Justice [6]. By 1648 to 1656, in de Bruyn's print, Justice is already blindfolded, scales in the right hand and sword in the left [7].",
+  "source": {
+   "title": "Waite, The Pictorial Key to the Tarot: XI. Justice",
+   "url": "https://sacred-texts.com/tarot/pkt/pktar11.htm"
+  },
+  "notes": [
+   "Drawn by Pamela Colman Smith; the details follow a scan of the 1910 edition, public domain: https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_11_Justice.png",
+   "A modern reading in the Waite tradition. Keywords: Justice, fairness, truth, cause and effect, law; reversed: Unfairness, lack of accountability, dishonesty: https://biddytarot.com/tarot-card-meanings/major-arcana/justice/",
+   "Waite, The Pictorial Key to the Tarot, in the original 'the moral principle which deals unto every man according to his works': https://sacred-texts.com/tarot/pkt/pktar11.htm",
+   "Waite's divinatory meanings, upright: Equity, rightness, probity, executive; reversed: legal complications, bigotry, bias, excessive severity. The table of correspondences in the Golden Dawn's Book T gives Justice as Libra, Lamed, and Strength as Leo, Teth. Waite exchanged the places of Strength and Justice, but his book does not openly give the specific reason. https://benebellwen.com/wp-content/uploads/2013/02/mathers-and-felkin-golden-dawn-book-t-the-tarot-1888.pdf#page=7",
+   "1701–1715, with VIII printed on the card; what is behind the figure is the back of a chair: https://commons.wikimedia.org/wiki/File:Jean_Dodal_M08.jpg",
+   "A woodcut from Sebastian Brant's Ship of Fools, which some attribute to Dürer. Yale Law School library: https://documents.law.yale.edu/representing-justice/fool-blindfolding-justice",
+   "The Metropolitan Museum of Art, one of the Four Cardinal Virtues: https://www.metmuseum.org/art/collection/search/423841"
+  ],
+  "tags": [
+   "Tarot",
+   "Art history",
+   "Symbols"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270102-0333-astro.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_11_Justice.png",
+    "alt": "The Justice card of the Waite tarot: a figure in a gold crown sits facing us between two grey stone pillars, eyes open, in a red robe and green mantle, a sword raised in the right hand and scales in the left, a purplish red curtain behind. XI is printed at the top and JUSTICE at the bottom.",
+    "caption": "Justice from the Waite tarot, drawn by Pamela Colman Smith, 1910 edition. Public domain."
+   },
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270102-0333-astro-2.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M08.jpg",
+    "alt": "The Justice card of the Marseille tarot: a crowned figure sits facing us, eyes open, one hand holding an upright sword and the other a pair of scales. The chair back behind looks like two wings. VIII is printed at the top and IVSTICE at the bottom.",
+    "caption": "Justice from the Marseille tarot, Jean Dodal, 1701–1715. Public domain."
+   }
+  ]
+ },
+ "main": {
+  "question": "",
+  "title": "After crying, no memory of what was watched",
+  "pre": "If you forget what made you sad, does the sadness go away? Two studies show that some people with amnesia or Alzheimer's disease no longer remembered the films they had just watched, and yet the emotion went on. The feeling is real, but that is not the same as being able to know its cause.",
+  "body": "In a laboratory at the University of Iowa, a person given the code Am1 was watching film clips. There were eight, all about loss and death, about nineteen minutes altogether. While watching, Am1 cried for several minutes [1].\n\nNot long after the films finished, the researchers asked what had just been shown. Am1 could not give a single detail. Then they tested recognition: forty per cent right for words, fifty per cent for pictures, about the same as guessing [1].\n\nBut when they asked about mood, Am1 was still sad. Thirty minutes later the sadness was still there, longer than for anyone else in the same experiment [1].\n\nAm1's hippocampus was damaged on both sides. It is the part that is needed to store what has just happened as a memory. The study came out in 2010, and there were five people like this in it. Another, with the code Am2, said that when the mood is bad you go looking for a reason, and when it is good you just accept it [1].\n\nIn 2014 the researchers worked with seventeen more people, who had Alzheimer's disease, all of them mild or milder. Four could not give any detail of the sad films, and one of those did not even remember having watched a film. When they were asked for the last time, about twenty to thirty minutes later, three of the four were still sad [2].\n\nOne patient who could not recall the films said, near the end: 'I feel like all my emotions and feelings are rushing in on me. It's extremely confusing and I do not like that feeling.' [2]\n\nThe sadness was real, and the watching that brought it on did happen. Only this time the person could not say which thing it was; the one who knew was the one beside them, taking notes.",
+  "source": {
+   "title": "PNAS: Sustained experience of emotion after loss of memory in patients with amnesia",
+   "url": "https://scrippsoma.org/wp-content/uploads/2023/04/feinstein_et_al._2010.pdf"
+  },
+  "notes": [
+   "Feinstein, Duff and Tranel, PNAS, vol. 107, 2010. People scored their own mood, out of 100. In the original: 'unable to recall even a single detail'; 'her sadness lingered for over 30 minutes'. Am2's own words were 'You just kind of accept them'. The numbers are small and each person differs a lot, so it cannot be said that everyone with amnesia is like this: https://scrippsoma.org/wp-content/uploads/2023/04/feinstein_et_al._2010.pdf",
+   "Guzmán-Vélez, Feinstein and Tranel, Cognitive and Behavioral Neurology, vol. 27, 2014. Ten were very mild and seven mild, with seventeen healthy people for comparison; there was no significant difference in the sadness scores of the two groups. In the original: 'I feel like all my emotions and feelings are rushing in on me. It's extremely confusing and I do not like that feeling.' After the sadness had been measured, the researchers went on to an experiment with happy films: https://www.laureateinstitute.org/uploads/2/9/9/2/29920141/guzman-velez_-_sustained_emotional_experience_alzheimer27s_-_2014.pdf"
+  ],
+  "tags": [
+   "Consciousness",
+   "The brain",
+   "Emotion"
+  ],
+  "figure": [
+   {
+    "src": "https://houiooiooo.github.io/hundred/news/fig/20270102-0333-main.webp",
+    "href": "https://commons.wikimedia.org/wiki/File:Hippocampus-mri.jpg",
+    "alt": "Three black and white magnetic resonance images of a brain, seen from the front, the side and below, with green cross-hairs meeting at the hippocampus.",
+    "caption": "Where the hippocampus is: the point where the green lines meet. This is not an image of anyone in the studies. Michael Firbank, 2006, public domain."
+   }
+  ]
+ },
+ "own": {
+  "kind": "Prose",
+  "public": true,
+  "title": "The Cat with a Thousand Names · Goldfish",
+  "body": "Mountain and Sea went round the aquarium together. Sea: Did you know? A goldfish's memory is only three seconds long, from here … (She pointed at the waterweed on the left of the tank.) to there … (Her white dress turned towards the filter on the right.) it, for, gets, ev, ery, thing! Sea narrowed her eyes, and said it to Mountain one syllable at a time.\n\nMountain: Isn't that really easy, then? Living in the moment. Mountain was grinning, in spring he was usually in a good mood, and less on his guard.\n\nSea: No, it's not good at all, you can't remember anything that way, a goldfish, or you, one day you'll forget, won't you?\n\nMountain: No, I'm not a goldfish, my memory is at least ten times better than a goldfish's. Sea: But that's only thirty seconds, isn't it?! You can't remember anything at all!\n\nMountain: Remember what?\n\nSea: Like what I'm wearing today, and the things we've said, and the crème brûlée we ate, by next season you'll have thrown it all away! Just like a goldfish's memories.\n\nMountain: That's all right, though.\n\nSea: How can it be all right?\n\nMountain: Because whether it's new earrings or melon soda, I'll be there.\n\nMountain: As long as we're always together, I don't need to remember anything, I'll hear, and see, and feel everything about you.\n\nMountain: I'm right, aren't I? (Mountain smiled again, looking very pleased with himself.)\n\nSea: Smooth talker. She walked off towards the seals, her head down, not wanting Mountain to see her blush.",
+  "source": {
+   "title": "Hou Bai-Cian, The Cat with a Thousand Names",
+   "url": "https://houiooiooo.github.io/hundred/writing/cats-14.html"
+  },
+  "tags": [
+   "Prose",
+   "The Cat with a Thousand Names"
+  ],
+  "own_en": "一千個名字的貓・金魚"
+ },
+ "title": "The ivory handle beside the electric instrument"
+}
