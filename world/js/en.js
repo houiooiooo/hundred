@@ -29,7 +29,7 @@ const D = {
   '回家': 'Home',
   '一天裡的時間': 'Time of day',
   '收起': 'Close',
-  '按住地上，開車': 'Hold the ground to drive',
+  '按住地上，開車': 'Hold the ground to drive', '按住地上開車，點東西就打開': 'Hold the ground to drive. Tap anything to open it.',
   '外觀': 'Outside',
   '透視': 'X-ray',
   '沒有載完整，重新整理一次看看。': 'It didn’t load completely. Try refreshing.',

@@ -91,6 +91,19 @@ export function word(draw, w = 512, h = 256) { const c = document.createElement(
 export const sign = (t, w, h, o = {}) => { const px = Math.round(w / h * 160), m = mine(new T.MeshBasicMaterial({ map: word((c, W, H) => { if (o.bg) { c.fillStyle = o.bg; c.fillRect(0, 0, W, H); } c.fillStyle = o.fg || '#23201d'; c.font = `${o.b || 600} ${H * (o.k || .56)}px "Noto Serif TC","Noto Serif CJK TC",serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, W / 2, H * .54); }, px, 160), transparent: !o.bg, side: T.DoubleSide })); return new T.Mesh(new T.PlaneGeometry(w, h), m); };
 const halo = (() => { let t; return () => t ||= atonce(() => word((c, w) => { const q = c.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.18, 'rgba(255,255,255,.62)'); q.addColorStop(.5, 'rgba(255,255,255,.16)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, w, w); }, 128, 128)); })();
 export function glow(c, s, a = .8) { const q = new T.Sprite(mine(new T.SpriteMaterial({ map: halo(), color: c, transparent: true, opacity: a, depthWrite: false, blending: T.AdditiveBlending, fog: false }))); q.scale.setScalar(s); q.userData.air = true; return q; }
+// ── 走近會亮（主編 2027-01-03「照三張圖做」）：離得最近、點得開的那一樣，腳下一圈很淡的光，亮起來的時候輕輕浮一下。整個世界同一套 ──
+// 一次只有一圈、一張小圖，亮好就不動，不用一直重畫。藏著的東西不要拿來亮。
+let ringT = null; const ringMap = () => { if (ringT) return ringT; const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); for (const [p, a] of [[0, .5], [.5, .62], [.68, .8], [.8, .42], [.91, .1], [1, 0]]) g.addColorStop(p, `rgba(255,255,255,${a})`); x.fillStyle = g; x.fillRect(0, 0, 128, 128); ringT = new T.CanvasTexture(c); return ringT; };
+const DAYC = new T.Color('#eec98a'), NIGHTC = new T.Color('#ffe7bd');
+export class Halo {
+  constructor(scene) { const m = this.m = new T.Mesh(new T.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), mine(new T.MeshBasicMaterial({ map: ringMap(), transparent: true, opacity: 0, depthWrite: false, fog: false }))); m.userData.air = true; m.renderOrder = 1; m.visible = false; this.k = 0; this.hit = 0; this.id = null; this.b = null; scene.add(m); }
+  tick(dt, q, night = 0) { // q：{ id, x, y, z, r, rz }，沒有就暗掉。還在變的時候回傳 true
+    if (q && q.id !== this.id && this.k < .04) { this.id = q.id; this.k = 0; } const on = q && q.id === this.id, k0 = this.k, m = this.m; if (on) { m.position.set(q.x, q.y, q.z); m.scale.set(q.r, 1, q.rz || q.r); } this.k = damp(this.k, on ? 1 : 0, on ? 3.2 : 7, dt); if (!on && this.k < .04) { this.k = 0; if (!q) this.id = null; } this.hit = Math.max(0, this.hit - dt * 1.6);
+    m.visible = this.k > .01; if (m.visible) { m.material.opacity = Math.min(.9, this.k * lerp(.66, .34, night) * (1 + .7 * this.hit)); m.material.color.copy(DAYC).lerp(NIGHTC, night); } const b = this.bob_(dt); return b || this.hit > 0 || Math.abs(this.k - k0) > .002;
+  }
+  bob(L, a) { if (this.b || !L.length) return; this.b = { a, t: 0, L: L.map(g => ({ g, off: 0, y: null })) }; } // 浮一下
+  bob_(dt) { const b = this.b; if (!b) return false; b.t += dt; const u = Math.min(1, b.t / .6), h = u < 1 ? b.a * Math.sin(Math.PI * u) : 0; for (const q of b.L) { const y = q.g.position.y, y0 = q.y !== null && Math.abs(y - q.y) < 1e-5 ? y - q.off : y; q.g.position.y = q.y = y0 + h; q.off = h; } if (u >= 1) this.b = null; return true; }
+}
 export function pool(c, s, a = .5) { const q = new T.Mesh(new T.PlaneGeometry(1, 1), mine(new T.MeshBasicMaterial({ map: halo(), color: c, transparent: true, opacity: a, depthWrite: false, blending: T.AdditiveBlending, fog: false }))); q.rotation.x = -Math.PI / 2; q.scale.setScalar(s); q.userData.air = true; return q; } // 地上的光
 // ── 沒有盡頭的地（主編 2026-12-26：「和大地圖一樣」「走到邊緣會走到另一邊」）──
 // 整塊地是一圈一圈接起來的：左右每 px、前後每 pz 就回到原地。東西的座標一直都是原本那一份（在正中間那一圈裡），只有「畫在哪」跟著鏡頭走：
